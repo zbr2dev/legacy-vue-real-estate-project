@@ -1,0 +1,20 @@
+{
+    "dev": {
+        "awscloudformation": {
+            "AuthRoleName": "amplify-condos-dev-144502-authRole",
+            "UnauthRoleArn": "arn:aws:iam::972347561772:role/amplify-condos-dev-144502-unauthRole",
+            "AuthRoleArn": "arn:aws:iam::972347561772:role/amplify-condos-dev-144502-authRole",
+            "Region": "us-east-2",
+            "DeploymentBucketName": "amplify-condos-dev-144502-deployment",
+            "UnauthRoleName": "amplify-condos-dev-144502-unauthRole",
+            "StackName": "amplify-condos-dev-144502",
+            "StackId": "arn:aws:cloudformation:us-east-2:972347561772:stack/amplify-condos-dev-144502/dd47c070-8ec5-11ea-a3a6-064e0383f37e",
+            "AmplifyAppId": "d2wc2wl61wgxq9"
+        },
+        "categories": {
+            "auth": {
+                "condosd3761e03": {}
+            }
+        }
+    }
+}

@@ -1,0 +1,93 @@
+<template>
+  <vx-card actionable no-shadow class="card-alignment flex-grow" style="">
+    <router-link :to="'../detailed-view/'+itemID">
+    <div class="flex flex-col items-end justify-between h-full">
+      <div class="h-1/3" style="height: 33%;">
+        <span class="">10 days ago</span>
+      </div>
+      <div class="card-info-container">
+        <span class="ml-4 font-bold">Pre-Construction</span>
+        <h1 class="name">{{ buildingName }}</h1>
+        <div class="rates">
+          <div>10% Cap Rate, </div>
+          <div>$100k+ /mo Rental</div>
+        </div>
+      </div>
+    </div>
+    </router-link>
+  </vx-card>
+</template>
+
+<script>
+    export default {
+        name: "card",
+        props: {
+          buildingName: String,
+          itemID: Number,
+        }
+    }
+</script>
+
+<style>
+  .vx-card{
+    border-radius: 15px;
+    height: 364px;
+    width:23%;
+    background-color: #e6e6e6;
+    margin-top: 20px;
+    cursor: pointer;
+  }
+  .vx-card__collapsible-content{
+    height: 100%;
+  }
+  .vx-card__body{
+    height: 100%;
+  }
+  .vx-card .card-info-container{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    font-size: 14px;
+    color: #707070;
+    text-align: end;
+  }
+  .vx-card a{
+    color: #707070;
+  }
+  .name{
+    text-align: end;
+    font-size: 31px;
+    color: #fbbf81;
+    width: 75%;
+  }
+
+  .card-alignment {
+    margin-right: 1.5%;
+    margin-top: 1.5%;
+
+  }
+  @media(max-width:1200px){
+    .vx-card{
+      width: 30%;
+    }
+    .name{
+      width: 100%;
+    }
+  }
+  @media(max-width: 800px){
+    .vx-card {
+      width: 48%;
+    }
+    .name{
+      width: 80%;
+    }
+  }
+  @media(max-width: 602px){
+    .vx-card{
+      width: 100%;
+    }
+    .name{
+      width: 100%;
+    }
+  }
+</style>

@@ -1,0 +1,304 @@
+<template>
+  <div v-bind:class="{ 'h-screen': confirm }" class="h-full screen flex w-full bg-img vx-row no-gutter items-center justify-center" id="page-register">
+   <login-nav :activeItem="activeItem"></login-nav>
+    <div class="vx-col w-full h-full sm:m-0 m-4">
+
+      <div slot="no-body" class="full-page-bg-color h-full w-full">
+
+        <div class="vx-row no-gutter justify-center items-center h-full w-full">
+
+          <div class="vx-col hidden xl:block xl:w-1/2 h-full relative login-left">
+            <!--<img src="@/assets/images/pages/login.png" alt="login" class="mx-auto login-background object-none">-->
+            <p class="slogan">Opportunity is everywhere, if you know where to look.</p>
+          </div>
+
+          <div class="vx-col sm:w-full md:w-full xl:w-1/2 flex d-theme-dark-bg h-full login-right">
+            <div class="login-tabs-container">
+
+              <div class="title mb-4">
+                <h2 v-if="!confirm" class="mb-4">Create a new account</h2>
+                <h2 v-if="confirm" class="mb-4">Confirm Signup</h2>
+              </div>
+
+              <form v-if="!confirm">
+                <vs-input
+                    name="username"
+                    label="Username *"
+                    v-model="username"
+                    placeholder="Enter your username"
+                    color="#707070"
+                    class="w-full"/>
+                <span class="text-danger text-sm">{{ errmsg }}</span>
+
+                <vs-input
+                    data-vv-validate-on="blur"
+                    v-validate="'required|min:8'"
+                    type="password"
+                    name="password"
+                    label="Password *"
+                    v-model="password"
+                    placeholder="Enter your password"
+                    color="#707070"
+                    class="w-full mt-6" />
+                <span class="text-danger text-sm">{{ errors.first('password') }}</span>
+                <vs-input
+                    v-validate="'required|email|min:3'"
+                    data-vv-validate-on="blur"
+                    name="email"
+                    label="Email *"
+                    v-model="email"
+                    placeholder="Enter your email"
+                    color="#707070"
+                    class="w-full mt-6"/>
+                <span class="text-danger text-sm">{{ errors.first('email') }}</span>
+
+                <div class="mt-6">
+                <label class="">Phone Number (optional)</label>
+                <VuePhoneNumberInput error-color="#FF0000" class="w-full" v-model="phone_number" @update="formatNumber"/>
+                <span v-if="!phone_number || isValid" class="text-danger text-sm"> </span>
+                <span v-if="!isValid && phone_number" class="text-danger text-sm">Invalid, it won't be added to your account</span>
+                </div>
+
+
+                <div class="flex items-center justify-between py-12">
+                  <span>Have an account? <br class="sm:hidden"><router-link class="font-bold login-link" to="./login">Sign in</router-link></span>
+                 <vs-button :disabled="!validateForm" color="#fbbf81" class="float-right sign-in-button rounded-full" @click="registerUser">{{register_btn}}</vs-button>
+                </div>
+              </form>
+              <form v-show="confirm">
+                <vs-input
+                    disabled
+                    name="email"
+                    label="Username *"
+                    v-model="username"
+                    placeholder="Enter your email"
+                    color="#707070"
+                    class="w-full mt-6"/>
+                <vs-input
+                    name="code"
+                    label="Confirmation Code"
+                    v-model="confirmation_code"
+                    placeholder="Enter recieved code here"
+                    color="#707070"
+                    class="w-full mt-6"/>
+                <span class="text-danger text-sm">{{ errmsg_confirm }}</span>
+                <div class="mt-2"><span>Lost your code? <router-link class="font-bold login-link" v-on:click.native="resendSignUp" to="">Resend code</router-link></span></div>
+                <div class="flex items-center justify-between py-12">
+                  <router-link  color="#707070" class="font-bold login-link" to="./login">Back to Sign In</router-link>
+                  <vs-button :disabled="!validateConfirm" color="#fbbf81" class="float-right sign-in-button rounded-full" @click="confirmSignUp">{{confirm_btn}}</vs-button>
+                </div>
+              </form>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script>
+  import LoginNav from "../../layouts/condos-navbars/LoginNav"
+  import VuePhoneNumberInput from 'vue-phone-number-input';
+  import { ValidationProvider } from 'vee-validate';
+  import { Auth } from "aws-amplify"
+  import { AmplifyEventBus } from "aws-amplify-vue"
+    export default{
+        data() {
+            return {
+                username: "",
+                password: "",
+                email: "",
+                confirmation_code: "",
+                phone_number: "",
+                checkbox_remember_me: false,
+                activeItem: 5,
+                confirm: false,
+                formattedNumber: "",
+                isValid: true,
+                emptyPhone: true,
+                errmsg: "",
+                errmsg_confirm: "",
+                register_btn: "Create Account",
+                confirm_btn: "Confirm"
+            }
+        },
+        components:{
+            LoginNav, VuePhoneNumberInput,
+        },
+        methods: {
+            async registerUser(){
+                this.register_btn="Loading..."
+                if(!this.isValid) {
+                Auth.signUp({
+                    username: this.username,
+                    password: this.password,
+                    attributes: {
+                        email: this.email,
+                    }
+
+                })
+                .then(data=>{
+                    console.log(data);
+                    this.confirm = true;
+                })
+                .catch(err=>{this.errmsg="Username is already taken"; this.register_btn="Create Account";})
+                }
+                else {
+                    Auth.signUp({
+                        username: this.username,
+                        password: this.password,
+                        attributes: {
+                            email: this.email,
+                            phone_number: this.formattedNumber,
+                        }
+
+                    })
+                        .then(data=>{
+                            console.log(data);
+                            this.confirm = true;
+                        })
+                        .catch(err=>{this.errmsg="Username is already taken"; this.register_btn="Create Account";})
+                }
+
+                },
+            formatNumber(payload) {
+                this.formattedNumber = payload.formattedNumber;
+                this.isValid = payload.isValid;
+            },
+            async confirmSignUp() {
+                this.confirm_btn="Loading..."
+                this.errmsg_confirm="",
+                Auth.confirmSignUp(this.username, this.confirmation_code)
+                    .then(data=>{
+                        console.log(data);
+                        this.$router.push('/login').catch(() => {})
+                    })
+                    .catch(err=>{this.errmsg_confirm="Wrong code"; this.confirm_btn="Confirm"})
+            },
+            async resendSignUp() {
+                this.confirm_btn= "Loading..."
+                this.confirmation_code=""
+                this.errmsg_confirm=""
+                Auth.resendSignUp(this.username)
+                    .then(data=>{
+                        this.confirm_btn="Confirm"
+                    })
+                    .catch(err=>{this.errmsg_confirm="Oops, something went wrong"; this.confirm_btn="Confirm"})
+            },
+            },
+        computed: {
+            validateForm () {
+                return !this.errors.any() && this.email !== '' && this.password !== '' && this.username !== ''
+            },
+            validateConfirm () {
+                return !this.errors.any() && this.confirmation_code !== ''
+            },
+        },
+        mounted() {
+           console.log(this.phone_number)
+
+        }
+        }
+
+</script>
+
+<style lang="scss">
+  app{
+    background: #000000;
+  }
+  body{
+    background: #f8f8f8 !important;
+  }
+  @media(min-height:850px){
+  .screen{
+    height: 100vh !important;
+  }
+  }
+  #page-register {
+    .social-login-buttons {
+      .bg-facebook { background-color: #1551b1 }
+      .bg-twitter { background-color: #00aaff }
+      .bg-google { background-color: #4285F4 }
+      .bg-github { background-color: #333 }
+    }
+    .text-danger{
+      margin-left: 5px;
+    }
+    input{
+      background-color: #f0f0f0;
+      border: none !important;
+    }
+    .prepend-text{
+      background-color: #f0f0f0;
+    }
+    .login-tabs-container{
+      padding: 8rem;
+      width: 100%;
+      margin-top: 11%;
+    }
+    .vue-phone-number-input{
+      margin-top: 10px;
+    }
+    @media(max-width:1024px){
+      .login-tabs-container{
+
+      }
+    }
+    .vs-input--label{
+      padding-left: 0;
+      font-size: 15px;
+      font-weight: 700;
+    }
+    label{
+      font-weight: 700;
+    }
+    .vs-con-input{
+      margin-top:10px;
+    }
+    .title{
+      padding-bottom: 2rem;
+    }
+    .login-background{
+      width: 100%;
+      height: 100%;
+      opacity: 0.12;
+    }
+    .slogan{
+      position: absolute;
+      top: 72%;
+      font-size: 30px;
+      width: 70%;
+      text-align: center;
+      left: 13%;
+    }
+    .login-right{
+      background-color: #f7f7f7;
+    }
+    .login-left{
+      background-color: #EAEAEA !important;
+    }
+    .login-link{
+      color: #fbbf81;
+    }
+    @media(max-width: 767px){
+      .login-right{
+        width: 100vw;
+      }
+      .login-tabs-container{
+        padding: 0;
+        padding-left: 0.5rem;
+        padding-right: 0.5rem;
+        margin-top: 10rem;
+      }
+      .sign-in-button{
+        width: 45%;
+      }
+    }
+    @media(max-width:680px){
+      .sign-in-button{
+        width: auto;
+      }
+    }
+  }
+</style>
