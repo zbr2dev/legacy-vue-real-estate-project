@@ -145,7 +145,31 @@ const router = new Router({
                         nav: true,
                         detailedView: true,
                     }
-                }
+                },
+                {
+                    path:'/create-deal',
+                    name: 'create-deal',
+                    component: () => import('./views/CreateDeal'),
+                    meta: {
+                        nav: true,
+                    }
+                },
+                {
+                    path:'/create-unit',
+                    name: 'create-unit',
+                    component: () => import('./views/CreateUnit'),
+                    meta: {
+                        nav: true,
+                    }
+                },
+                {
+                    path:'/create-building',
+                    name: 'create-building',
+                    component: () => import('./views/CreateBuilding'),
+                    meta: {
+                        nav: true,
+                    }
+                },
             ],
         },
     // =============================================================================
