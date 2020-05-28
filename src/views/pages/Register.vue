@@ -101,8 +101,10 @@
   import LoginNav from "../../layouts/condos-navbars/LoginNav"
   import VuePhoneNumberInput from 'vue-phone-number-input';
   import { ValidationProvider } from 'vee-validate';
-  import { Auth } from "aws-amplify"
+  import {API, Auth, graphqlOperation} from "aws-amplify";
   import { AmplifyEventBus } from "aws-amplify-vue"
+  import {getUnit} from "../../graphql/queries";
+  import {createUser} from "../../graphql/mutations";
     export default{
         data() {
             return {
@@ -117,10 +119,17 @@
                 formattedNumber: "",
                 isValid: true,
                 emptyPhone: true,
+                userId: "",
                 errmsg: "",
                 errmsg_confirm: "",
                 register_btn: "Create Account",
-                confirm_btn: "Confirm"
+                confirm_btn: "Confirm",
+                newUser: {
+                    id: "",
+                    email: "",
+                    mobile: "",
+                    tel: "",
+                },
             }
         },
         components:{
@@ -139,8 +148,10 @@
 
                 })
                 .then(data=>{
-                    console.log(data);
+                    this.newUser.id = data.userSub;
+                    this.newUser.email = this.email;
                     this.confirm = true;
+                    //API.graphql(graphqlOperation(createUser, {input: this.newUser}));
                 })
                 .catch(err=>{this.errmsg="Username is already taken"; this.register_btn="Create Account";})
                 }
@@ -155,12 +166,15 @@
 
                     })
                         .then(data=>{
-                            console.log(data);
+                            this.newUser.id = data.userSub;
+                            this.newUser.email = this.email;
+                            this.newUser.mobile = this.formattedNumber;
+                            this.newUser.tel = this.formattedNumber;
                             this.confirm = true;
+                            //API.graphql(graphqlOperation(createUser, {input: this.newUser}))
                         })
                         .catch(err=>{this.errmsg="Username is already taken"; this.register_btn="Create Account";})
                 }
-
                 },
             formatNumber(payload) {
                 this.formattedNumber = payload.formattedNumber;

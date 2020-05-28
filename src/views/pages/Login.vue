@@ -59,8 +59,9 @@
 <script>
 import LoginNav from "../../layouts/condos-navbars/LoginNav"
 import { ValidationProvider } from 'vee-validate';
-import { Auth } from "aws-amplify"
+import { API, Auth, graphqlOperation } from "aws-amplify"
 import { AmplifyEventBus } from "aws-amplify-vue"
+import { createUser } from "../../graphql/mutations"
 export default{
   data() {
     return {
@@ -69,7 +70,8 @@ export default{
       checkbox_remember_me: false,
         activeItem: 4,
         errmsg: "",
-        login_btn: "Sign In"
+        login_btn: "Sign In",
+        newUser: {},
     }
   },
     components: {
@@ -80,7 +82,11 @@ export default{
             this.login_btn="Loading..."
             Auth.signIn(this.username, this.password)
              .then(data=>{
-                 console.log(data.username);
+                 this.newUser.id = data.attributes.sub;
+                 this.newUser.email = data.attributes.email;
+                 this.newUser.tel = data.attributes.phone_number;
+                 this.newUser.mobile = data.attributes.phone_number;
+                 API.graphql(graphqlOperation(createUser, {input: this.newUser}))
                  this.$store.commit('log')
                  this.$store.commit('setCurrentUser',data.username)
                  this.$router.push('/dashboard').catch(() => {})

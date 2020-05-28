@@ -8,11 +8,10 @@
         <span><span class="font-bold">Building Name: </span>{{this.unit.buildingName.name}} </span>
         <span><span class="font-bold">Address: </span> {{this.unit.address}}</span>
       </div>
-       <agile :nav-buttons="false" :autoplay-speed="3000" :speed="2500" :slides-to-show="5" fade pause-on-hover pause-on-dots-hover autoplay>
-         <div v-for="item in this.unit.images" class="slide">
+       <agile v-if="this.unit.images" :nav-buttons="false" :autoplay-speed="3000" :speed="2500" :slides-to-show="this.unit.images.length" fade pause-on-hover pause-on-dots-hover autoplay>
+         <div v-for="item in this.unit.images" :key="item" class="slide">
            <img :src="item" class="unit-picture">
          </div>
-
        </agile>
      </div>
       <div class="w-1/2 flex justify-center flex-col items-start">
@@ -89,7 +88,7 @@
     import { VueAgile } from 'vue-agile'
     import vSelect from 'vue-select'
     import {listDeals, getUnit} from "../graphql/queries";
-    import { API, graphqlOperation } from 'aws-amplify'
+    import { API, graphqlOperation, Storage } from 'aws-amplify'
     export default {
         data() {
             return {
@@ -112,8 +111,11 @@
                 rating: 4.7,
                 count: 0,
                 discount: "5000$",
-                unit: null,
+                unit: {
+                    images: false
+                },
                 query_loaded: false,
+                images_loaded: false,
                 starStyle: {
                     fullStarColor: '#ed8a19',
                     emptyStarColor: '#737373',
@@ -129,13 +131,22 @@
         },
         methods: {
             async getUnits() {
-                this.unit = await API.graphql(graphqlOperation(getUnit, {id: "74bee289-f5d2-4972-8bd2-21bca1e380ff"}));
+                this.unit = await API.graphql(graphqlOperation(getUnit, {id: "05eb000d-8880-4a1f-a119-97f03552ec84"}));
                 this.unit = this.unit.data.getUnit;
-                this.query_loaded = true;
                 console.log(this.unit);
+                let images = this.unit.images;
+                let imageLinks = [];
+                images.forEach(function(item,index){
+                    Storage.get(item)
+                    .then(result => { imageLinks.push(result) })
+                })
+                this.unit.images = imageLinks;
+                console.log(this.unit);
+                this.query_loaded = true;
+                this.images_loaded = true;
             },
         },
-        mounted() {
+        created() {
             this.getUnits();
             this.console.log("Hi!");
         }

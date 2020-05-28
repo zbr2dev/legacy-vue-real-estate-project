@@ -16,7 +16,8 @@
         <v-select label="name" :options="cities.data.listCitys.items" v-model="selectedCity" class="w-1/3"></v-select>
         <v-select label="name" :options="buildings.data.listBuildings.items" v-model="selectedBuilding" class="w-1/3"></v-select>
         <v-select label="name" :options="communities.data.listCommunitys.items" v-model="selectedCommunity" class="w-1/3"></v-select>
-        <vs-button @click="createUnit()">Create</vs-button>
+        <input type="file" multiple id="uploadUnitImages">
+        <vs-button @click="createUnit">Create</vs-button>
       </div>
       <div class="w-1/2 preview">
         {{cities}}
@@ -30,7 +31,7 @@
 <script>
     import { createUnit } from "../graphql/mutations";
     import { listCitys, listAmenitys, listBuildings, listCommunitys } from "../graphql/queries";
-    import { API, graphqlOperation } from 'aws-amplify'
+    import { API, graphqlOperation, Storage } from 'aws-amplify'
     import vSelect from 'vue-select'
     export default {
         data() {
@@ -49,6 +50,7 @@
                 selectedBuilding: {},
                 selectedCommunity: {},
                 createdUnit: {},
+                uuid: "",
             }
         },
         components: {
@@ -60,6 +62,7 @@
                 this.createNewUnit.unitCityId = this.selectedCity.id;
                 this.createNewUnit.unitBuildingNameId = this.selectedBuilding.id;
                 this.createNewUnit.unitCommunityId = this.selectedCommunity.id;
+                this.storagePutUnitImage();
                 this.createdUnit = await API.graphql(graphqlOperation(createUnit, {input: this.createNewUnit}));
                 console.log(this.createdUnit);
             },
@@ -73,12 +76,32 @@
             async listBuildings(){
                 this.buildings = await API.graphql(graphqlOperation(listBuildings));
                 console.log(this.buildings);
+            },
+            uuidv4() {
+                this.uuid = ([1e7]+-1e3+-4e3+-8e3+-1e11).replace(/[018]/g, c =>
+                (c ^ crypto.getRandomValues(new Uint8Array(1))[0] & 15 >> c / 4).toString(16));
+            },
+            storagePutUnitImage(){
+                const selectedFile = document.getElementById('uploadUnitImages').files;
+                let uuidImageName = this.uuid;
+                let unitImagesArray = [];
+                selectedFile.forEach(function(item) {
+                    unitImagesArray.push(uuidImageName+item.name);
+                    Storage.put(uuidImageName + item.name, item, {
+                       contentType: item.type
+                    })
+                        .then (result => console.log(result))
+                      .catch(err => console.log(err));
+                })
+                console.log(unitImagesArray);
+                this.createNewUnit.images = unitImagesArray;
             }
         },
         mounted() {
             this.listCities();
             this.listCommunities();
             this.listBuildings();
+            this.uuidv4();
         }
     }
 </script>

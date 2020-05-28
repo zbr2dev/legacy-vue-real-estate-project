@@ -11,7 +11,8 @@
         <span class="text-danger text-sm">{{ errors.first('Dollar Values') }}</span>
         <v-select label="name" :options="buildings.data.listBuildings.items" v-model="selectedBuilding" class="w-1/3"></v-select>
         <v-select multiple v-if="selectedBuilding.units != null" label="nickname" :options="selectedBuilding.units.items" v-model="selectedUnits" class="w-1/3"></v-select>
-        <vs-button @click="createDeal()">Create</vs-button>
+        <vs-button @click="storageTest()">Create</vs-button>
+        <input type="file" id="input" multiple>
       </div>
       <div class="w-1/2 preview">
         <p>{{selectedBuilding}}</p>
@@ -29,7 +30,7 @@
     import { ValidationProvider } from 'vee-validate';
     import { listBuildings } from "../graphql/custom-queries";
     import { istUnits } from "../graphql/queries";
-    import { API, graphqlOperation } from 'aws-amplify'
+    import { API, graphqlOperation, Storage } from 'aws-amplify'
     import vSelect from 'vue-select'
     export default {
         data() {
@@ -47,7 +48,7 @@
                 selectedBuilding: {},
                 selectedCommunity: {},
                 createdDeal: {},
-                updatedUnits: []
+                updatedUnits: [],
             }
         },
         components: {
@@ -64,7 +65,17 @@
                   console.log("YAY!");
                   await API.graphql(graphqlOperation(updateUnit, {input: unit}))
               })
-          }
+          },
+            storageTest(){
+                const selectedFile = document.getElementById('input').files[0];
+                console.log(selectedFile.type)
+                Storage.put('example252512512512125125', this.selectedFile, {
+                    contentType: 'image'
+                })
+                    .then (result => console.log(result))
+                    .catch(err => console.log(err));
+
+            }
         },
         mounted() {
           this.listBuildings();
