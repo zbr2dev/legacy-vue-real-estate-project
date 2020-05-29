@@ -16,6 +16,7 @@ type User @model{
   alerts: [Alert]
   newsletter: String
   avatar: String
+  favorites: [String]
 }
 
 type City @model{
@@ -93,7 +94,7 @@ type Building @model{
   floors: Int
   views: Int
   coordinates: String
-  amenities: [Amenity] @connection
+  amenities: [String]
   developer: Developer @connection(name: "DeveloperBuildings")
   architect: Architect @connection(name: "ArchitectBuildings")
   description: String
@@ -119,6 +120,7 @@ type Building @model{
   createdDate: String
   privacy: String
   status: String
+  owner: String
 }
 type Unit @model{
   id: ID!
@@ -136,7 +138,7 @@ type Unit @model{
   priceSF: Float
   views: Int
   description: String
-  ameinties: [Amenity] @connection
+  amenities: [String]
   deal: Deal @connection(name: "DealUnits")
   devIncentive: Float
   images: [String]
@@ -149,6 +151,7 @@ type Unit @model{
   createdDate: String
   privacy: String
   status: String
+  owner: String
 }
 type Deal @model{
   id: ID!
@@ -163,6 +166,7 @@ type Deal @model{
   userAccess: [String]
   createdDate: String
   privacy: String
+  owner: String
 }
 
 type Lead @model{

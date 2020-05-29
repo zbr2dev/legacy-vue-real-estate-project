@@ -13,6 +13,12 @@
            <img :src="item" class="unit-picture">
          </div>
        </agile>
+       <agile v-if="this.unit.videos" :nav-buttons="false" :autoplay-speed="3000" :speed="2500" :slides-to-show="this.unit.videos.length" fade pause-on-hover pause-on-dots-hover autoplay>
+         <div v-for="item in this.unit.videos" :key="item" class="slide">
+           <iframe :src="item" class="unit-picture"></iframe>
+         </div>
+       </agile>
+       <pdf src="../../public/sample.pdf"></pdf>
      </div>
       <div class="w-1/2 flex justify-center flex-col items-start">
       <div class="building-hidden-info w-full flex flex-col items-start">
@@ -20,9 +26,9 @@
         <span><span class="font-bold">Bath: </span>{{this.unit.bath}} </span>
         <span><span class="font-bold">Square footage: </span>{{this.unit.squareFootage}} </span>
         <span><span class="font-bold">Views: </span> </span>
-        <span><span class="font-bold">Decription: </span>{{this.unit.description}} </span>
+        <span><span class="font-bold">Decrption: </span>{{this.unit.description}} </span>
         <span><span class="font-bold">Offering Memorandum: </span> </span>
-        <div><span class="font-bold">Amenities: </span><ul><li v-for="item in this.unit.ameinties.items">{{item.name}} </li></ul></div>
+        <!--<div><span class="font-bold">Amenities: </span><ul><li v-for="item in this.unit.ameinties.items">{{item.name}} </li></ul></div>-->
       </div>
 
         <div class="flex justify-center w-full"><vs-button class="self-center">Add unit to a deal / Create deal</vs-button></div>
@@ -89,6 +95,7 @@
     import vSelect from 'vue-select'
     import {listDeals, getUnit} from "../graphql/queries";
     import { API, graphqlOperation, Storage } from 'aws-amplify'
+    import pdf from 'vue-pdf'
     export default {
         data() {
             return {
@@ -112,7 +119,8 @@
                 count: 0,
                 discount: "5000$",
                 unit: {
-                    images: false
+                    images: false,
+                    videos: false,
                 },
                 query_loaded: false,
                 images_loaded: false,
@@ -145,6 +153,17 @@
                     })
                 }
                 this.unit.images = imageLinks;
+                let videos = this.unit.videos;
+                let videoLinks = [];
+                if(videos != null) {
+                    videos.forEach(function (item, index) {
+                        Storage.get(item)
+                            .then(result => {
+                                videoLinks.push(result)
+                            })
+                    })
+                }
+                this.unit.videos = videoLinks;
                 console.log(this.unit);
                 this.query_loaded = true;
                 this.images_loaded = true;
@@ -392,3 +411,8 @@
     margin-left: 2%;
   }
 </style>
+
+
+
+
+

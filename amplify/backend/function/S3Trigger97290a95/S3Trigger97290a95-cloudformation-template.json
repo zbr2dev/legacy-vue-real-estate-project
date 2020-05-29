@@ -59,7 +59,7 @@
 				"Runtime": "nodejs10.x",
 				"Timeout": "25",
 				"Code": {
-					"S3Bucket": "amplify-condos-dev-144502-deployment",
+					"S3Bucket": "amplify-condos-devfix-161122-deployment",
 					"S3Key": "amplify-builds/S3Trigger97290a95-5570555842416676396a-build.zip"
 				}
 			}

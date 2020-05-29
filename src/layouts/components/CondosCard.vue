@@ -37,8 +37,12 @@
             calculateDiff() {
                 this.moment = moment().format("YYYY.M.DD");
                 this.moment = this.moment.split('.').map(Number)
-                if(this.unit.createdDate != null) this.unit.createdDate = this.unit.createdDate.split('.').map(Number);
+                console.log(123);
+                console.log(this.unit)
+                console.log(this.unit.createdDate);
+                if(this.unit.createdDate != null) { this.unit.createdDate = this.unit.createdDate.split('.').map(Number);}
                 this.from_now = moment(this.unit.createdDate).diff(moment(this.moment))
+
                 this.from_now = Math.round(-this.from_now / 86400000);
                 if (this.from_now == 0) {
                     this.from_now = "Today"

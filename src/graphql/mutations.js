@@ -51,6 +51,7 @@ export const createUser = /* GraphQL */ `
           accredited
           newsletter
           avatar
+          favorites
         }
       }
       nonCircumvent
@@ -83,6 +84,7 @@ export const createUser = /* GraphQL */ `
           floors
           views
           coordinates
+          amenities
           description
           avgLPrice
           avgSFPrice
@@ -103,6 +105,7 @@ export const createUser = /* GraphQL */ `
           createdDate
           privacy
           status
+          owner
         }
         address
         city {
@@ -119,9 +122,7 @@ export const createUser = /* GraphQL */ `
         priceSF
         views
         description
-        ameinties {
-          nextToken
-        }
+        amenities
         deal {
           id
           active
@@ -131,6 +132,7 @@ export const createUser = /* GraphQL */ `
           userAccess
           createdDate
           privacy
+          owner
         }
         devIncentive
         images
@@ -143,6 +145,7 @@ export const createUser = /* GraphQL */ `
         createdDate
         privacy
         status
+        owner
       }
       myReservations {
         id
@@ -165,6 +168,7 @@ export const createUser = /* GraphQL */ `
           floors
           views
           coordinates
+          amenities
           description
           avgLPrice
           avgSFPrice
@@ -185,6 +189,7 @@ export const createUser = /* GraphQL */ `
           createdDate
           privacy
           status
+          owner
         }
         address
         city {
@@ -201,9 +206,7 @@ export const createUser = /* GraphQL */ `
         priceSF
         views
         description
-        ameinties {
-          nextToken
-        }
+        amenities
         deal {
           id
           active
@@ -213,6 +216,7 @@ export const createUser = /* GraphQL */ `
           userAccess
           createdDate
           privacy
+          owner
         }
         devIncentive
         images
@@ -225,6 +229,7 @@ export const createUser = /* GraphQL */ `
         createdDate
         privacy
         status
+        owner
       }
       savedDeals {
         id
@@ -244,6 +249,7 @@ export const createUser = /* GraphQL */ `
           floors
           views
           coordinates
+          amenities
           description
           avgLPrice
           avgSFPrice
@@ -264,6 +270,7 @@ export const createUser = /* GraphQL */ `
           createdDate
           privacy
           status
+          owner
         }
         unitNumbers {
           nextToken
@@ -294,6 +301,7 @@ export const createUser = /* GraphQL */ `
         userAccess
         createdDate
         privacy
+        owner
       }
       alerts {
         id
@@ -301,6 +309,7 @@ export const createUser = /* GraphQL */ `
       }
       newsletter
       avatar
+      favorites
     }
   }
 `;
@@ -354,6 +363,7 @@ export const updateUser = /* GraphQL */ `
           accredited
           newsletter
           avatar
+          favorites
         }
       }
       nonCircumvent
@@ -386,6 +396,7 @@ export const updateUser = /* GraphQL */ `
           floors
           views
           coordinates
+          amenities
           description
           avgLPrice
           avgSFPrice
@@ -406,6 +417,7 @@ export const updateUser = /* GraphQL */ `
           createdDate
           privacy
           status
+          owner
         }
         address
         city {
@@ -422,9 +434,7 @@ export const updateUser = /* GraphQL */ `
         priceSF
         views
         description
-        ameinties {
-          nextToken
-        }
+        amenities
         deal {
           id
           active
@@ -434,6 +444,7 @@ export const updateUser = /* GraphQL */ `
           userAccess
           createdDate
           privacy
+          owner
         }
         devIncentive
         images
@@ -446,6 +457,7 @@ export const updateUser = /* GraphQL */ `
         createdDate
         privacy
         status
+        owner
       }
       myReservations {
         id
@@ -468,6 +480,7 @@ export const updateUser = /* GraphQL */ `
           floors
           views
           coordinates
+          amenities
           description
           avgLPrice
           avgSFPrice
@@ -488,6 +501,7 @@ export const updateUser = /* GraphQL */ `
           createdDate
           privacy
           status
+          owner
         }
         address
         city {
@@ -504,9 +518,7 @@ export const updateUser = /* GraphQL */ `
         priceSF
         views
         description
-        ameinties {
-          nextToken
-        }
+        amenities
         deal {
           id
           active
@@ -516,6 +528,7 @@ export const updateUser = /* GraphQL */ `
           userAccess
           createdDate
           privacy
+          owner
         }
         devIncentive
         images
@@ -528,6 +541,7 @@ export const updateUser = /* GraphQL */ `
         createdDate
         privacy
         status
+        owner
       }
       savedDeals {
         id
@@ -547,6 +561,7 @@ export const updateUser = /* GraphQL */ `
           floors
           views
           coordinates
+          amenities
           description
           avgLPrice
           avgSFPrice
@@ -567,6 +582,7 @@ export const updateUser = /* GraphQL */ `
           createdDate
           privacy
           status
+          owner
         }
         unitNumbers {
           nextToken
@@ -597,6 +613,7 @@ export const updateUser = /* GraphQL */ `
         userAccess
         createdDate
         privacy
+        owner
       }
       alerts {
         id
@@ -604,6 +621,7 @@ export const updateUser = /* GraphQL */ `
       }
       newsletter
       avatar
+      favorites
     }
   }
 `;
@@ -657,6 +675,7 @@ export const deleteUser = /* GraphQL */ `
           accredited
           newsletter
           avatar
+          favorites
         }
       }
       nonCircumvent
@@ -689,6 +708,7 @@ export const deleteUser = /* GraphQL */ `
           floors
           views
           coordinates
+          amenities
           description
           avgLPrice
           avgSFPrice
@@ -709,6 +729,7 @@ export const deleteUser = /* GraphQL */ `
           createdDate
           privacy
           status
+          owner
         }
         address
         city {
@@ -725,9 +746,7 @@ export const deleteUser = /* GraphQL */ `
         priceSF
         views
         description
-        ameinties {
-          nextToken
-        }
+        amenities
         deal {
           id
           active
@@ -737,6 +756,7 @@ export const deleteUser = /* GraphQL */ `
           userAccess
           createdDate
           privacy
+          owner
         }
         devIncentive
         images
@@ -749,6 +769,7 @@ export const deleteUser = /* GraphQL */ `
         createdDate
         privacy
         status
+        owner
       }
       myReservations {
         id
@@ -771,6 +792,7 @@ export const deleteUser = /* GraphQL */ `
           floors
           views
           coordinates
+          amenities
           description
           avgLPrice
           avgSFPrice
@@ -791,6 +813,7 @@ export const deleteUser = /* GraphQL */ `
           createdDate
           privacy
           status
+          owner
         }
         address
         city {
@@ -807,9 +830,7 @@ export const deleteUser = /* GraphQL */ `
         priceSF
         views
         description
-        ameinties {
-          nextToken
-        }
+        amenities
         deal {
           id
           active
@@ -819,6 +840,7 @@ export const deleteUser = /* GraphQL */ `
           userAccess
           createdDate
           privacy
+          owner
         }
         devIncentive
         images
@@ -831,6 +853,7 @@ export const deleteUser = /* GraphQL */ `
         createdDate
         privacy
         status
+        owner
       }
       savedDeals {
         id
@@ -850,6 +873,7 @@ export const deleteUser = /* GraphQL */ `
           floors
           views
           coordinates
+          amenities
           description
           avgLPrice
           avgSFPrice
@@ -870,6 +894,7 @@ export const deleteUser = /* GraphQL */ `
           createdDate
           privacy
           status
+          owner
         }
         unitNumbers {
           nextToken
@@ -900,6 +925,7 @@ export const deleteUser = /* GraphQL */ `
         userAccess
         createdDate
         privacy
+        owner
       }
       alerts {
         id
@@ -907,6 +933,7 @@ export const deleteUser = /* GraphQL */ `
       }
       newsletter
       avatar
+      favorites
     }
   }
 `;
@@ -934,6 +961,7 @@ export const createCity = /* GraphQL */ `
           floors
           views
           coordinates
+          amenities
           description
           avgLPrice
           avgSFPrice
@@ -954,6 +982,7 @@ export const createCity = /* GraphQL */ `
           createdDate
           privacy
           status
+          owner
         }
         nextToken
       }
@@ -991,6 +1020,7 @@ export const createCity = /* GraphQL */ `
           priceSF
           views
           description
+          amenities
           devIncentive
           images
           videos
@@ -1002,6 +1032,7 @@ export const createCity = /* GraphQL */ `
           createdDate
           privacy
           status
+          owner
         }
         nextToken
       }
@@ -1032,6 +1063,7 @@ export const updateCity = /* GraphQL */ `
           floors
           views
           coordinates
+          amenities
           description
           avgLPrice
           avgSFPrice
@@ -1052,6 +1084,7 @@ export const updateCity = /* GraphQL */ `
           createdDate
           privacy
           status
+          owner
         }
         nextToken
       }
@@ -1089,6 +1122,7 @@ export const updateCity = /* GraphQL */ `
           priceSF
           views
           description
+          amenities
           devIncentive
           images
           videos
@@ -1100,6 +1134,7 @@ export const updateCity = /* GraphQL */ `
           createdDate
           privacy
           status
+          owner
         }
         nextToken
       }
@@ -1130,6 +1165,7 @@ export const deleteCity = /* GraphQL */ `
           floors
           views
           coordinates
+          amenities
           description
           avgLPrice
           avgSFPrice
@@ -1150,6 +1186,7 @@ export const deleteCity = /* GraphQL */ `
           createdDate
           privacy
           status
+          owner
         }
         nextToken
       }
@@ -1187,6 +1224,7 @@ export const deleteCity = /* GraphQL */ `
           priceSF
           views
           description
+          amenities
           devIncentive
           images
           videos
@@ -1198,6 +1236,7 @@ export const deleteCity = /* GraphQL */ `
           createdDate
           privacy
           status
+          owner
         }
         nextToken
       }
@@ -1254,6 +1293,7 @@ export const createTransaction = /* GraphQL */ `
           priceSF
           views
           description
+          amenities
           devIncentive
           images
           videos
@@ -1265,6 +1305,7 @@ export const createTransaction = /* GraphQL */ `
           createdDate
           privacy
           status
+          owner
         }
         myReservations {
           id
@@ -1279,6 +1320,7 @@ export const createTransaction = /* GraphQL */ `
           priceSF
           views
           description
+          amenities
           devIncentive
           images
           videos
@@ -1290,6 +1332,7 @@ export const createTransaction = /* GraphQL */ `
           createdDate
           privacy
           status
+          owner
         }
         savedDeals {
           id
@@ -1300,6 +1343,7 @@ export const createTransaction = /* GraphQL */ `
           userAccess
           createdDate
           privacy
+          owner
         }
         alerts {
           id
@@ -1307,6 +1351,7 @@ export const createTransaction = /* GraphQL */ `
         }
         newsletter
         avatar
+        favorites
       }
     }
   }
@@ -1361,6 +1406,7 @@ export const updateTransaction = /* GraphQL */ `
           priceSF
           views
           description
+          amenities
           devIncentive
           images
           videos
@@ -1372,6 +1418,7 @@ export const updateTransaction = /* GraphQL */ `
           createdDate
           privacy
           status
+          owner
         }
         myReservations {
           id
@@ -1386,6 +1433,7 @@ export const updateTransaction = /* GraphQL */ `
           priceSF
           views
           description
+          amenities
           devIncentive
           images
           videos
@@ -1397,6 +1445,7 @@ export const updateTransaction = /* GraphQL */ `
           createdDate
           privacy
           status
+          owner
         }
         savedDeals {
           id
@@ -1407,6 +1456,7 @@ export const updateTransaction = /* GraphQL */ `
           userAccess
           createdDate
           privacy
+          owner
         }
         alerts {
           id
@@ -1414,6 +1464,7 @@ export const updateTransaction = /* GraphQL */ `
         }
         newsletter
         avatar
+        favorites
       }
     }
   }
@@ -1468,6 +1519,7 @@ export const deleteTransaction = /* GraphQL */ `
           priceSF
           views
           description
+          amenities
           devIncentive
           images
           videos
@@ -1479,6 +1531,7 @@ export const deleteTransaction = /* GraphQL */ `
           createdDate
           privacy
           status
+          owner
         }
         myReservations {
           id
@@ -1493,6 +1546,7 @@ export const deleteTransaction = /* GraphQL */ `
           priceSF
           views
           description
+          amenities
           devIncentive
           images
           videos
@@ -1504,6 +1558,7 @@ export const deleteTransaction = /* GraphQL */ `
           createdDate
           privacy
           status
+          owner
         }
         savedDeals {
           id
@@ -1514,6 +1569,7 @@ export const deleteTransaction = /* GraphQL */ `
           userAccess
           createdDate
           privacy
+          owner
         }
         alerts {
           id
@@ -1521,6 +1577,7 @@ export const deleteTransaction = /* GraphQL */ `
         }
         newsletter
         avatar
+        favorites
       }
     }
   }
@@ -1602,6 +1659,7 @@ export const createDeveloper = /* GraphQL */ `
           userAccess
           createdDate
           privacy
+          owner
         }
         nextToken
       }
@@ -1621,6 +1679,7 @@ export const createDeveloper = /* GraphQL */ `
           floors
           views
           coordinates
+          amenities
           description
           avgLPrice
           avgSFPrice
@@ -1641,6 +1700,7 @@ export const createDeveloper = /* GraphQL */ `
           createdDate
           privacy
           status
+          owner
         }
         nextToken
       }
@@ -1687,6 +1747,7 @@ export const createDeveloper = /* GraphQL */ `
           priceSF
           views
           description
+          amenities
           devIncentive
           images
           videos
@@ -1698,6 +1759,7 @@ export const createDeveloper = /* GraphQL */ `
           createdDate
           privacy
           status
+          owner
         }
         myReservations {
           id
@@ -1712,6 +1774,7 @@ export const createDeveloper = /* GraphQL */ `
           priceSF
           views
           description
+          amenities
           devIncentive
           images
           videos
@@ -1723,6 +1786,7 @@ export const createDeveloper = /* GraphQL */ `
           createdDate
           privacy
           status
+          owner
         }
         savedDeals {
           id
@@ -1733,6 +1797,7 @@ export const createDeveloper = /* GraphQL */ `
           userAccess
           createdDate
           privacy
+          owner
         }
         alerts {
           id
@@ -1740,6 +1805,7 @@ export const createDeveloper = /* GraphQL */ `
         }
         newsletter
         avatar
+        favorites
       }
     }
   }
@@ -1788,6 +1854,7 @@ export const updateDeveloper = /* GraphQL */ `
           userAccess
           createdDate
           privacy
+          owner
         }
         nextToken
       }
@@ -1807,6 +1874,7 @@ export const updateDeveloper = /* GraphQL */ `
           floors
           views
           coordinates
+          amenities
           description
           avgLPrice
           avgSFPrice
@@ -1827,6 +1895,7 @@ export const updateDeveloper = /* GraphQL */ `
           createdDate
           privacy
           status
+          owner
         }
         nextToken
       }
@@ -1873,6 +1942,7 @@ export const updateDeveloper = /* GraphQL */ `
           priceSF
           views
           description
+          amenities
           devIncentive
           images
           videos
@@ -1884,6 +1954,7 @@ export const updateDeveloper = /* GraphQL */ `
           createdDate
           privacy
           status
+          owner
         }
         myReservations {
           id
@@ -1898,6 +1969,7 @@ export const updateDeveloper = /* GraphQL */ `
           priceSF
           views
           description
+          amenities
           devIncentive
           images
           videos
@@ -1909,6 +1981,7 @@ export const updateDeveloper = /* GraphQL */ `
           createdDate
           privacy
           status
+          owner
         }
         savedDeals {
           id
@@ -1919,6 +1992,7 @@ export const updateDeveloper = /* GraphQL */ `
           userAccess
           createdDate
           privacy
+          owner
         }
         alerts {
           id
@@ -1926,6 +2000,7 @@ export const updateDeveloper = /* GraphQL */ `
         }
         newsletter
         avatar
+        favorites
       }
     }
   }
@@ -1974,6 +2049,7 @@ export const deleteDeveloper = /* GraphQL */ `
           userAccess
           createdDate
           privacy
+          owner
         }
         nextToken
       }
@@ -1993,6 +2069,7 @@ export const deleteDeveloper = /* GraphQL */ `
           floors
           views
           coordinates
+          amenities
           description
           avgLPrice
           avgSFPrice
@@ -2013,6 +2090,7 @@ export const deleteDeveloper = /* GraphQL */ `
           createdDate
           privacy
           status
+          owner
         }
         nextToken
       }
@@ -2059,6 +2137,7 @@ export const deleteDeveloper = /* GraphQL */ `
           priceSF
           views
           description
+          amenities
           devIncentive
           images
           videos
@@ -2070,6 +2149,7 @@ export const deleteDeveloper = /* GraphQL */ `
           createdDate
           privacy
           status
+          owner
         }
         myReservations {
           id
@@ -2084,6 +2164,7 @@ export const deleteDeveloper = /* GraphQL */ `
           priceSF
           views
           description
+          amenities
           devIncentive
           images
           videos
@@ -2095,6 +2176,7 @@ export const deleteDeveloper = /* GraphQL */ `
           createdDate
           privacy
           status
+          owner
         }
         savedDeals {
           id
@@ -2105,6 +2187,7 @@ export const deleteDeveloper = /* GraphQL */ `
           userAccess
           createdDate
           privacy
+          owner
         }
         alerts {
           id
@@ -2112,6 +2195,7 @@ export const deleteDeveloper = /* GraphQL */ `
         }
         newsletter
         avatar
+        favorites
       }
     }
   }
@@ -2140,6 +2224,7 @@ export const createArchitect = /* GraphQL */ `
           floors
           views
           coordinates
+          amenities
           description
           avgLPrice
           avgSFPrice
@@ -2160,6 +2245,7 @@ export const createArchitect = /* GraphQL */ `
           createdDate
           privacy
           status
+          owner
         }
         nextToken
       }
@@ -2190,6 +2276,7 @@ export const updateArchitect = /* GraphQL */ `
           floors
           views
           coordinates
+          amenities
           description
           avgLPrice
           avgSFPrice
@@ -2210,6 +2297,7 @@ export const updateArchitect = /* GraphQL */ `
           createdDate
           privacy
           status
+          owner
         }
         nextToken
       }
@@ -2240,6 +2328,7 @@ export const deleteArchitect = /* GraphQL */ `
           floors
           views
           coordinates
+          amenities
           description
           avgLPrice
           avgSFPrice
@@ -2260,6 +2349,7 @@ export const deleteArchitect = /* GraphQL */ `
           createdDate
           privacy
           status
+          owner
         }
         nextToken
       }
@@ -2323,6 +2413,7 @@ export const createCommunity = /* GraphQL */ `
           floors
           views
           coordinates
+          amenities
           description
           avgLPrice
           avgSFPrice
@@ -2343,6 +2434,7 @@ export const createCommunity = /* GraphQL */ `
           createdDate
           privacy
           status
+          owner
         }
         nextToken
       }
@@ -2373,6 +2465,7 @@ export const updateCommunity = /* GraphQL */ `
           floors
           views
           coordinates
+          amenities
           description
           avgLPrice
           avgSFPrice
@@ -2393,6 +2486,7 @@ export const updateCommunity = /* GraphQL */ `
           createdDate
           privacy
           status
+          owner
         }
         nextToken
       }
@@ -2423,6 +2517,7 @@ export const deleteCommunity = /* GraphQL */ `
           floors
           views
           coordinates
+          amenities
           description
           avgLPrice
           avgSFPrice
@@ -2443,6 +2538,7 @@ export const deleteCommunity = /* GraphQL */ `
           createdDate
           privacy
           status
+          owner
         }
         nextToken
       }
@@ -2522,13 +2618,7 @@ export const createBuilding = /* GraphQL */ `
       floors
       views
       coordinates
-      amenities {
-        items {
-          id
-          name
-        }
-        nextToken
-      }
+      amenities
       developer {
         id
         name
@@ -2567,6 +2657,7 @@ export const createBuilding = /* GraphQL */ `
           accredited
           newsletter
           avatar
+          favorites
         }
       }
       architect {
@@ -2608,6 +2699,7 @@ export const createBuilding = /* GraphQL */ `
           floors
           views
           coordinates
+          amenities
           description
           avgLPrice
           avgSFPrice
@@ -2628,6 +2720,7 @@ export const createBuilding = /* GraphQL */ `
           createdDate
           privacy
           status
+          owner
         }
         unitNumbers {
           nextToken
@@ -2658,6 +2751,7 @@ export const createBuilding = /* GraphQL */ `
         userAccess
         createdDate
         privacy
+        owner
       }
       devIncentive
       images
@@ -2682,6 +2776,7 @@ export const createBuilding = /* GraphQL */ `
           priceSF
           views
           description
+          amenities
           devIncentive
           images
           videos
@@ -2693,6 +2788,7 @@ export const createBuilding = /* GraphQL */ `
           createdDate
           privacy
           status
+          owner
         }
         nextToken
       }
@@ -2700,6 +2796,7 @@ export const createBuilding = /* GraphQL */ `
       createdDate
       privacy
       status
+      owner
     }
   }
 `;
@@ -2743,13 +2840,7 @@ export const updateBuilding = /* GraphQL */ `
       floors
       views
       coordinates
-      amenities {
-        items {
-          id
-          name
-        }
-        nextToken
-      }
+      amenities
       developer {
         id
         name
@@ -2788,6 +2879,7 @@ export const updateBuilding = /* GraphQL */ `
           accredited
           newsletter
           avatar
+          favorites
         }
       }
       architect {
@@ -2829,6 +2921,7 @@ export const updateBuilding = /* GraphQL */ `
           floors
           views
           coordinates
+          amenities
           description
           avgLPrice
           avgSFPrice
@@ -2849,6 +2942,7 @@ export const updateBuilding = /* GraphQL */ `
           createdDate
           privacy
           status
+          owner
         }
         unitNumbers {
           nextToken
@@ -2879,6 +2973,7 @@ export const updateBuilding = /* GraphQL */ `
         userAccess
         createdDate
         privacy
+        owner
       }
       devIncentive
       images
@@ -2903,6 +2998,7 @@ export const updateBuilding = /* GraphQL */ `
           priceSF
           views
           description
+          amenities
           devIncentive
           images
           videos
@@ -2914,6 +3010,7 @@ export const updateBuilding = /* GraphQL */ `
           createdDate
           privacy
           status
+          owner
         }
         nextToken
       }
@@ -2921,6 +3018,7 @@ export const updateBuilding = /* GraphQL */ `
       createdDate
       privacy
       status
+      owner
     }
   }
 `;
@@ -2964,13 +3062,7 @@ export const deleteBuilding = /* GraphQL */ `
       floors
       views
       coordinates
-      amenities {
-        items {
-          id
-          name
-        }
-        nextToken
-      }
+      amenities
       developer {
         id
         name
@@ -3009,6 +3101,7 @@ export const deleteBuilding = /* GraphQL */ `
           accredited
           newsletter
           avatar
+          favorites
         }
       }
       architect {
@@ -3050,6 +3143,7 @@ export const deleteBuilding = /* GraphQL */ `
           floors
           views
           coordinates
+          amenities
           description
           avgLPrice
           avgSFPrice
@@ -3070,6 +3164,7 @@ export const deleteBuilding = /* GraphQL */ `
           createdDate
           privacy
           status
+          owner
         }
         unitNumbers {
           nextToken
@@ -3100,6 +3195,7 @@ export const deleteBuilding = /* GraphQL */ `
         userAccess
         createdDate
         privacy
+        owner
       }
       devIncentive
       images
@@ -3124,6 +3220,7 @@ export const deleteBuilding = /* GraphQL */ `
           priceSF
           views
           description
+          amenities
           devIncentive
           images
           videos
@@ -3135,6 +3232,7 @@ export const deleteBuilding = /* GraphQL */ `
           createdDate
           privacy
           status
+          owner
         }
         nextToken
       }
@@ -3142,6 +3240,7 @@ export const deleteBuilding = /* GraphQL */ `
       createdDate
       privacy
       status
+      owner
     }
   }
 `;
@@ -3182,9 +3281,7 @@ export const createUnit = /* GraphQL */ `
         floors
         views
         coordinates
-        amenities {
-          nextToken
-        }
+        amenities
         developer {
           id
           name
@@ -3225,6 +3322,7 @@ export const createUnit = /* GraphQL */ `
           userAccess
           createdDate
           privacy
+          owner
         }
         devIncentive
         images
@@ -3242,6 +3340,7 @@ export const createUnit = /* GraphQL */ `
         createdDate
         privacy
         status
+        owner
       }
       address
       city {
@@ -3267,13 +3366,7 @@ export const createUnit = /* GraphQL */ `
       priceSF
       views
       description
-      ameinties {
-        items {
-          id
-          name
-        }
-        nextToken
-      }
+      amenities
       deal {
         id
         active
@@ -3292,6 +3385,7 @@ export const createUnit = /* GraphQL */ `
           floors
           views
           coordinates
+          amenities
           description
           avgLPrice
           avgSFPrice
@@ -3312,6 +3406,7 @@ export const createUnit = /* GraphQL */ `
           createdDate
           privacy
           status
+          owner
         }
         unitNumbers {
           nextToken
@@ -3342,6 +3437,7 @@ export const createUnit = /* GraphQL */ `
         userAccess
         createdDate
         privacy
+        owner
       }
       devIncentive
       images
@@ -3354,6 +3450,7 @@ export const createUnit = /* GraphQL */ `
       createdDate
       privacy
       status
+      owner
     }
   }
 `;
@@ -3394,9 +3491,7 @@ export const updateUnit = /* GraphQL */ `
         floors
         views
         coordinates
-        amenities {
-          nextToken
-        }
+        amenities
         developer {
           id
           name
@@ -3437,6 +3532,7 @@ export const updateUnit = /* GraphQL */ `
           userAccess
           createdDate
           privacy
+          owner
         }
         devIncentive
         images
@@ -3454,6 +3550,7 @@ export const updateUnit = /* GraphQL */ `
         createdDate
         privacy
         status
+        owner
       }
       address
       city {
@@ -3479,13 +3576,7 @@ export const updateUnit = /* GraphQL */ `
       priceSF
       views
       description
-      ameinties {
-        items {
-          id
-          name
-        }
-        nextToken
-      }
+      amenities
       deal {
         id
         active
@@ -3504,6 +3595,7 @@ export const updateUnit = /* GraphQL */ `
           floors
           views
           coordinates
+          amenities
           description
           avgLPrice
           avgSFPrice
@@ -3524,6 +3616,7 @@ export const updateUnit = /* GraphQL */ `
           createdDate
           privacy
           status
+          owner
         }
         unitNumbers {
           nextToken
@@ -3554,6 +3647,7 @@ export const updateUnit = /* GraphQL */ `
         userAccess
         createdDate
         privacy
+        owner
       }
       devIncentive
       images
@@ -3566,6 +3660,7 @@ export const updateUnit = /* GraphQL */ `
       createdDate
       privacy
       status
+      owner
     }
   }
 `;
@@ -3606,9 +3701,7 @@ export const deleteUnit = /* GraphQL */ `
         floors
         views
         coordinates
-        amenities {
-          nextToken
-        }
+        amenities
         developer {
           id
           name
@@ -3649,6 +3742,7 @@ export const deleteUnit = /* GraphQL */ `
           userAccess
           createdDate
           privacy
+          owner
         }
         devIncentive
         images
@@ -3666,6 +3760,7 @@ export const deleteUnit = /* GraphQL */ `
         createdDate
         privacy
         status
+        owner
       }
       address
       city {
@@ -3691,13 +3786,7 @@ export const deleteUnit = /* GraphQL */ `
       priceSF
       views
       description
-      ameinties {
-        items {
-          id
-          name
-        }
-        nextToken
-      }
+      amenities
       deal {
         id
         active
@@ -3716,6 +3805,7 @@ export const deleteUnit = /* GraphQL */ `
           floors
           views
           coordinates
+          amenities
           description
           avgLPrice
           avgSFPrice
@@ -3736,6 +3826,7 @@ export const deleteUnit = /* GraphQL */ `
           createdDate
           privacy
           status
+          owner
         }
         unitNumbers {
           nextToken
@@ -3766,6 +3857,7 @@ export const deleteUnit = /* GraphQL */ `
         userAccess
         createdDate
         privacy
+        owner
       }
       devIncentive
       images
@@ -3778,6 +3870,7 @@ export const deleteUnit = /* GraphQL */ `
       createdDate
       privacy
       status
+      owner
     }
   }
 `;
@@ -3812,9 +3905,7 @@ export const createDeal = /* GraphQL */ `
         floors
         views
         coordinates
-        amenities {
-          nextToken
-        }
+        amenities
         developer {
           id
           name
@@ -3855,6 +3946,7 @@ export const createDeal = /* GraphQL */ `
           userAccess
           createdDate
           privacy
+          owner
         }
         devIncentive
         images
@@ -3872,6 +3964,7 @@ export const createDeal = /* GraphQL */ `
         createdDate
         privacy
         status
+        owner
       }
       unitNumbers {
         items {
@@ -3887,6 +3980,7 @@ export const createDeal = /* GraphQL */ `
           priceSF
           views
           description
+          amenities
           devIncentive
           images
           videos
@@ -3898,6 +3992,7 @@ export const createDeal = /* GraphQL */ `
           createdDate
           privacy
           status
+          owner
         }
         nextToken
       }
@@ -3939,6 +4034,7 @@ export const createDeal = /* GraphQL */ `
           accredited
           newsletter
           avatar
+          favorites
         }
       }
       buyerRebate
@@ -3959,6 +4055,7 @@ export const createDeal = /* GraphQL */ `
       userAccess
       createdDate
       privacy
+      owner
     }
   }
 `;
@@ -3993,9 +4090,7 @@ export const updateDeal = /* GraphQL */ `
         floors
         views
         coordinates
-        amenities {
-          nextToken
-        }
+        amenities
         developer {
           id
           name
@@ -4036,6 +4131,7 @@ export const updateDeal = /* GraphQL */ `
           userAccess
           createdDate
           privacy
+          owner
         }
         devIncentive
         images
@@ -4053,6 +4149,7 @@ export const updateDeal = /* GraphQL */ `
         createdDate
         privacy
         status
+        owner
       }
       unitNumbers {
         items {
@@ -4068,6 +4165,7 @@ export const updateDeal = /* GraphQL */ `
           priceSF
           views
           description
+          amenities
           devIncentive
           images
           videos
@@ -4079,6 +4177,7 @@ export const updateDeal = /* GraphQL */ `
           createdDate
           privacy
           status
+          owner
         }
         nextToken
       }
@@ -4120,6 +4219,7 @@ export const updateDeal = /* GraphQL */ `
           accredited
           newsletter
           avatar
+          favorites
         }
       }
       buyerRebate
@@ -4140,6 +4240,7 @@ export const updateDeal = /* GraphQL */ `
       userAccess
       createdDate
       privacy
+      owner
     }
   }
 `;
@@ -4174,9 +4275,7 @@ export const deleteDeal = /* GraphQL */ `
         floors
         views
         coordinates
-        amenities {
-          nextToken
-        }
+        amenities
         developer {
           id
           name
@@ -4217,6 +4316,7 @@ export const deleteDeal = /* GraphQL */ `
           userAccess
           createdDate
           privacy
+          owner
         }
         devIncentive
         images
@@ -4234,6 +4334,7 @@ export const deleteDeal = /* GraphQL */ `
         createdDate
         privacy
         status
+        owner
       }
       unitNumbers {
         items {
@@ -4249,6 +4350,7 @@ export const deleteDeal = /* GraphQL */ `
           priceSF
           views
           description
+          amenities
           devIncentive
           images
           videos
@@ -4260,6 +4362,7 @@ export const deleteDeal = /* GraphQL */ `
           createdDate
           privacy
           status
+          owner
         }
         nextToken
       }
@@ -4301,6 +4404,7 @@ export const deleteDeal = /* GraphQL */ `
           accredited
           newsletter
           avatar
+          favorites
         }
       }
       buyerRebate
@@ -4321,6 +4425,7 @@ export const deleteDeal = /* GraphQL */ `
       userAccess
       createdDate
       privacy
+      owner
     }
   }
 `;
@@ -4353,6 +4458,7 @@ export const createLead = /* GraphQL */ `
           floors
           views
           coordinates
+          amenities
           description
           avgLPrice
           avgSFPrice
@@ -4373,6 +4479,7 @@ export const createLead = /* GraphQL */ `
           createdDate
           privacy
           status
+          owner
         }
         unitNumbers {
           nextToken
@@ -4403,6 +4510,7 @@ export const createLead = /* GraphQL */ `
         userAccess
         createdDate
         privacy
+        owner
       }
       submissionDT
       offerAmount
@@ -4438,6 +4546,7 @@ export const updateLead = /* GraphQL */ `
           floors
           views
           coordinates
+          amenities
           description
           avgLPrice
           avgSFPrice
@@ -4458,6 +4567,7 @@ export const updateLead = /* GraphQL */ `
           createdDate
           privacy
           status
+          owner
         }
         unitNumbers {
           nextToken
@@ -4488,6 +4598,7 @@ export const updateLead = /* GraphQL */ `
         userAccess
         createdDate
         privacy
+        owner
       }
       submissionDT
       offerAmount
@@ -4523,6 +4634,7 @@ export const deleteLead = /* GraphQL */ `
           floors
           views
           coordinates
+          amenities
           description
           avgLPrice
           avgSFPrice
@@ -4543,6 +4655,7 @@ export const deleteLead = /* GraphQL */ `
           createdDate
           privacy
           status
+          owner
         }
         unitNumbers {
           nextToken
@@ -4573,6 +4686,7 @@ export const deleteLead = /* GraphQL */ `
         userAccess
         createdDate
         privacy
+        owner
       }
       submissionDT
       offerAmount

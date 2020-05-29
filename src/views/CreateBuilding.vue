@@ -5,7 +5,7 @@
       <div class="w-1/2 inputs">
         <vs-input label-placeholder="Building Name" v-model="newBuilding.name" class="w-1/3"></vs-input>
         <vs-input label-placeholder="City" v-model="newBuilding.buildingCityId" class="w-1/3"></vs-input>
-        <v-select label="name" :options="cities.data.listCitys.items" v-model="selected" class="w-1/3"></v-select>
+        <v-select placeholder="Select City" label="name" :options="cities.data.listCitys.items" v-model="selected" class="w-1/3"></v-select>
         <vs-input label-placeholder="Address" v-model="newBuilding.addres" class="w-1/3"></vs-input>
         <vs-input label-placeholder="State" v-model="newBuilding.state" class="w-1/3"></vs-input>
         <vs-input label-placeholder="ZIP" v-model="newBuilding.zip" class="w-1/3"></vs-input>
@@ -14,7 +14,8 @@
         <vs-input label-placeholder="Floors" v-model="newBuilding.floors" class="w-1/3"></vs-input>
         <vs-input label-placeholder="Units count" v-model="newBuilding.totalUnits" class="w-1/3"></vs-input>
         <vs-input label-placeholder="Total Square Footage" class="w-1/3"></vs-input>
-        <v-select multiple label="name" :options="amenities.data.listAmenitys.items" class="w-1/3"></v-select>
+        <v-select placeholder="Select Amenities" multiple label="name" :options="amenities.data.listAmenitys.items" class="w-1/3"></v-select>
+        <v-select placeholder="Select Privacy" :options="['Private', 'Public', 'Hidden']" class="w-1/3" v-model="selectedPrivacy"></v-select>
         <vs-button @click="createBuilding()" v-model="selectedAmenities">Create</vs-button>
       </div>
       <div class="w-1/2 preview">
@@ -52,6 +53,7 @@
                 old_moment: [2020, 5, 29],
                 moment: "",
                 from_now: "",
+                selectedPrivacy: "",
             }
         },
         components: {
@@ -63,6 +65,7 @@
                   this.createNewBuilding.buildingCityId = this.selected.id;
                   this.createNewBuilding.building
                   this.createNewBuilding.createdDate = moment().format("YYYY.M.DD")
+                  this.createNewBuilding.privacy = this.selectedPrivacy;
                   this.createdBuilding = await API.graphql(graphqlOperation(createBuilding, {input: this.createNewBuilding}));
                   console.log(this.createdBuilding);
             },

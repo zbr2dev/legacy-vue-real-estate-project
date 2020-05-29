@@ -88,8 +88,7 @@
 	import CondosCard from '../layouts/components/CondosCard.vue';
 	import CondosCardBig from '../layouts/components/CondosCardBig.vue';
 	import { API, graphqlOperation } from 'aws-amplify'
-	import { listUnits } from '../graphql/queries';
-	import {listBuildings} from "../graphql/custom-queries";
+	import { listUnits, listBuildings } from '../graphql/queries';
 	export default{
 		data(){
 			return {
@@ -105,14 +104,21 @@
 				favBuilding: 'Downtown Brickell',
 				units: {},
 				type: 1,
-				active: "unit"
+				active: "unit",
+				getAccesibleFilter: {
+					or: [
+							{privacy: {eq: "Public"}},
+							{privacy: {eq: "Private"}}
+							]
+				}
+
 			}
 		},
 		methods: {
 			async listUnits(){
 				this.units = {};
 				this.$vs.loading()
-				this.units = await API.graphql(graphqlOperation(listUnits, {limit: 1000}));
+				this.units = await API.graphql(graphqlOperation(listUnits, {limit: 1000, filter: {or: [{privacy: {eq: "Public"}},{privacy: {eq: "Private"}}]}}));
 				this.units = this.units.data.listUnits.items;
 				console.log(this.units);
 				this.$vs.loading.close();

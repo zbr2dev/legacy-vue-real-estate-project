@@ -13,10 +13,12 @@
         <vs-input label-placeholder="Unit Square Footage" v-model="newUnit.squareFootage" class="w-1/3"></vs-input>
         <vs-input label-placeholder="Unit Description" v-model="newUnit.description" class="w-1/3"></vs-input>
         <vs-input label-placeholder="Unit Developer Incentive" v-model="newUnit.devIncentive" class="w-1/3"></vs-input>
-        <v-select label="name" :options="cities.data.listCitys.items" v-model="selectedCity" class="w-1/3"></v-select>
-        <v-select label="name" :options="buildings.data.listBuildings.items" v-model="selectedBuilding" class="w-1/3"></v-select>
-        <v-select label="name" :options="communities.data.listCommunitys.items" v-model="selectedCommunity" class="w-1/3"></v-select>
+        <v-select placeholder="Select City" label="name" :options="cities.data.listCitys.items" v-model="selectedCity" class="w-1/3"></v-select>
+        <v-select placeholder="Select Building" label="name" :options="buildings.data.listBuildings.items" v-model="selectedBuilding" class="w-1/3"></v-select>
+        <v-select placeholder="Select Community" label="name" :options="communities.data.listCommunitys.items" v-model="selectedCommunity" class="w-1/3"></v-select>
+        <v-select placeholder="Select Privacy" :options="['Private', 'Public', 'Hidden']" class="w-1/3" v-model="selectedPrivacy"></v-select>
         <input type="file" multiple id="uploadUnitImages">
+        <input type="file" multiple id="uploadUnitVideos">
         <vs-button @click="createUnit">Create</vs-button>
       </div>
       <div class="w-1/2 preview">
@@ -33,6 +35,7 @@
     import { listCitys, listAmenitys, listBuildings, listCommunitys } from "../graphql/queries";
     import { API, graphqlOperation, Storage } from 'aws-amplify'
     import vSelect from 'vue-select'
+    import moment from 'moment'
     export default {
         data() {
             return {
@@ -51,6 +54,7 @@
                 selectedCommunity: {},
                 createdUnit: {},
                 uuid: "",
+                selectedPrivacy: "",
             }
         },
         components: {
@@ -62,7 +66,10 @@
                 this.createNewUnit.unitCityId = this.selectedCity.id;
                 this.createNewUnit.unitBuildingNameId = this.selectedBuilding.id;
                 this.createNewUnit.unitCommunityId = this.selectedCommunity.id;
+                this.createNewUnit.createdDate = moment().format("YYYY.M.DD")
+                this.createNewUnit.privacy = this.selectedPrivacy
                 this.storagePutUnitImage();
+                this.storagePutUnitVideo();
                 this.createdUnit = await API.graphql(graphqlOperation(createUnit, {input: this.createNewUnit}));
                 console.log(this.createdUnit);
             },
@@ -95,6 +102,22 @@
                 })
                 console.log(unitImagesArray);
                 this.createNewUnit.images = unitImagesArray;
+            },
+            storagePutUnitVideo(){
+                const selectedVideo = document.getElementById('uploadUnitVideos').files;
+                let uuidVideoName = this.uuid;
+                let unitVideosArray = [];
+                selectedVideo.forEach(function(item) {
+                    unitVideosArray.push(uuidVideoName + item.name);
+                    Storage.put(uuidVideoName + item.name, item, {
+                        contentType: item.type
+                    })
+                    .then (result => console.log(result))
+                    .catch(err => console.log(err));
+                    })
+                console.log(unitVideosArray)
+                this.createNewUnit.videos = unitVideosArray;
+
             }
         },
         mounted() {
