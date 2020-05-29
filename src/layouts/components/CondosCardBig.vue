@@ -63,7 +63,7 @@
     text-align: end;
     font-size: 31px;
     color: #fbbf81;
-    width: 75%;
+    width: 100%;
   }
   .name-first{
     font-size: 57px;
@@ -122,3 +122,11 @@
     }
   }
 </style>
+query listUnits{
+listUnits(filter:{images:{contains: "5200444a-c9bd-429e-9394-cc3236472e71ba39ae7d-1893-4162-ad3f-5a516c945ca0Layer 5.png"}}) {
+items{
+id
+nickname
+}
+}
+}

@@ -1,6 +1,6 @@
 <template>
   <vx-card actionable no-shadow class="card-alignment flex-grow" style="">
-    <router-link :to="'../unit-details/'+unit.id">
+    <router-link :to="link">
     <div class="flex flex-col items-end justify-between h-full">
       <div class="h-1/3" style="height: 33%;">
         <span class="">{{from_now}}</span>
@@ -8,6 +8,7 @@
       <div class="card-info-container">
         <span class="ml-4 font-bold">Pre-Construction</span>
         <h1 class="name">{{ unit.name }}</h1>
+        <h1 class="name">{{ unit.nickname }}</h1>
         <div class="rates">
           <div>10% Cap Rate, </div>
           <div>$100k+ /mo Rental</div>
@@ -25,7 +26,7 @@
             return {
                 from_now: {},
                 moment: {},
-                o
+                link: "",
             }
         },
         name: "card",
@@ -36,7 +37,7 @@
             calculateDiff() {
                 this.moment = moment().format("YYYY.M.DD");
                 this.moment = this.moment.split('.').map(Number)
-                this.unit.createdDate = this.unit.createdDate.split('.').map(Number);
+                if(this.unit.createdDate != null) this.unit.createdDate = this.unit.createdDate.split('.').map(Number);
                 this.from_now = moment(this.unit.createdDate).diff(moment(this.moment))
                 this.from_now = Math.round(-this.from_now / 86400000);
                 if (this.from_now == 0) {
@@ -45,10 +46,20 @@
                 else {
                     this.from_now == 1 ? this.from_now = this.from_now + " day ago" : this.from_now = this.from_now + " days ago"
                 }
-            }
+            },
+            seeType() {
+                console.log(this.unit.name);
+               if(this.unit.name == null) {
+                 this.link = '../unit-details/' + this.unit.id;
+               } else {
+                   this.link = '../building-details/' + this.unit.id;
+               }
+               console.log(this.link);
+           },
         },
         created() {
             this.calculateDiff();
+            this.seeType();
         }
     }
 </script>
@@ -83,14 +94,14 @@
     text-align: end;
     font-size: 31px;
     color: #fbbf81;
-    width: 75%;
+    width: 100%;
   }
 
   .card-alignment {
     margin-right: 1.5%;
     margin-top: 1.5%;
-
   }
+
   @media(max-width:1200px){
     .vx-card{
       width: 30%;

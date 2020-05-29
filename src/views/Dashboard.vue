@@ -2,10 +2,10 @@
 	<div>
 		<div class="flex flex-wrap justify-between w-full">
 			<div class="flex tab-nav">
-				<router-link to="">Units</router-link>
-				<router-link to="">Buildings</router-link>
-				<router-link to="">Developers</router-link>
-				<router-link class="last" to="">Cities</router-link>
+				<router-link @click.native="type = 1" v-bind:class="type == 1 ? 'active' : ''" to="">Units</router-link>
+				<router-link @click.native="type = 2" v-bind:class="type == 2 ? 'active' : ''" to="">Buildings</router-link>
+				<router-link @click.native="type = 3" v-bind:class="type == 3 ? 'active' : ''" to="">Developers</router-link>
+				<router-link @click.native="type = 4" v-bind:class="type == 4 ? 'active' : ''" class="last" to="">Cities</router-link>
 			</div>
 			<div class="flex sort justify-end lg:justify-between mt-4 md:mt-0">
 				<span>Sort by</span>
@@ -51,6 +51,9 @@
 	.tab-nav a:hover{
 		color: #fbbf81;
 	}
+	.tab-nav .active{
+		color: #fbbf81;
+	}
 	.sort span{
 		margin-left: 1rem;
 	}
@@ -86,7 +89,7 @@
 	import CondosCardBig from '../layouts/components/CondosCardBig.vue';
 	import { API, graphqlOperation } from 'aws-amplify'
 	import { listUnits } from '../graphql/queries';
-	import {listBuildings} from "../graphql/queries";
+	import {listBuildings} from "../graphql/custom-queries";
 	export default{
 		data(){
 			return {
@@ -101,17 +104,38 @@
 				myBuildings: 'Boulevard Royale',
 				favBuilding: 'Downtown Brickell',
 				units: {},
+				type: 1,
+				active: "unit"
 			}
 		},
 		methods: {
 			async listUnits(){
+				this.units = {};
+				this.$vs.loading()
 				this.units = await API.graphql(graphqlOperation(listUnits, {limit: 1000}));
 				this.units = this.units.data.listUnits.items;
 				console.log(this.units);
+				this.$vs.loading.close();
+			},
+			async listBuildings(){
+				this.units = {};
+				this.$vs.loading()
+				this.units = await API.graphql(graphqlOperation(listBuildings, {limit: 1000}));
+				this.units = this.units.data.listBuildings.items;
+				console.log(this.units);
+				this.$vs.loading.close();
 			}
 		},
 		components: {
 			HNavMenu, CondosCard, CondosCardBig,
+		},
+		watch: {
+			type: function(){
+				if(this.type==1) this.listUnits();
+				if(this.type==2) this.listBuildings();
+				if(this.type==3) this.active="developer"
+				if(this.type==4) this.active="city"
+			}
 		},
 		created() {
 			this.listUnits();

@@ -96,7 +96,10 @@ export const getUser = /* GraphQL */ `
           offeringMemorandum
           nickname
           condoDues
+          userAccess
           createdDate
+          privacy
+          status
         }
         address
         city {
@@ -122,7 +125,9 @@ export const getUser = /* GraphQL */ `
           buyerRebate
           devIncentive
           dollarValues
+          userAccess
           createdDate
+          privacy
         }
         devIncentive
         images
@@ -131,20 +136,10 @@ export const getUser = /* GraphQL */ `
         marketingCollateral
         offeringMemorandum
         nickname
-        userAccess {
-          id
-          firstName
-          lastName
-          email
-          tel
-          mobile
-          nonCircumvent
-          preApproved
-          accredited
-          newsletter
-          avatar
-        }
+        userAccess
         createdDate
+        privacy
+        status
       }
       myReservations {
         id
@@ -183,7 +178,10 @@ export const getUser = /* GraphQL */ `
           offeringMemorandum
           nickname
           condoDues
+          userAccess
           createdDate
+          privacy
+          status
         }
         address
         city {
@@ -209,7 +207,9 @@ export const getUser = /* GraphQL */ `
           buyerRebate
           devIncentive
           dollarValues
+          userAccess
           createdDate
+          privacy
         }
         devIncentive
         images
@@ -218,20 +218,10 @@ export const getUser = /* GraphQL */ `
         marketingCollateral
         offeringMemorandum
         nickname
-        userAccess {
-          id
-          firstName
-          lastName
-          email
-          tel
-          mobile
-          nonCircumvent
-          preApproved
-          accredited
-          newsletter
-          avatar
-        }
+        userAccess
         createdDate
+        privacy
+        status
       }
       savedDeals {
         id
@@ -267,7 +257,10 @@ export const getUser = /* GraphQL */ `
           offeringMemorandum
           nickname
           condoDues
+          userAccess
           createdDate
+          privacy
+          status
         }
         unitNumbers {
           nextToken
@@ -295,20 +288,9 @@ export const getUser = /* GraphQL */ `
         leads {
           nextToken
         }
-        userAccess {
-          id
-          firstName
-          lastName
-          email
-          tel
-          mobile
-          nonCircumvent
-          preApproved
-          accredited
-          newsletter
-          avatar
-        }
+        userAccess
         createdDate
+        privacy
       }
       alerts {
         id
@@ -376,7 +358,10 @@ export const listUsers = /* GraphQL */ `
           marketingCollateral
           offeringMemorandum
           nickname
+          userAccess
           createdDate
+          privacy
+          status
         }
         myReservations {
           id
@@ -398,7 +383,10 @@ export const listUsers = /* GraphQL */ `
           marketingCollateral
           offeringMemorandum
           nickname
+          userAccess
           createdDate
+          privacy
+          status
         }
         savedDeals {
           id
@@ -406,7 +394,9 @@ export const listUsers = /* GraphQL */ `
           buyerRebate
           devIncentive
           dollarValues
+          userAccess
           createdDate
+          privacy
         }
         alerts {
           id
@@ -456,7 +446,10 @@ export const getCity = /* GraphQL */ `
           offeringMemorandum
           nickname
           condoDues
+          userAccess
           createdDate
+          privacy
+          status
         }
         nextToken
       }
@@ -501,7 +494,10 @@ export const getCity = /* GraphQL */ `
           marketingCollateral
           offeringMemorandum
           nickname
+          userAccess
           createdDate
+          privacy
+          status
         }
         nextToken
       }
@@ -586,7 +582,10 @@ export const getTransaction = /* GraphQL */ `
           marketingCollateral
           offeringMemorandum
           nickname
+          userAccess
           createdDate
+          privacy
+          status
         }
         myReservations {
           id
@@ -608,7 +607,10 @@ export const getTransaction = /* GraphQL */ `
           marketingCollateral
           offeringMemorandum
           nickname
+          userAccess
           createdDate
+          privacy
+          status
         }
         savedDeals {
           id
@@ -616,7 +618,9 @@ export const getTransaction = /* GraphQL */ `
           buyerRebate
           devIncentive
           dollarValues
+          userAccess
           createdDate
+          privacy
         }
         alerts {
           id
@@ -716,7 +720,9 @@ export const getDeveloper = /* GraphQL */ `
           buyerRebate
           devIncentive
           dollarValues
+          userAccess
           createdDate
+          privacy
         }
         nextToken
       }
@@ -752,7 +758,10 @@ export const getDeveloper = /* GraphQL */ `
           offeringMemorandum
           nickname
           condoDues
+          userAccess
           createdDate
+          privacy
+          status
         }
         nextToken
       }
@@ -806,7 +815,10 @@ export const getDeveloper = /* GraphQL */ `
           marketingCollateral
           offeringMemorandum
           nickname
+          userAccess
           createdDate
+          privacy
+          status
         }
         myReservations {
           id
@@ -828,7 +840,10 @@ export const getDeveloper = /* GraphQL */ `
           marketingCollateral
           offeringMemorandum
           nickname
+          userAccess
           createdDate
+          privacy
+          status
         }
         savedDeals {
           id
@@ -836,7 +851,9 @@ export const getDeveloper = /* GraphQL */ `
           buyerRebate
           devIncentive
           dollarValues
+          userAccess
           createdDate
+          privacy
         }
         alerts {
           id
@@ -936,7 +953,10 @@ export const getArchitect = /* GraphQL */ `
           offeringMemorandum
           nickname
           condoDues
+          userAccess
           createdDate
+          privacy
+          status
         }
         nextToken
       }
@@ -1021,7 +1041,10 @@ export const getCommunity = /* GraphQL */ `
           offeringMemorandum
           nickname
           condoDues
+          userAccess
           createdDate
+          privacy
+          status
         }
         nextToken
       }
@@ -1208,7 +1231,10 @@ export const getBuilding = /* GraphQL */ `
           offeringMemorandum
           nickname
           condoDues
+          userAccess
           createdDate
+          privacy
+          status
         }
         unitNumbers {
           nextToken
@@ -1236,20 +1262,9 @@ export const getBuilding = /* GraphQL */ `
         leads {
           nextToken
         }
-        userAccess {
-          id
-          firstName
-          lastName
-          email
-          tel
-          mobile
-          nonCircumvent
-          preApproved
-          accredited
-          newsletter
-          avatar
-        }
+        userAccess
         createdDate
+        privacy
       }
       devIncentive
       images
@@ -1281,100 +1296,17 @@ export const getBuilding = /* GraphQL */ `
           marketingCollateral
           offeringMemorandum
           nickname
+          userAccess
           createdDate
+          privacy
+          status
         }
         nextToken
       }
-      userAccess {
-        id
-        firstName
-        lastName
-        email
-        tel
-        mobile
-        developer {
-          id
-          name
-          address
-          state
-          zip
-          webAddress
-          email
-          tel
-          mobile
-          nonCircumvent
-          dealsPosted
-          numberOfProjects
-          yearFormed
-          reservationAssignmentTerms
-          contractFlippingTerms
-        }
-        nonCircumvent
-        preApproved
-        accredited
-        priorTransactions {
-          nextToken
-        }
-        myOffers {
-          id
-          address
-          state
-          zip
-          unitNumber
-          price
-          bed
-          bath
-          squareFootage
-          priceSF
-          views
-          description
-          devIncentive
-          images
-          videos
-          floorPlan
-          marketingCollateral
-          offeringMemorandum
-          nickname
-          createdDate
-        }
-        myReservations {
-          id
-          address
-          state
-          zip
-          unitNumber
-          price
-          bed
-          bath
-          squareFootage
-          priceSF
-          views
-          description
-          devIncentive
-          images
-          videos
-          floorPlan
-          marketingCollateral
-          offeringMemorandum
-          nickname
-          createdDate
-        }
-        savedDeals {
-          id
-          active
-          buyerRebate
-          devIncentive
-          dollarValues
-          createdDate
-        }
-        alerts {
-          id
-          text
-        }
-        newsletter
-        avatar
-      }
+      userAccess
       createdDate
+      privacy
+      status
     }
   }
 `;
@@ -1448,7 +1380,9 @@ export const listBuildings = /* GraphQL */ `
           buyerRebate
           devIncentive
           dollarValues
+          userAccess
           createdDate
+          privacy
         }
         devIncentive
         images
@@ -1462,20 +1396,10 @@ export const listBuildings = /* GraphQL */ `
         units {
           nextToken
         }
-        userAccess {
-          id
-          firstName
-          lastName
-          email
-          tel
-          mobile
-          nonCircumvent
-          preApproved
-          accredited
-          newsletter
-          avatar
-        }
+        userAccess
         createdDate
+        privacy
+        status
       }
       nextToken
     }
@@ -1555,7 +1479,9 @@ export const getUnit = /* GraphQL */ `
           buyerRebate
           devIncentive
           dollarValues
+          userAccess
           createdDate
+          privacy
         }
         devIncentive
         images
@@ -1569,20 +1495,10 @@ export const getUnit = /* GraphQL */ `
         units {
           nextToken
         }
-        userAccess {
-          id
-          firstName
-          lastName
-          email
-          tel
-          mobile
-          nonCircumvent
-          preApproved
-          accredited
-          newsletter
-          avatar
-        }
+        userAccess
         createdDate
+        privacy
+        status
       }
       address
       city {
@@ -1649,7 +1565,10 @@ export const getUnit = /* GraphQL */ `
           offeringMemorandum
           nickname
           condoDues
+          userAccess
           createdDate
+          privacy
+          status
         }
         unitNumbers {
           nextToken
@@ -1677,20 +1596,9 @@ export const getUnit = /* GraphQL */ `
         leads {
           nextToken
         }
-        userAccess {
-          id
-          firstName
-          lastName
-          email
-          tel
-          mobile
-          nonCircumvent
-          preApproved
-          accredited
-          newsletter
-          avatar
-        }
+        userAccess
         createdDate
+        privacy
       }
       devIncentive
       images
@@ -1699,96 +1607,10 @@ export const getUnit = /* GraphQL */ `
       marketingCollateral
       offeringMemorandum
       nickname
-      userAccess {
-        id
-        firstName
-        lastName
-        email
-        tel
-        mobile
-        developer {
-          id
-          name
-          address
-          state
-          zip
-          webAddress
-          email
-          tel
-          mobile
-          nonCircumvent
-          dealsPosted
-          numberOfProjects
-          yearFormed
-          reservationAssignmentTerms
-          contractFlippingTerms
-        }
-        nonCircumvent
-        preApproved
-        accredited
-        priorTransactions {
-          nextToken
-        }
-        myOffers {
-          id
-          address
-          state
-          zip
-          unitNumber
-          price
-          bed
-          bath
-          squareFootage
-          priceSF
-          views
-          description
-          devIncentive
-          images
-          videos
-          floorPlan
-          marketingCollateral
-          offeringMemorandum
-          nickname
-          createdDate
-        }
-        myReservations {
-          id
-          address
-          state
-          zip
-          unitNumber
-          price
-          bed
-          bath
-          squareFootage
-          priceSF
-          views
-          description
-          devIncentive
-          images
-          videos
-          floorPlan
-          marketingCollateral
-          offeringMemorandum
-          nickname
-          createdDate
-        }
-        savedDeals {
-          id
-          active
-          buyerRebate
-          devIncentive
-          dollarValues
-          createdDate
-        }
-        alerts {
-          id
-          text
-        }
-        newsletter
-        avatar
-      }
+      userAccess
       createdDate
+      privacy
+      status
     }
   }
 `;
@@ -1836,7 +1658,10 @@ export const listUnits = /* GraphQL */ `
           offeringMemorandum
           nickname
           condoDues
+          userAccess
           createdDate
+          privacy
+          status
         }
         address
         city {
@@ -1862,7 +1687,9 @@ export const listUnits = /* GraphQL */ `
           buyerRebate
           devIncentive
           dollarValues
+          userAccess
           createdDate
+          privacy
         }
         devIncentive
         images
@@ -1871,20 +1698,10 @@ export const listUnits = /* GraphQL */ `
         marketingCollateral
         offeringMemorandum
         nickname
-        userAccess {
-          id
-          firstName
-          lastName
-          email
-          tel
-          mobile
-          nonCircumvent
-          preApproved
-          accredited
-          newsletter
-          avatar
-        }
+        userAccess
         createdDate
+        privacy
+        status
       }
       nextToken
     }
@@ -1958,7 +1775,9 @@ export const getDeal = /* GraphQL */ `
           buyerRebate
           devIncentive
           dollarValues
+          userAccess
           createdDate
+          privacy
         }
         devIncentive
         images
@@ -1972,20 +1791,10 @@ export const getDeal = /* GraphQL */ `
         units {
           nextToken
         }
-        userAccess {
-          id
-          firstName
-          lastName
-          email
-          tel
-          mobile
-          nonCircumvent
-          preApproved
-          accredited
-          newsletter
-          avatar
-        }
+        userAccess
         createdDate
+        privacy
+        status
       }
       unitNumbers {
         items {
@@ -2008,7 +1817,10 @@ export const getDeal = /* GraphQL */ `
           marketingCollateral
           offeringMemorandum
           nickname
+          userAccess
           createdDate
+          privacy
+          status
         }
         nextToken
       }
@@ -2067,96 +1879,9 @@ export const getDeal = /* GraphQL */ `
         }
         nextToken
       }
-      userAccess {
-        id
-        firstName
-        lastName
-        email
-        tel
-        mobile
-        developer {
-          id
-          name
-          address
-          state
-          zip
-          webAddress
-          email
-          tel
-          mobile
-          nonCircumvent
-          dealsPosted
-          numberOfProjects
-          yearFormed
-          reservationAssignmentTerms
-          contractFlippingTerms
-        }
-        nonCircumvent
-        preApproved
-        accredited
-        priorTransactions {
-          nextToken
-        }
-        myOffers {
-          id
-          address
-          state
-          zip
-          unitNumber
-          price
-          bed
-          bath
-          squareFootage
-          priceSF
-          views
-          description
-          devIncentive
-          images
-          videos
-          floorPlan
-          marketingCollateral
-          offeringMemorandum
-          nickname
-          createdDate
-        }
-        myReservations {
-          id
-          address
-          state
-          zip
-          unitNumber
-          price
-          bed
-          bath
-          squareFootage
-          priceSF
-          views
-          description
-          devIncentive
-          images
-          videos
-          floorPlan
-          marketingCollateral
-          offeringMemorandum
-          nickname
-          createdDate
-        }
-        savedDeals {
-          id
-          active
-          buyerRebate
-          devIncentive
-          dollarValues
-          createdDate
-        }
-        alerts {
-          id
-          text
-        }
-        newsletter
-        avatar
-      }
+      userAccess
       createdDate
+      privacy
     }
   }
 `;
@@ -2201,7 +1926,10 @@ export const listDeals = /* GraphQL */ `
           offeringMemorandum
           nickname
           condoDues
+          userAccess
           createdDate
+          privacy
+          status
         }
         unitNumbers {
           nextToken
@@ -2229,20 +1957,9 @@ export const listDeals = /* GraphQL */ `
         leads {
           nextToken
         }
-        userAccess {
-          id
-          firstName
-          lastName
-          email
-          tel
-          mobile
-          nonCircumvent
-          preApproved
-          accredited
-          newsletter
-          avatar
-        }
+        userAccess
         createdDate
+        privacy
       }
       nextToken
     }
@@ -2290,7 +2007,10 @@ export const getLead = /* GraphQL */ `
           offeringMemorandum
           nickname
           condoDues
+          userAccess
           createdDate
+          privacy
+          status
         }
         unitNumbers {
           nextToken
@@ -2318,20 +2038,9 @@ export const getLead = /* GraphQL */ `
         leads {
           nextToken
         }
-        userAccess {
-          id
-          firstName
-          lastName
-          email
-          tel
-          mobile
-          nonCircumvent
-          preApproved
-          accredited
-          newsletter
-          avatar
-        }
+        userAccess
         createdDate
+        privacy
       }
       submissionDT
       offerAmount
@@ -2357,7 +2066,9 @@ export const listLeads = /* GraphQL */ `
           buyerRebate
           devIncentive
           dollarValues
+          userAccess
           createdDate
+          privacy
         }
         submissionDT
         offerAmount

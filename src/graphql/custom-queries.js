@@ -1,10 +1,10 @@
 export const listBuildings = /* GraphQL */ `
   query ListBuildings(
-    $filter: ModelBuildingFilterInput
+  
     $limit: Int
     $nextToken: String
   ) {
-    listBuildings(filter: $filter, limit: $limit, nextToken: $nextToken) {
+    listBuildings(filter: {or: [{privacy: {eq: "Public"}},{name: {eq: "Private"}}]}, limit: $limit, nextToken: $nextToken) {
       items {
         id
         community {
@@ -84,20 +84,13 @@ export const listBuildings = /* GraphQL */ `
           nickname
           }
         }
-        userAccess {
-          id
-          firstName
-          lastName
-          email
-          tel
-          mobile
-          nonCircumvent
-          preApproved
-          accredited
-          newsletter
-        }
+        userAccess
+        
       }
       nextToken
     }
   }
 `;
+
+
+

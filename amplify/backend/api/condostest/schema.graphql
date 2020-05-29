@@ -115,8 +115,10 @@ type Building @model{
   nickname: String
   condoDues: Float
   units: [Unit] @connection(name:"BuildingUnits")
-  userAccess: [User]
+  userAccess: [String]
   createdDate: String
+  privacy: String
+  status: String
 }
 type Unit @model{
   id: ID!
@@ -143,8 +145,10 @@ type Unit @model{
   marketingCollateral: Boolean
   offeringMemorandum: Boolean
   nickname: String
-  userAccess: [User]
+  userAccess: [String]
   createdDate: String
+  privacy: String
+  status: String
 }
 type Deal @model{
   id: ID!
@@ -156,8 +160,9 @@ type Deal @model{
   devIncentive: Float
   dollarValues: Float
   leads: [Lead] @connection(name: "DealLeads")
-  userAccess: [User]
+  userAccess: [String]
   createdDate: String
+  privacy: String
 }
 
 type Lead @model{
