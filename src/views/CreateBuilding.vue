@@ -21,6 +21,10 @@
         {{cities}}
         <hr>
         {{buildings}}
+        <hr>
+        {{moment}}
+        <hr>
+        {{from_now}}
       </div>
     </div>
   </div>
@@ -31,6 +35,7 @@
     import { listCitys, listAmenitys, listBuildings } from "../graphql/queries";
     import { API, graphqlOperation } from 'aws-amplify'
     import vSelect from 'vue-select'
+    import moment from 'moment';
     export default {
         data() {
             return {
@@ -44,6 +49,9 @@
                 selectedAmenities: [],
                 buildings: {},
                 createdBuilding: {},
+                old_moment: [2020, 5, 29],
+                moment: "",
+                from_now: "",
             }
         },
         components: {
@@ -54,8 +62,25 @@
                   this.createNewBuilding = this.newBuilding;
                   this.createNewBuilding.buildingCityId = this.selected.id;
                   this.createNewBuilding.building
+                  this.createNewBuilding.createdDate = moment().format("YYYY.M.DD")
                   this.createdBuilding = await API.graphql(graphqlOperation(createBuilding, {input: this.createNewBuilding}));
                   console.log(this.createdBuilding);
+            },
+            moment1(){
+                this.moment = moment().format("YYYY.M.DD");
+                //console.log(this.moment);
+                //this.moment = moment(this.moment)
+                this.moment = this.moment.split('.').map(Number)
+                console.log(moment(this.old_moment))
+                console.log(moment(this.moment))
+                this.from_now = moment(this.old_moment).diff(moment(this.moment))
+                this.from_now = Math.round(-this.from_now / 86400000);
+                if (this.from_now == 0) {
+                    this.from_now = "Today"
+                }
+                else {
+                    this.from_now == 1 ? this.from_now = this.from_now + " day ago" : this.from_now = this.from_now + " days ago"
+                }
             },
             async listCities(){
                 this.cities = await API.graphql(graphqlOperation(listCitys));
@@ -73,6 +98,7 @@
             this.listCities();
             this.listAmenities();
             this.listBuildings();
+            this.moment1();
         }
     }
 </script>

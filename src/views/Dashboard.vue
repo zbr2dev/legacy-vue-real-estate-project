@@ -16,7 +16,7 @@
 		</div>
 	<div class="flex flex-wrap justify-between">
 	<condos-card-big></condos-card-big>
-		<condos-card :buildingName="buildingName" v-for="item in items" class=""></condos-card>
+		<condos-card :unit="item" v-for="item in this.units" class=""></condos-card>
 	</div>
 		<div class="w-full flex justify-between favorites mt-4 items-center">
 			<span class="section-header">My Favorites</span>
@@ -24,7 +24,7 @@
 			<span v-show="!collapseFav" @click="collapseFav=!collapseFav, favorites=[1,2,3,4]"class="view-all font-bold cursor-pointer">Collapse</span>
 		</div>
 		<div class="flex flex-wrap justify-between">
-			<condos-card :buildingName="favBuilding"v-for="item in favorites"></condos-card>
+
 		</div>
 		<div class="w-full flex justify-between my-deals mt-4 items-center">
 			<span class="section-header">My Deals</span>
@@ -32,7 +32,7 @@
 			<span v-show="!collapseDeals" @click="collapseDeals=!collapseDeals, myDeals=[1,2,3,4]"class="view-all font-bold cursor-pointer">Collapse</span>
 		</div>
 		<div class="flex flex-wrap justify-between">
-			<condos-card :buildingName="myBuildings" v-for="item in myDeals"></condos-card>
+
 		</div>
 	</div>
 </template>
@@ -84,6 +84,9 @@
 	import HNavMenu from '@/layouts/components/horizontal-nav-menu/HorizontalNavMenu.vue';
 	import CondosCard from '../layouts/components/CondosCard.vue';
 	import CondosCardBig from '../layouts/components/CondosCardBig.vue';
+	import { API, graphqlOperation } from 'aws-amplify'
+	import { listUnits } from '../graphql/queries';
+	import {listBuildings} from "../graphql/queries";
 	export default{
 		data(){
 			return {
@@ -97,10 +100,21 @@
 				buildingName: 'Sunny Hills',
 				myBuildings: 'Boulevard Royale',
 				favBuilding: 'Downtown Brickell',
+				units: {},
+			}
+		},
+		methods: {
+			async listUnits(){
+				this.units = await API.graphql(graphqlOperation(listUnits, {limit: 1000}));
+				this.units = this.units.data.listUnits.items;
+				console.log(this.units);
 			}
 		},
 		components: {
 			HNavMenu, CondosCard, CondosCardBig,
+		},
+		created() {
+			this.listUnits();
 		}
 	}
 </script>

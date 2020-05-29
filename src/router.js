@@ -138,7 +138,7 @@ const router = new Router({
                     }
                 },
                 {
-                    path:'/unit-details',
+                    path:'/unit-details/:id',
                     name: 'unit-details',
                     component: () => import('./views/UnitDetailed'),
                     meta: {

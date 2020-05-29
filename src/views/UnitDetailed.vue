@@ -131,15 +131,19 @@
         },
         methods: {
             async getUnits() {
-                this.unit = await API.graphql(graphqlOperation(getUnit, {id: "05eb000d-8880-4a1f-a119-97f03552ec84"}));
+                this.unit = await API.graphql(graphqlOperation(getUnit, {id: this.$route.params.id}));
                 this.unit = this.unit.data.getUnit;
                 console.log(this.unit);
                 let images = this.unit.images;
                 let imageLinks = [];
-                images.forEach(function(item,index){
-                    Storage.get(item)
-                    .then(result => { imageLinks.push(result) })
-                })
+                if(images != null) {
+                    images.forEach(function (item, index) {
+                        Storage.get(item)
+                            .then(result => {
+                                imageLinks.push(result)
+                            })
+                    })
+                }
                 this.unit.images = imageLinks;
                 console.log(this.unit);
                 this.query_loaded = true;

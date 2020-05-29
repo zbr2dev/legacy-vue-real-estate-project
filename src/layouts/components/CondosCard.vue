@@ -1,13 +1,13 @@
 <template>
   <vx-card actionable no-shadow class="card-alignment flex-grow" style="">
-    <router-link :to="'../detailed-view/'+itemID">
+    <router-link :to="'../unit-details/'+unit.id">
     <div class="flex flex-col items-end justify-between h-full">
       <div class="h-1/3" style="height: 33%;">
-        <span class="">10 days ago</span>
+        <span class="">{{from_now}}</span>
       </div>
       <div class="card-info-container">
         <span class="ml-4 font-bold">Pre-Construction</span>
-        <h1 class="name">{{ buildingName }}</h1>
+        <h1 class="name">{{ unit.name }}</h1>
         <div class="rates">
           <div>10% Cap Rate, </div>
           <div>$100k+ /mo Rental</div>
@@ -19,11 +19,36 @@
 </template>
 
 <script>
+  import moment from 'moment'
     export default {
+        data() {
+            return {
+                from_now: {},
+                moment: {},
+                o
+            }
+        },
         name: "card",
         props: {
-          buildingName: String,
-          itemID: Number,
+          unit: Object,
+        },
+        methods: {
+            calculateDiff() {
+                this.moment = moment().format("YYYY.M.DD");
+                this.moment = this.moment.split('.').map(Number)
+                this.unit.createdDate = this.unit.createdDate.split('.').map(Number);
+                this.from_now = moment(this.unit.createdDate).diff(moment(this.moment))
+                this.from_now = Math.round(-this.from_now / 86400000);
+                if (this.from_now == 0) {
+                    this.from_now = "Today"
+                }
+                else {
+                    this.from_now == 1 ? this.from_now = this.from_now + " day ago" : this.from_now = this.from_now + " days ago"
+                }
+            }
+        },
+        created() {
+            this.calculateDiff();
         }
     }
 </script>

@@ -71,6 +71,8 @@
 <script>
     import CondosCard from '../layouts/components/CondosCard.vue';
     import CondosCardBig from '../layouts/components/CondosCardBig.vue';
+    import { API, graphqlOperation } from 'aws-amplify'
+    import { getBuilding } from '../graphql/queries'
     export default {
         data() {
             return {
@@ -79,11 +81,22 @@
                 all: true,
                 photos: false,
                 videos: false,
+                building: {},
+                getCurrentRoute: {
+                    id: this.$route.params.id
+                },
                 units: [{"name":"Condo #1"},{"name":"Condo #2"},{"name":"Condo #3"},{"name":"Condo #4"},{"name":"Condo #5"},{"name":"Condo #5"},{"name":"Condo #7"},{"name":"Condo #8"}]
             }
         },
         components: {
             CondosCard, CondosCardBig,
+        },
+        methods: {
+            async getBuilding() {
+                console.log(this.getCurrentRoute)
+                this.building = await API.graphql(graphqlOperation(getBuilding,{id: this.getCurrentRoute.id}))
+                console.log(this.building);
+            }
         },
         watch: {
         "$media"() {
@@ -92,6 +105,9 @@
             this.videos = this.videos
         }
         },
+        mounted() {
+            this.getBuilding();
+        }
     }
 </script>
 

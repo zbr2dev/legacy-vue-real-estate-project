@@ -47,6 +47,7 @@ export const onCreateUser = /* GraphQL */ `
           preApproved
           accredited
           newsletter
+          avatar
         }
       }
       nonCircumvent
@@ -95,6 +96,7 @@ export const onCreateUser = /* GraphQL */ `
           offeringMemorandum
           nickname
           condoDues
+          createdDate
         }
         address
         city {
@@ -120,6 +122,7 @@ export const onCreateUser = /* GraphQL */ `
           buyerRebate
           devIncentive
           dollarValues
+          createdDate
         }
         devIncentive
         images
@@ -139,7 +142,9 @@ export const onCreateUser = /* GraphQL */ `
           preApproved
           accredited
           newsletter
+          avatar
         }
+        createdDate
       }
       myReservations {
         id
@@ -178,6 +183,7 @@ export const onCreateUser = /* GraphQL */ `
           offeringMemorandum
           nickname
           condoDues
+          createdDate
         }
         address
         city {
@@ -203,6 +209,7 @@ export const onCreateUser = /* GraphQL */ `
           buyerRebate
           devIncentive
           dollarValues
+          createdDate
         }
         devIncentive
         images
@@ -222,7 +229,9 @@ export const onCreateUser = /* GraphQL */ `
           preApproved
           accredited
           newsletter
+          avatar
         }
+        createdDate
       }
       savedDeals {
         id
@@ -258,6 +267,7 @@ export const onCreateUser = /* GraphQL */ `
           offeringMemorandum
           nickname
           condoDues
+          createdDate
         }
         unitNumbers {
           nextToken
@@ -296,13 +306,16 @@ export const onCreateUser = /* GraphQL */ `
           preApproved
           accredited
           newsletter
+          avatar
         }
+        createdDate
       }
       alerts {
         id
         text
       }
       newsletter
+      avatar
     }
   }
 `;
@@ -352,6 +365,7 @@ export const onUpdateUser = /* GraphQL */ `
           preApproved
           accredited
           newsletter
+          avatar
         }
       }
       nonCircumvent
@@ -400,6 +414,7 @@ export const onUpdateUser = /* GraphQL */ `
           offeringMemorandum
           nickname
           condoDues
+          createdDate
         }
         address
         city {
@@ -425,6 +440,7 @@ export const onUpdateUser = /* GraphQL */ `
           buyerRebate
           devIncentive
           dollarValues
+          createdDate
         }
         devIncentive
         images
@@ -444,7 +460,9 @@ export const onUpdateUser = /* GraphQL */ `
           preApproved
           accredited
           newsletter
+          avatar
         }
+        createdDate
       }
       myReservations {
         id
@@ -483,6 +501,7 @@ export const onUpdateUser = /* GraphQL */ `
           offeringMemorandum
           nickname
           condoDues
+          createdDate
         }
         address
         city {
@@ -508,6 +527,7 @@ export const onUpdateUser = /* GraphQL */ `
           buyerRebate
           devIncentive
           dollarValues
+          createdDate
         }
         devIncentive
         images
@@ -527,7 +547,9 @@ export const onUpdateUser = /* GraphQL */ `
           preApproved
           accredited
           newsletter
+          avatar
         }
+        createdDate
       }
       savedDeals {
         id
@@ -563,6 +585,7 @@ export const onUpdateUser = /* GraphQL */ `
           offeringMemorandum
           nickname
           condoDues
+          createdDate
         }
         unitNumbers {
           nextToken
@@ -601,13 +624,16 @@ export const onUpdateUser = /* GraphQL */ `
           preApproved
           accredited
           newsletter
+          avatar
         }
+        createdDate
       }
       alerts {
         id
         text
       }
       newsletter
+      avatar
     }
   }
 `;
@@ -657,6 +683,7 @@ export const onDeleteUser = /* GraphQL */ `
           preApproved
           accredited
           newsletter
+          avatar
         }
       }
       nonCircumvent
@@ -705,6 +732,7 @@ export const onDeleteUser = /* GraphQL */ `
           offeringMemorandum
           nickname
           condoDues
+          createdDate
         }
         address
         city {
@@ -730,6 +758,7 @@ export const onDeleteUser = /* GraphQL */ `
           buyerRebate
           devIncentive
           dollarValues
+          createdDate
         }
         devIncentive
         images
@@ -749,7 +778,9 @@ export const onDeleteUser = /* GraphQL */ `
           preApproved
           accredited
           newsletter
+          avatar
         }
+        createdDate
       }
       myReservations {
         id
@@ -788,6 +819,7 @@ export const onDeleteUser = /* GraphQL */ `
           offeringMemorandum
           nickname
           condoDues
+          createdDate
         }
         address
         city {
@@ -813,6 +845,7 @@ export const onDeleteUser = /* GraphQL */ `
           buyerRebate
           devIncentive
           dollarValues
+          createdDate
         }
         devIncentive
         images
@@ -832,7 +865,9 @@ export const onDeleteUser = /* GraphQL */ `
           preApproved
           accredited
           newsletter
+          avatar
         }
+        createdDate
       }
       savedDeals {
         id
@@ -868,6 +903,7 @@ export const onDeleteUser = /* GraphQL */ `
           offeringMemorandum
           nickname
           condoDues
+          createdDate
         }
         unitNumbers {
           nextToken
@@ -906,13 +942,16 @@ export const onDeleteUser = /* GraphQL */ `
           preApproved
           accredited
           newsletter
+          avatar
         }
+        createdDate
       }
       alerts {
         id
         text
       }
       newsletter
+      avatar
     }
   }
 `;
@@ -953,6 +992,7 @@ export const onCreateCity = /* GraphQL */ `
           offeringMemorandum
           nickname
           condoDues
+          createdDate
         }
         nextToken
       }
@@ -997,6 +1037,7 @@ export const onCreateCity = /* GraphQL */ `
           marketingCollateral
           offeringMemorandum
           nickname
+          createdDate
         }
         nextToken
       }
@@ -1040,6 +1081,7 @@ export const onUpdateCity = /* GraphQL */ `
           offeringMemorandum
           nickname
           condoDues
+          createdDate
         }
         nextToken
       }
@@ -1084,6 +1126,7 @@ export const onUpdateCity = /* GraphQL */ `
           marketingCollateral
           offeringMemorandum
           nickname
+          createdDate
         }
         nextToken
       }
@@ -1127,6 +1170,7 @@ export const onDeleteCity = /* GraphQL */ `
           offeringMemorandum
           nickname
           condoDues
+          createdDate
         }
         nextToken
       }
@@ -1171,6 +1215,7 @@ export const onDeleteCity = /* GraphQL */ `
           marketingCollateral
           offeringMemorandum
           nickname
+          createdDate
         }
         nextToken
       }
@@ -1231,6 +1276,7 @@ export const onCreateTransaction = /* GraphQL */ `
           marketingCollateral
           offeringMemorandum
           nickname
+          createdDate
         }
         myReservations {
           id
@@ -1252,6 +1298,7 @@ export const onCreateTransaction = /* GraphQL */ `
           marketingCollateral
           offeringMemorandum
           nickname
+          createdDate
         }
         savedDeals {
           id
@@ -1259,12 +1306,14 @@ export const onCreateTransaction = /* GraphQL */ `
           buyerRebate
           devIncentive
           dollarValues
+          createdDate
         }
         alerts {
           id
           text
         }
         newsletter
+        avatar
       }
     }
   }
@@ -1323,6 +1372,7 @@ export const onUpdateTransaction = /* GraphQL */ `
           marketingCollateral
           offeringMemorandum
           nickname
+          createdDate
         }
         myReservations {
           id
@@ -1344,6 +1394,7 @@ export const onUpdateTransaction = /* GraphQL */ `
           marketingCollateral
           offeringMemorandum
           nickname
+          createdDate
         }
         savedDeals {
           id
@@ -1351,12 +1402,14 @@ export const onUpdateTransaction = /* GraphQL */ `
           buyerRebate
           devIncentive
           dollarValues
+          createdDate
         }
         alerts {
           id
           text
         }
         newsletter
+        avatar
       }
     }
   }
@@ -1415,6 +1468,7 @@ export const onDeleteTransaction = /* GraphQL */ `
           marketingCollateral
           offeringMemorandum
           nickname
+          createdDate
         }
         myReservations {
           id
@@ -1436,6 +1490,7 @@ export const onDeleteTransaction = /* GraphQL */ `
           marketingCollateral
           offeringMemorandum
           nickname
+          createdDate
         }
         savedDeals {
           id
@@ -1443,12 +1498,14 @@ export const onDeleteTransaction = /* GraphQL */ `
           buyerRebate
           devIncentive
           dollarValues
+          createdDate
         }
         alerts {
           id
           text
         }
         newsletter
+        avatar
       }
     }
   }
@@ -1515,6 +1572,7 @@ export const onCreateDeveloper = /* GraphQL */ `
           buyerRebate
           devIncentive
           dollarValues
+          createdDate
         }
         nextToken
       }
@@ -1550,6 +1608,7 @@ export const onCreateDeveloper = /* GraphQL */ `
           offeringMemorandum
           nickname
           condoDues
+          createdDate
         }
         nextToken
       }
@@ -1603,6 +1662,7 @@ export const onCreateDeveloper = /* GraphQL */ `
           marketingCollateral
           offeringMemorandum
           nickname
+          createdDate
         }
         myReservations {
           id
@@ -1624,6 +1684,7 @@ export const onCreateDeveloper = /* GraphQL */ `
           marketingCollateral
           offeringMemorandum
           nickname
+          createdDate
         }
         savedDeals {
           id
@@ -1631,12 +1692,14 @@ export const onCreateDeveloper = /* GraphQL */ `
           buyerRebate
           devIncentive
           dollarValues
+          createdDate
         }
         alerts {
           id
           text
         }
         newsletter
+        avatar
       }
     }
   }
@@ -1679,6 +1742,7 @@ export const onUpdateDeveloper = /* GraphQL */ `
           buyerRebate
           devIncentive
           dollarValues
+          createdDate
         }
         nextToken
       }
@@ -1714,6 +1778,7 @@ export const onUpdateDeveloper = /* GraphQL */ `
           offeringMemorandum
           nickname
           condoDues
+          createdDate
         }
         nextToken
       }
@@ -1767,6 +1832,7 @@ export const onUpdateDeveloper = /* GraphQL */ `
           marketingCollateral
           offeringMemorandum
           nickname
+          createdDate
         }
         myReservations {
           id
@@ -1788,6 +1854,7 @@ export const onUpdateDeveloper = /* GraphQL */ `
           marketingCollateral
           offeringMemorandum
           nickname
+          createdDate
         }
         savedDeals {
           id
@@ -1795,12 +1862,14 @@ export const onUpdateDeveloper = /* GraphQL */ `
           buyerRebate
           devIncentive
           dollarValues
+          createdDate
         }
         alerts {
           id
           text
         }
         newsletter
+        avatar
       }
     }
   }
@@ -1843,6 +1912,7 @@ export const onDeleteDeveloper = /* GraphQL */ `
           buyerRebate
           devIncentive
           dollarValues
+          createdDate
         }
         nextToken
       }
@@ -1878,6 +1948,7 @@ export const onDeleteDeveloper = /* GraphQL */ `
           offeringMemorandum
           nickname
           condoDues
+          createdDate
         }
         nextToken
       }
@@ -1931,6 +2002,7 @@ export const onDeleteDeveloper = /* GraphQL */ `
           marketingCollateral
           offeringMemorandum
           nickname
+          createdDate
         }
         myReservations {
           id
@@ -1952,6 +2024,7 @@ export const onDeleteDeveloper = /* GraphQL */ `
           marketingCollateral
           offeringMemorandum
           nickname
+          createdDate
         }
         savedDeals {
           id
@@ -1959,12 +2032,14 @@ export const onDeleteDeveloper = /* GraphQL */ `
           buyerRebate
           devIncentive
           dollarValues
+          createdDate
         }
         alerts {
           id
           text
         }
         newsletter
+        avatar
       }
     }
   }
@@ -2006,6 +2081,7 @@ export const onCreateArchitect = /* GraphQL */ `
           offeringMemorandum
           nickname
           condoDues
+          createdDate
         }
         nextToken
       }
@@ -2049,6 +2125,7 @@ export const onUpdateArchitect = /* GraphQL */ `
           offeringMemorandum
           nickname
           condoDues
+          createdDate
         }
         nextToken
       }
@@ -2092,6 +2169,7 @@ export const onDeleteArchitect = /* GraphQL */ `
           offeringMemorandum
           nickname
           condoDues
+          createdDate
         }
         nextToken
       }
@@ -2159,6 +2237,7 @@ export const onCreateCommunity = /* GraphQL */ `
           offeringMemorandum
           nickname
           condoDues
+          createdDate
         }
         nextToken
       }
@@ -2202,6 +2281,7 @@ export const onUpdateCommunity = /* GraphQL */ `
           offeringMemorandum
           nickname
           condoDues
+          createdDate
         }
         nextToken
       }
@@ -2245,6 +2325,7 @@ export const onDeleteCommunity = /* GraphQL */ `
           offeringMemorandum
           nickname
           condoDues
+          createdDate
         }
         nextToken
       }
@@ -2356,6 +2437,7 @@ export const onCreateBuilding = /* GraphQL */ `
           preApproved
           accredited
           newsletter
+          avatar
         }
       }
       architect {
@@ -2413,6 +2495,7 @@ export const onCreateBuilding = /* GraphQL */ `
           offeringMemorandum
           nickname
           condoDues
+          createdDate
         }
         unitNumbers {
           nextToken
@@ -2451,7 +2534,9 @@ export const onCreateBuilding = /* GraphQL */ `
           preApproved
           accredited
           newsletter
+          avatar
         }
+        createdDate
       }
       devIncentive
       images
@@ -2483,6 +2568,7 @@ export const onCreateBuilding = /* GraphQL */ `
           marketingCollateral
           offeringMemorandum
           nickname
+          createdDate
         }
         nextToken
       }
@@ -2536,6 +2622,7 @@ export const onCreateBuilding = /* GraphQL */ `
           marketingCollateral
           offeringMemorandum
           nickname
+          createdDate
         }
         myReservations {
           id
@@ -2557,6 +2644,7 @@ export const onCreateBuilding = /* GraphQL */ `
           marketingCollateral
           offeringMemorandum
           nickname
+          createdDate
         }
         savedDeals {
           id
@@ -2564,13 +2652,16 @@ export const onCreateBuilding = /* GraphQL */ `
           buyerRebate
           devIncentive
           dollarValues
+          createdDate
         }
         alerts {
           id
           text
         }
         newsletter
+        avatar
       }
+      createdDate
     }
   }
 `;
@@ -2655,6 +2746,7 @@ export const onUpdateBuilding = /* GraphQL */ `
           preApproved
           accredited
           newsletter
+          avatar
         }
       }
       architect {
@@ -2712,6 +2804,7 @@ export const onUpdateBuilding = /* GraphQL */ `
           offeringMemorandum
           nickname
           condoDues
+          createdDate
         }
         unitNumbers {
           nextToken
@@ -2750,7 +2843,9 @@ export const onUpdateBuilding = /* GraphQL */ `
           preApproved
           accredited
           newsletter
+          avatar
         }
+        createdDate
       }
       devIncentive
       images
@@ -2782,6 +2877,7 @@ export const onUpdateBuilding = /* GraphQL */ `
           marketingCollateral
           offeringMemorandum
           nickname
+          createdDate
         }
         nextToken
       }
@@ -2835,6 +2931,7 @@ export const onUpdateBuilding = /* GraphQL */ `
           marketingCollateral
           offeringMemorandum
           nickname
+          createdDate
         }
         myReservations {
           id
@@ -2856,6 +2953,7 @@ export const onUpdateBuilding = /* GraphQL */ `
           marketingCollateral
           offeringMemorandum
           nickname
+          createdDate
         }
         savedDeals {
           id
@@ -2863,13 +2961,16 @@ export const onUpdateBuilding = /* GraphQL */ `
           buyerRebate
           devIncentive
           dollarValues
+          createdDate
         }
         alerts {
           id
           text
         }
         newsletter
+        avatar
       }
+      createdDate
     }
   }
 `;
@@ -2954,6 +3055,7 @@ export const onDeleteBuilding = /* GraphQL */ `
           preApproved
           accredited
           newsletter
+          avatar
         }
       }
       architect {
@@ -3011,6 +3113,7 @@ export const onDeleteBuilding = /* GraphQL */ `
           offeringMemorandum
           nickname
           condoDues
+          createdDate
         }
         unitNumbers {
           nextToken
@@ -3049,7 +3152,9 @@ export const onDeleteBuilding = /* GraphQL */ `
           preApproved
           accredited
           newsletter
+          avatar
         }
+        createdDate
       }
       devIncentive
       images
@@ -3081,6 +3186,7 @@ export const onDeleteBuilding = /* GraphQL */ `
           marketingCollateral
           offeringMemorandum
           nickname
+          createdDate
         }
         nextToken
       }
@@ -3134,6 +3240,7 @@ export const onDeleteBuilding = /* GraphQL */ `
           marketingCollateral
           offeringMemorandum
           nickname
+          createdDate
         }
         myReservations {
           id
@@ -3155,6 +3262,7 @@ export const onDeleteBuilding = /* GraphQL */ `
           marketingCollateral
           offeringMemorandum
           nickname
+          createdDate
         }
         savedDeals {
           id
@@ -3162,13 +3270,16 @@ export const onDeleteBuilding = /* GraphQL */ `
           buyerRebate
           devIncentive
           dollarValues
+          createdDate
         }
         alerts {
           id
           text
         }
         newsletter
+        avatar
       }
+      createdDate
     }
   }
 `;
@@ -3246,6 +3357,7 @@ export const onCreateUnit = /* GraphQL */ `
           buyerRebate
           devIncentive
           dollarValues
+          createdDate
         }
         devIncentive
         images
@@ -3270,7 +3382,9 @@ export const onCreateUnit = /* GraphQL */ `
           preApproved
           accredited
           newsletter
+          avatar
         }
+        createdDate
       }
       address
       city {
@@ -3337,6 +3451,7 @@ export const onCreateUnit = /* GraphQL */ `
           offeringMemorandum
           nickname
           condoDues
+          createdDate
         }
         unitNumbers {
           nextToken
@@ -3375,7 +3490,9 @@ export const onCreateUnit = /* GraphQL */ `
           preApproved
           accredited
           newsletter
+          avatar
         }
+        createdDate
       }
       devIncentive
       images
@@ -3434,6 +3551,7 @@ export const onCreateUnit = /* GraphQL */ `
           marketingCollateral
           offeringMemorandum
           nickname
+          createdDate
         }
         myReservations {
           id
@@ -3455,6 +3573,7 @@ export const onCreateUnit = /* GraphQL */ `
           marketingCollateral
           offeringMemorandum
           nickname
+          createdDate
         }
         savedDeals {
           id
@@ -3462,13 +3581,16 @@ export const onCreateUnit = /* GraphQL */ `
           buyerRebate
           devIncentive
           dollarValues
+          createdDate
         }
         alerts {
           id
           text
         }
         newsletter
+        avatar
       }
+      createdDate
     }
   }
 `;
@@ -3546,6 +3668,7 @@ export const onUpdateUnit = /* GraphQL */ `
           buyerRebate
           devIncentive
           dollarValues
+          createdDate
         }
         devIncentive
         images
@@ -3570,7 +3693,9 @@ export const onUpdateUnit = /* GraphQL */ `
           preApproved
           accredited
           newsletter
+          avatar
         }
+        createdDate
       }
       address
       city {
@@ -3637,6 +3762,7 @@ export const onUpdateUnit = /* GraphQL */ `
           offeringMemorandum
           nickname
           condoDues
+          createdDate
         }
         unitNumbers {
           nextToken
@@ -3675,7 +3801,9 @@ export const onUpdateUnit = /* GraphQL */ `
           preApproved
           accredited
           newsletter
+          avatar
         }
+        createdDate
       }
       devIncentive
       images
@@ -3734,6 +3862,7 @@ export const onUpdateUnit = /* GraphQL */ `
           marketingCollateral
           offeringMemorandum
           nickname
+          createdDate
         }
         myReservations {
           id
@@ -3755,6 +3884,7 @@ export const onUpdateUnit = /* GraphQL */ `
           marketingCollateral
           offeringMemorandum
           nickname
+          createdDate
         }
         savedDeals {
           id
@@ -3762,13 +3892,16 @@ export const onUpdateUnit = /* GraphQL */ `
           buyerRebate
           devIncentive
           dollarValues
+          createdDate
         }
         alerts {
           id
           text
         }
         newsletter
+        avatar
       }
+      createdDate
     }
   }
 `;
@@ -3846,6 +3979,7 @@ export const onDeleteUnit = /* GraphQL */ `
           buyerRebate
           devIncentive
           dollarValues
+          createdDate
         }
         devIncentive
         images
@@ -3870,7 +4004,9 @@ export const onDeleteUnit = /* GraphQL */ `
           preApproved
           accredited
           newsletter
+          avatar
         }
+        createdDate
       }
       address
       city {
@@ -3937,6 +4073,7 @@ export const onDeleteUnit = /* GraphQL */ `
           offeringMemorandum
           nickname
           condoDues
+          createdDate
         }
         unitNumbers {
           nextToken
@@ -3975,7 +4112,9 @@ export const onDeleteUnit = /* GraphQL */ `
           preApproved
           accredited
           newsletter
+          avatar
         }
+        createdDate
       }
       devIncentive
       images
@@ -4034,6 +4173,7 @@ export const onDeleteUnit = /* GraphQL */ `
           marketingCollateral
           offeringMemorandum
           nickname
+          createdDate
         }
         myReservations {
           id
@@ -4055,6 +4195,7 @@ export const onDeleteUnit = /* GraphQL */ `
           marketingCollateral
           offeringMemorandum
           nickname
+          createdDate
         }
         savedDeals {
           id
@@ -4062,13 +4203,16 @@ export const onDeleteUnit = /* GraphQL */ `
           buyerRebate
           devIncentive
           dollarValues
+          createdDate
         }
         alerts {
           id
           text
         }
         newsletter
+        avatar
       }
+      createdDate
     }
   }
 `;
@@ -4140,6 +4284,7 @@ export const onCreateDeal = /* GraphQL */ `
           buyerRebate
           devIncentive
           dollarValues
+          createdDate
         }
         devIncentive
         images
@@ -4164,7 +4309,9 @@ export const onCreateDeal = /* GraphQL */ `
           preApproved
           accredited
           newsletter
+          avatar
         }
+        createdDate
       }
       unitNumbers {
         items {
@@ -4187,6 +4334,7 @@ export const onCreateDeal = /* GraphQL */ `
           marketingCollateral
           offeringMemorandum
           nickname
+          createdDate
         }
         nextToken
       }
@@ -4227,6 +4375,7 @@ export const onCreateDeal = /* GraphQL */ `
           preApproved
           accredited
           newsletter
+          avatar
         }
       }
       buyerRebate
@@ -4294,6 +4443,7 @@ export const onCreateDeal = /* GraphQL */ `
           marketingCollateral
           offeringMemorandum
           nickname
+          createdDate
         }
         myReservations {
           id
@@ -4315,6 +4465,7 @@ export const onCreateDeal = /* GraphQL */ `
           marketingCollateral
           offeringMemorandum
           nickname
+          createdDate
         }
         savedDeals {
           id
@@ -4322,13 +4473,16 @@ export const onCreateDeal = /* GraphQL */ `
           buyerRebate
           devIncentive
           dollarValues
+          createdDate
         }
         alerts {
           id
           text
         }
         newsletter
+        avatar
       }
+      createdDate
     }
   }
 `;
@@ -4400,6 +4554,7 @@ export const onUpdateDeal = /* GraphQL */ `
           buyerRebate
           devIncentive
           dollarValues
+          createdDate
         }
         devIncentive
         images
@@ -4424,7 +4579,9 @@ export const onUpdateDeal = /* GraphQL */ `
           preApproved
           accredited
           newsletter
+          avatar
         }
+        createdDate
       }
       unitNumbers {
         items {
@@ -4447,6 +4604,7 @@ export const onUpdateDeal = /* GraphQL */ `
           marketingCollateral
           offeringMemorandum
           nickname
+          createdDate
         }
         nextToken
       }
@@ -4487,6 +4645,7 @@ export const onUpdateDeal = /* GraphQL */ `
           preApproved
           accredited
           newsletter
+          avatar
         }
       }
       buyerRebate
@@ -4554,6 +4713,7 @@ export const onUpdateDeal = /* GraphQL */ `
           marketingCollateral
           offeringMemorandum
           nickname
+          createdDate
         }
         myReservations {
           id
@@ -4575,6 +4735,7 @@ export const onUpdateDeal = /* GraphQL */ `
           marketingCollateral
           offeringMemorandum
           nickname
+          createdDate
         }
         savedDeals {
           id
@@ -4582,13 +4743,16 @@ export const onUpdateDeal = /* GraphQL */ `
           buyerRebate
           devIncentive
           dollarValues
+          createdDate
         }
         alerts {
           id
           text
         }
         newsletter
+        avatar
       }
+      createdDate
     }
   }
 `;
@@ -4660,6 +4824,7 @@ export const onDeleteDeal = /* GraphQL */ `
           buyerRebate
           devIncentive
           dollarValues
+          createdDate
         }
         devIncentive
         images
@@ -4684,7 +4849,9 @@ export const onDeleteDeal = /* GraphQL */ `
           preApproved
           accredited
           newsletter
+          avatar
         }
+        createdDate
       }
       unitNumbers {
         items {
@@ -4707,6 +4874,7 @@ export const onDeleteDeal = /* GraphQL */ `
           marketingCollateral
           offeringMemorandum
           nickname
+          createdDate
         }
         nextToken
       }
@@ -4747,6 +4915,7 @@ export const onDeleteDeal = /* GraphQL */ `
           preApproved
           accredited
           newsletter
+          avatar
         }
       }
       buyerRebate
@@ -4814,6 +4983,7 @@ export const onDeleteDeal = /* GraphQL */ `
           marketingCollateral
           offeringMemorandum
           nickname
+          createdDate
         }
         myReservations {
           id
@@ -4835,6 +5005,7 @@ export const onDeleteDeal = /* GraphQL */ `
           marketingCollateral
           offeringMemorandum
           nickname
+          createdDate
         }
         savedDeals {
           id
@@ -4842,13 +5013,16 @@ export const onDeleteDeal = /* GraphQL */ `
           buyerRebate
           devIncentive
           dollarValues
+          createdDate
         }
         alerts {
           id
           text
         }
         newsletter
+        avatar
       }
+      createdDate
     }
   }
 `;
@@ -4894,6 +5068,7 @@ export const onCreateLead = /* GraphQL */ `
           offeringMemorandum
           nickname
           condoDues
+          createdDate
         }
         unitNumbers {
           nextToken
@@ -4932,7 +5107,9 @@ export const onCreateLead = /* GraphQL */ `
           preApproved
           accredited
           newsletter
+          avatar
         }
+        createdDate
       }
       submissionDT
       offerAmount
@@ -4981,6 +5158,7 @@ export const onUpdateLead = /* GraphQL */ `
           offeringMemorandum
           nickname
           condoDues
+          createdDate
         }
         unitNumbers {
           nextToken
@@ -5019,7 +5197,9 @@ export const onUpdateLead = /* GraphQL */ `
           preApproved
           accredited
           newsletter
+          avatar
         }
+        createdDate
       }
       submissionDT
       offerAmount
@@ -5068,6 +5248,7 @@ export const onDeleteLead = /* GraphQL */ `
           offeringMemorandum
           nickname
           condoDues
+          createdDate
         }
         unitNumbers {
           nextToken
@@ -5106,7 +5287,9 @@ export const onDeleteLead = /* GraphQL */ `
           preApproved
           accredited
           newsletter
+          avatar
         }
+        createdDate
       }
       submissionDT
       offerAmount
