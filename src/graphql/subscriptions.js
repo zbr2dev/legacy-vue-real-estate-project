@@ -143,6 +143,9 @@ export const onCreateUser = /* GraphQL */ `
         privacy
         status
         owner
+        accessRequets {
+          nextToken
+        }
       }
       myReservations {
         id
@@ -227,6 +230,9 @@ export const onCreateUser = /* GraphQL */ `
         privacy
         status
         owner
+        accessRequets {
+          nextToken
+        }
       }
       savedDeals {
         id
@@ -299,6 +305,9 @@ export const onCreateUser = /* GraphQL */ `
         createdDate
         privacy
         owner
+        accessRequets {
+          nextToken
+        }
       }
       alerts {
         id
@@ -452,6 +461,9 @@ export const onUpdateUser = /* GraphQL */ `
         privacy
         status
         owner
+        accessRequets {
+          nextToken
+        }
       }
       myReservations {
         id
@@ -536,6 +548,9 @@ export const onUpdateUser = /* GraphQL */ `
         privacy
         status
         owner
+        accessRequets {
+          nextToken
+        }
       }
       savedDeals {
         id
@@ -608,6 +623,9 @@ export const onUpdateUser = /* GraphQL */ `
         createdDate
         privacy
         owner
+        accessRequets {
+          nextToken
+        }
       }
       alerts {
         id
@@ -761,6 +779,9 @@ export const onDeleteUser = /* GraphQL */ `
         privacy
         status
         owner
+        accessRequets {
+          nextToken
+        }
       }
       myReservations {
         id
@@ -845,6 +866,9 @@ export const onDeleteUser = /* GraphQL */ `
         privacy
         status
         owner
+        accessRequets {
+          nextToken
+        }
       }
       savedDeals {
         id
@@ -917,6 +941,9 @@ export const onDeleteUser = /* GraphQL */ `
         createdDate
         privacy
         owner
+        accessRequets {
+          nextToken
+        }
       }
       alerts {
         id
@@ -2668,6 +2695,9 @@ export const onCreateBuilding = /* GraphQL */ `
         createdDate
         privacy
         owner
+        accessRequets {
+          nextToken
+        }
       }
       devIncentive
       images
@@ -2713,6 +2743,13 @@ export const onCreateBuilding = /* GraphQL */ `
       privacy
       status
       owner
+      accessRequets {
+        items {
+          id
+          user
+        }
+        nextToken
+      }
     }
   }
 `;
@@ -2887,6 +2924,9 @@ export const onUpdateBuilding = /* GraphQL */ `
         createdDate
         privacy
         owner
+        accessRequets {
+          nextToken
+        }
       }
       devIncentive
       images
@@ -2932,6 +2972,13 @@ export const onUpdateBuilding = /* GraphQL */ `
       privacy
       status
       owner
+      accessRequets {
+        items {
+          id
+          user
+        }
+        nextToken
+      }
     }
   }
 `;
@@ -3106,6 +3153,9 @@ export const onDeleteBuilding = /* GraphQL */ `
         createdDate
         privacy
         owner
+        accessRequets {
+          nextToken
+        }
       }
       devIncentive
       images
@@ -3151,6 +3201,13 @@ export const onDeleteBuilding = /* GraphQL */ `
       privacy
       status
       owner
+      accessRequets {
+        items {
+          id
+          user
+        }
+        nextToken
+      }
     }
   }
 `;
@@ -3248,6 +3305,9 @@ export const onCreateUnit = /* GraphQL */ `
         privacy
         status
         owner
+        accessRequets {
+          nextToken
+        }
       }
       address
       city {
@@ -3345,6 +3405,9 @@ export const onCreateUnit = /* GraphQL */ `
         createdDate
         privacy
         owner
+        accessRequets {
+          nextToken
+        }
       }
       devIncentive
       images
@@ -3358,6 +3421,13 @@ export const onCreateUnit = /* GraphQL */ `
       privacy
       status
       owner
+      accessRequets {
+        items {
+          id
+          user
+        }
+        nextToken
+      }
     }
   }
 `;
@@ -3455,6 +3525,9 @@ export const onUpdateUnit = /* GraphQL */ `
         privacy
         status
         owner
+        accessRequets {
+          nextToken
+        }
       }
       address
       city {
@@ -3552,6 +3625,9 @@ export const onUpdateUnit = /* GraphQL */ `
         createdDate
         privacy
         owner
+        accessRequets {
+          nextToken
+        }
       }
       devIncentive
       images
@@ -3565,6 +3641,13 @@ export const onUpdateUnit = /* GraphQL */ `
       privacy
       status
       owner
+      accessRequets {
+        items {
+          id
+          user
+        }
+        nextToken
+      }
     }
   }
 `;
@@ -3662,6 +3745,9 @@ export const onDeleteUnit = /* GraphQL */ `
         privacy
         status
         owner
+        accessRequets {
+          nextToken
+        }
       }
       address
       city {
@@ -3759,6 +3845,9 @@ export const onDeleteUnit = /* GraphQL */ `
         createdDate
         privacy
         owner
+        accessRequets {
+          nextToken
+        }
       }
       devIncentive
       images
@@ -3772,6 +3861,13 @@ export const onDeleteUnit = /* GraphQL */ `
       privacy
       status
       owner
+      accessRequets {
+        items {
+          id
+          user
+        }
+        nextToken
+      }
     }
   }
 `;
@@ -3863,6 +3959,9 @@ export const onCreateDeal = /* GraphQL */ `
         privacy
         status
         owner
+        accessRequets {
+          nextToken
+        }
       }
       unitNumbers {
         items {
@@ -3954,6 +4053,13 @@ export const onCreateDeal = /* GraphQL */ `
       createdDate
       privacy
       owner
+      accessRequets {
+        items {
+          id
+          user
+        }
+        nextToken
+      }
     }
   }
 `;
@@ -4045,6 +4151,9 @@ export const onUpdateDeal = /* GraphQL */ `
         privacy
         status
         owner
+        accessRequets {
+          nextToken
+        }
       }
       unitNumbers {
         items {
@@ -4136,6 +4245,13 @@ export const onUpdateDeal = /* GraphQL */ `
       createdDate
       privacy
       owner
+      accessRequets {
+        items {
+          id
+          user
+        }
+        nextToken
+      }
     }
   }
 `;
@@ -4227,6 +4343,9 @@ export const onDeleteDeal = /* GraphQL */ `
         privacy
         status
         owner
+        accessRequets {
+          nextToken
+        }
       }
       unitNumbers {
         items {
@@ -4318,6 +4437,784 @@ export const onDeleteDeal = /* GraphQL */ `
       createdDate
       privacy
       owner
+      accessRequets {
+        items {
+          id
+          user
+        }
+        nextToken
+      }
+    }
+  }
+`;
+export const onCreateAccessRequest = /* GraphQL */ `
+  subscription OnCreateAccessRequest {
+    onCreateAccessRequest {
+      id
+      building {
+        id
+        community {
+          id
+          name
+        }
+        name
+        city {
+          id
+          name
+        }
+        addres
+        state
+        zip
+        priceRange
+        beds
+        baths
+        yearBuilt
+        unitBreakout
+        totalUnits
+        floors
+        views
+        coordinates
+        amenities
+        developer {
+          id
+          name
+          address
+          state
+          zip
+          webAddress
+          email
+          tel
+          mobile
+          nonCircumvent
+          dealsPosted
+          numberOfProjects
+          yearFormed
+          reservationAssignmentTerms
+          contractFlippingTerms
+        }
+        architect {
+          id
+          name
+        }
+        description
+        avgLPrice
+        avgSFPrice
+        avgRPrice
+        avgDOM
+        fhaApproval
+        fnmaApproval
+        rentalApproval {
+          nextToken
+        }
+        deal {
+          id
+          active
+          buyerRebate
+          devIncentive
+          dollarValues
+          userAccess
+          createdDate
+          privacy
+          owner
+        }
+        devIncentive
+        images
+        videos
+        sitePlan
+        floorPlans
+        marketingCollateral
+        offeringMemorandum
+        nickname
+        condoDues
+        units {
+          nextToken
+        }
+        userAccess
+        createdDate
+        privacy
+        status
+        owner
+        accessRequets {
+          nextToken
+        }
+      }
+      unit {
+        id
+        community {
+          id
+          name
+        }
+        buildingName {
+          id
+          name
+          addres
+          state
+          zip
+          priceRange
+          beds
+          baths
+          yearBuilt
+          unitBreakout
+          totalUnits
+          floors
+          views
+          coordinates
+          amenities
+          description
+          avgLPrice
+          avgSFPrice
+          avgRPrice
+          avgDOM
+          fhaApproval
+          fnmaApproval
+          devIncentive
+          images
+          videos
+          sitePlan
+          floorPlans
+          marketingCollateral
+          offeringMemorandum
+          nickname
+          condoDues
+          userAccess
+          createdDate
+          privacy
+          status
+          owner
+        }
+        address
+        city {
+          id
+          name
+        }
+        state
+        zip
+        unitNumber
+        price
+        bed
+        bath
+        squareFootage
+        priceSF
+        views
+        description
+        amenities
+        deal {
+          id
+          active
+          buyerRebate
+          devIncentive
+          dollarValues
+          userAccess
+          createdDate
+          privacy
+          owner
+        }
+        devIncentive
+        images
+        videos
+        floorPlan
+        marketingCollateral
+        offeringMemorandum
+        nickname
+        userAccess
+        createdDate
+        privacy
+        status
+        owner
+        accessRequets {
+          nextToken
+        }
+      }
+      deal {
+        id
+        active
+        building {
+          id
+          name
+          addres
+          state
+          zip
+          priceRange
+          beds
+          baths
+          yearBuilt
+          unitBreakout
+          totalUnits
+          floors
+          views
+          coordinates
+          amenities
+          description
+          avgLPrice
+          avgSFPrice
+          avgRPrice
+          avgDOM
+          fhaApproval
+          fnmaApproval
+          devIncentive
+          images
+          videos
+          sitePlan
+          floorPlans
+          marketingCollateral
+          offeringMemorandum
+          nickname
+          condoDues
+          userAccess
+          createdDate
+          privacy
+          status
+          owner
+        }
+        unitNumbers {
+          nextToken
+        }
+        developer {
+          id
+          name
+          address
+          state
+          zip
+          webAddress
+          email
+          tel
+          mobile
+          nonCircumvent
+          dealsPosted
+          numberOfProjects
+          yearFormed
+          reservationAssignmentTerms
+          contractFlippingTerms
+        }
+        buyerRebate
+        devIncentive
+        dollarValues
+        leads {
+          nextToken
+        }
+        userAccess
+        createdDate
+        privacy
+        owner
+        accessRequets {
+          nextToken
+        }
+      }
+      user
+    }
+  }
+`;
+export const onUpdateAccessRequest = /* GraphQL */ `
+  subscription OnUpdateAccessRequest {
+    onUpdateAccessRequest {
+      id
+      building {
+        id
+        community {
+          id
+          name
+        }
+        name
+        city {
+          id
+          name
+        }
+        addres
+        state
+        zip
+        priceRange
+        beds
+        baths
+        yearBuilt
+        unitBreakout
+        totalUnits
+        floors
+        views
+        coordinates
+        amenities
+        developer {
+          id
+          name
+          address
+          state
+          zip
+          webAddress
+          email
+          tel
+          mobile
+          nonCircumvent
+          dealsPosted
+          numberOfProjects
+          yearFormed
+          reservationAssignmentTerms
+          contractFlippingTerms
+        }
+        architect {
+          id
+          name
+        }
+        description
+        avgLPrice
+        avgSFPrice
+        avgRPrice
+        avgDOM
+        fhaApproval
+        fnmaApproval
+        rentalApproval {
+          nextToken
+        }
+        deal {
+          id
+          active
+          buyerRebate
+          devIncentive
+          dollarValues
+          userAccess
+          createdDate
+          privacy
+          owner
+        }
+        devIncentive
+        images
+        videos
+        sitePlan
+        floorPlans
+        marketingCollateral
+        offeringMemorandum
+        nickname
+        condoDues
+        units {
+          nextToken
+        }
+        userAccess
+        createdDate
+        privacy
+        status
+        owner
+        accessRequets {
+          nextToken
+        }
+      }
+      unit {
+        id
+        community {
+          id
+          name
+        }
+        buildingName {
+          id
+          name
+          addres
+          state
+          zip
+          priceRange
+          beds
+          baths
+          yearBuilt
+          unitBreakout
+          totalUnits
+          floors
+          views
+          coordinates
+          amenities
+          description
+          avgLPrice
+          avgSFPrice
+          avgRPrice
+          avgDOM
+          fhaApproval
+          fnmaApproval
+          devIncentive
+          images
+          videos
+          sitePlan
+          floorPlans
+          marketingCollateral
+          offeringMemorandum
+          nickname
+          condoDues
+          userAccess
+          createdDate
+          privacy
+          status
+          owner
+        }
+        address
+        city {
+          id
+          name
+        }
+        state
+        zip
+        unitNumber
+        price
+        bed
+        bath
+        squareFootage
+        priceSF
+        views
+        description
+        amenities
+        deal {
+          id
+          active
+          buyerRebate
+          devIncentive
+          dollarValues
+          userAccess
+          createdDate
+          privacy
+          owner
+        }
+        devIncentive
+        images
+        videos
+        floorPlan
+        marketingCollateral
+        offeringMemorandum
+        nickname
+        userAccess
+        createdDate
+        privacy
+        status
+        owner
+        accessRequets {
+          nextToken
+        }
+      }
+      deal {
+        id
+        active
+        building {
+          id
+          name
+          addres
+          state
+          zip
+          priceRange
+          beds
+          baths
+          yearBuilt
+          unitBreakout
+          totalUnits
+          floors
+          views
+          coordinates
+          amenities
+          description
+          avgLPrice
+          avgSFPrice
+          avgRPrice
+          avgDOM
+          fhaApproval
+          fnmaApproval
+          devIncentive
+          images
+          videos
+          sitePlan
+          floorPlans
+          marketingCollateral
+          offeringMemorandum
+          nickname
+          condoDues
+          userAccess
+          createdDate
+          privacy
+          status
+          owner
+        }
+        unitNumbers {
+          nextToken
+        }
+        developer {
+          id
+          name
+          address
+          state
+          zip
+          webAddress
+          email
+          tel
+          mobile
+          nonCircumvent
+          dealsPosted
+          numberOfProjects
+          yearFormed
+          reservationAssignmentTerms
+          contractFlippingTerms
+        }
+        buyerRebate
+        devIncentive
+        dollarValues
+        leads {
+          nextToken
+        }
+        userAccess
+        createdDate
+        privacy
+        owner
+        accessRequets {
+          nextToken
+        }
+      }
+      user
+    }
+  }
+`;
+export const onDeleteAccessRequest = /* GraphQL */ `
+  subscription OnDeleteAccessRequest {
+    onDeleteAccessRequest {
+      id
+      building {
+        id
+        community {
+          id
+          name
+        }
+        name
+        city {
+          id
+          name
+        }
+        addres
+        state
+        zip
+        priceRange
+        beds
+        baths
+        yearBuilt
+        unitBreakout
+        totalUnits
+        floors
+        views
+        coordinates
+        amenities
+        developer {
+          id
+          name
+          address
+          state
+          zip
+          webAddress
+          email
+          tel
+          mobile
+          nonCircumvent
+          dealsPosted
+          numberOfProjects
+          yearFormed
+          reservationAssignmentTerms
+          contractFlippingTerms
+        }
+        architect {
+          id
+          name
+        }
+        description
+        avgLPrice
+        avgSFPrice
+        avgRPrice
+        avgDOM
+        fhaApproval
+        fnmaApproval
+        rentalApproval {
+          nextToken
+        }
+        deal {
+          id
+          active
+          buyerRebate
+          devIncentive
+          dollarValues
+          userAccess
+          createdDate
+          privacy
+          owner
+        }
+        devIncentive
+        images
+        videos
+        sitePlan
+        floorPlans
+        marketingCollateral
+        offeringMemorandum
+        nickname
+        condoDues
+        units {
+          nextToken
+        }
+        userAccess
+        createdDate
+        privacy
+        status
+        owner
+        accessRequets {
+          nextToken
+        }
+      }
+      unit {
+        id
+        community {
+          id
+          name
+        }
+        buildingName {
+          id
+          name
+          addres
+          state
+          zip
+          priceRange
+          beds
+          baths
+          yearBuilt
+          unitBreakout
+          totalUnits
+          floors
+          views
+          coordinates
+          amenities
+          description
+          avgLPrice
+          avgSFPrice
+          avgRPrice
+          avgDOM
+          fhaApproval
+          fnmaApproval
+          devIncentive
+          images
+          videos
+          sitePlan
+          floorPlans
+          marketingCollateral
+          offeringMemorandum
+          nickname
+          condoDues
+          userAccess
+          createdDate
+          privacy
+          status
+          owner
+        }
+        address
+        city {
+          id
+          name
+        }
+        state
+        zip
+        unitNumber
+        price
+        bed
+        bath
+        squareFootage
+        priceSF
+        views
+        description
+        amenities
+        deal {
+          id
+          active
+          buyerRebate
+          devIncentive
+          dollarValues
+          userAccess
+          createdDate
+          privacy
+          owner
+        }
+        devIncentive
+        images
+        videos
+        floorPlan
+        marketingCollateral
+        offeringMemorandum
+        nickname
+        userAccess
+        createdDate
+        privacy
+        status
+        owner
+        accessRequets {
+          nextToken
+        }
+      }
+      deal {
+        id
+        active
+        building {
+          id
+          name
+          addres
+          state
+          zip
+          priceRange
+          beds
+          baths
+          yearBuilt
+          unitBreakout
+          totalUnits
+          floors
+          views
+          coordinates
+          amenities
+          description
+          avgLPrice
+          avgSFPrice
+          avgRPrice
+          avgDOM
+          fhaApproval
+          fnmaApproval
+          devIncentive
+          images
+          videos
+          sitePlan
+          floorPlans
+          marketingCollateral
+          offeringMemorandum
+          nickname
+          condoDues
+          userAccess
+          createdDate
+          privacy
+          status
+          owner
+        }
+        unitNumbers {
+          nextToken
+        }
+        developer {
+          id
+          name
+          address
+          state
+          zip
+          webAddress
+          email
+          tel
+          mobile
+          nonCircumvent
+          dealsPosted
+          numberOfProjects
+          yearFormed
+          reservationAssignmentTerms
+          contractFlippingTerms
+        }
+        buyerRebate
+        devIncentive
+        dollarValues
+        leads {
+          nextToken
+        }
+        userAccess
+        createdDate
+        privacy
+        owner
+        accessRequets {
+          nextToken
+        }
+      }
+      user
     }
   }
 `;
@@ -4400,6 +5297,9 @@ export const onCreateLead = /* GraphQL */ `
         createdDate
         privacy
         owner
+        accessRequets {
+          nextToken
+        }
       }
       submissionDT
       offerAmount
@@ -4485,6 +5385,9 @@ export const onUpdateLead = /* GraphQL */ `
         createdDate
         privacy
         owner
+        accessRequets {
+          nextToken
+        }
       }
       submissionDT
       offerAmount
@@ -4570,6 +5473,9 @@ export const onDeleteLead = /* GraphQL */ `
         createdDate
         privacy
         owner
+        accessRequets {
+          nextToken
+        }
       }
       submissionDT
       offerAmount

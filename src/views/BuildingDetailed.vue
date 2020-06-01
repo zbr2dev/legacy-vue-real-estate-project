@@ -2,30 +2,26 @@
   <div class="flex flex-wrap">
     <div class="w-full flex flex-col items-center desc mb-4">
       <span class="font-bold">New Construction</span>
-      <span>Donwtown Community</span>
-      <h1 class="text-center">Downtown Brickell Condos</h1>
-      <span>77 Bellow St. New York</span>
-      <span>New York State</span>
-      <span>NY 12054</span>
+
+      <h1 class="text-center">{{building.name}}</h1>
       <span>Downtown</span>
-      <span>NYDEV</span>
-      <span>Frank Gary</span>
-      <span>2012</span>
       <span>100 units</span>
-      <span>50 floors</span>
+
       <span>200,000 sf in total</span>
       <span class="font-light">10% Cap Rate, $100k+ /mo Rental</span>
     </div>
     <div class="flex w-full flex-wrap">
       <div class="building-hidden-info w-1/2 flex justify-center flex-col items-start">
-        <span><span class="font-bold">Price Range: </span> </span>
-        <span><span class="font-bold">Total units: </span> </span>
-        <v-select :options="test_unit.buildingName.unitCount" class="w-1/2"></v-select>
-        <v-select multiple :options="['Canada', 'United States', 'Test', 'Test2', 'test3']" class="w-1/2"></v-select>
-        <v-select :options="['Canada', 'United States']" class="w-1/2"></v-select>
-
+        <!--<span>{{building.community.name}}</span>-->
+        <span><span class="font-bold">City: </span>{{building.city.name}}</span>
+        <span><span class="font-bold">Address: </span>{{building.addres}}</span>
+        <span><span class="font-bold">State: </span>{{building.state}}</span>
+        <span><span class="font-bold">ZIP: </span>{{building.zip}}</span>
+        <span><span class="font-bold">Year Built: </span>{{building.yearBuilt}}</span>
+        <span><span class="font-bold">Floors: </span>{{building.floors}} floors</span>
+        <span><span class="font-bold">Price Range: </span>{{min_price.toLocaleString("en-US", {style: "currency", currency: "USD"})}} - {{max_price.toLocaleString("en-US", {style: "currency", currency: "USD"})}}</span>
+        <span><span class="font-bold">Total units: </span>{{building.units.items.length}} </span>
         <span><span class="fon-bold"> </span> </span>
-
         <span><span class="font-bold">Building site plan: </span> </span>
         <span><span class="font-bold">Marketing collateral: </span> </span>
         <span><span class="font-bold">Offering memorandum: </span> </span>
@@ -77,18 +73,7 @@
       </div>
       <div class="building-desc w-1/2 flex flex-col">
         <p>Description: </p>
-        <p>This building is located on the beach and will make you
-        a lot of money so you can buy a boat. This building is
-        located on the beach and will make you a lot of money
-        so you can buy a boat. This building is located on the
-        beach and will make you a lot of money so you can buy
-        a boat. This building is located on the beach and will
-        make you a lot of money so you can buy a boat. This
-        building is located on the beach and will make you a lot
-        of money so you can buy a boat. This building is located
-        on the beach and will make you a lot of money so you
-        can buy a boat.
-        </p>
+        <p>{{building.description}}</p>
         <div class="card w-full ml-0">
           <div class="card-wrapper">
             <p class="font-bold">Exclusive broker</p>
@@ -100,7 +85,7 @@
       </div>
 
     </div>
-    <div class="contact-us card w-full flex-col">
+    <div class="ml-0 mr-0 contact-us card w-full flex-col">
       <p>Condos.com Incentive</p>
       <p>CONTACT US TO LEARN MORE</p>
     </div>
@@ -386,6 +371,8 @@
     import StarRating from 'vue-dynamic-star-rating'
     import { VueAgile } from 'vue-agile'
     import vSelect from 'vue-select'
+    import {getBuilding, getUnit} from "../graphql/queries";
+    import {API, graphqlOperation, Storage} from "aws-amplify";
     export default {
         data() {
             return {
@@ -403,8 +390,11 @@
                     description: "Studio appartment on the top floor in Downtown",
 
                 },
+                building: {},
                 activePrompt: false,
                 activePrompt2: false,
+                max_price: 0,
+                min_price: 1000000,
                 rating: 4.7,
                 count: 0,
                 discount: "5000$",
@@ -426,10 +416,55 @@
                 for(var i = 0; i < this.test_unit.buildingName.unitCount.length; ++i){
                     this.count++;
                 }
-            }
+            },
+            async getBuilding() {
+                this.building = await API.graphql(graphqlOperation(getBuilding, {id: this.$route.params.id}));
+                this.building = this.building.data.getBuilding;
+                console.log(this.building);
+                let images = this.building.images;
+                let imageLinks = [];
+                if(images != null) {
+                    images.forEach(function (item, index) {
+                        Storage.get(item)
+                            .then(result => {
+                                imageLinks.push(result)
+                            })
+                    })
+                }
+                this.building.images = imageLinks;
+                let videos = this.building.videos;
+                let videoLinks = [];
+                if(videos != null) {
+                    videos.forEach(function (item, index) {
+                        Storage.get(item)
+                            .then(result => {
+                                videoLinks.push(result)
+                            })
+                    })
+                }
+                this.building.videos = videoLinks;
+                let min = this.min_price;
+                let max = this.max_price;
+                this.building.units.items.forEach(function (item,index) {
+                    if(item.price < min){
+                        min = item.price;
+                    }
+                    if(item.price > max){
+                        max = item.price;
+                    }
+                    console.log(min);
+                    console.log(max);
+                })
+                this.min_price = min;
+                this.max_price = max;
+                console.log(this.building);
+                this.query_loaded = true;
+                this.images_loaded = true;
+            },
         },
         created() {
-            this.unitCount()
+            this.unitCount();
+            this.getBuilding()
         }
     }
 </script>

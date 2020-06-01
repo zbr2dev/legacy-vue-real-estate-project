@@ -2,12 +2,6 @@
   <div class="flex flex-wrap" v-if="query_loaded">
     <div class="flex w-full flex-wrap">
      <div class="w-1/2 flex flex-col">
-      <div class="building-hidden-info w-1/2 flex justify-center flex-col items-start">
-        <span><span class="font-bold">Unit plan type / Building line: </span> </span>
-        <span><span class="font-bold">Community: </span> </span>
-        <span><span class="font-bold">Building Name: </span>{{this.unit.buildingName.name}} </span>
-        <span><span class="font-bold">Address: </span> {{this.unit.address}}</span>
-      </div>
        <agile v-if="this.unit.images" :nav-buttons="false" :autoplay-speed="3000" :speed="2500" :slides-to-show="this.unit.images.length" fade pause-on-hover pause-on-dots-hover autoplay>
          <div v-for="item in this.unit.images" :key="item" class="slide">
            <img :src="item" class="unit-picture">
@@ -22,6 +16,12 @@
      </div>
       <div class="w-1/2 flex justify-center flex-col items-start">
       <div class="building-hidden-info w-full flex flex-col items-start">
+        <div v-if="this.unit.privacy == 'Public'" class="building-hidden-info flex justify-center flex-col items-start">
+          <span><span class="font-bold">Unit plan type / Building line: </span> </span>
+          <span><span class="font-bold">Community: </span> </span>
+          <span><span class="font-bold">Building Name: </span>{{this.unit.buildingName.name}} </span>
+          <span><span class="font-bold">Address: </span> {{this.unit.address}}</span>
+        </div>
         <span><span class="font-bold">Bed: </span> {{this.unit.bed}}</span>
         <span><span class="font-bold">Bath: </span>{{this.unit.bath}} </span>
         <span><span class="font-bold">Square footage: </span>{{this.unit.squareFootage}} </span>

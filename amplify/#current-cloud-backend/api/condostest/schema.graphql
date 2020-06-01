@@ -1,0 +1,190 @@
+type User @model{
+  id: ID!
+  firstName: String
+  lastName: String
+  email: String
+  tel: String
+  mobile: String
+  developer: Developer @connection(name:"IsDeveloper")
+  nonCircumvent: String
+  preApproved: Boolean
+  accredited: Boolean
+  priorTransactions: [Transaction] @connection(name:"UserTransactions")
+  myOffers: [Unit]
+  myReservations: [Unit]
+  savedDeals: [Deal]
+  alerts: [Alert]
+  newsletter: String
+  avatar: String
+  favorites: [String]
+}
+
+type City @model{
+  id: ID!
+  name: String!
+  buildings: [Building] @connection(name: "CityBuildings")
+  developers: [Developer] @connection(name: "CityDevelopers")
+  units: [Unit] @connection(name: "CityUnits")
+}
+
+type Transaction @model{
+  id: ID!
+  user: User @connection(name:"UserTransactions")
+}
+
+type Alert @model{
+  id: ID!
+  text: String
+}
+
+type Developer @model{
+  id: ID!
+  name: String!
+  address: String
+  city: City @connection(name: "CityDevelopers")
+  state: String
+  zip: String
+  webAddress: String
+  email: String
+  tel: String
+  mobile: String
+  nonCircumvent: String
+  dealsPosted: Int
+  numberOfProjects: Int
+  yearFormed: Int
+  reservationAssignmentTerms: String
+  contractFlippingTerms: String
+  deals: [Deal] @connection(name: "DeveloperDeals")
+  buildings: [Building] @connection(name: "DeveloperBuildings")
+  user: User @connection(name: "IsDeveloper")
+}
+type Architect @model{
+  id: ID!
+  name: String!
+  buildings: [Building] @connection(name: "ArchitectBuildings")
+}
+type Service @model{
+  id: ID!
+  name: String!
+}
+type Community @model{
+  id: ID!
+  name: String
+  buildings: [Building] @connection(name: "CommunityBuildings")
+}
+type Amenity @model{
+  id: ID!
+  name: String
+}
+
+type Building @model{
+  id: ID!
+  community: Community @connection(name: "CommunityBuildings")
+  name: String!
+  city: City @connection(name: "CityBuildings")
+  addres: String
+  state: String
+  zip: String
+  priceRange: String
+  beds: Int
+  baths: Int
+  yearBuilt: Int
+  unitBreakout: String
+  totalUnits: Int
+  floors: Int
+  views: [String]
+  coordinates: String
+  amenities: [String]
+  developer: Developer @connection(name: "DeveloperBuildings")
+  architect: Architect @connection(name: "ArchitectBuildings")
+  description: String
+  avgLPrice: Float
+  avgSFPrice: Float
+  avgRPrice: Float
+  avgDOM: Float
+  fhaApproval: Boolean
+  fnmaApproval: Boolean
+  rentalApproval: [Service] @connection
+  deal: Deal @connection(name: "DealBuilding")
+  devIncentive: Float
+  images: [String]
+  videos: [String]
+  sitePlan: String
+  floorPlans: String
+  marketingCollateral: Boolean
+  offeringMemorandum: Boolean
+  nickname: String
+  condoDues: Float
+  units: [Unit] @connection(name:"BuildingUnits")
+  userAccess: [String]
+  createdDate: String
+  privacy: String
+  status: String
+  owner: String
+  accessRequets: [AccessRequest] @connection(name: "BuildingAccessRequests")
+}
+type Unit @model{
+  id: ID!
+  community: Community @connection
+  buildingName: Building @connection(name: "BuildingUnits")
+  address: String
+  city: City @connection(name: "CityUnits")
+  state: String
+  zip: String
+  unitNumber: Int
+  price: Float
+  bed: Int
+  bath: Int
+  squareFootage: Float
+  priceSF: Float
+  views: [String]
+  description: String
+  amenities: [String]
+  deal: Deal @connection(name: "DealUnits")
+  devIncentive: Float
+  images: [String]
+  videos: [String]
+  floorPlan: String
+  marketingCollateral: Boolean
+  offeringMemorandum: Boolean
+  nickname: String
+  userAccess: [String]
+  createdDate: String
+  privacy: String
+  status: String
+  owner: String
+  accessRequets: [AccessRequest] @connection(name: "UnitAccessRequests")
+}
+type Deal @model{
+  id: ID!
+  active: Boolean
+  building: Building @connection(name: "DealBuilding")
+  unitNumbers: [Unit] @connection(name: "DealUnits")
+  developer: Developer @connection(name: "DeveloperDeals")
+  buyerRebate: Float
+  devIncentive: Float
+  dollarValues: Float
+  leads: [Lead] @connection(name: "DealLeads")
+  userAccess: [String]
+  createdDate: String
+  privacy: String
+  owner: String
+  accessRequets: [AccessRequest] @connection(name: "DealAccessRequests")
+}
+type AccessRequest @model{
+  id: ID!
+  building: Building @connection(name: "BuildingAccessRequests")
+  unit: Unit @connection(name: "UnitAccessRequests")
+  deal: Deal @connection(name: "DealAccessRequests")
+  user: ID
+}
+type Lead @model{
+  id: ID!
+  firstName: String!
+  lastName: String!
+  email: String!
+  phone: String!
+  deal: Deal! @connection(name: "DealLeads")
+  submissionDT: String!
+  offerAmount: Float
+}

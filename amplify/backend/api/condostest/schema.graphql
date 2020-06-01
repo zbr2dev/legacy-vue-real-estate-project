@@ -92,7 +92,7 @@ type Building @model{
   unitBreakout: String
   totalUnits: Int
   floors: Int
-  views: Int
+  views: [String]
   coordinates: String
   amenities: [String]
   developer: Developer @connection(name: "DeveloperBuildings")
@@ -121,6 +121,7 @@ type Building @model{
   privacy: String
   status: String
   owner: String
+  accessRequets: [AccessRequest] @connection(name: "BuildingAccessRequests")
 }
 type Unit @model{
   id: ID!
@@ -136,7 +137,7 @@ type Unit @model{
   bath: Int
   squareFootage: Float
   priceSF: Float
-  views: Int
+  views: [String]
   description: String
   amenities: [String]
   deal: Deal @connection(name: "DealUnits")
@@ -152,6 +153,7 @@ type Unit @model{
   privacy: String
   status: String
   owner: String
+  accessRequets: [AccessRequest] @connection(name: "UnitAccessRequests")
 }
 type Deal @model{
   id: ID!
@@ -167,8 +169,15 @@ type Deal @model{
   createdDate: String
   privacy: String
   owner: String
+  accessRequets: [AccessRequest] @connection(name: "DealAccessRequests")
 }
-
+type AccessRequest @model{
+  id: ID!
+  building: Building @connection(name: "BuildingAccessRequests")
+  unit: Unit @connection(name: "UnitAccessRequests")
+  deal: Deal @connection(name: "DealAccessRequests")
+  user: ID
+}
 type Lead @model{
   id: ID!
   firstName: String!
