@@ -105,7 +105,15 @@ const router = new Router({
                 },
                 {
                     path: '/edit-profile/:id',
-                    name: 'detailed-view',
+                    name: 'edit-profile',
+                    component: () => import('./views/EditProfile'),
+                    meta: {
+                        nav: false,
+                    }
+                },
+                {
+                    path: '/edit-developer',
+                    name: 'edit-developer',
                     component: () => import('./views/EditProfile'),
                     meta: {
                         nav: false,
@@ -147,7 +155,7 @@ const router = new Router({
                     }
                 },
                 {
-                    path:'/create-deal',
+                    path:'/create-deal/:id',
                     name: 'create-deal',
                     component: () => import('./views/CreateDeal'),
                     meta: {
@@ -170,6 +178,14 @@ const router = new Router({
                         nav: true,
                     }
                 },
+                {
+                    path: '/access-requests',
+                    name: 'access-requests',
+                    component: () => import('./views/AccessRequests'),
+                    meta: {
+                        nav: true,
+                    }
+                }
             ],
         },
     // =============================================================================

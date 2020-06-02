@@ -16,7 +16,7 @@
      </div>
       <div class="w-1/2 flex justify-center flex-col items-start">
       <div class="building-hidden-info w-full flex flex-col items-start">
-        <div v-if="this.unit.privacy == 'Public' || this.unit.userAccess.includes(this.$store.state.userObject.id)" class="building-hidden-info flex justify-center flex-col items-start">
+        <div v-if="this.unit.privacy == 'Public' || this.unit.userAccess.includes(this.$store.state.userObject.id) || this.unit.owner == this.$store.state.userObject.id" class="building-hidden-info flex justify-center flex-col items-start">
           <span><span class="font-bold">Unit plan type / Building line: </span> </span>
           <span><span class="font-bold">Community: </span> </span>
           <span><span class="font-bold">Building Name: </span>{{this.unit.buildingName.name}} </span>
@@ -31,7 +31,8 @@
         <!--<div><span class="font-bold">Amenities: </span><ul><li v-for="item in this.unit.ameinties.items">{{item.name}} </li></ul></div>-->
       </div>
 
-        <div class="flex justify-center w-full"><vs-button v-if="this.unit.privacy == 'Public' || this.unit.userAccess.includes(this.$store.state.userObject.id)" class="self-center">Add unit to a deal / Create deal</vs-button></div>
+        <div class="flex justify-center w-full"><vs-button @click="$router.push(link)" v-if="this.unit.privacy == 'Public' || this.unit.userAccess.includes(this.$store.state.userObject.id) || this.unit.owner == this.$store.state.userObject.id" class="self-center">Add unit to a deal / Create deal</vs-button>
+        <vs-button v-else-if="!this.unit.userAccess.includes(this.$store.state.userObject.id)" class="self-center" @click="requestAccess()">Request Access</vs-button></div>
       </div>
       <div class="building-info w-1/2 flex flex-wrap">
         <div class="location-info w-full flex flex-col justify-center items-center">
@@ -94,6 +95,7 @@
     import { VueAgile } from 'vue-agile'
     import vSelect from 'vue-select'
     import {listDeals, getUnit} from "../graphql/queries";
+    import {createAccessRequest} from "../graphql/mutations"
     import { API, graphqlOperation, Storage } from 'aws-amplify'
     import pdf from 'vue-pdf'
     export default {
@@ -117,6 +119,7 @@
                 activePrompt2: false,
                 rating: 4.7,
                 count: 0,
+                link: "",
                 discount: "5000$",
                 unit: {
                     images: false,
@@ -141,6 +144,8 @@
             async getUnits() {
                 this.unit = await API.graphql(graphqlOperation(getUnit, {id: this.$route.params.id}));
                 this.unit = this.unit.data.getUnit;
+                this.link = '../create-deal/' + this.unit.buildingName.id + '_' + this.unit.id
+                console.log(this.link)
                 if(this.unit.userAccess==null) this.unit.userAccess = [];
                 console.log(this.unit);
                 let images = this.unit.images;
@@ -169,6 +174,13 @@
                 this.query_loaded = true;
                 this.images_loaded = true;
             },
+            async requestAccess(){
+                let request = {
+                    user: this.$store.state.userObject.id,
+                    accessRequestUnitId: this.$route.params.id,
+                }
+                await API.graphql(graphqlOperation(createAccessRequest,{input: request}));
+            }
         },
         created() {
             this.getUnits();

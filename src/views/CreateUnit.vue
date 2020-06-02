@@ -68,6 +68,7 @@
                 this.createNewUnit.unitCommunityId = this.selectedCommunity.id;
                 this.createNewUnit.createdDate = moment().format("YYYY.M.DD")
                 this.createNewUnit.privacy = this.selectedPrivacy
+                this.createNewUnit.owner = this.$store.state.userObject.id;
                 this.storagePutUnitImage();
                 this.storagePutUnitVideo();
                 this.createdUnit = await API.graphql(graphqlOperation(createUnit, {input: this.createNewUnit}));

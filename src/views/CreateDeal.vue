@@ -52,6 +52,7 @@
         methods: {
           async listBuildings(){
               this.buildings = await API.graphql(graphqlOperation(listBuildings))
+              this.addUnitToDeal();
           },
           async createDeal(){
               this.newDeal.createdDate = moment().format("YYYY.M.DD");
@@ -62,8 +63,26 @@
                   await API.graphql(graphqlOperation(updateUnit, {input: unit}))
               })
           },
+            addUnitToDeal(){
+                let params = 0;
+              if(this.$route.params.id != "new"){
+                  params = this.$route.params.id.split('_');
+
+              }
+                console.log(this.buildings);
+                this.buildings.data.listBuildings.items.forEach(item => {
+                    if(item.id == params[0]){
+                        this.selectedBuilding = item;
+                    }
+                })
+                this.selectedBuilding.units.items.forEach(item => {
+                    if(item.id == params[1]) {
+                        this.selectedUnits.push(item);
+                    }
+                })
+            },
         },
-        mounted() {
+        created() {
           this.listBuildings();
         }
     }

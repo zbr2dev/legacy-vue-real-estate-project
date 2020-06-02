@@ -1,65 +1,51 @@
 <template>
   <div class="flex flex-wrap justify-between edit-profile">
     <h2 class="ml-3 mb-2 sm:mb-0">Profile picture</h2>
-    <div class="sm:flex items-center w-full flex-shrink-0 justify-between profile ml-3">
-
-
-      <img v-if="activeUserInfo.photoURL" key="onlineImg" :src="activeUserInfo.photoURL" alt="user-img" class="shadow-md rounded-lg block" />
-
-        <vs-upload action="https://jsonplaceholder.typicode.com/posts/" text="Upload profile picture"  @on-success="successUpload"  limit="1" class=""/>
-
+    <div class="sm:flex items-center w-full flex-shrink-0 justify-start profile mt-2">
+      <img :src="userImage" alt="user-img" class="user-img shadow-md rounded-lg block ml-3">
+      <input type="file" id="uploadAvatar" class="ml-3 mt-2 sm:mt-0">
       </div>
     <vs-input
         name="given_name"
         label="First name"
-        v-model="given_name"
+        v-model="user.firstName"
+        placeholder="Enter your first name"
         color="#707070"
         class="w-full lg:w-2/5 xxl:w-3/12 m-3"/>
     <vs-input
         name="family_name"
         label="Last name"
-        v-model="family_name"
+        v-model="user.lastName"
         placeholder="Enter your last name"
         color="#707070"
         class="w-full lg:w-2/5 xxl:w-3/12 m-3"/>
     <vs-input
-        name="middle_name"
-        label="Middle name"
-        v-model="middle_name"
-        placeholder="Enter your middle name(optional)"
-        color="#707070"
-        class="w-full lg:w-2/5 xxl:w-3/12 m-3"/>
-    <div class="w-full lg:w-2/5 xxl:w-3/12 m-3">
-      <label>Date of Birth</label>
-    <datepicker placeholder="Select Date" v-model="birthdate" class="w-full datepicker"></datepicker>
-    </div>
-    <vs-input
         name="email"
         label="Email"
-        v-model="email"
+        v-model="user.email"
         placeholder="Enter your email"
         color="#707070"
         class="w-full lg:w-2/5 xxl:w-3/12 m-3"/>
     <vs-input
         name="phone_number"
         label="Phone Number"
-        v-model="phone_number"
-        placeholder="Enter your phone number"
+        v-model="user.mobile"
+        placeholder="Enter your mobile phone number"
         color="#707070"
         class="w-full lg:w-2/5 xxl:w-3/12 m-3"/>
     <vs-input
-        name="city"
-        label="City"
-        v-model="city"
-        placeholder="Enter your city"
+        name="phone_number"
+        label="Phone Number"
+        v-model="user.tel"
+        placeholder="Enter your phone number"
         color="#707070"
-        class="w-full lg:w-2/5 xxl:w-3/12 m-3 lg:mb-10"/>
-    <div class="w-full lg:w-2/5 xxl:w-3/12 m-3">
-      <label>Gender</label>
-      <v-select v-model="gender" :options="options" :dir="$vs.rtl ? 'rtl' : 'ltr'" /><br>
+        class="w-full lg:w-2/5 xxl:w-3/12 m-3"/>
+    <div class="w-full flex flex-col justify-center mt-8">
+    <h4>Edit your newsletter</h4>
+    <vs-textarea v-model="user.newsletter" />
     </div>
     <div class="w-full flex justify-center mt-8">
-      <vs-button color="#fbbf81" size="large" class="float-right rounded-full sign-in-button">Save</vs-button>
+      <vs-button @click="updateUser()" color="#fbbf81" size="large" class="float-right rounded-full sign-in-button">Save</vs-button>
     </div>
   </div>
 </template>
@@ -67,17 +53,24 @@
 <script>
     import Datepicker from 'vuejs-datepicker';
     import vSelect from 'vue-select'
+    import { Auth, API, graphqlOperation, Storage } from 'aws-amplify'
+    import { getUser } from '../graphql/queries'
+    import { updateUser } from '../graphql/mutations'
+    import { AmplifyEventBus } from "aws-amplify-vue"
  export default{
      data() {
          return{
              given_name: "John",
              family_name: "Doe",
              middle_name: "",
+             userImage: "",
+             textarea: "",
              email: "johndoe@gmail.com",
              phone_number: "+16045550097",
              birthdate: new Date("1971-05-02"),
              city: "New York",
              gender: 'Rather not say',
+             user: {},
              options: [
                  {id: 1, label: 'Female'},
                  {id: 3, label: 'Male'},
@@ -85,21 +78,62 @@
              ],
          }
      },
+     methods: {
+         async getCurrentUser(){
+             this.user = this.$store.state.userObject
+             if(this.user.newsletter == null) this.user.newsletter = "Hi! My name is " + this.user.firstName + " " + this.user.lastName;
+             Storage.get(this.user.avatar)
+                 .then(result => {
+                     this.userImage = result;
+                 })
+             console.log(this.user);
+         },
+         async updateUser(){
+             let updatedUser = {};
+             updatedUser.id = this.user.id;
+             updatedUser.firstName = this.user.firstName;
+             updatedUser.lastName = this.user.lastName;
+             updatedUser.email = this.user.email;
+             updatedUser.mobile = this.user.mobile;
+             updatedUser.newsletter = this.user.newsletter;
+             console.log(updatedUser.newsletter);
+             let selectedFile = document.getElementById('uploadAvatar').files;
+             console.log(selectedFile[0]);
+             if(selectedFile[0]) {
+                 updatedUser.avatar = updatedUser.id + selectedFile[0].name
+                 console.log(updatedUser.avatar)
+                 Storage.put(updatedUser.avatar, selectedFile[0], {
+                     contentType: selectedFile[0].type
+                 })
+             }
+             this.user = await API.graphql(graphqlOperation(updateUser, {input: updatedUser}))
+             this.user = this.user.data.updateUser;
+             let mergeUser = { ...this.$store.state.userObject, ...this.user};
+             console.log(mergeUser);
+             this.$store.commit('setUserObject', mergeUser);
+             Storage.get(this.user.avatar).then(result => {
+                 this.userImage = result;
+             })
+         }
+     },
      mounted() {
          setTimeout((console.log(this.birthdate)),3000)
+         this.getCurrentUser();
      },
      components: {
          Datepicker, vSelect
      },
      computed: {
-         activeUserInfo() {
-             return this.$store.state.AppActiveUser
-         }
+
      }
  }
 </script>
 
 <style>
+  .user-img{
+    width: 200px;
+    height: auto;
+  }
   @media(min-width:1024px){
   .edit-profile{
     margin-top: 5rem;
@@ -108,11 +142,12 @@
   .content-wrapper{
     min-height: 100% !important;
   }
-  input{
+  .vs-input input{
     background-color: #f0f0f0;
     border: none !important;
     border-radius: 9999px;
   }
+
   .vdp-datepicker input{
     background-color: #f0f0f0;
     border: none !important;
