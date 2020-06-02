@@ -2,24 +2,17 @@
   <div>
     <h1>Create New Deal</h1>
     <div class="flex">
-      <div class="w-1/2 inputs">
-        <vs-input v-validate="'decimal:2'" name="Buyer Rebate" label-placeholder="Buyer Rebate" v-model="newDeal.buyerRebate" class="w-1/3"></vs-input>
+      <div class="w-full inputs">
+        <vs-input v-validate="'decimal:2'" name="Buyer Rebate" label-placeholder="Buyer Rebate" v-model="newDeal.buyerRebate" class="lg:w-1/3 w-full"></vs-input>
         <span class="text-danger text-sm">{{ errors.first('Buyer Rebate') }}</span>
-        <vs-input v-validate="'decimal:2'" name="Developer Incentive" label-placeholder="Developer Incentive" v-model="newDeal.devIncentive" class="w-1/3"></vs-input>
+        <vs-input v-validate="'decimal:2'" name="Developer Incentive" label-placeholder="Developer Incentive" v-model="newDeal.devIncentive" class="lg:w-1/3 w-full"></vs-input>
         <span class="text-danger text-sm">{{ errors.first('Developer Incentive') }}</span>
-        <vs-input v-validate="'decimal:2'" name="Dollar Values" label-placeholder="Dollar Values" v-model="newDeal.dollarValues" class="w-1/3"></vs-input>
+        <vs-input v-validate="'decimal:2'" name="Dollar Values" label-placeholder="Dollar Values" v-model="newDeal.dollarValues" class="lg:w-1/3 w-full"></vs-input>
         <span class="text-danger text-sm">{{ errors.first('Dollar Values') }}</span>
-        <v-select label="name" :options="buildings.data.listBuildings.items" v-model="selectedBuilding" class="w-1/3"></v-select>
-        <v-select multiple v-if="selectedBuilding.units != null" label="nickname" :options="selectedBuilding.units.items" v-model="selectedUnits" class="w-1/3"></v-select>
-        <vs-button @click="storageTest()">Create</vs-button>
-        <input type="file" id="input" multiple>
-      </div>
-      <div class="w-1/2 preview">
-        <p>{{selectedBuilding}}</p>
-        <hr>
-        <p>{{selectedUnits}}</p>
-        <hr>
-        <p>{{createdDeal}}</p>
+        <v-select placeholder="Select Building" label="name" :options="buildings.data.listBuildings.items" v-model="selectedBuilding" class="lg:w-1/3 w-full"></v-select>
+        <v-select placeholder="Select Units" multiple v-if="selectedBuilding.units != null" label="nickname" :options="selectedBuilding.units.items" v-model="selectedUnits" class="lg:w-1/3 w-full"></v-select>
+        <v-select placeholder="Select Privacy" :options="['Private', 'Public', 'Hidden']" class="w-1/3 w-full" v-model="newDeal.privacy"></v-select>
+        <vs-button @click="createDeal()">Create</vs-button>
       </div>
     </div>
   </div>
@@ -32,6 +25,7 @@
     import { istUnits } from "../graphql/queries";
     import { API, graphqlOperation, Storage } from 'aws-amplify'
     import vSelect from 'vue-select'
+    import moment from 'moment';
     export default {
         data() {
             return {
@@ -49,6 +43,7 @@
                 selectedCommunity: {},
                 createdDeal: {},
                 updatedUnits: [],
+                selectedPrivacy: "",
             }
         },
         components: {
@@ -59,6 +54,7 @@
               this.buildings = await API.graphql(graphqlOperation(listBuildings))
           },
           async createDeal(){
+              this.newDeal.createdDate = moment().format("YYYY.M.DD");
               const dealContext = await API.graphql(graphqlOperation(createDeal, {input: this.newDeal}))
               this.selectedUnits.forEach(async function(unit) {
                   unit.unitDealId = dealContext.data.createDeal.id;
@@ -66,16 +62,6 @@
                   await API.graphql(graphqlOperation(updateUnit, {input: unit}))
               })
           },
-            storageTest(){
-                const selectedFile = document.getElementById('input').files[0];
-                console.log(selectedFile.type)
-                Storage.put('example252512512512125125', this.selectedFile, {
-                    contentType: 'image'
-                })
-                    .then (result => console.log(result))
-                    .catch(err => console.log(err));
-
-            }
         },
         mounted() {
           this.listBuildings();

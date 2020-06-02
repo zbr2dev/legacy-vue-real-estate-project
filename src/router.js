@@ -120,7 +120,7 @@ const router = new Router({
                     }
                 },
                 {
-                    path: '/deal-details',
+                    path: '/deal-details/:id',
                     name: 'deal-details',
                     component: () => import('./views/DealDetailed'),
                     meta: {

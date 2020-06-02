@@ -111,8 +111,8 @@ type Building @model{
   videos: [String]
   sitePlan: String
   floorPlans: String
-  marketingCollateral: Boolean
-  offeringMemorandum: Boolean
+  marketingCollateral: String
+  offeringMemorandum: String
   nickname: String
   condoDues: Float
   units: [Unit] @connection(name:"BuildingUnits")
@@ -145,8 +145,8 @@ type Unit @model{
   images: [String]
   videos: [String]
   floorPlan: String
-  marketingCollateral: Boolean
-  offeringMemorandum: Boolean
+  marketingCollateral: String
+  offeringMemorandum: String
   nickname: String
   userAccess: [String]
   createdDate: String

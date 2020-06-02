@@ -48,21 +48,14 @@
 
       <div class="building-info w-1/2 flex flex-wrap">
         <div class="location-info w-full flex flex-col justify-center items-center">
-          <agile :nav-buttons="false" :autoplay-speed="3000" :speed="2500" :slides-to-show="5" fade pause-on-hover pause-on-dots-hover autoplay>
-            <div class="slide">
-              <img src="../../public/unit.jpg" class="unit-picture">
+          <agile :key="this.building.images.length" :nav-buttons="false" :autoplay-speed="3000" :speed="2500" :slides-to-show="this.building.images.length" fade pause-on-hover pause-on-dots-hover autoplay>
+            <div class="slide" v-for="item in this.building.images">
+              <img :src="item" class="unit-picture">
             </div>
-            <div class="slide">
-              <img src="../../public/unit-2.jpeg" class="unit-picture">
-            </div>
-            <div class="slide">
-              <img src="../../public/unit-3.jpg" class="unit-picture">
-            </div>
-            <div class="slide">
-              <img src="../../public/unit-4.png" class="unit-picture">
-            </div>
-            <div class="slide">
-              <img src="../../public/unit-5.jpg" class="unit-picture">
+          </agile>
+          <agile :key="this.building.videos.length" :nav-buttons="false" :autoplay-speed="3000" :speed="2500" :slides-to-show="this.building.videos.length" fade pause-on-hover pause-on-dots-hover autoplay>
+            <div class="slide" v-for="item in this.building.videos">
+              <iframe :src="item" class="unit-picture"></iframe>
             </div>
           </agile>
         </div>
@@ -390,6 +383,7 @@
                     description: "Studio appartment on the top floor in Downtown",
 
                 },
+                loaded: false,
                 building: {},
                 activePrompt: false,
                 activePrompt2: false,
@@ -460,11 +454,12 @@
                 console.log(this.building);
                 this.query_loaded = true;
                 this.images_loaded = true;
+
             },
         },
         created() {
             this.unitCount();
-            this.getBuilding()
+            this.getBuilding().then(data => {this.loaded = false; this.loaded=true;})
         }
     }
 </script>

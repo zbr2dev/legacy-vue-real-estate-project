@@ -2,12 +2,12 @@
   <div class="flex flex-wrap" v-if="query_loaded">
     <div class="flex w-full flex-wrap">
      <div class="w-1/2 flex flex-col">
-       <agile v-if="this.unit.images" :nav-buttons="false" :autoplay-speed="3000" :speed="2500" :slides-to-show="this.unit.images.length" fade pause-on-hover pause-on-dots-hover autoplay>
+       <agile :key="this.unit.images.length" v-if="this.unit.images" :nav-buttons="false" :autoplay-speed="3000" :speed="2500" :slides-to-show="this.unit.images.length" fade pause-on-hover pause-on-dots-hover autoplay>
          <div v-for="item in this.unit.images" :key="item" class="slide">
            <img :src="item" class="unit-picture">
          </div>
        </agile>
-       <agile v-if="this.unit.videos" :nav-buttons="false" :autoplay-speed="3000" :speed="2500" :slides-to-show="this.unit.videos.length" fade pause-on-hover pause-on-dots-hover autoplay>
+       <agile :key="this.unit.videos.length" v-if="this.unit.videos" :nav-buttons="false" :autoplay-speed="3000" :speed="2500" :slides-to-show="this.unit.videos.length" fade pause-on-hover pause-on-dots-hover autoplay>
          <div v-for="item in this.unit.videos" :key="item" class="slide">
            <iframe :src="item" class="unit-picture"></iframe>
          </div>
@@ -16,7 +16,7 @@
      </div>
       <div class="w-1/2 flex justify-center flex-col items-start">
       <div class="building-hidden-info w-full flex flex-col items-start">
-        <div v-if="this.unit.privacy == 'Public'" class="building-hidden-info flex justify-center flex-col items-start">
+        <div v-if="this.unit.privacy == 'Public' || this.unit.userAccess.includes(this.$store.state.userObject.id)" class="building-hidden-info flex justify-center flex-col items-start">
           <span><span class="font-bold">Unit plan type / Building line: </span> </span>
           <span><span class="font-bold">Community: </span> </span>
           <span><span class="font-bold">Building Name: </span>{{this.unit.buildingName.name}} </span>
@@ -31,7 +31,7 @@
         <!--<div><span class="font-bold">Amenities: </span><ul><li v-for="item in this.unit.ameinties.items">{{item.name}} </li></ul></div>-->
       </div>
 
-        <div class="flex justify-center w-full"><vs-button class="self-center">Add unit to a deal / Create deal</vs-button></div>
+        <div class="flex justify-center w-full"><vs-button v-if="this.unit.privacy == 'Public' || this.unit.userAccess.includes(this.$store.state.userObject.id)" class="self-center">Add unit to a deal / Create deal</vs-button></div>
       </div>
       <div class="building-info w-1/2 flex flex-wrap">
         <div class="location-info w-full flex flex-col justify-center items-center">
@@ -141,6 +141,7 @@
             async getUnits() {
                 this.unit = await API.graphql(graphqlOperation(getUnit, {id: this.$route.params.id}));
                 this.unit = this.unit.data.getUnit;
+                if(this.unit.userAccess==null) this.unit.userAccess = [];
                 console.log(this.unit);
                 let images = this.unit.images;
                 let imageLinks = [];
