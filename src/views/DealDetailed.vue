@@ -55,7 +55,7 @@
       </div>
       <div class="money-info lg:w-1/2 w-full flex flex-col items-center col-wrapper">
         <vs-button
-          v-if="(!this.deal.userAccess.includes(this.$store.state.userObject.id) || !(this.deal.owner === this.$store.state.userObject.id)) && !this.deal.privacy === 'Public'"
+          v-if="(!this.deal.userAccess.includes(this.$store.state.userObject.id) || !(this.deal.owner === this.$store.state.userObject.id)) && !(this.deal.privacy === 'Public')"
           class="self-center w-full text-lg"
           @click="requestAccess()">Request Access</vs-button>
         <div
@@ -87,7 +87,7 @@
               </div>
               <div class="sliders">
                 <div class="mt-12">
-                  <vs-slider></vs-slider>
+                  <vs-slider class=""></vs-slider>
                 </div>
                 <div class="mt-12">
                   <vs-slider></vs-slider>
@@ -116,7 +116,7 @@
               </div>
             </div>
             <div class="bid-subtotal w-1/2">
-              <div class="actions flex w-full justify-between mb-16">
+              <div class="actions flex w-full justify-between mb-10">
                 <button class="action-button">
                   <span>Share</span>
                   <feather-icon icon="Share2Icon" svgClasses="w-4 h-4" />
@@ -130,7 +130,7 @@
                   <feather-icon icon="HeartIcon" svgClasses="w-4 h-4" />
                 </button>
               </div>
-              <div class="flex justify-between">
+              <div class="flex justify-between mb-5">
                 <span>Total Return</span>
                 <span>$26,829</span>
               </div>
@@ -821,6 +821,10 @@ export default {
   background-color: #fbbf81;
 
 }
+
+.con-vs-slider{
+  min-width: unset;
+}
 .actions {
   display: flex;
   margin: 0 -7px;
@@ -835,10 +839,10 @@ export default {
     margin: 7px;
     span{
       font-weight: 500;
-      font-size: .85rem;
+      font-size: .8rem;
     }
     svg{
-      margin-left: 8px;
+      margin-left: 5px;
     }
     &:hover, &:focus{
       background-color: darken($color: #fbbf81, $amount: 10%);
