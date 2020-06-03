@@ -1,7 +1,7 @@
 <template>
   <div class="flex flex-wrap">
-    <div class="flex w-full">
-      <div class="col-wrapper building-info lg:w-1/2 w-full flex flex-wrap lg:mr-5">
+    <div class="flex w-full flex-wrap lg:flex-no-wrap">
+      <div class="col-wrapper building-info lg:w-1/2 w-full flex flex-wrap mb-10 lg:mb-0 lg:mr-8">
         <div class="location-info w-full flex flex-col justify-center items-start mb-8">
           <span>{{this.deal.building.name}}</span>
           <span>{{this.deal.building.addres}}</span>
@@ -54,13 +54,20 @@
         </VueSlickCarousel>
       </div>
       <div class="money-info lg:w-1/2 w-full flex flex-col items-center col-wrapper">
-        <vs-button
-          v-if="(!this.deal.userAccess.includes(this.$store.state.userObject.id) || !(this.deal.owner === this.$store.state.userObject.id)) && !(this.deal.privacy === 'Public')"
-          class="self-center w-full text-lg"
-          @click="requestAccess()">Request Access</vs-button>
         <div
-          v-if="this.deal.privacy === 'Public' || this.deal.userAccess.includes(this.$store.state.userObject.id) || this.deal.owner === this.$store.state.userObject.id"
+          class="flex flex-col align-center text-center lg:text-left w-full mb-8 lg:mb-0"
+          v-if="(!this.deal.userAccess.includes(this.$store.state.userObject.id) || !(this.deal.owner === this.$store.state.userObject.id)) && !(this.deal.privacy === 'Public')"
         >
+          <p
+            class="mb-5 text-lg"
+          >To view full information on this deal please send an access request to owner of this deal</p>
+          <vs-button
+            class="self-center w-full text-lg lg:w-1/2"
+            @click="requestAccess()"
+          >Request Access</vs-button>
+        </div>
+
+        <div v-if="hasAccess()">
           <div class="investment-type w-full flex">
             <button class="invest-type-btn type-selected w-1/2 flex justify-center">
               <p>
@@ -87,13 +94,13 @@
               </div>
               <div class="sliders">
                 <div class="mt-12">
-                  <vs-slider class=""></vs-slider>
+                  <vs-slider class></vs-slider>
                 </div>
                 <div class="mt-12">
                   <vs-slider></vs-slider>
                 </div>
-                <div class="flex justify-between mt-12">
-                  <span>Rent</span>
+                <div class="flex justify-between mt-12 mb-4">
+                  <span class="font-bold">Rent</span>
                   <span>$900</span>
                 </div>
                 <div class="btn-group flex justify-center">
@@ -131,7 +138,7 @@
                 </button>
               </div>
               <div class="flex justify-between mb-5">
-                <span>Total Return</span>
+                <span class="font-bold">Total Return</span>
                 <span>$26,829</span>
               </div>
               <div class="btn-group flex justify-center mb-4">
@@ -141,23 +148,23 @@
                 <vs-button disabled class="right-btn">30 Yrs</vs-button>
               </div>
               <div class="flex justify-between calculated">
-                <span>Annualized Return</span>
+                <span class="font-medium">Annualized Return</span>
                 <span>8.7%</span>
               </div>
               <div class="flex justify-between calculated">
-                <span>Gross Yield</span>
+                <span class="font-medium">Gross Yield</span>
                 <span>18.0%</span>
               </div>
               <div class="flex justify-between calculated">
-                <span>Appreciation</span>
+                <span class="font-medium">Appreciation</span>
                 <span>1.4%</span>
               </div>
               <div class="flex justify-between calculated">
-                <span>Cap Rate</span>
+                <span class="font-medium">Cap Rate</span>
                 <span>9.0%</span>
               </div>
               <div class="flex justify-between calculated">
-                <span>Cash Flow</span>
+                <span class="font-medium">Cash Flow</span>
                 <span>$4,756</span>
               </div>
               <div class="w-full">
@@ -174,9 +181,7 @@
       </div>
     </div>
 
-    <div class="flex w-full charts"></div>
-
-    <div class="flex flex-wrap w-full cards-info">
+    <div class="flex flex-wrap w-full cards-info" v-if="hasAccess()">
       <div class="card w-10/12 sm:w-1/2 md:w-1/3 xl:w-1/5">
         <div class="card-wrapper">
           <span>Estimated rental income in this building</span>
@@ -193,7 +198,8 @@
           <vs-button
             color="#fbbf81"
             class="w-full rounded-full"
-            @click="activePrompt = true">DETAILS</vs-button>
+            @click="activePrompt = true"
+          >DETAILS</vs-button>
           <!-- <vs-prompt
               @cancel="val=''"
               @accept="acceptAlert"
@@ -509,75 +515,81 @@
       <p>Condos.com Incentive</p>
       <p>CONTACT US TO LEARN MORE</p>
     </div>
-    <h1 class="w-full text-center mb-4">Units In This Deal</h1>
-    <div class="deal-units w-full flex justify-around">
-      <div class="unit-card" v-for="unit in this.deal.unitNumbers.items">
-        <div class="unit-info">
-          <img
-            @click.stop="addToFavorites(unit.id)"
-            src="../../public/heart.svg"
-            class="save cursor-pointer"
-          />
-          <img src="../../public/unit.jpg" class="unit-picture" />
-        </div>
-        <div class="unit-stats flex flex-wrap">
-          <div class="w-1/2 stat flex flex-col">
-            <span>Current Rent</span>
-            <span>$1.563</span>
+    <div v-if="hasAccess()">
+      <h1 class="w-full text-center mb-4">Units In This Deal</h1>
+      <div class="deal-units w-full flex justify-around">
+        <div class="unit-card" v-for="unit in this.deal.unitNumbers.items">
+          <div class="unit-info">
+            <img
+              @click.stop="addToFavorites(unit.id)"
+              src="../../public/heart.svg"
+              class="save cursor-pointer"
+            />
+            <img src="../../public/unit.jpg" class="unit-picture" />
           </div>
-          <div class="w-1/2 stat flex flex-col">
-            <span>Cap Rate</span>
-            <span>3.62%</span>
-          </div>
-          <div class="w-1/2 stat flex flex-col">
-            <span>Total Return</span>
-            <span>
-              $48,067
-              <span>/5 Yr</span>
-            </span>
-          </div>
-          <div class="w-1/2 stat flex flex-col">
-            <span>Neigbourhood</span>
-            <star-rating
-              :rating="rating"
-              :star-style="starStyle"
-              :is-indicator-active="false"
-              class="star-rating"
-            ></star-rating>
-          </div>
-          <div class="w-full stat address">
-            <span>{{unit.address}}</span>
-            <span>{{unit.state}}, {{unit.zip}}</span>
+          <div class="unit-stats flex flex-wrap">
+            <div class="w-1/2 stat flex flex-col">
+              <span>Current Rent</span>
+              <span>$1.563</span>
+            </div>
+            <div class="w-1/2 stat flex flex-col">
+              <span>Cap Rate</span>
+              <span>3.62%</span>
+            </div>
+            <div class="w-1/2 stat flex flex-col">
+              <span>Total Return</span>
+              <span>
+                $48,067
+                <span>/5 Yr</span>
+              </span>
+            </div>
+            <div class="w-1/2 stat flex flex-col">
+              <span>Neigbourhood</span>
+              <star-rating
+                :rating="rating"
+                :star-style="starStyle"
+                :is-indicator-active="false"
+                class="star-rating"
+              ></star-rating>
+            </div>
+            <div class="w-full stat address">
+              <span>{{unit.address}}</span>
+              <span>{{unit.state}}, {{unit.zip}}</span>
+            </div>
           </div>
         </div>
       </div>
     </div>
-
     <div class="about-section w-full">
       <div class="about-unit w-full">
         <div class="section-header w-full flex justify-center">The Buying Process</div>
         <div class="about flex justify-center">
-          <div class="characteristics w-7/12 flex flex-col">
+          <div class="characteristics lg:w-7/12 flex flex-col">
             <div class="header w-full">
               <span class="header">Property Characteristiscs</span>
               <span class="view">View Details</span>
             </div>
-            <div class="flex">
-              <div class="buttons flex flex-col w-1/3">
-                <vs-button color="#fbbf81" class="float-right options-btn w-4/5">Open House</vs-button>
+            <div class="flex flex-col sm:flex-row">
+              <div class="buttons flex flex-col w-full sm:w-5/12 lg:w-1/3 pr-5">
+                <vs-button color="#fbbf81" class="float-right options-btn w-full">Open House</vs-button>
                 <vs-button
                   color="#fbbf81"
-                  class="float-right options-btn w-11/12"
+                  class="float-right options-btn w-full"
                 >Inspection Contingency</vs-button>
-                <vs-button color="#fbbf81" class="float-right options-btn w-4/5">Roofstock Exclusive</vs-button>
                 <vs-button
                   color="#fbbf81"
-                  class="float-right options-btn w-10/12"
+                  class="float-right options-btn w-full"
+                >Roofstock Exclusive</vs-button>
+                <vs-button
+                  color="#fbbf81"
+                  class="float-right options-btn w-full"
                 >Roofstock Guarantee</vs-button>
               </div>
-              <div class="desc w-2/3">
-                <p>Open House</p>
-                <span>Lorem ipsum dolor sit amet, consectetur adipisicing elit. At corporis impedit laudantium libero minima quis quo. Animi deserunt, dolor dolorem facilis maxime minima minus, nihil omnis quibusdam quisquam, sed temporibus!</span>
+              <div class="desc w-full sm:w-1/2 lg:w-2/3">
+                <p class="pl-3 text-2xl">Open House</p>
+                <span
+                  class="inline-block pl-3"
+                >Lorem ipsum dolor sit amet, consectetur adipisicing elit. At corporis impedit laudantium libero minima quis quo. Animi deserunt, dolor dolorem facilis maxime minima minus, nihil omnis quibusdam quisquam, sed temporibus!</span>
                 <ul>
                   <li>
                     <span class="li-desc">Access of newest listings:</span>
@@ -595,7 +607,7 @@
               </div>
             </div>
           </div>
-          <div class="management flex flex-col w-4/12 items-center">
+          <div class="management flex flex-col lg:w-4/12 items-center">
             <span class="header w-full">Property Management</span>
             <div class="explain-card-wrapper">
               <div class="explain-card">
@@ -676,13 +688,22 @@ export default {
     clickOnSlide(index) {
       this.$refs.thumbs.goTo(index);
     },
+    hasAccess() {
+      return (
+        this.deal.privacy === "Public" ||
+        this.deal.userAccess.includes(this.$store.state.userObject.id) ||
+        this.deal.owner === this.$store.state.userObject.id
+      );
+    },
     async getDeal() {
-      this.deal = await API.graphql(graphqlOperation(getDeal, {id: this.$route.params.id}));
+      this.deal = await API.graphql(
+        graphqlOperation(getDeal, { id: this.$route.params.id })
+      );
       this.deal = this.deal.data.getDeal;
-      if(this.deal.userAccess === null) {
-        this.deal.userAccess = []
+      if (this.deal.userAccess === null) {
+        this.deal.userAccess = [];
       }
-      console.log(this.deal)
+      console.log(this.deal);
       let sf = 0;
       let imageLinks = [];
       this.deal.unitNumbers.items.forEach(function(item, index) {
@@ -736,6 +757,12 @@ export default {
   background: #ffead2;
   border-radius: 20px;
   height: 150px;
+}
+.col-wrapper{
+  max-width: 100%;
+  @media screen and (max-width: 991px){
+    width: 100%;
+  }
 }
 .carousel-main {
   .slide {
@@ -800,7 +827,8 @@ export default {
     padding: 25px;
     font-size: 15px;
   }
-  &:hover, &:focus {
+  &:hover,
+  &:focus {
     background: lighten($color: #fbbf81, $amount: 10%);
     color: white;
     border-color: lighten($color: #fbbf81, $amount: 10%);
@@ -809,15 +837,14 @@ export default {
 .invest-type-btn.type-selected {
   color: white;
   background-color: #fbbf81;
-  
 }
-.con-vs-slider{
+.con-vs-slider {
   min-width: unset;
 }
-.actions { 
+.actions {
   display: flex;
   margin: 0 -7px;
-  .action-button{
+  .action-button {
     display: inline-flex;
     background-color: #fbbf81;
     color: white;
@@ -826,14 +853,15 @@ export default {
     padding: 8px 12px;
     border-radius: 25px;
     margin: 7px;
-    span{
+    span {
       font-weight: 500;
-      font-size: .8rem;
+      font-size: 0.8rem;
     }
-    svg{
+    svg {
       margin-left: 5px;
     }
-    &:hover, &:focus{ 
+    &:hover,
+    &:focus {
       background-color: darken($color: #fbbf81, $amount: 10%);
     }
   }
@@ -845,7 +873,7 @@ export default {
   padding: 1rem;
 }
 .bid-subtotal .calculated {
-  margin: 20px;
+  margin: 20px 0;
 }
 .left-btn {
   border-radius: 9999px;
@@ -901,7 +929,14 @@ export default {
   border-bottom-left-radius: 5px;
   border-bottom-right-radius: 5px;
 }
-
+.about {
+  @media screen and (max-width: 992px) {
+    flex-direction: column;
+    .management {
+      border-left: 0;
+    }
+  }
+}
 .about-section {
   margin-top: 30px;
   margin-bottom: 50px;
