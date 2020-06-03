@@ -55,24 +55,23 @@
       </div>
       <div class="money-info lg:w-1/2 w-full flex flex-col items-center col-wrapper">
         <vs-button
-          v-if="!this.deal.userAccess.includes(this.$store.state.userObject.id) && !(this.deal.owner === this.$store.state.userObject.id)"
+          v-if="(!this.deal.userAccess.includes(this.$store.state.userObject.id) || !(this.deal.owner === this.$store.state.userObject.id)) && !this.deal.privacy === 'Public'"
           class="self-center w-full text-lg"
-          @click="requestAccess()"
-        >Request Access</vs-button>
+          @click="requestAccess()">Request Access</vs-button>
         <div
-          v-if="this.deal.userAccess.includes(this.$store.state.userObject.id) || this.deal.privacy === 'Public'"
+          v-if="this.deal.privacy === 'Public' || this.deal.userAccess.includes(this.$store.state.userObject.id) || this.deal.owner === this.$store.state.userObject.id"
         >
           <div class="investment-type w-full flex">
-            <div class="rental w-1/2 flex justify-center">
+            <button class="invest-type-btn type-selected w-1/2 flex justify-center">
               <p>
                 <span class="font-bold">Investment Type:</span> RENTAL
               </p>
-            </div>
-            <div class="per-sf w-1/2 flex justify-center">
+            </button>
+            <button class="invest-type-btn w-1/2 flex justify-center">
               <p>
                 <span class="font-bold">Investment Type:</span> $ per SF
               </p>
-            </div>
+            </button>
           </div>
           <div class="bid flex w-full flex">
             <div class="adjust flex flex-col w-1/2">
@@ -117,19 +116,19 @@
               </div>
             </div>
             <div class="bid-subtotal w-1/2">
-              <div class="actions flex w-full justify-around mb-16">
-                <div>
+              <div class="actions flex w-full justify-between mb-16">
+                <button class="action-button">
                   <span>Share</span>
                   <feather-icon icon="Share2Icon" svgClasses="w-4 h-4" />
-                </div>
-                <div>
+                </button>
+                <button class="action-button">
                   <span>Add to cart</span>
                   <feather-icon icon="ShoppingCartIcon" svgClasses="w-4 h-4" />
-                </div>
-                <div>
+                </button>
+                <button class="action-button">
                   <span>Save</span>
                   <feather-icon icon="HeartIcon" svgClasses="w-4 h-4" />
-                </div>
+                </button>
               </div>
               <div class="flex justify-between">
                 <span>Total Return</span>
@@ -674,10 +673,13 @@ export default {
     VueSlickCarousel
   },
   methods: {
+    clickOnSlide(index) {
+      this.$refs.thumbs.goTo(index);
+    },
     async getDeal() {
       this.deal = await API.graphql(graphqlOperation(getDeal, {id: this.$route.params.id}));
       this.deal = this.deal.data.getDeal;
-      if(this.deal.userAccess === null){
+      if(this.deal.userAccess === null) {
         this.deal.userAccess = []
       }
       console.log(this.deal)
@@ -789,23 +791,49 @@ export default {
     }
   }
 }
-.rental {
-  background: #fbbf81;
+.invest-type-btn {
+  border: 1px solid #fbbf81;
+  color: #fbbf81;
+  background-color: white;
   height: fit-content;
+  p {
+    padding: 25px;
+    font-size: 15px;
+  }
+  &:hover, &:focus {
+    background: lighten($color: #fbbf81, $amount: 10%);
+    color: white;
+    border-color: lighten($color: #fbbf81, $amount: 10%);
+  }
 }
-.per-sf {
-  height: fit-content;
+.invest-type-btn.type-selected {
+  color: white;
+  background-color: #fbbf81;
+  
 }
-.per-sf:hover {
-  background: #fbbf81;
-}
-.rental p {
-  padding: 25px;
-  font-size: 15px;
-}
-.per-sf p {
-  padding: 25px;
-  font-size: 15px;
+.actions { 
+  display: flex;
+  margin: 0 -7px;
+  .action-button{
+    display: inline-flex;
+    background-color: #fbbf81;
+    color: white;
+    border: 0;
+    align-items: center;
+    padding: 8px 12px;
+    border-radius: 25px;
+    margin: 7px;
+    span{
+      font-weight: 500;
+      font-size: .85rem;
+    }
+    svg{
+      margin-left: 8px;
+    }
+    &:hover, &:focus{ 
+      background-color: darken($color: #fbbf81, $amount: 10%);
+    }
+  }
 }
 .adjust {
   padding: 1rem;
