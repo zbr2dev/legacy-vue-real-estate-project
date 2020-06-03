@@ -14,7 +14,6 @@
     <div class="flex w-full flex-wrap">
       <div class="col-wrapper order-1 lg:order-none lg:w-1/2 flex flex-col items-start mb-8 lg:mb-0">
         <div class="building-hidden-info flex flex-col items-start w-full lg:width-auto">
-          <!--<span>{{building.community.name}}</span>-->
           <span>
             <span class="font-bold">City:</span>
             {{building.city.name}}
@@ -460,7 +459,6 @@
 
 <script>
 import StarRating from "vue-dynamic-star-rating";
-import { VueAgile } from "vue-agile";
 import VueSlickCarousel from "vue-slick-carousel";
 import "vue-slick-carousel/dist/vue-slick-carousel.css";
 import "vue-slick-carousel/dist/vue-slick-carousel-theme.css";
@@ -512,18 +510,12 @@ export default {
   },
   components: {
     StarRating,
-    agile: VueAgile,
     vSelect,
     VueSlickCarousel
   },
   methods: {
     clickOnSlide(index) {
       this.$refs.thumbs.goTo(index);
-    },
-    unitCount() {
-      for (var i = 0; i < this.test_unit.buildingName.unitCount.length; ++i) {
-        this.count++;
-      }
     },
     async getBuilding() {
       this.building = await API.graphql(
@@ -563,11 +555,7 @@ export default {
     }
   },
   created() {
-    this.unitCount();
-    this.getBuilding().then(data => {
-      this.loaded = false;
-      this.loaded = true;
-    });
+    this.getBuilding();
   }
 };
 </script>
@@ -659,6 +647,12 @@ export default {
     }
   }
   margin-bottom: 15px;
+  @media screen and (max-width: 767px){
+    height: 300px;
+    .slide{
+      height: 300px;
+    }
+  }
 }
 .carousel-thumbnails {
   overflow: hidden;
@@ -683,6 +677,12 @@ export default {
       object-fit: cover;
       object-position: center;
       height: 100%;
+    }
+    @media screen and (max-width: 576px) {
+      > img,
+      > video {
+        min-width: initial;
+      }
     }
   }
 }
