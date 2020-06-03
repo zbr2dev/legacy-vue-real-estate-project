@@ -56,7 +56,7 @@
       <div class="money-info lg:w-1/2 w-full flex flex-col items-center col-wrapper">
         <div
           class="flex flex-col align-center text-center lg:text-left w-full mb-8 lg:mb-0"
-          v-if="(!this.deal.userAccess.includes(this.$store.state.userObject.id) || !(this.deal.owner === this.$store.state.userObject.id)) && !(this.deal.privacy === 'Public')"
+          v-if="(!this.deal.userAccess.includes(this.$store.state.userObject.id) && !(this.deal.owner === this.$store.state.userObject.id)) && !(this.deal.privacy === 'Public')"
         >
           <p
             class="mb-5 text-lg"
@@ -200,7 +200,7 @@
             class="w-full rounded-full"
             @click="activePrompt = true"
           >DETAILS</vs-button>
-          <!-- <vs-prompt
+          <vs-prompt
               @cancel="val=''"
               @accept="acceptAlert"
               @close="close"
@@ -312,7 +312,7 @@
               </vx-input-group>
             </div>
           </div>
-          </vs-prompt>-->
+          </vs-prompt>
         </div>
       </div>
 
@@ -340,7 +340,7 @@
             class="w-full rounded-full"
             @click="activePrompt2 = true"
           >DETAILS</vs-button>
-          <!-- <vs-prompt
+          <vs-prompt
               @cancel="val=''"
               @accept="acceptAlert"
               @close="close"
@@ -396,7 +396,7 @@
                 </vx-input-group>
               </div>
             </div>
-          </vs-prompt>-->
+          </vs-prompt>
         </div>
       </div>
 
