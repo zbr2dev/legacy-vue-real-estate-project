@@ -38,6 +38,18 @@ const mutations = {
   setCurrentUser(state, val){
     state.currentUser = val
   },
+  setCurrentUserID(state, val){
+    state.currentUserID = val
+  },
+  setUserObject(state, val){
+    state.userObject = val
+  },
+  updateUserFav(state, val){
+    state.userObject.favorites.push(val);
+  },
+  updateUserDev(state,val){
+    state.userObject.developer = val;
+  },
 
 
   // VxAutoSuggest

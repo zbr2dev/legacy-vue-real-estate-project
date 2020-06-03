@@ -83,12 +83,14 @@ export default{
             Auth.signIn(this.username, this.password)
              .then(data=>{
                  this.newUser.id = data.attributes.sub;
+                 this.$store.commit('setCurrentUserID', data.attributes.sub);
                  this.newUser.email = data.attributes.email;
                  this.newUser.tel = data.attributes.phone_number;
                  this.newUser.mobile = data.attributes.phone_number;
                  API.graphql(graphqlOperation(createUser, {input: this.newUser}))
                  this.$store.commit('log')
                  this.$store.commit('setCurrentUser',data.username)
+
                  this.$router.push('/dashboard').catch(() => {})
              })
              .catch(err=>{this.errmsg="Invalid credentials"; this.login_btn="Sign In"})

@@ -1,36 +1,24 @@
 <template>
   <div class="flex flex-wrap">
     <div class="flex w-full">
-      <div class="building-info w-1/2 flex flex-wrap">
-        <div class="location-info w-full flex flex-col justify-center items-center">
+      <div class="building-info lg:w-1/2 w-full flex flex-wrap">
+        <div class="location-info w-full flex flex-col justify-center items-start">
           <span>{{test_unit.buildingName.name}}</span>
           <span>{{test_unit.buildingName.address}}</span>
           <span>{{test_unit.buildingName.city}}</span>
-          <span><span class="font-bold">Total units in this deal: </span>{{count}}</span>
-          <span><span class="font-bold">Total square footage: </span>23000 m2</span>
-          <span class="font-bold">175$/sf</span>
+          <span><span class="font-bold">Total units in this deal: </span>{{deal.unitNumbers.items.length}}</span>
+          <span><span class="font-bold">Total square footage: </span>{{totalSF}} m2</span>
+          <span class="font-bold">{{(deal.dollarValues / totalSF).toLocaleString("en-US", {style: "currency", currency: "USD"})}}/sf</span>
           <span v-if="discount"><span class="font-bold">Your personal discount: </span>5000$</span>
-          <agile :nav-buttons="false" :autoplay-speed="3000" :speed="2500" :slides-to-show="5" fade pause-on-hover pause-on-dots-hover autoplay>
-            <div class="slide">
-              <img src="../../public/unit.jpg" class="unit-picture">
-            </div>
-            <div class="slide">
-              <img src="../../public/unit-2.jpeg" class="unit-picture">
-            </div>
-            <div class="slide">
-              <img src="../../public/unit-3.jpg" class="unit-picture">
-            </div>
-            <div class="slide">
-              <img src="../../public/unit-4.png" class="unit-picture">
-            </div>
-            <div class="slide">
-              <img src="../../public/unit-5.jpg" class="unit-picture">
+          <agile :key="images.length" :nav-buttons="false" :autoplay-speed="3000" :speed="2500" :slides-to-show="5" fade pause-on-hover pause-on-dots-hover autoplay>
+            <div class="slide" v-for="item in images">
+              <img :src="item" class="unit-picture">
             </div>
           </agile>
         </div>
 
       </div>
-      <div class="money-info w-1/2 flex justify-center flex-col items-center">
+      <div class="money-info lg:w-1/2 w-full flex justify-center flex-col items-center">
           <div class="investment-type w-full flex">
             <div class="rental w-1/2 flex justify-center">
               <p><span class="font-bold">Investment Type:</span> RENTAL</p>
@@ -43,7 +31,7 @@
           <div class="adjust flex flex-col w-1/2">
             <div class="price">
               <span>Open House Price</span>
-              <p>$60,000 <span>$175/sf</span></p>
+              <p>{{deal.dollarValues.toLocaleString("en-US", {style: "currency", currency: "USD"})}} <span>{{(deal.dollarValues / totalSF).toLocaleString("en-US", {style: "currency", currency: "USD"})}}/sf</span></p>
               <span><span>Initial Investment: </span> $60,900</span>
             </div>
             <div class="sliders">
@@ -267,7 +255,7 @@
       <div class="card w-10/12 sm:w-1/2 md:w-1/3 xl:w-1/5">
         <div class="card-wrapper">
           <span>Days on Market</span>
-          <span class="value">32</span>
+          <span class="value">{{from_now}}</span>
         </div>
       </div>
 
@@ -429,7 +417,7 @@
       <div class="card w-10/12 sm:w-1/2 md:w-1/3 xl:w-1/5">
         <div class="card-wrapper">
           <span>Final Sale Price</span>
-          <span class="value">$150,000</span>
+          <span class="value">{{deal.dollarValues.toLocaleString("en-US", {style: "currency", currency: "USD"})}} </span>
         </div>
       </div>
 
@@ -451,11 +439,11 @@
       <p>Condos.com Incentive</p>
       <p>CONTACT US TO LEARN MORE</p>
     </div>
-
+    <h1 class="w-full text-center mb-4">Units In This Deal</h1>
     <div class="deal-units w-full flex justify-around">
-      <div class="unit-card">
+      <div class="unit-card" v-for="unit in this.deal.unitNumbers.items">
         <div class="unit-info">
-          <img src="../../public/heart.svg" class="save">
+          <img @click.stop="addToFavorites(unit.id)" src="../../public/heart.svg" class="save cursor-pointer">
           <img src="../../public/unit.jpg" class="unit-picture">
         </div>
         <div class="unit-stats flex flex-wrap">
@@ -476,183 +464,14 @@
             <star-rating :rating='rating'  :star-style="starStyle" :is-indicator-active="false"  class="star-rating"></star-rating>
           </div>
           <div class="w-full stat address">
-            <span>522 Laurel Mist Ct</span>
-            <span>West Columbia, SC 29170</span>
-          </div>
-        </div>
-      </div>
-      <div class="unit-card">
-        <div class="unit-info">
-          <img src="../../public/heart.svg" class="save">
-          <img src="../../public/unit.jpg" class="unit-picture">
-        </div>
-        <div class="unit-stats flex flex-wrap">
-          <div class="w-1/2 stat flex flex-col">
-            <span>Current Rent</span>
-            <span>$1.563</span>
-          </div>
-          <div class="w-1/2 stat flex flex-col">
-            <span>Cap Rate</span>
-            <span>3.62%</span>
-          </div>
-          <div class="w-1/2 stat flex flex-col">
-            <span>Total Return</span>
-            <span>$48,067 <span>/5 Yr</span></span>
-          </div>
-          <div class="w-1/2 stat flex flex-col">
-            <span>Neigbourhood</span>
-            <star-rating :rating='rating'  :star-style="starStyle" :is-indicator-active="false" ></star-rating>
-          </div>
-          <div class="w-full stat address">
-            <span>522 Laurel Mist Ct</span>
-            <span>West Columbia, SC 29170</span>
-          </div>
-        </div>
-      </div>
-      <div class="unit-card">
-        <div class="unit-info">
-          <img src="../../public/heart.svg" class="save">
-          <img src="../../public/unit.jpg" class="unit-picture">
-        </div>
-        <div class="unit-stats flex flex-wrap">
-          <div class="w-1/2 stat flex flex-col">
-            <span>Current Rent</span>
-            <span>$1.563</span>
-          </div>
-          <div class="w-1/2 stat flex flex-col">
-            <span>Cap Rate</span>
-            <span>3.62%</span>
-          </div>
-          <div class="w-1/2 stat flex flex-col">
-            <span>Total Return</span>
-            <span>$48,067 <span>/5 Yr</span></span>
-          </div>
-          <div class="w-1/2 stat flex flex-col">
-            <span>Neigbourhood</span>
-            <star-rating :rating='rating'  :star-style="starStyle" :is-indicator-active="false" ></star-rating>
-          </div>
-          <div class="w-full stat address">
-            <span>522 Laurel Mist Ct</span>
-            <span>West Columbia, SC 29170</span>
-          </div>
-        </div>
-      </div>
-      <div class="unit-card">
-        <div class="unit-info">
-          <img src="../../public/heart.svg" class="save">
-          <img src="../../public/unit.jpg" class="unit-picture">
-        </div>
-        <div class="unit-stats flex flex-wrap">
-          <div class="w-1/2 stat flex flex-col">
-            <span>Current Rent</span>
-            <span>$1.563</span>
-          </div>
-          <div class="w-1/2 stat flex flex-col">
-            <span>Cap Rate</span>
-            <span>3.62%</span>
-          </div>
-          <div class="w-1/2 stat flex flex-col">
-            <span>Total Return</span>
-            <span>$48,067 <span>/5 Yr</span></span>
-          </div>
-          <div class="w-1/2 stat flex flex-col">
-            <span>Neigbourhood</span>
-            <star-rating :rating='rating'  :star-style="starStyle" :is-indicator-active="false" ></star-rating>
-          </div>
-          <div class="w-full stat address">
-            <span>522 Laurel Mist Ct</span>
-            <span>West Columbia, SC 29170</span>
+            <span>{{unit.address}}</span>
+            <span>{{unit.state}}, {{unit.zip}}</span>
           </div>
         </div>
       </div>
     </div>
 
-    <div class="about-section w-full">
-      <div class="about-unit w-full">
-        <div class="section-header w-full flex justify-center">About the Unit</div>
-        <div class="about flex justify-center">
-          <div class="characteristics w-7/12 flex flex-col">
-            <div class="header w-full">
-              <span class="header">Property Characteristiscs</span>
-              <span class="view">View Details</span>
-            </div>
-            <div class="flex">
-              <div class="buttons flex flex-col w-1/3">
-                <vs-button  color="#fbbf81" class="float-right options-btn w-4/5">Open House</vs-button>
-                <vs-button  color="#fbbf81" class="float-right options-btn w-11/12">Inspection Contingency</vs-button>
-                <vs-button  color="#fbbf81" class="float-right options-btn w-4/5">Roofstock Exclusive</vs-button>
-                <vs-button  color="#fbbf81" class="float-right options-btn w-10/12">Roofstock Guarantee</vs-button>
-              </div>
-              <div class="desc w-2/3">
-                <p>Open House</p>
-                <span>Lorem ipsum dolor sit amet, consectetur adipisicing elit. At corporis impedit laudantium libero minima quis quo. Animi deserunt, dolor dolorem facilis maxime minima minus, nihil omnis quibusdam quisquam, sed temporibus!</span>
-                <ul>
-                  <li><span class="li-desc">Access of newest listings: </span>
-                  <span>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Accusantium delectus deleniti dolore hic ipsum itaque laborum minus, molestiae nisi porro ratione, reprehenderit rerum saepe sed sint soluta unde veniam voluptatem!</span></li>
-                  <li><span class="li-desc">Engage sooner with sellers: </span>
-                  <span>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Amet asperiores dignissimos expedita natus nostrum omnis quasi vel, voluptates! Architecto, cumque dicta doloribus magnam mollitia nemo quidem quod quos rem saepe.</span></li>
-                  <li><span class="li-desc">Tip - Make your bid more competitive: </span>
-                  <span>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Assumenda consequatur dicta dolore eligendi enim, explicabo facere impedit ipsam, iure laborum officia omnis quaerat quisquam sed suscipit tempore ullam velit voluptatem!</span></li>
-                </ul>
-              </div>
-            </div>
-          </div>
-          <div class="management flex flex-col w-4/12 items-center">
-            <span class="header w-full">Property Management</span>
-            <div class="explain-card-wrapper">
-              <div class="explain-card">
-                <p>Why choose?</p>
-                <span>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Accusamus animi aperiam dicta dolorum esse, exercitationem fuga illo inventore ipsa nihil nisi odio odit pariatur perferendis, quam quasi soluta, suscipit veniam?</span>
-              </div>
-            </div>
-            <vs-button  type="border" color="#fbbf81" class="float-right options-btn w-1/2">View Options</vs-button>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="about-section w-full">
-      <div class="about-unit w-full">
-        <div class="section-header w-full flex justify-center">About the Building</div>
-        <div class="about flex justify-center">
-          <div class="characteristics w-7/12 flex flex-col">
-            <div class="header w-full">
-              <span class="header">Property Characteristiscs</span>
-              <span class="view">View Details</span>
-            </div>
-            <div class="flex">
-              <div class="buttons flex flex-col w-1/3">
-                <vs-button  color="#fbbf81" class="float-right options-btn w-4/5">Open House</vs-button>
-                <vs-button  color="#fbbf81" class="float-right options-btn w-11/12">Inspection Contingency</vs-button>
-                <vs-button  color="#fbbf81" class="float-right options-btn w-4/5">Roofstock Exclusive</vs-button>
-                <vs-button  color="#fbbf81" class="float-right options-btn w-10/12">Roofstock Guarantee</vs-button>
-              </div>
-              <div class="desc w-2/3">
-                <p>Open House</p>
-                <span>Lorem ipsum dolor sit amet, consectetur adipisicing elit. At corporis impedit laudantium libero minima quis quo. Animi deserunt, dolor dolorem facilis maxime minima minus, nihil omnis quibusdam quisquam, sed temporibus!</span>
-                <ul>
-                  <li><span class="li-desc">Access of newest listings: </span>
-                    <span>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Accusantium delectus deleniti dolore hic ipsum itaque laborum minus, molestiae nisi porro ratione, reprehenderit rerum saepe sed sint soluta unde veniam voluptatem!</span></li>
-                  <li><span class="li-desc">Engage sooner with sellers: </span>
-                    <span>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Amet asperiores dignissimos expedita natus nostrum omnis quasi vel, voluptates! Architecto, cumque dicta doloribus magnam mollitia nemo quidem quod quos rem saepe.</span></li>
-                  <li><span class="li-desc">Tip - Make your bid more competitive: </span>
-                    <span>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Assumenda consequatur dicta dolore eligendi enim, explicabo facere impedit ipsam, iure laborum officia omnis quaerat quisquam sed suscipit tempore ullam velit voluptatem!</span></li>
-                </ul>
-              </div>
-            </div>
-          </div>
-          <div class="management flex flex-col w-4/12 items-center">
-            <span class="header w-full">Property Management</span>
-            <div class="explain-card-wrapper">
-              <div class="explain-card">
-                <p>Why choose?</p>
-                <span>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Accusamus animi aperiam dicta dolorum esse, exercitationem fuga illo inventore ipsa nihil nisi odio odit pariatur perferendis, quam quasi soluta, suscipit veniam?</span>
-              </div>
-            </div>
-            <vs-button  type="border" color="#fbbf81" class="float-right options-btn w-1/2">View Options</vs-button>
-          </div>
-        </div>
-      </div>
-    </div>
+
     <div class="about-section w-full">
       <div class="about-unit w-full">
         <div class="section-header w-full flex justify-center">The Buying Process</div>
@@ -702,6 +521,9 @@
 <script>
     import StarRating from 'vue-dynamic-star-rating'
     import { VueAgile } from 'vue-agile'
+    import {getDeal, getUnit, getUser} from "../graphql/queries";
+    import {API, graphqlOperation, Storage} from "aws-amplify";
+    import {createBuilding, updateUser} from "../graphql/mutations";
     export default {
         data() {
             return {
@@ -719,10 +541,15 @@
                     description: "Studio appartment on the top floor in Downtown",
 
                 },
+                deal: {},
+                totalSF: 0,
+                from_now: 0,
                 activePrompt: false,
                 activePrompt2: false,
                 rating: 4.7,
                 count: 0,
+                images: [],
+                favorites: [],
                 discount: "5000$",
                 starStyle: {
                     fullStarColor: '#ed8a19',
@@ -737,14 +564,46 @@
             agile: VueAgile,
         },
         methods: {
-            unitCount() {
-                for(var i = 0; i < this.test_unit.buildingName.unitCount.length; ++i){
-                    this.count++;
+            async getDeal(){
+                this.deal = await API.graphql(graphqlOperation(getDeal, {id: this.$route.params.id}));
+                this.deal = this.deal.data.getDeal;
+                //console.log(this.deal);
+                let sf = 0;
+                let imageLinks = []
+                this.deal.unitNumbers.items.forEach(function (item,index){
+                    sf = sf + item.squareFootage;
+                    item.images.forEach(function (item,index){
+                        Storage.get(item)
+                            .then(result => {
+                                imageLinks.push(result);
+                            })
+                    })
+                })
+                this.images = imageLinks;
+                this.totalSF = sf;
+                if(this.deal.createdDate != null) { this.deal.createdDate = this.deal.createdDate.split('.').map(Number);}
+                this.from_now = moment(this.deal.createdDate).diff(moment(this.moment))
+
+                this.from_now = Math.round(-this.from_now / 86400000);
+            },
+            async addToFavorites(id){
+                let currentFavorites = this.$store.state.userObject;
+                if(currentFavorites.favorites == null) currentFavorites.favorites = [];
+                let updateFavorites = {
+                    id: this.$store.state.currentUserID,
+                    favorites: [...currentFavorites.favorites],
                 }
+                console.log(updateFavorites.favorites.includes(id));
+                if(updateFavorites.favorites.includes(id) == false)
+                {
+                    updateFavorites.favorites.push(id);
+                    this.$store.commit('updateUserFav', id);
+                    await API.graphql(graphqlOperation(updateUser, {input: updateFavorites}))
+               }
             }
         },
         created() {
-            this.unitCount()
+            this.getDeal()
         }
     }
 </script>

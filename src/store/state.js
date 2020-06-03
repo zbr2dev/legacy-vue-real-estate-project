@@ -66,7 +66,8 @@ const state = {
     themePrimaryColor       : colors.primary,
     isLoggedIn              : false,
     currentUser             : "default",
-
+    currentUserID           : "default",
+    userObject              : {},
     // Can be used to get current window with
     // Note: Above breakpoint state is for internal use of sidebar & navbar component
     windowWidth: null,

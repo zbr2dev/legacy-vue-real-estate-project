@@ -1453,7 +1453,9 @@ export const listBuildings = /* GraphQL */ `
         nickname
         condoDues
         units {
-          nextToken
+          items{
+          id
+          }
         }
         userAccess
         createdDate

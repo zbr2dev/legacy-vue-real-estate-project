@@ -16,6 +16,8 @@
         <vs-input label-placeholder="Total Square Footage" class="w-1/3"></vs-input>
         <v-select placeholder="Select Amenities" multiple label="name" :options="amenities.data.listAmenitys.items" class="w-1/3"></v-select>
         <v-select placeholder="Select Privacy" :options="['Private', 'Public', 'Hidden']" class="w-1/3" v-model="selectedPrivacy"></v-select>
+        <input type="file" multiple id="uploadBuildingImages">
+        <input type="file" multiple id="uploadBuildingVideos">
         <vs-button @click="createBuilding()" v-model="selectedAmenities">Create</vs-button>
       </div>
       <div class="w-1/2 preview">
@@ -34,7 +36,7 @@
 <script>
     import { createBuilding } from "../graphql/mutations";
     import { listCitys, listAmenitys, listBuildings } from "../graphql/queries";
-    import { API, graphqlOperation } from 'aws-amplify'
+    import {API, graphqlOperation, Storage} from "aws-amplify";
     import vSelect from 'vue-select'
     import moment from 'moment';
     export default {
@@ -53,6 +55,7 @@
                 old_moment: [2020, 5, 29],
                 moment: "",
                 from_now: "",
+                uuid: "",
                 selectedPrivacy: "",
             }
         },
@@ -65,14 +68,14 @@
                   this.createNewBuilding.buildingCityId = this.selected.id;
                   this.createNewBuilding.building
                   this.createNewBuilding.createdDate = moment().format("YYYY.M.DD")
+                  this.storagePutBuildingImage();
+                  this.storagePutBuildingVideo();
                   this.createNewBuilding.privacy = this.selectedPrivacy;
                   this.createdBuilding = await API.graphql(graphqlOperation(createBuilding, {input: this.createNewBuilding}));
                   console.log(this.createdBuilding);
             },
             moment1(){
                 this.moment = moment().format("YYYY.M.DD");
-                //console.log(this.moment);
-                //this.moment = moment(this.moment)
                 this.moment = this.moment.split('.').map(Number)
                 console.log(moment(this.old_moment))
                 console.log(moment(this.moment))
@@ -84,6 +87,41 @@
                 else {
                     this.from_now == 1 ? this.from_now = this.from_now + " day ago" : this.from_now = this.from_now + " days ago"
                 }
+            },
+            storagePutBuildingImage(){
+                const selectedFile = document.getElementById('uploadBuildingImages').files;
+                let uuidImageName = this.uuid;
+                let unitImagesArray = [];
+                selectedFile.forEach(function(item) {
+                    unitImagesArray.push(uuidImageName+item.name);
+                    Storage.put(uuidImageName + item.name, item, {
+                        contentType: item.type
+                    })
+                        .then (result => console.log(result))
+                        .catch(err => console.log(err));
+                })
+                console.log(unitImagesArray);
+                this.createNewBuilding.images = unitImagesArray;
+            },
+            storagePutBuildingVideo(){
+                const selectedVideo = document.getElementById('uploadBuildingVideos').files;
+                let uuidVideoName = this.uuid;
+                let unitVideosArray = [];
+                selectedVideo.forEach(function(item) {
+                    unitVideosArray.push(uuidVideoName + item.name);
+                    Storage.put(uuidVideoName + item.name, item, {
+                        contentType: item.type
+                    })
+                        .then (result => console.log(result))
+                        .catch(err => console.log(err));
+                })
+                console.log(unitVideosArray)
+                this.createNewBuilding.videos = unitVideosArray;
+
+            },
+            uuidv4() {
+                this.uuid = ([1e7]+-1e3+-4e3+-8e3+-1e11).replace(/[018]/g, c =>
+                    (c ^ crypto.getRandomValues(new Uint8Array(1))[0] & 15 >> c / 4).toString(16));
             },
             async listCities(){
                 this.cities = await API.graphql(graphqlOperation(listCitys));
@@ -98,10 +136,11 @@
             }
         },
         mounted() {
+            this.uuidv4();
+            this.moment1();
             this.listCities();
             this.listAmenities();
             this.listBuildings();
-            this.moment1();
         }
     }
 </script>

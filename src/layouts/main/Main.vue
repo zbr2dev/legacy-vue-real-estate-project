@@ -144,6 +144,8 @@ import TheNavbarVertical   from '@/layouts/components/navbar/CondosNavbarMobile.
 import TheFooter           from '@/layouts/components/CondosFooter.vue'
 import themeConfig         from '@/../themeConfig.js'
 import VNavMenu            from '@/layouts/components/vertical-nav-menu/VerticalNavMenu.vue'
+import {API, graphqlOperation, Storage} from "aws-amplify";
+import {getUser} from "../../graphql/queries"
 
 export default {
   components: {
@@ -152,7 +154,7 @@ export default {
     TheFooter,
     TheNavbarHorizontal,
     TheNavbarVertical,
-    VNavMenu
+    VNavMenu,
   },
   data() {
     return {
@@ -254,6 +256,14 @@ export default {
     },
     getCurrentUser() {
         console.log(this.$store.state.currentUser)
+        console.log(this.$store.state.currentUserID)
+    },
+    async getUser() {
+        let currentUser = await API.graphql(graphqlOperation(getUser, {id: this.$store.state.currentUserID}));
+        currentUser = currentUser.data.getUser;
+        this.$store.commit('setUserObject', currentUser)
+        console.log(this.$store.state.userObject);
+        console.log("I'm here :))")
     }
   },
   created() {
@@ -262,7 +272,7 @@ export default {
     this.setNavMenuVisibility(this.$store.state.mainLayoutType)
     if(!this.$store.state.isLoggedIn) this.pushBack()
     this.getCurrentUser()
-
+    this.getUser();
   }
 }
 

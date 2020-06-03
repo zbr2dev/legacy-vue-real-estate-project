@@ -1,23 +1,6 @@
 <template>
   <div>
-    <div class="flex flex-wrap justify-between w-full">
-      <div class="flex tab-nav">
-        <router-link to="">Units</router-link>
-        <router-link to="">Buildings</router-link>
-        <router-link to="">Developers</router-link>
-        <router-link class="last" to="">Cities</router-link>
-      </div>
-      <div class="flex sort justify-end lg:justify-between mt-4 md:mt-0">
-        <span>Sort by</span>
-        <span v-show="activeSort==1" @click="activeSort=2" class="font-bold cursor-pointer">Most Savings</span>
-        <span v-show="activeSort==2" @click="activeSort=3" class="font-bold cursor-pointer">Most Recent</span>
-        <span v-show="activeSort==3" @click="activeSort=1" class="font-bold cursor-pointer">Rating</span>
-      </div>
-    </div>
-    <div class="flex flex-wrap justify-between">
-      <condos-card-big></condos-card-big>
-      <condos-card :buildingName="buildingName" v-for="item in items" class="xl:flex-grow"></condos-card>
-    </div>
+
   </div>
 </template>
 
