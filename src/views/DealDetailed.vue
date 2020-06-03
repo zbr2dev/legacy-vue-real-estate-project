@@ -1,126 +1,193 @@
 <template>
   <div class="flex flex-wrap">
-    <div class="flex w-full">
-      <div class="building-info lg:w-1/2 w-full flex flex-wrap">
-        <div class="location-info w-full flex flex-col justify-center items-start">
-          <span>{{test_unit.buildingName.name}}</span>
-          <span>{{test_unit.buildingName.address}}</span>
-          <span>{{test_unit.buildingName.city}}</span>
-          <span><span class="font-bold">Total units in this deal: </span>{{deal.unitNumbers.items.length}}</span>
-          <span><span class="font-bold">Total square footage: </span>{{totalSF}} m2</span>
-          <span class="font-bold">{{(deal.dollarValues / totalSF).toLocaleString("en-US", {style: "currency", currency: "USD"})}}/sf</span>
-          <span v-if="discount"><span class="font-bold">Your personal discount: </span>5000$</span>
-          <agile :key="images.length" :nav-buttons="false" :autoplay-speed="3000" :speed="2500" :slides-to-show="5" fade pause-on-hover pause-on-dots-hover autoplay>
-            <div class="slide" v-for="item in images">
-              <img :src="item" class="unit-picture">
-            </div>
-          </agile>
+    <div class="flex w-full flex-wrap lg:flex-no-wrap">
+      <div class="col-wrapper building-info lg:w-1/2 w-full flex flex-wrap mb-10 lg:mb-0 lg:mr-8">
+        <div class="location-info w-full flex flex-col justify-center items-start mb-8">
+          <span>{{this.deal.building.name}}</span>
+          <span>{{this.deal.building.addres}}</span>
+          <span>{{this.deal.building.city.name}}</span>
+          <span
+            v-if="this.deal.privacy == 'Public' || this.deal.userAccess.includes(this.$store.state.userObject.id) || this.deal.owner == this.$store.state.userObject.id"
+            class="access-list-container flex flex-col"
+          >
+            <span>
+              <span class="font-bold">Total units in this deal:</span>
+              {{deal.unitNumbers.items.length}}
+            </span>
+            <span>
+              <span class="font-bold">Total square footage:</span>
+              {{totalSF}} m2
+            </span>
+            <span
+              class="font-bold"
+            >{{(deal.dollarValues / totalSF).toLocaleString("en-US", {style: "currency", currency: "USD"})}}/sf</span>
+            <span v-if="discount">
+              <span class="font-bold">Your personal discount:</span>5000$
+            </span>
+          </span>
+        </div>
+        <VueSlickCarousel
+          class="page-carousel carousel-main w-full"
+          v-bind="configCarousel.main"
+          ref="main"
+          :asNavFor="$refs.thumbs"
+        >
+          <div :key="index" class="slide" v-for="(image, index) in this.images">
+            <img :src="image" />
+          </div>
+        </VueSlickCarousel>
+
+        <VueSlickCarousel
+          class="page-carousel carousel-thumbnails w-full"
+          v-bind="configCarousel.thumbnail"
+          :asNavFor="$refs.main"
+          ref="thumbs"
+        >
+          <div
+            :key="index"
+            class="slide"
+            v-for="(image, index) in this.images"
+            @click="clickOnSlide(index)"
+          >
+            <img :src="image" />
+          </div>
+        </VueSlickCarousel>
+      </div>
+      <div class="money-info lg:w-1/2 w-full flex flex-col items-center col-wrapper">
+        <div
+          class="flex flex-col align-center text-center lg:text-left w-full mb-8 lg:mb-0"
+          v-if="(!this.deal.userAccess.includes(this.$store.state.userObject.id) && !(this.deal.owner === this.$store.state.userObject.id)) && !(this.deal.privacy === 'Public')"
+        >
+          <p
+            class="mb-5 text-lg"
+          >To view full information on this deal please send an access request to owner of this deal</p>
+          <vs-button
+            class="self-center w-full text-lg lg:w-1/2"
+            @click="requestAccess()"
+          >Request Access</vs-button>
         </div>
 
-      </div>
-      <div class="money-info lg:w-1/2 w-full flex justify-center flex-col items-center">
+        <div v-if="hasAccess()">
           <div class="investment-type w-full flex">
-            <div class="rental w-1/2 flex justify-center">
-              <p><span class="font-bold">Investment Type:</span> RENTAL</p>
-            </div>
-            <div class="per-sf w-1/2  flex justify-center">
-              <p><span class="font-bold">Investment Type:</span> $ per SF</p>
-            </div>
+            <button class="invest-type-btn type-selected w-1/2 flex justify-center">
+              <p>
+                <span class="font-bold">Investment Type:</span> RENTAL
+              </p>
+            </button>
+            <button class="invest-type-btn w-1/2 flex justify-center">
+              <p>
+                <span class="font-bold">Investment Type:</span> $ per SF
+              </p>
+            </button>
           </div>
-        <div class="bid flex w-full flex">
-          <div class="adjust flex flex-col w-1/2">
-            <div class="price">
-              <span>Open House Price</span>
-              <p>{{deal.dollarValues.toLocaleString("en-US", {style: "currency", currency: "USD"})}} <span>{{(deal.dollarValues / totalSF).toLocaleString("en-US", {style: "currency", currency: "USD"})}}/sf</span></p>
-              <span><span>Initial Investment: </span> $60,900</span>
-            </div>
-            <div class="sliders">
-              <div class="mt-12"><vs-slider></vs-slider></div>
-              <div class="mt-12"><vs-slider></vs-slider></div>
-              <div class="flex justify-between mt-12">
-                <span>Rent</span>
-                <span>$900</span>
+          <div class="bid flex w-full flex">
+            <div class="adjust flex flex-col w-1/2">
+              <div class="price">
+                <span>Open House Price</span>
+                <p>
+                  {{deal.dollarValues.toLocaleString("en-US", {style: "currency", currency: "USD"})}}
+                  <span>{{(deal.dollarValues / totalSF).toLocaleString("en-US", {style: "currency", currency: "USD"})}}/sf</span>
+                </p>
+                <span>
+                  <span>Initial Investment:</span> $60,900
+                </span>
               </div>
-              <div class="btn-group flex justify-center">
-                <vs-button class="left-btn">Current</vs-button>
-                <vs-button disabled class="mid-btn">Est. Market</vs-button>
-                <vs-button disabled class="right-btn">Custom</vs-button>
-              </div>
-              <vx-input-group class="mb-8 mt-8">
-                <template slot="prepend">
-                  <div class="prepend-text bg-primary">
-                    <span>$</span>
-                  </div>
-                </template>
+              <div class="sliders">
+                <div class="mt-12">
+                  <vs-slider class></vs-slider>
+                </div>
+                <div class="mt-12">
+                  <vs-slider></vs-slider>
+                </div>
+                <div class="flex justify-between mt-12 mb-4">
+                  <span class="font-bold">Rent</span>
+                  <span>$900</span>
+                </div>
+                <div class="btn-group flex justify-center">
+                  <vs-button class="left-btn">Current</vs-button>
+                  <vs-button disabled class="mid-btn">Est. Market</vs-button>
+                  <vs-button disabled class="right-btn">Custom</vs-button>
+                </div>
+                <vx-input-group class="mb-8 mt-8">
+                  <template slot="prepend">
+                    <div class="prepend-text bg-primary">
+                      <span>$</span>
+                    </div>
+                  </template>
 
-                <vs-input v-model="title1" />
-              </vx-input-group>
-              <div>
-                <vs-button class="w-full">Review Bid</vs-button>
+                  <vs-input v-model="title1" />
+                </vx-input-group>
+                <div>
+                  <vs-button class="w-full">Review Bid</vs-button>
+                </div>
               </div>
             </div>
-          </div>
-          <div class="bid-subtotal w-1/2">
-            <div class="actions flex w-full justify-around mb-16">
-              <div><span>Share</span> <feather-icon icon="Share2Icon" svgClasses="w-4 h-4" /></div>
-              <div><span>Add to cart</span> <feather-icon icon="ShoppingCartIcon" svgClasses="w-4 h-4" /></div>
-              <div><span>Save</span> <feather-icon icon="HeartIcon" svgClasses="w-4 h-4" /></div>
-            </div>
-            <div class="flex justify-between">
-              <span>Total Return</span>
-              <span>$26,829</span>
-            </div>
-            <div class="btn-group flex justify-center mb-4">
-              <vs-button class="left-btn">5 Yrs</vs-button>
-              <vs-button disabled class="mid-btn">10 Yrs</vs-button>
-              <vs-button disabled class="mid-btn">20 Yrs</vs-button>
-              <vs-button disabled class="right-btn">30 Yrs</vs-button>
-            </div>
-            <div class="flex justify-between calculated">
-              <span>Annualized Return</span>
-              <span>8.7%</span>
-            </div>
-            <div class="flex justify-between calculated">
-              <span>Gross Yield</span>
-              <span>18.0%</span>
-            </div>
-            <div class="flex justify-between calculated">
-              <span>Appreciation</span>
-              <span>1.4%</span>
-            </div>
-            <div class="flex justify-between calculated">
-              <span>Cap Rate</span>
-              <span>9.0%</span>
-            </div>
-            <div class="flex justify-between calculated">
-              <span>Cash Flow</span>
-              <span>$4,756</span>
-            </div>
-            <div class="w-full">
-              <p><span class="font-bold">Short term rentals allowed:</span> Yes</p>
-              <p><span class="font-bold">Fee Simple:</span> Yes</p>
+            <div class="bid-subtotal w-1/2">
+              <div class="actions flex w-full justify-between mb-10">
+                <button class="action-button">
+                  <span>Share</span>
+                  <feather-icon icon="Share2Icon" svgClasses="w-4 h-4" />
+                </button>
+                <button class="action-button">
+                  <span>Add to cart</span>
+                  <feather-icon icon="ShoppingCartIcon" svgClasses="w-4 h-4" />
+                </button>
+                <button class="action-button">
+                  <span>Save</span>
+                  <feather-icon icon="HeartIcon" svgClasses="w-4 h-4" />
+                </button>
+              </div>
+              <div class="flex justify-between mb-5">
+                <span class="font-bold">Total Return</span>
+                <span>$26,829</span>
+              </div>
+              <div class="btn-group flex justify-center mb-4">
+                <vs-button class="left-btn">5 Yrs</vs-button>
+                <vs-button disabled class="mid-btn">10 Yrs</vs-button>
+                <vs-button disabled class="mid-btn">20 Yrs</vs-button>
+                <vs-button disabled class="right-btn">30 Yrs</vs-button>
+              </div>
+              <div class="flex justify-between calculated">
+                <span class="font-medium">Annualized Return</span>
+                <span>8.7%</span>
+              </div>
+              <div class="flex justify-between calculated">
+                <span class="font-medium">Gross Yield</span>
+                <span>18.0%</span>
+              </div>
+              <div class="flex justify-between calculated">
+                <span class="font-medium">Appreciation</span>
+                <span>1.4%</span>
+              </div>
+              <div class="flex justify-between calculated">
+                <span class="font-medium">Cap Rate</span>
+                <span>9.0%</span>
+              </div>
+              <div class="flex justify-between calculated">
+                <span class="font-medium">Cash Flow</span>
+                <span>$4,756</span>
+              </div>
+              <div class="w-full">
+                <p>
+                  <span class="font-bold">Short term rentals allowed:</span> Yes
+                </p>
+                <p>
+                  <span class="font-bold">Fee Simple:</span> Yes
+                </p>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </div>
 
-    <div class="flex w-full charts">
-
-
-
-    </div>
-
-
-    <div class="flex flex-wrap w-full cards-info">
-
+    <div class="flex flex-wrap w-full cards-info" v-if="hasAccess()">
       <div class="card w-10/12 sm:w-1/2 md:w-1/3 xl:w-1/5">
         <div class="card-wrapper">
           <span>Estimated rental income in this building</span>
           <span class="value">$2.20 per sf Condos.com</span>
           <span class="value">$2.25 seller estimate</span>
         </div>
-
       </div>
 
       <div class="card w-10/12 sm:w-1/2 md:w-1/3 xl:w-1/5">
@@ -128,7 +195,11 @@
           <span>Estimated NOI</span>
 
           <span class="value">$00.00</span>
-        <vs-button  color="#fbbf81" class="w-full rounded-full" @click="activePrompt = true">DETAILS</vs-button>
+          <vs-button
+            color="#fbbf81"
+            class="w-full rounded-full"
+            @click="activePrompt = true"
+          >DETAILS</vs-button>
           <vs-prompt
               @cancel="val=''"
               @accept="acceptAlert"
@@ -248,7 +319,7 @@
       <div class="card w-10/12 sm:w-1/2 md:w-1/3 xl:w-1/5">
         <div class="card-wrapper">
           <span>Current Cap Rate</span>
-        <span class="value">5.7%</span>
+          <span class="value">5.7%</span>
         </div>
       </div>
 
@@ -264,7 +335,11 @@
           <span>Carrying Cost</span>
           <span class="value">$00.00 /sf</span>
           <span class="value">$00.00 total for the unit</span>
-          <vs-button  color="#fbbf81" class="w-full rounded-full" @click="activePrompt2 = true">DETAILS</vs-button>
+          <vs-button
+            color="#fbbf81"
+            class="w-full rounded-full"
+            @click="activePrompt2 = true"
+          >DETAILS</vs-button>
           <vs-prompt
               @cancel="val=''"
               @accept="acceptAlert"
@@ -322,7 +397,7 @@
               </div>
             </div>
           </vs-prompt>
-       </div>
+        </div>
       </div>
 
       <div class="card w-10/12 sm:w-1/2 md:w-1/3 xl:w-1/5">
@@ -342,8 +417,8 @@
       <div class="card w-10/12 sm:w-1/2 md:w-1/3 xl:w-1/5">
         <div class="card-wrapper">
           <span>Purchase Discount</span>
-        <span class="value">5.7%</span>
-       </div>
+          <span class="value">5.7%</span>
+        </div>
       </div>
 
       <div class="card w-10/12 sm:w-1/2 md:w-1/3 xl:w-1/5">
@@ -366,7 +441,7 @@
       <div class="card w-10/12 sm:w-1/2 md:w-1/3 xl:w-1/5">
         <div class="card-wrapper">
           <span>Total sf in building</span>
-        <span class="value">200,000</span>
+          <span class="value">200,000</span>
           <span>Total SF Available for sale</span>
           <span class="value">30,000 sf = X% of total building</span>
         </div>
@@ -376,14 +451,14 @@
         <div class="card-wrapper">
           <span>Total Value of SF Available for Sale</span>
           <span class="value">$30,000,000</span>
-       </div>
+        </div>
       </div>
 
       <div class="card w-10/12 sm:w-1/2 md:w-1/3 xl:w-1/5">
         <div class="card-wrapper">
           <span>Investment Target /sf</span>
           <span class="value">$500</span>
-       </div>
+        </div>
       </div>
 
       <div class="card w-10/12 sm:w-1/2 md:w-1/3 xl:w-1/5">
@@ -397,15 +472,14 @@
         <div class="card-wrapper">
           <span>Market Price</span>
           <span class="value">$00.00</span>
-      </div>
+        </div>
       </div>
 
       <div class="card w-10/12 sm:w-1/2 md:w-1/3 xl:w-1/5">
         <div class="card-wrapper">
           <span>Projected Annual Appreciation</span>
           <span class="value">20%</span>
-      </div>
-
+        </div>
       </div>
       <div class="card w-10/12 sm:w-1/2 md:w-1/3 xl:w-1/5">
         <div class="card-wrapper">
@@ -417,7 +491,9 @@
       <div class="card w-10/12 sm:w-1/2 md:w-1/3 xl:w-1/5">
         <div class="card-wrapper">
           <span>Final Sale Price</span>
-          <span class="value">{{deal.dollarValues.toLocaleString("en-US", {style: "currency", currency: "USD"})}} </span>
+          <span
+            class="value"
+          >{{deal.dollarValues.toLocaleString("en-US", {style: "currency", currency: "USD"})}}</span>
         </div>
       </div>
 
@@ -425,84 +501,113 @@
         <div class="card-wrapper">
           <span>Total Return on Asset (with rental income)</span>
           <span class="value">$00.00</span>
-      </div>
+        </div>
       </div>
 
       <div class="card w-10/12 sm:w-1/2 md:w-1/3 xl:w-1/5">
         <div class="card-wrapper">
           <span>Total Return on Asset (without rental income)</span>
           <span class="value">$00.00</span>
-      </div>
+        </div>
       </div>
     </div>
     <div class="contact-us card w-full flex-col">
       <p>Condos.com Incentive</p>
       <p>CONTACT US TO LEARN MORE</p>
     </div>
-    <h1 class="w-full text-center mb-4">Units In This Deal</h1>
-    <div class="deal-units w-full flex justify-around">
-      <div class="unit-card" v-for="unit in this.deal.unitNumbers.items">
-        <div class="unit-info">
-          <img @click.stop="addToFavorites(unit.id)" src="../../public/heart.svg" class="save cursor-pointer">
-          <img src="../../public/unit.jpg" class="unit-picture">
-        </div>
-        <div class="unit-stats flex flex-wrap">
-          <div class="w-1/2 stat flex flex-col">
+    <div v-if="hasAccess()">
+      <h1 class="w-full text-center mb-4">Units In This Deal</h1>
+      <div class="deal-units w-full flex justify-around">
+        <div class="unit-card" v-for="unit in this.deal.unitNumbers.items">
+          <div class="unit-info">
+            <img
+              @click.stop="addToFavorites(unit.id)"
+              src="../../public/heart.svg"
+              class="save cursor-pointer"
+            />
+            <img src="../../public/unit.jpg" class="unit-picture" />
+          </div>
+          <div class="unit-stats flex flex-wrap">
+            <div class="w-1/2 stat flex flex-col">
               <span>Current Rent</span>
               <span>$1.563</span>
-          </div>
-          <div class="w-1/2 stat flex flex-col">
+            </div>
+            <div class="w-1/2 stat flex flex-col">
               <span>Cap Rate</span>
               <span>3.62%</span>
-          </div>
-          <div class="w-1/2 stat flex flex-col">
+            </div>
+            <div class="w-1/2 stat flex flex-col">
               <span>Total Return</span>
-              <span>$48,067 <span>/5 Yr</span></span>
-          </div>
-          <div class="w-1/2 stat flex flex-col">
+              <span>
+                $48,067
+                <span>/5 Yr</span>
+              </span>
+            </div>
+            <div class="w-1/2 stat flex flex-col">
               <span>Neigbourhood</span>
-            <star-rating :rating='rating'  :star-style="starStyle" :is-indicator-active="false"  class="star-rating"></star-rating>
-          </div>
-          <div class="w-full stat address">
-            <span>{{unit.address}}</span>
-            <span>{{unit.state}}, {{unit.zip}}</span>
+              <star-rating
+                :rating="rating"
+                :star-style="starStyle"
+                :is-indicator-active="false"
+                class="star-rating"
+              ></star-rating>
+            </div>
+            <div class="w-full stat address">
+              <span>{{unit.address}}</span>
+              <span>{{unit.state}}, {{unit.zip}}</span>
+            </div>
           </div>
         </div>
       </div>
     </div>
-
-
     <div class="about-section w-full">
       <div class="about-unit w-full">
         <div class="section-header w-full flex justify-center">The Buying Process</div>
         <div class="about flex justify-center">
-          <div class="characteristics w-7/12 flex flex-col">
+          <div class="characteristics lg:w-7/12 flex flex-col">
             <div class="header w-full">
               <span class="header">Property Characteristiscs</span>
               <span class="view">View Details</span>
             </div>
-            <div class="flex">
-              <div class="buttons flex flex-col w-1/3">
-                <vs-button  color="#fbbf81" class="float-right options-btn w-4/5">Open House</vs-button>
-                <vs-button  color="#fbbf81" class="float-right options-btn w-11/12">Inspection Contingency</vs-button>
-                <vs-button  color="#fbbf81" class="float-right options-btn w-4/5">Roofstock Exclusive</vs-button>
-                <vs-button  color="#fbbf81" class="float-right options-btn w-10/12">Roofstock Guarantee</vs-button>
+            <div class="flex flex-col sm:flex-row">
+              <div class="buttons flex flex-col w-full sm:w-5/12 lg:w-1/3 pr-5">
+                <vs-button color="#fbbf81" class="float-right options-btn w-full">Open House</vs-button>
+                <vs-button
+                  color="#fbbf81"
+                  class="float-right options-btn w-full"
+                >Inspection Contingency</vs-button>
+                <vs-button
+                  color="#fbbf81"
+                  class="float-right options-btn w-full"
+                >Roofstock Exclusive</vs-button>
+                <vs-button
+                  color="#fbbf81"
+                  class="float-right options-btn w-full"
+                >Roofstock Guarantee</vs-button>
               </div>
-              <div class="desc w-2/3">
-                <p>Open House</p>
-                <span>Lorem ipsum dolor sit amet, consectetur adipisicing elit. At corporis impedit laudantium libero minima quis quo. Animi deserunt, dolor dolorem facilis maxime minima minus, nihil omnis quibusdam quisquam, sed temporibus!</span>
+              <div class="desc w-full sm:w-1/2 lg:w-2/3">
+                <p class="pl-3 text-2xl">Open House</p>
+                <span
+                  class="inline-block pl-3"
+                >Lorem ipsum dolor sit amet, consectetur adipisicing elit. At corporis impedit laudantium libero minima quis quo. Animi deserunt, dolor dolorem facilis maxime minima minus, nihil omnis quibusdam quisquam, sed temporibus!</span>
                 <ul>
-                  <li><span class="li-desc">Access of newest listings: </span>
-                    <span>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Accusantium delectus deleniti dolore hic ipsum itaque laborum minus, molestiae nisi porro ratione, reprehenderit rerum saepe sed sint soluta unde veniam voluptatem!</span></li>
-                  <li><span class="li-desc">Engage sooner with sellers: </span>
-                    <span>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Amet asperiores dignissimos expedita natus nostrum omnis quasi vel, voluptates! Architecto, cumque dicta doloribus magnam mollitia nemo quidem quod quos rem saepe.</span></li>
-                  <li><span class="li-desc">Tip - Make your bid more competitive: </span>
-                    <span>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Assumenda consequatur dicta dolore eligendi enim, explicabo facere impedit ipsam, iure laborum officia omnis quaerat quisquam sed suscipit tempore ullam velit voluptatem!</span></li>
+                  <li>
+                    <span class="li-desc">Access of newest listings:</span>
+                    <span>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Accusantium delectus deleniti dolore hic ipsum itaque laborum minus, molestiae nisi porro ratione, reprehenderit rerum saepe sed sint soluta unde veniam voluptatem!</span>
+                  </li>
+                  <li>
+                    <span class="li-desc">Engage sooner with sellers:</span>
+                    <span>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Amet asperiores dignissimos expedita natus nostrum omnis quasi vel, voluptates! Architecto, cumque dicta doloribus magnam mollitia nemo quidem quod quos rem saepe.</span>
+                  </li>
+                  <li>
+                    <span class="li-desc">Tip - Make your bid more competitive:</span>
+                    <span>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Assumenda consequatur dicta dolore eligendi enim, explicabo facere impedit ipsam, iure laborum officia omnis quaerat quisquam sed suscipit tempore ullam velit voluptatem!</span>
+                  </li>
                 </ul>
               </div>
             </div>
           </div>
-          <div class="management flex flex-col w-4/12 items-center">
+          <div class="management flex flex-col lg:w-4/12 items-center">
             <span class="header w-full">Property Management</span>
             <div class="explain-card-wrapper">
               <div class="explain-card">
@@ -510,7 +615,11 @@
                 <span>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Accusamus animi aperiam dicta dolorum esse, exercitationem fuga illo inventore ipsa nihil nisi odio odit pariatur perferendis, quam quasi soluta, suscipit veniam?</span>
               </div>
             </div>
-            <vs-button  type="border" color="#fbbf81" class="float-right options-btn w-1/2">View Options</vs-button>
+            <vs-button
+              type="border"
+              color="#fbbf81"
+              class="float-right options-btn w-1/2"
+            >View Options</vs-button>
           </div>
         </div>
       </div>
@@ -519,324 +628,459 @@
 </template>
 
 <script>
-    import StarRating from 'vue-dynamic-star-rating'
-    import { VueAgile } from 'vue-agile'
-    import {getDeal, getUnit, getUser} from "../graphql/queries";
-    import {API, graphqlOperation, Storage} from "aws-amplify";
-    import {createBuilding, updateUser} from "../graphql/mutations";
-    export default {
-        data() {
-            return {
-                test_unit: {
-                    buildingName: {
-                        name: "Downtown Brickell",
-                        address: "20 W 34th St",
-                        city: "New York",
-                        unitCount: [1,2,3,4,5,6,7,8],
-                    },
-                    bed: 5,
-                    bath: 2,
-                    squareFootage: 125,
-                    priceSF: 120000.99,
-                    description: "Studio appartment on the top floor in Downtown",
-
-                },
-                deal: {},
-                totalSF: 0,
-                from_now: 0,
-                activePrompt: false,
-                activePrompt2: false,
-                rating: 4.7,
-                count: 0,
-                images: [],
-                favorites: [],
-                discount: "5000$",
-                starStyle: {
-                    fullStarColor: '#ed8a19',
-                    emptyStarColor: '#737373',
-                    starWidth: 15,
-                    starHeight: 15,
-                }
-            }
+import StarRating from "vue-dynamic-star-rating";
+import { getDeal, getUnit, getUser } from "../graphql/queries";
+import { API, graphqlOperation, Storage } from "aws-amplify";
+import {createAccessRequest, createBuilding, updateUser} from "../graphql/mutations";
+import VueSlickCarousel from "vue-slick-carousel";
+import "vue-slick-carousel/dist/vue-slick-carousel.css";
+import "vue-slick-carousel/dist/vue-slick-carousel-theme.css";
+import vSelect from "vue-select";
+export default {
+  data() {
+    return {
+      test_unit: {
+        buildingName: {
+          name: "Downtown Brickell",
+          address: "20 W 34th St",
+          city: "New York",
+          unitCount: [1, 2, 3, 4, 5, 6, 7, 8]
         },
-        components: {
-            StarRating,
-            agile: VueAgile,
+        bed: 5,
+        bath: 2,
+        squareFootage: 125,
+        priceSF: 120000.99,
+        description: "Studio appartment on the top floor in Downtown"
+      },
+      deal: {},
+      totalSF: 0,
+      from_now: 0,
+      activePrompt: false,
+      activePrompt2: false,
+      rating: 4.7,
+      count: 0,
+      images: [],
+      favorites: [],
+      discount: "5000$",
+      starStyle: {
+        fullStarColor: "#ed8a19",
+        emptyStarColor: "#737373",
+        starWidth: 15,
+        starHeight: 15
+      },
+      configCarousel: {
+        main: {
+          slidesToShow: 1,
+          arrows: false,
+          fade: true
         },
-        methods: {
-            async getDeal(){
-                this.deal = await API.graphql(graphqlOperation(getDeal, {id: this.$route.params.id}));
-                this.deal = this.deal.data.getDeal;
-                //console.log(this.deal);
-                let sf = 0;
-                let imageLinks = []
-                this.deal.unitNumbers.items.forEach(function (item,index){
-                    sf = sf + item.squareFootage;
-                    item.images.forEach(function (item,index){
-                        Storage.get(item)
-                            .then(result => {
-                                imageLinks.push(result);
-                            })
-                    })
-                })
-                this.images = imageLinks;
-                this.totalSF = sf;
-                if(this.deal.createdDate != null) { this.deal.createdDate = this.deal.createdDate.split('.').map(Number);}
-                this.from_now = moment(this.deal.createdDate).diff(moment(this.moment))
-
-                this.from_now = Math.round(-this.from_now / 86400000);
-            },
-            async addToFavorites(id){
-                let currentFavorites = this.$store.state.userObject;
-                if(currentFavorites.favorites == null) currentFavorites.favorites = [];
-                let updateFavorites = {
-                    id: this.$store.state.currentUserID,
-                    favorites: [...currentFavorites.favorites],
-                }
-                console.log(updateFavorites.favorites.includes(id));
-                if(updateFavorites.favorites.includes(id) == false)
-                {
-                    updateFavorites.favorites.push(id);
-                    this.$store.commit('updateUserFav', id);
-                    await API.graphql(graphqlOperation(updateUser, {input: updateFavorites}))
-               }
-            }
-        },
-        created() {
-            this.getDeal()
+        thumbnail: {
+          slidesToShow: 5
         }
-    }
+      }
+    };
+  },
+  components: {
+    StarRating,
+    VueSlickCarousel
+  },
+  methods: {
+    clickOnSlide(index) {
+      this.$refs.thumbs.goTo(index);
+    },
+    hasAccess() {
+      return (
+        this.deal.privacy === "Public" ||
+        this.deal.userAccess.includes(this.$store.state.userObject.id) ||
+        this.deal.owner === this.$store.state.userObject.id
+      );
+    },
+    async getDeal() {
+      this.deal = await API.graphql(
+        graphqlOperation(getDeal, { id: this.$route.params.id })
+      );
+      this.deal = this.deal.data.getDeal;
+      if (this.deal.userAccess === null) {
+        this.deal.userAccess = [];
+      }
+      console.log(!(this.deal.owner === this.$store.state.userObject.id) || !this.deal.userAccess.includes(this.$store.state.userObject.id) );
+      let sf = 0;
+      let imageLinks = [];
+      this.deal.unitNumbers.items.forEach(function(item, index) {
+        sf = sf + item.squareFootage;
+        item.images.map(function(item) {
+          Storage.get(item).then(result => {
+            imageLinks.push(result);
+          });
+        });
+      });
+      this.images = imageLinks;
+      this.totalSF = sf;
+      if (this.deal.createdDate != null) {
+        this.deal.createdDate = this.deal.createdDate.split(".").map(Number);
+      }
+      this.from_now = moment(this.deal.createdDate).diff(moment(this.moment));
+
+      this.from_now = Math.round(-this.from_now / 86400000);
+    },
+    async addToFavorites(id) {
+      let currentFavorites = this.$store.state.userObject;
+      if (currentFavorites.favorites == null) currentFavorites.favorites = [];
+      let updateFavorites = {
+        id: this.$store.state.currentUserID,
+        favorites: [...currentFavorites.favorites]
+      };
+      console.log(updateFavorites.favorites.includes(id));
+      if (updateFavorites.favorites.includes(id) == false) {
+        updateFavorites.favorites.push(id);
+        this.$store.commit("updateUserFav", id);
+        await API.graphql(
+          graphqlOperation(updateUser, { input: updateFavorites })
+        );
+      }
+    },
+      async requestAccess() {
+          let request = {
+              user: this.$store.state.userObject.id,
+              accessRequestDealId: this.$route.params.id,
+          };
+          let check = await API.graphql(
+              graphqlOperation(createAccessRequest, { input: request })
+          );
+          console.log(check);
+      }
+  },
+  created() {
+    this.getDeal();
+  }
+};
 </script>
 
-<style>
-  .card{
-    margin: 2%;
-    margin-left: 3%;
-    display: flex;
-    align-items: center;
-    text-align: center;
-    justify-content: center;
-    background: #FFEAD2;
-    border-radius: 20px;
-    height: 150px;
-
+<style lang="scss">
+.card {
+  margin: 2%;
+  margin-left: 3%;
+  display: flex;
+  align-items: center;
+  text-align: center;
+  justify-content: center;
+  background: #ffead2;
+  border-radius: 20px;
+  height: 150px;
+}
+.col-wrapper{
+  max-width: 100%;
+  @media screen and (max-width: 991px){
+    width: 100%;
   }
-  .rental {
-    background: #FBBF81;
-    height: fit-content;
+}
+.carousel-main {
+  .slide {
+    height: 400px;
+    //min-width: 700px;
+    > img,
+    > iframe {
+      border-radius: 5px;
+      max-width: 100%;
+      height: 100%;
+      object-fit: cover;
+      width: 100%;
+    }
   }
-  .per-sf {
-    height: fit-content;
-  }
-  .per-sf:hover{
-    background: #FBBF81;
-  }
-  .rental p{
-    padding: 25px;
-    font-size: 15px;
-  }
-  .per-sf p{
-    padding: 25px;
-    font-size: 15px;
-  }
-  .adjust{
-    padding: 1rem;
-  }
-  .bid-subtotal{
-    padding: 1rem;
-  }
-  .bid-subtotal .calculated{
-    margin: 20px;
-  }
-  .left-btn{
-    border-radius: 9999px;
-  }
-  .right-btn{
-
-    border-radius: 9999px;
-  }
-  .unit-info{
-    position: relative;
-  }
-  .unit-picture{
-    width: 300px;
-    height: 200px;
-    overflow: hidden;
-    border-top-left-radius: 5px;
-    border-top-right-radius: 5px;
-  }
-  .unit-stats{
-    width: 300px;
-    margin-top: -7px;
-  }
-  .save{
-    position: absolute;
-    right: 2%;
-    top: 2%;
-  }
-  .stat{
-    height: 50px;
-    justify-content: space-evenly;
-    border: 0.5px solid lightgray;
-  }
-
-  .stat span{
-    margin-left: 5px;
-  }
-
-  .stat star-rating{
-    margin-left: 5px;
-  }
-  .card-wrapper{
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-  .card-wrapper .value{
-    font-weight: 700;
-
-  }
-  .address{
-    display: flex;
-    flex-direction: column;
-    justify-conent: space-evenly;
-    text-align: center;
-    border-bottom-left-radius: 5px;
-    border-bottom-right-radius: 5px;
-  }
-
-  .about-section{
-    margin-top: 30px;
-    margin-bottom: 50px;
-  }
-
-  .section-header{
-    font-size: 35px;
-  }
-
-  .header{
-    font-size: 20px;
-  }
-  .characteristics{
-    margin-top: 20px;
-  }
-  .characteristics .view{
-    font-size: 12px;
-    margin-bottom: 3px;
-    margin-left: 15px;
-    color: #9D97E0;
-    cursor: pointer;
-  }
-
-  .view:hover{
-    color: #fbbf81 !important;
-  }
-
-  .management{
-    margin-top: 20px;
-    border-left: 1px solid #E6E6E6;
-  }
-  .management .header{
-    margin-left: 20px;
-    align-self: baseline;
-  }
-  .explain-card-wrapper{
-    margin-left:20px;
-    margin-top: 15px;
-    background: #F1F1FE;
-    border-radius: 7px;
-  }
-  .explain-card{
-    display: flex;
-    flex-direction: column;
-    margin: 15px;
-  }
-  .explain-card p{
-    margin-bottom: 5px;
-  }
-  .explain-card span{
-    margin-bottom: 2px;
-  }
-  .options-btn{
-    color: #837CD0;
-    margin-top: 15px;
-  }
-  .desc ul li{
-    margin-bottom: 10px;
-    margin-top: 10px;
-    margin-left: 14px;
-    margin-right: 8px;
-  }
-  .desc ul li::before{
-    content: "\2022";
-    color: #F5BF81;
-    font-weight: 1000;
-    display: inline-block;
-    width: 1em;
-    margin-left: -1em;
-  }
-  .li-desc{
-    font-weight: 700;
-  }
-  .buttons .vs-button{
-    margin: 20px 0;
-    color: white;
-  }
-  .desc p{
-    margin-top: 15px;
-    margin-bottom: 10px;
-    font-weight: 500;
-    font-size: 16px;
-  }
-  .management .options-btn{
-    margin-left: 20px;
-  }
-  .star-rating{
-    margin-left: 5px;
-  }
-  .agile{
-    width: 400px;
-  }
-  .agile .unit-picture{
-    width: 400px;
+  margin-bottom: 15px;
+  @media screen and (max-width: 767px) {
     height: 300px;
+    .slide {
+      height: 300px;
+    }
   }
-  .agile__dots {
-    bottom: 10px;
-    flex-direction: column;
-    right: 10px;
-    position: absolute;
+}
+.carousel-thumbnails {
+  overflow: hidden;
+  .slick-slide {
+    margin: 0 7px;
   }
-
-  .agile__dot {
-    margin: 5px 0;
+  .slick-list {
+    margin: 0 -7px;
   }
-  .agile .unit-picture{
-    border-radius: 5px;
-  }
-
-  .agile__dot button {
-    background-color: transparent;
-    border: 1px solid #000;
-    cursor: pointer;
-    display: block;
-    height: 10px;
-    font-size: 0;
-    line-height: 0;
-    margin: 0;
-    padding: 0;
-    transition-duration: .3s;
-    width: 10px;
-  }
-
-  .agile__dot--current button, .agile__dot:hover button {
-    background-color: #fff;
-  }
-
-  .assumption-input{
+  .slick-track {
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-top: 15px;
   }
+  .slide {
+    overflow: hidden;
+    border-radius: 3px;
+    > img,
+    > video {
+      min-width: 150px;
+      border-radius: inherit;
+      max-width: 100%;
+      max-height: 86px;
+      object-fit: cover;
+      object-position: center;
+      height: 100%;
+      cursor: pointer;
+    }
+    @media screen and (max-width: 576px) {
+      > img,
+      > video {
+        min-width: initial;
+      }
+    }
+  }
+}
+.invest-type-btn {
+  border: 1px solid #fbbf81;
+  color: #fbbf81;
+  background-color: white;
+  height: fit-content;
+  p {
+    padding: 25px;
+    font-size: 15px;
+  }
+  &:hover,
+  &:focus {
+    background: lighten($color: #fbbf81, $amount: 10%);
+    color: white;
+    border-color: lighten($color: #fbbf81, $amount: 10%);
+  }
+}
+.invest-type-btn.type-selected {
+  color: white;
+  background-color: #fbbf81;
+
+}
+
+.con-vs-slider{
+  min-width: unset;
+}
+.actions {
+  display: flex;
+  margin: 0 -7px;
+  .action-button {
+    display: inline-flex;
+    background-color: #fbbf81;
+    color: white;
+    border: 0;
+    align-items: center;
+    padding: 8px 12px;
+    border-radius: 25px;
+    margin: 7px;
+    span {
+      font-weight: 500;
+      font-size: 0.8rem;
+    }
+    svg {
+      margin-left: 5px;
+    }
+    &:hover, &:focus{
+      background-color: darken($color: #fbbf81, $amount: 10%);
+    }
+  }
+}
+.adjust {
+  padding: 1rem;
+}
+.bid-subtotal {
+  padding: 1rem;
+}
+.bid-subtotal .calculated {
+  margin: 20px 0;
+}
+.left-btn {
+  border-radius: 9999px;
+}
+.right-btn {
+  border-radius: 9999px;
+}
+.unit-info {
+  position: relative;
+}
+.unit-picture {
+  width: 300px;
+  height: 200px;
+  overflow: hidden;
+  border-top-left-radius: 5px;
+  border-top-right-radius: 5px;
+}
+.unit-stats {
+  width: 300px;
+  margin-top: -7px;
+}
+.save {
+  position: absolute;
+  right: 2%;
+  top: 2%;
+}
+.stat {
+  height: 50px;
+  justify-content: space-evenly;
+  border: 0.5px solid lightgray;
+}
+
+.stat span {
+  margin-left: 5px;
+}
+
+.stat star-rating {
+  margin-left: 5px;
+}
+.card-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.card-wrapper .value {
+  font-weight: 700;
+}
+.address {
+  display: flex;
+  flex-direction: column;
+  justify-conent: space-evenly;
+  text-align: center;
+  border-bottom-left-radius: 5px;
+  border-bottom-right-radius: 5px;
+}
+.about {
+  @media screen and (max-width: 992px) {
+    flex-direction: column;
+    .management {
+      border-left: 0;
+    }
+  }
+}
+.about-section {
+  margin-top: 30px;
+  margin-bottom: 50px;
+}
+
+.section-header {
+  font-size: 35px;
+}
+
+.header {
+  font-size: 20px;
+}
+.characteristics {
+  margin-top: 20px;
+}
+.characteristics .view {
+  font-size: 12px;
+  margin-bottom: 3px;
+  margin-left: 15px;
+  color: #9d97e0;
+  cursor: pointer;
+}
+
+.view:hover {
+  color: #fbbf81 !important;
+}
+
+.management {
+  margin-top: 20px;
+  border-left: 1px solid #e6e6e6;
+}
+.management .header {
+  margin-left: 20px;
+  align-self: baseline;
+}
+.explain-card-wrapper {
+  margin-left: 20px;
+  margin-top: 15px;
+  background: #f1f1fe;
+  border-radius: 7px;
+}
+.explain-card {
+  display: flex;
+  flex-direction: column;
+  margin: 15px;
+}
+.explain-card p {
+  margin-bottom: 5px;
+}
+.explain-card span {
+  margin-bottom: 2px;
+}
+.options-btn {
+  color: #837cd0;
+  margin-top: 15px;
+}
+.desc ul li {
+  margin-bottom: 10px;
+  margin-top: 10px;
+  margin-left: 14px;
+  margin-right: 8px;
+}
+.desc ul li::before {
+  content: "\2022";
+  color: #f5bf81;
+  font-weight: 1000;
+  display: inline-block;
+  width: 1em;
+  margin-left: -1em;
+}
+.li-desc {
+  font-weight: 700;
+}
+.buttons .vs-button {
+  margin: 20px 0;
+  color: white;
+}
+.desc p {
+  margin-top: 15px;
+  margin-bottom: 10px;
+  font-weight: 500;
+  font-size: 16px;
+}
+.management .options-btn {
+  margin-left: 20px;
+}
+.star-rating {
+  margin-left: 5px;
+}
+.agile {
+  width: 400px;
+}
+.agile .unit-picture {
+  width: 400px;
+  height: 300px;
+}
+.agile__dots {
+  bottom: 10px;
+  flex-direction: column;
+  right: 10px;
+  position: absolute;
+}
+
+.agile__dot {
+  margin: 5px 0;
+}
+.agile .unit-picture {
+  border-radius: 5px;
+}
+
+.agile__dot button {
+  background-color: transparent;
+  border: 1px solid #000;
+  cursor: pointer;
+  display: block;
+  height: 10px;
+  font-size: 0;
+  line-height: 0;
+  margin: 0;
+  padding: 0;
+  transition-duration: 0.3s;
+  width: 10px;
+}
+
+.agile__dot--current button,
+.agile__dot:hover button {
+  background-color: #fff;
+}
+
+.assumption-input {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 15px;
+}
 </style>

@@ -1,6 +1,8 @@
 <template>
   <div>
-
+    <div class="flex flex-wrap justify-between">
+      <condos-card :unit="item" v-for="item in deals"></condos-card>
+    </div>
   </div>
 </template>
 
@@ -51,12 +53,14 @@
     import HNavMenu from '@/layouts/components/horizontal-nav-menu/HorizontalNavMenu.vue';
     import CondosCard from '../layouts/components/CondosCard.vue';
     import CondosCardBig from '../layouts/components/CondosCardBig.vue';
+    import { API, graphqlOperation } from 'aws-amplify'
+    import {listDeals} from "../graphql/custom-queries";
     export default{
         data(){
             return {
                 items: [1,2,3,4,5,6,7,8],
                 favorites: [1,2,3,4],
-                myDeals: [1,2,3,4],
+                deals: [],
                 collapseDeals: true,
                 activeItem: true,
                 collapseFav: true,
@@ -65,6 +69,16 @@
                 myBuildings: 'Boulevard Royale',
                 favBuilding: 'Downtown Brickell',
             }
+        },
+        methods: {
+            async getMyDeals(){
+                this.deals = await API.graphql(graphqlOperation(listDeals, {filter: {owner: {eq: this.$store.state.userObject.id}}}))
+                this.deals = this.deals.data.listDeals.items;
+                console.log(this.deals);
+            }
+        },
+        created() {
+            this.getMyDeals();
         },
         components: {
             HNavMenu, CondosCard, CondosCardBig,

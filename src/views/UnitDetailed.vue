@@ -98,7 +98,7 @@
 
     <div class="about-section w-full">
       <div class="about-unit w-full">
-        <div class="section-header w-full flex justify-center">About the Building</div>
+        <div class="section-header w-full flex justify-center">About the Unit</div>
         <div class="about flex justify-center">
           <div class="characteristics lg:w-7/12 flex flex-col">
             <div class="header w-full">
@@ -281,6 +281,12 @@ export default {
   background: #ffead2;
   border-radius: 20px;
   height: 150px;
+}
+.col-wrapper{
+  max-width: 100%;
+  @media screen and (max-width: 991px){
+    width: 100%;
+  }
 }
 .rental {
   background: #fbbf81;

@@ -16,6 +16,7 @@
         <vs-input label-placeholder="Total Square Footage" class="w-1/3"></vs-input>
         <v-select placeholder="Select Amenities" multiple label="name" :options="amenities.data.listAmenitys.items" class="w-1/3"></v-select>
         <v-select placeholder="Select Privacy" :options="['Private', 'Public', 'Hidden']" class="w-1/3" v-model="selectedPrivacy"></v-select>
+        <v-select placeholder="Select Building Status" :options="['New Construction', 'Pre-Construction', '']" class="w-1/3" v-model="selectedPrivacy"></v-select>
         <input type="file" multiple id="uploadBuildingImages">
         <input type="file" multiple id="uploadBuildingVideos">
         <vs-button @click="createBuilding()" v-model="selectedAmenities">Create</vs-button>
@@ -71,7 +72,9 @@
                   this.storagePutBuildingImage();
                   this.storagePutBuildingVideo();
                   this.createNewBuilding.privacy = this.selectedPrivacy;
+                  this.createNewBuilding.owner = this.$store.state.userObject.id;
                   this.createdBuilding = await API.graphql(graphqlOperation(createBuilding, {input: this.createNewBuilding}));
+
                   console.log(this.createdBuilding);
             },
             moment1(){

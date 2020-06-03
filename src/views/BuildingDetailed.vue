@@ -18,7 +18,7 @@
             <span class="font-bold">City:</span>
             {{building.city.name}}
           </span>
-          <span>
+          <span v-if="building.privacy == 'Public' || building.userAccess.includes(this.$store.state.userObject.id) || building.owner == this.$store.state.userObject.id">
             <span class="font-bold">Address:</span>
             {{building.addres}}
           </span>
@@ -26,7 +26,7 @@
             <span class="font-bold">State:</span>
             {{building.state}}
           </span>
-          <span>
+          <span v-if="building.privacy == 'Public' || building.userAccess.includes(this.$store.state.userObject.id) || building.owner == this.$store.state.userObject.id">
             <span class="font-bold">ZIP:</span>
             {{building.zip}}
           </span>
@@ -39,11 +39,11 @@
             {{building.floors}} floors
           </span>
           <span>
-            <span class="font-bold">Price Range:</span>
+            <span v-if="building.privacy == 'Public' || building.userAccess.includes(this.$store.state.userObject.id) || building.owner == this.$store.state.userObject.id" class="font-bold">Price Range:</span>
             {{min_price.toLocaleString("en-US", {style: "currency", currency: "USD"})}} - {{max_price.toLocaleString("en-US", {style: "currency", currency: "USD"})}}
           </span>
           <span>
-            <span class="font-bold">Total units:</span>
+            <span class="font-bold">Total units avaliable:</span>
             {{building.units.items.length}}
           </span>
           <span>
@@ -61,7 +61,10 @@
           <span>
             <span class="font-bold">Condo dues:</span>
           </span>
-          <div class="flex flex-wrap sm:flex-no-wrap w-full mt-5 sm:-mx-3 justify-center xl:justify-start">
+          <div v-if="building.privacy == 'Private' || building.privacy == 'Hidden'" class="mt-4 mb-4">
+          <vs-button @click="requestAccess()" v-if="!building.userAccess.includes(this.$store.state.userObject.id) && building.owner != this.$store.state.userObject.id">Request Access</vs-button>
+          </div>
+            <div v-if="building.privacy == 'Public' || building.userAccess.includes(this.$store.state.userObject.id) || building.owner == this.$store.state.userObject.id" class="flex flex-wrap sm:flex-no-wrap w-full mt-5 sm:-mx-3 justify-center xl:justify-start">
             <div class="card mb-3 w-full sm:w-5/12 mx-3 p-2">
               <div class="card-wrapper">
                 <span>Estimated rental income in this building</span>
@@ -130,7 +133,7 @@
       <p>Condos.com Incentive</p>
       <p>CONTACT US TO LEARN MORE</p>
     </div>
-    <div class="deal-units w-full flex flex-wrap justify-around mt-4 mb-4">
+    <div class="deal-units w-full flex flex-wrap justify-around mt-4 mb-4" v-if="building.privacy == 'Public' || building.userAccess.includes(this.$store.state.userObject.id) || building.owner == this.$store.state.userObject.id">
       <h2 class="w-full text-center mb-10 text-4xl">My Units In This Building</h2>
       <div v-for="unit in this.building.units.items" class="unit-card">
         <div class="unit-info">
@@ -169,7 +172,7 @@
         </div>
       </div>
     </div>
-    <div class="deal-units w-full flex flex-wrap justify-around mt-4 mb-4">
+    <div class="deal-units w-full flex flex-wrap justify-around mt-4 mb-4" v-if="building.privacy == 'Public' || building.userAccess.includes(this.$store.state.userObject.id) || building.owner == this.$store.state.userObject.id">
       <h2 class="w-full text-center mb-10 text-4xl">My Deals In This Building</h2>
       <div class="unit-card">
         <div class="unit-info">
@@ -372,7 +375,7 @@ import "vue-slick-carousel/dist/vue-slick-carousel-theme.css";
 import vSelect from "vue-select";
 import { getBuilding, getUnit } from "../graphql/queries";
 import { API, graphqlOperation, Storage } from "aws-amplify";
-import {updateUser} from "../graphql/mutations";
+import {createAccessRequest, updateUser} from "../graphql/mutations";
 export default {
   data() {
     return {
@@ -430,6 +433,8 @@ export default {
         graphqlOperation(getBuilding, { id: this.$route.params.id })
       );
       this.building = this.building.data.getBuilding;
+      console.log(this.building.owner);
+      console.log(this.$store.state.userObject.id);
       let buildingAssets = [
         ...this.building.images.map(item => ({ link: item }))
       ].concat(
@@ -441,7 +446,7 @@ export default {
           Storage.get(asset.link).then(result => ({ ...asset, link: result }))
         );
       }
-
+      console.log(this.building);
       Promise.all(buildingAssets).then(
         result => (this.building.images = [...result])
       );
@@ -460,6 +465,7 @@ export default {
       this.max_price = max;
       this.query_loaded = true;
       this.images_loaded = true;
+      if(this.building.userAccess == null) this.building.userAccess = [];
       console.log(this.building);
       console.log("I'm building!")
     },
@@ -477,6 +483,16 @@ export default {
               this.$store.commit('updateUserFav', id);
               await API.graphql(graphqlOperation(updateUser, {input: updateFavorites}))
           }
+      },
+      async requestAccess() {
+          let request = {
+              user: this.$store.state.userObject.id,
+              accessRequestBuildingId: this.$route.params.id,
+          };
+          let check = await API.graphql(
+              graphqlOperation(createAccessRequest, { input: request })
+          );
+          console.log(check);
       }
       //transformImage(image){
 //

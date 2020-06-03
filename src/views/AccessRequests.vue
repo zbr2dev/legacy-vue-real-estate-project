@@ -15,18 +15,49 @@
         Nothing here right now...
       </div>
       </div>
+    <div :key="parent_index" v-for="item, parent_index in myBuildings" class="access-request flex flex-col w-1/2 justify-between items-start">
+      <div class="h-full" v-if="item.accessRequets.items.length > null">
+        <h2>Building Name: {{item.name}}</h2>
+        <div :key="index" v-for="request, index in item.accessRequets.items" class="flex items-center mt-2 flex-grow-1 justify-between">
+          <span>User {{request.user}} had requested access to {{request.building.name}}</span>
+          <div class="flex">
+            <vs-button class="ml-2" @click="allowBuildingAccess(request.building.id, request.user, request.building.userAccess, request.id, parent_index, index)">Allow</vs-button>
+            <vs-button class="ml-2" @click="denyAccess(request.id, parent_index, index)">Deny</vs-button>
+          </div>
+        </div>
+      </div>
+      <div class="h-full" v-else>
+        Nothing here right now...
+      </div>
     </div>
-  </div>
+    <div :key="parent_index" v-for="item, parent_index in myDeals" class="access-request flex flex-col w-1/2 justify-between items-start">
+      <div class="h-full" v-if="item.accessRequets.items.length > null">
+        <h2>Deal: {{item.id}}</h2>
+        <div :key="index" v-for="request, index in item.accessRequets.items" class="flex items-center mt-2 flex-grow-1 justify-between">
+          <span>User {{request.user}} had requested access to deal</span>
+          <div class="flex">
+            <vs-button class="ml-2" @click="allowDealAccess(request.deal.id, request.user, request.deal.userAccess, request.id, parent_index, index)">Allow</vs-button>
+            <vs-button class="ml-2" @click="denyAccess(request.id, parent_index, index)">Deny</vs-button>
+          </div>
+        </div>
+      </div>
+      <div class="h-full" v-else>
+        Nothing here right now...
+      </div>
+    </div>
+    </div>
 </template>
 
 <script>
     import { API, graphqlOperation, Storage } from 'aws-amplify'
-    import { listMyUnits } from "../graphql/custom-queries"
-    import { updateUnit, deleteAccessRequest } from "../graphql/mutations"
+    import { listMyUnits, listMyBuildings, listMyDeals } from "../graphql/custom-queries"
+    import { updateUnit,updateBuilding,updateDeal, deleteAccessRequest } from "../graphql/mutations"
     export default{
         data(){
             return{
                 myUnits: [],
+                myBuildings: [],
+                myDeals: [],
             }
         },
         methods: {
@@ -34,6 +65,16 @@
                 this.myUnits = await API.graphql(graphqlOperation(listMyUnits, {filter: {owner: {eq: this.$store.state.userObject.id}}}))
                 this.myUnits = this.myUnits.data.listUnits.items;
                 console.log(this.myUnits);
+            },
+            async listMyBuildings(){
+                this.myBuildings = await API.graphql(graphqlOperation(listMyBuildings, {filter: {owner: {eq: this.$store.state.userObject.id}}}))
+                this.myBuildings = this.myBuildings.data.listBuildings.items;
+                console.log(this.myBuildings);
+            },
+            async listMyDeals(){
+                this.myDeals = await API.graphql(graphqlOperation(listMyDeals, {filter: {owner: {eq: this.$store.state.userObject.id}}}))
+                this.myDeals = this.myDeals.data.listDeals.items;
+                console.log(this.myDeals);
             },
             async allowAccess(id, user, accessArray, requestID, parent_index, index){
                 this.$vs.loading()
@@ -53,18 +94,56 @@
                     console.log(this.myUnits[parent_index].accessRequets.items)
                 this.$vs.loading.close();
             },
+            async allowBuildingAccess(id, user, accessArray, requestID, parent_index, index){
+                this.$vs.loading()
+                if(accessArray == null)  accessArray = []
+                let updateInput = {
+                    id: id,
+                    userAccess: [...accessArray],
+                }
+                updateInput.userAccess.push(user);
+                await API.graphql(graphqlOperation(updateBuilding, {input: updateInput}))
+                let deleteRequest = {
+                    id: requestID
+                }
+                await API.graphql(graphqlOperation(deleteAccessRequest, {input: deleteRequest}))
+                console.log(this.myBuildings[parent_index].accessRequets.items)
+                this.myBuildings[parent_index].accessRequets.items.splice(index, 1);
+                console.log(this.myBuildings[parent_index].accessRequets.items)
+                this.$vs.loading.close();
+            },
+            async allowDealAccess(id, user, accessArray, requestID, parent_index, index){
+                this.$vs.loading()
+                if(accessArray == null)  accessArray = []
+                let updateInput = {
+                    id: id,
+                    userAccess: [...accessArray],
+                }
+                updateInput.userAccess.push(user);
+                await API.graphql(graphqlOperation(updateDeal, {input: updateInput}))
+                let deleteRequest = {
+                    id: requestID
+                }
+                await API.graphql(graphqlOperation(deleteAccessRequest, {input: deleteRequest}))
+                console.log(this.myDeals[parent_index].accessRequets.items)
+                this.myDeals[parent_index].accessRequets.items.splice(index, 1);
+                console.log(this.myDeals[parent_index].accessRequets.items)
+                this.$vs.loading.close();
+            },
             async denyAccess(requestID, parent_index, index){
                 this.$vs.loading();
                 let deleteRequest = {
                     id: requestID
                 }
                 await API.graphql(graphqlOperation(deleteAccessRequest, {input: deleteRequest}));
-                this.myUnits[parent_index].accessRequets.items.splice(index, 1);
+                this.myBuildings[parent_index].accessRequets.items.splice(index, 1);
                 this.$vs.loading.close();
             }
         },
         mounted() {
             this.listMyUnits();
+            this.listMyBuildings();
+            this.listMyDeals();
         }
     }
 </script>
