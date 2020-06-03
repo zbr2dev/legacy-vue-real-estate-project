@@ -56,6 +56,8 @@
           },
           async createDeal(){
               this.newDeal.createdDate = moment().format("YYYY.M.DD");
+              this.newDeal.owner = this.$store.state.userObject.id;
+              console.log(this.newDeal);
               const dealContext = await API.graphql(graphqlOperation(createDeal, {input: this.newDeal}))
               this.selectedUnits.forEach(async function(unit) {
                   unit.unitDealId = dealContext.data.createDeal.id;
