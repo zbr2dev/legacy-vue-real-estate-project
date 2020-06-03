@@ -57,11 +57,10 @@
           async createDeal(){
               this.newDeal.createdDate = moment().format("YYYY.M.DD");
               this.newDeal.owner = this.$store.state.userObject.id;
-              console.log(this.newDeal);
+              this.newDeal.dealBuildingId = this.selectedBuilding.id;
               const dealContext = await API.graphql(graphqlOperation(createDeal, {input: this.newDeal}))
               this.selectedUnits.forEach(async function(unit) {
                   unit.unitDealId = dealContext.data.createDeal.id;
-                  console.log("YAY!");
                   await API.graphql(graphqlOperation(updateUnit, {input: unit}))
               })
           },
@@ -71,7 +70,6 @@
                   params = this.$route.params.id.split('_');
 
               }
-                console.log(this.buildings);
                 this.buildings.data.listBuildings.items.forEach(item => {
                     if(item.id == params[0]){
                         this.selectedBuilding = item;
