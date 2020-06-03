@@ -47,6 +47,9 @@ const mutations = {
   updateUserFav(state, val){
     state.userObject.favorites.push(val);
   },
+  updateUserDev(state,val){
+    state.userObject.developer = val;
+  },
 
 
   // VxAutoSuggest

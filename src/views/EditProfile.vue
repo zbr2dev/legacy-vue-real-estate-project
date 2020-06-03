@@ -106,6 +106,7 @@
                      contentType: selectedFile[0].type
                  })
              }
+             console.log(updatedUser);
              this.user = await API.graphql(graphqlOperation(updateUser, {input: updatedUser}))
              this.user = this.user.data.updateUser;
              let mergeUser = { ...this.$store.state.userObject, ...this.user};

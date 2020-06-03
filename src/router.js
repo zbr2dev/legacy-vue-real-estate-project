@@ -114,7 +114,7 @@ const router = new Router({
                 {
                     path: '/edit-developer',
                     name: 'edit-developer',
-                    component: () => import('./views/EditProfile'),
+                    component: () => import('./views/EditDeveloper'),
                     meta: {
                         nav: false,
                     }

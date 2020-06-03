@@ -129,7 +129,7 @@
 
           <span class="value">$00.00</span>
         <vs-button  color="#fbbf81" class="w-full rounded-full" @click="activePrompt = true">DETAILS</vs-button>
-          <!--<vs-prompt
+          <vs-prompt
               @cancel="val=''"
               @accept="acceptAlert"
               @close="close"
@@ -241,7 +241,7 @@
               </vx-input-group>
             </div>
           </div>
-          </vs-prompt>-->
+          </vs-prompt>
         </div>
       </div>
 
@@ -265,7 +265,7 @@
           <span class="value">$00.00 /sf</span>
           <span class="value">$00.00 total for the unit</span>
           <vs-button  color="#fbbf81" class="w-full rounded-full" @click="activePrompt2 = true">DETAILS</vs-button>
-          <!--<vs-prompt
+          <vs-prompt
               @cancel="val=''"
               @accept="acceptAlert"
               @close="close"
@@ -321,7 +321,7 @@
                 </vx-input-group>
               </div>
             </div>
-          </vs-prompt>-->
+          </vs-prompt>
        </div>
       </div>
 
@@ -439,7 +439,7 @@
       <p>Condos.com Incentive</p>
       <p>CONTACT US TO LEARN MORE</p>
     </div>
-
+    <h1 class="w-full text-center mb-4">Units In This Deal</h1>
     <div class="deal-units w-full flex justify-around">
       <div class="unit-card" v-for="unit in this.deal.unitNumbers.items">
         <div class="unit-info">

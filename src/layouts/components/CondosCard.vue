@@ -6,12 +6,22 @@
         <span class="">{{from_now}}</span>
       </div>
       <div class="card-info-container">
-        <span class="ml-4 font-bold">Pre-Construction</span>
-        <h1 class="name">{{ unit.name }}</h1>
-        <h1 class="name">{{ unit.nickname }}</h1>
-        <div class="rates">
+        <span v-if="unit.name != null || unit.nickname != null" class="ml-4 font-bold">Pre-Construction</span>
+        <h1 v-if="unit.name != null" class="name">{{ unit.name }}</h1>
+        <h1 v-if="unit.nickname != null" class="name">{{ unit.nickname }}</h1>
+        <h1 v-if="unit.name == null && unit.nickname == null" class="name">Deal</h1>
+        <div v-if="unit.nickname != null" class="rates">
           <div>10% Cap Rate, </div>
           <div>$100k+ /mo Rental</div>
+          <div>{{unit.squareFootage}} m2</div>
+        </div>
+        <div v-if="unit.name != null" class="rates">
+          <div>{{unit.units.items.length}} units in building</div>
+          <div>$100k+ /mo Rental</div>
+        </div>
+        <div v-if="unit.name == null && unit.nickname == null " class="rates">
+          <div>{{unit.unitNumbers.items.length}} unit deal</div>
+          <div v-if="unit.developer != null">{{unit.developer.name}}</div>
         </div>
       </div>
     </div>
@@ -53,10 +63,12 @@
             },
             seeType() {
                 console.log(this.unit.name);
-               if(this.unit.name == null) {
+               if(this.unit.name == null && this.unit.nickname != null) {
                  this.link = '../unit-details/' + this.unit.id;
-               } else {
+               } else if(this.unit.name != null){
                    this.link = '../building-details/' + this.unit.id;
+               } else {
+                   this.link = '../deal-details/' + this.unit.id;
                }
                console.log(this.link);
            },

@@ -131,10 +131,10 @@
       <p>CONTACT US TO LEARN MORE</p>
     </div>
     <div class="deal-units w-full flex flex-wrap justify-around mt-4 mb-4">
-      <h2 class="w-full text-center mb-10 text-4xl">My Deals In This Building</h2>
-      <div class="unit-card">
+      <h2 class="w-full text-center mb-10 text-4xl">My Units In This Building</h2>
+      <div v-for="unit in this.building.units.items" class="unit-card">
         <div class="unit-info">
-          <img src="../../public/heart.svg" class="save" />
+          <img src="../../public/heart.svg" class="save" @click="addToFavorites(unit.id)"/>
           <img src="../../public/unit.jpg" class="unit-picture" />
         </div>
         <div class="unit-stats flex flex-wrap">
@@ -163,107 +163,14 @@
             ></star-rating>
           </div>
           <div class="w-full stat address">
-            <span>522 Laurel Mist Ct</span>
-            <span>West Columbia, SC 29170</span>
-          </div>
-        </div>
-      </div>
-      <div class="unit-card">
-        <div class="unit-info">
-          <img src="../../public/heart.svg" class="save" />
-          <img src="../../public/unit.jpg" class="unit-picture" />
-        </div>
-        <div class="unit-stats flex flex-wrap">
-          <div class="w-1/2 stat flex flex-col">
-            <span>Current Rent</span>
-            <span>$1.563</span>
-          </div>
-          <div class="w-1/2 stat flex flex-col">
-            <span>Cap Rate</span>
-            <span>3.62%</span>
-          </div>
-          <div class="w-1/2 stat flex flex-col">
-            <span>Total Return</span>
-            <span>
-              $48,067
-              <span>/5 Yr</span>
-            </span>
-          </div>
-          <div class="w-1/2 stat flex flex-col">
-            <span>Neigbourhood</span>
-            <star-rating :rating="rating" :star-style="starStyle" :is-indicator-active="false"></star-rating>
-          </div>
-          <div class="w-full stat address">
-            <span>522 Laurel Mist Ct</span>
-            <span>West Columbia, SC 29170</span>
-          </div>
-        </div>
-      </div>
-      <div class="unit-card">
-        <div class="unit-info">
-          <img src="../../public/heart.svg" class="save" />
-          <img src="../../public/unit.jpg" class="unit-picture" />
-        </div>
-        <div class="unit-stats flex flex-wrap">
-          <div class="w-1/2 stat flex flex-col">
-            <span>Current Rent</span>
-            <span>$1.563</span>
-          </div>
-          <div class="w-1/2 stat flex flex-col">
-            <span>Cap Rate</span>
-            <span>3.62%</span>
-          </div>
-          <div class="w-1/2 stat flex flex-col">
-            <span>Total Return</span>
-            <span>
-              $48,067
-              <span>/5 Yr</span>
-            </span>
-          </div>
-          <div class="w-1/2 stat flex flex-col">
-            <span>Neigbourhood</span>
-            <star-rating :rating="rating" :star-style="starStyle" :is-indicator-active="false"></star-rating>
-          </div>
-          <div class="w-full stat address">
-            <span>522 Laurel Mist Ct</span>
-            <span>West Columbia, SC 29170</span>
-          </div>
-        </div>
-      </div>
-      <div class="unit-card">
-        <div class="unit-info">
-          <img src="../../public/heart.svg" class="save" />
-          <img src="../../public/unit.jpg" class="unit-picture" />
-        </div>
-        <div class="unit-stats flex flex-wrap">
-          <div class="w-1/2 stat flex flex-col">
-            <span>Current Rent</span>
-            <span>$1.563</span>
-          </div>
-          <div class="w-1/2 stat flex flex-col">
-            <span>Cap Rate</span>
-            <span>3.62%</span>
-          </div>
-          <div class="w-1/2 stat flex flex-col">
-            <span>Total Return</span>
-            <span>
-              $48,067
-              <span>/5 Yr</span>
-            </span>
-          </div>
-          <div class="w-1/2 stat flex flex-col">
-            <span>Neigbourhood</span>
-            <star-rating :rating="rating" :star-style="starStyle" :is-indicator-active="false"></star-rating>
-          </div>
-          <div class="w-full stat address">
-            <span>522 Laurel Mist Ct</span>
-            <span>West Columbia, SC 29170</span>
+            <span>{{unit.address}}</span>
+            <span>{{unit.state}} {{unit.zip}}</span>
           </div>
         </div>
       </div>
     </div>
     <div class="deal-units w-full flex flex-wrap justify-around mt-4 mb-4">
-      <h2 class="w-full text-center mb-10 text-4xl">My Units In This Building</h2>
+      <h2 class="w-full text-center mb-10 text-4xl">My Deals In This Building</h2>
       <div class="unit-card">
         <div class="unit-info">
           <img src="../../public/heart.svg" class="save" />
@@ -465,6 +372,7 @@ import "vue-slick-carousel/dist/vue-slick-carousel-theme.css";
 import vSelect from "vue-select";
 import { getBuilding, getUnit } from "../graphql/queries";
 import { API, graphqlOperation, Storage } from "aws-amplify";
+import {updateUser} from "../graphql/mutations";
 export default {
   data() {
     return {
@@ -552,7 +460,37 @@ export default {
       this.max_price = max;
       this.query_loaded = true;
       this.images_loaded = true;
-    }
+      console.log(this.building);
+      console.log("I'm building!")
+    },
+      async addToFavorites(id){
+          let currentFavorites = this.$store.state.userObject;
+          if(currentFavorites.favorites == null) currentFavorites.favorites = [];
+          let updateFavorites = {
+              id: this.$store.state.currentUserID,
+              favorites: [...currentFavorites.favorites],
+          }
+          console.log(updateFavorites.favorites.includes(id));
+          if(updateFavorites.favorites.includes(id) == false)
+          {
+              updateFavorites.favorites.push(id);
+              this.$store.commit('updateUserFav', id);
+              await API.graphql(graphqlOperation(updateUser, {input: updateFavorites}))
+          }
+      }
+      //transformImage(image){
+//
+       // let imgLink = image;
+      //  if(imgLink!=undefined) {
+       // let resultLink = 0;
+       //     Storage.get(imgLink).then(result => {
+       //         resultLink = result;
+               //console.log(imgLink);
+          //  })
+       // console.log(resultLink[0]);
+       // }
+
+     // }
   },
   created() {
     this.getBuilding();
