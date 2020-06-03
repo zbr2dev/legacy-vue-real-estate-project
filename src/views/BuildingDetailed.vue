@@ -61,7 +61,10 @@
           <span>
             <span class="font-bold">Condo dues:</span>
           </span>
-          <div class="flex flex-wrap sm:flex-no-wrap w-full mt-5 sm:-mx-3 justify-center xl:justify-start">
+          <div v-if="building.privacy == 'Private' || building.privacy == 'Hidden'" class="mt-4 mb-4">
+          <vs-button @click="requestAccess()" v-if="!building.userAccess.includes(this.$store.state.userObject.id) && building.owner != this.$store.state.userObject.id">Request Access</vs-button>
+          </div>
+            <div v-if="building.privacy == 'Public' || building.userAccess.includes(this.$store.state.userObject.id) || building.owner == this.$store.state.userObject.id" class="flex flex-wrap sm:flex-no-wrap w-full mt-5 sm:-mx-3 justify-center xl:justify-start">
             <div class="card mb-3 w-full sm:w-5/12 mx-3 p-2">
               <div class="card-wrapper">
                 <span>Estimated rental income in this building</span>
@@ -372,7 +375,7 @@ import "vue-slick-carousel/dist/vue-slick-carousel-theme.css";
 import vSelect from "vue-select";
 import { getBuilding, getUnit } from "../graphql/queries";
 import { API, graphqlOperation, Storage } from "aws-amplify";
-import {updateUser} from "../graphql/mutations";
+import {createAccessRequest, updateUser} from "../graphql/mutations";
 export default {
   data() {
     return {
@@ -430,6 +433,8 @@ export default {
         graphqlOperation(getBuilding, { id: this.$route.params.id })
       );
       this.building = this.building.data.getBuilding;
+      console.log(this.building.owner);
+      console.log(this.$store.state.userObject.id);
       let buildingAssets = [
         ...this.building.images.map(item => ({ link: item }))
       ].concat(
@@ -478,6 +483,16 @@ export default {
               this.$store.commit('updateUserFav', id);
               await API.graphql(graphqlOperation(updateUser, {input: updateFavorites}))
           }
+      },
+      async requestAccess() {
+          let request = {
+              user: this.$store.state.userObject.id,
+              accessRequestBuildingId: this.$route.params.id,
+          };
+          let check = await API.graphql(
+              graphqlOperation(createAccessRequest, { input: request })
+          );
+          console.log(check);
       }
       //transformImage(image){
 //
