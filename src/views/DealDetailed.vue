@@ -619,7 +619,7 @@
 import StarRating from "vue-dynamic-star-rating";
 import { getDeal, getUnit, getUser } from "../graphql/queries";
 import { API, graphqlOperation, Storage } from "aws-amplify";
-import { createBuilding, updateUser } from "../graphql/mutations";
+import {createAccessRequest, createBuilding, updateUser} from "../graphql/mutations";
 import VueSlickCarousel from "vue-slick-carousel";
 import "vue-slick-carousel/dist/vue-slick-carousel.css";
 import "vue-slick-carousel/dist/vue-slick-carousel-theme.css";
@@ -717,7 +717,17 @@ export default {
           graphqlOperation(updateUser, { input: updateFavorites })
         );
       }
-    }
+    },
+      async requestAccess() {
+          let request = {
+              user: this.$store.state.userObject.id,
+              accessRequestDealId: this.$route.params.id,
+          };
+          let check = await API.graphql(
+              graphqlOperation(createAccessRequest, { input: request })
+          );
+          console.log(check);
+      }
   },
   created() {
     this.getDeal();
@@ -809,9 +819,9 @@ export default {
 .invest-type-btn.type-selected {
   color: white;
   background-color: #fbbf81;
-  
+
 }
-.actions { 
+.actions {
   display: flex;
   margin: 0 -7px;
   .action-button{
@@ -830,7 +840,7 @@ export default {
     svg{
       margin-left: 8px;
     }
-    &:hover, &:focus{ 
+    &:hover, &:focus{
       background-color: darken($color: #fbbf81, $amount: 10%);
     }
   }
