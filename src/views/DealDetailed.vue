@@ -703,7 +703,7 @@ export default {
       if (this.deal.userAccess === null) {
         this.deal.userAccess = [];
       }
-      console.log(this.deal);
+      console.log(!(this.deal.owner === this.$store.state.userObject.id) || !this.deal.userAccess.includes(this.$store.state.userObject.id) );
       let sf = 0;
       let imageLinks = [];
       this.deal.unitNumbers.items.forEach(function(item, index) {
