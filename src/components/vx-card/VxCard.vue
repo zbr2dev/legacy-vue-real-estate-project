@@ -245,6 +245,7 @@ export default{
             this.$vs.loading({
                 container: this.$refs.content,
                 scale: 0.5,
+                background: 'white',
             })
             this.tempHidden = true
             this.$emit("refresh", this)

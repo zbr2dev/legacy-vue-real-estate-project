@@ -639,19 +639,6 @@ import vSelect from "vue-select";
 export default {
   data() {
     return {
-      test_unit: {
-        buildingName: {
-          name: "Downtown Brickell",
-          address: "20 W 34th St",
-          city: "New York",
-          unitCount: [1, 2, 3, 4, 5, 6, 7, 8]
-        },
-        bed: 5,
-        bath: 2,
-        squareFootage: 125,
-        priceSF: 120000.99,
-        description: "Studio appartment on the top floor in Downtown"
-      },
       deal: {},
       totalSF: 0,
       from_now: 0,
@@ -672,10 +659,11 @@ export default {
         main: {
           slidesToShow: 1,
           arrows: false,
-          fade: true
+          fade: true,
+          lazyLoad: 'progressive',
         },
         thumbnail: {
-          slidesToShow: 5
+          slidesToShow: 5,
         }
       }
     };
@@ -696,6 +684,7 @@ export default {
       );
     },
     async getDeal() {
+      this.$vs.loading({background: 'white'});
       this.deal = await API.graphql(
         graphqlOperation(getDeal, { id: this.$route.params.id })
       );
@@ -703,7 +692,6 @@ export default {
       if (this.deal.userAccess === null) {
         this.deal.userAccess = [];
       }
-      console.log(!(this.deal.owner === this.$store.state.userObject.id) || !this.deal.userAccess.includes(this.$store.state.userObject.id) );
       let sf = 0;
       let imageLinks = [];
       this.deal.unitNumbers.items.forEach(function(item, index) {
@@ -715,12 +703,12 @@ export default {
         });
       });
       this.images = imageLinks;
+      this.$vs.loading.close();
       this.totalSF = sf;
       if (this.deal.createdDate != null) {
         this.deal.createdDate = this.deal.createdDate.split(".").map(Number);
       }
       this.from_now = moment(this.deal.createdDate).diff(moment(this.moment));
-
       this.from_now = Math.round(-this.from_now / 86400000);
     },
     async addToFavorites(id) {
