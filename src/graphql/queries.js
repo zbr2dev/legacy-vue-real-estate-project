@@ -14,10 +14,7 @@ export const getUser = /* GraphQL */ `
         id
         name
         address
-        city {
-          id
-          name
-        }
+        city
         state
         zip
         webAddress
@@ -69,6 +66,7 @@ export const getUser = /* GraphQL */ `
         buildingName {
           id
           name
+          city
           addres
           state
           zip
@@ -105,10 +103,7 @@ export const getUser = /* GraphQL */ `
           owner
         }
         address
-        city {
-          id
-          name
-        }
+        city
         state
         zip
         unitNumber
@@ -156,6 +151,7 @@ export const getUser = /* GraphQL */ `
         buildingName {
           id
           name
+          city
           addres
           state
           zip
@@ -192,10 +188,7 @@ export const getUser = /* GraphQL */ `
           owner
         }
         address
-        city {
-          id
-          name
-        }
+        city
         state
         zip
         unitNumber
@@ -240,6 +233,7 @@ export const getUser = /* GraphQL */ `
         building {
           id
           name
+          city
           addres
           state
           zip
@@ -282,6 +276,7 @@ export const getUser = /* GraphQL */ `
           id
           name
           address
+          city
           state
           zip
           webAddress
@@ -337,6 +332,7 @@ export const listUsers = /* GraphQL */ `
           id
           name
           address
+          city
           state
           zip
           webAddress
@@ -359,6 +355,7 @@ export const listUsers = /* GraphQL */ `
         myOffers {
           id
           address
+          city
           state
           zip
           unitNumber
@@ -386,6 +383,7 @@ export const listUsers = /* GraphQL */ `
         myReservations {
           id
           address
+          city
           state
           zip
           unitNumber
@@ -438,97 +436,6 @@ export const getCity = /* GraphQL */ `
     getCity(id: $id) {
       id
       name
-      buildings {
-        items {
-          id
-          name
-          addres
-          state
-          zip
-          priceRange
-          beds
-          baths
-          yearBuilt
-          unitBreakout
-          totalUnits
-          floors
-          views
-          coordinates
-          amenities
-          description
-          avgLPrice
-          avgSFPrice
-          avgRPrice
-          avgDOM
-          fhaApproval
-          fnmaApproval
-          devIncentive
-          images
-          videos
-          sitePlan
-          floorPlans
-          marketingCollateral
-          offeringMemorandum
-          nickname
-          condoDues
-          userAccess
-          createdDate
-          privacy
-          status
-          owner
-        }
-        nextToken
-      }
-      developers {
-        items {
-          id
-          name
-          address
-          state
-          zip
-          webAddress
-          email
-          tel
-          mobile
-          nonCircumvent
-          dealsPosted
-          numberOfProjects
-          yearFormed
-          reservationAssignmentTerms
-          contractFlippingTerms
-        }
-        nextToken
-      }
-      units {
-        items {
-          id
-          address
-          state
-          zip
-          unitNumber
-          price
-          bed
-          bath
-          squareFootage
-          priceSF
-          views
-          description
-          amenities
-          devIncentive
-          images
-          videos
-          floorPlan
-          marketingCollateral
-          offeringMemorandum
-          nickname
-          userAccess
-          createdDate
-          privacy
-          status
-          owner
-        }
-        nextToken
-      }
     }
   }
 `;
@@ -542,15 +449,6 @@ export const listCitys = /* GraphQL */ `
       items {
         id
         name
-        buildings {
-          nextToken
-        }
-        developers {
-          nextToken
-        }
-        units {
-          nextToken
-        }
       }
       nextToken
     }
@@ -571,6 +469,7 @@ export const getTransaction = /* GraphQL */ `
           id
           name
           address
+          city
           state
           zip
           webAddress
@@ -593,6 +492,7 @@ export const getTransaction = /* GraphQL */ `
         myOffers {
           id
           address
+          city
           state
           zip
           unitNumber
@@ -620,6 +520,7 @@ export const getTransaction = /* GraphQL */ `
         myReservations {
           id
           address
+          city
           state
           zip
           unitNumber
@@ -723,19 +624,7 @@ export const getDeveloper = /* GraphQL */ `
       id
       name
       address
-      city {
-        id
-        name
-        buildings {
-          nextToken
-        }
-        developers {
-          nextToken
-        }
-        units {
-          nextToken
-        }
-      }
+      city
       state
       zip
       webAddress
@@ -766,6 +655,7 @@ export const getDeveloper = /* GraphQL */ `
         items {
           id
           name
+          city
           addres
           state
           zip
@@ -814,6 +704,7 @@ export const getDeveloper = /* GraphQL */ `
           id
           name
           address
+          city
           state
           zip
           webAddress
@@ -836,6 +727,7 @@ export const getDeveloper = /* GraphQL */ `
         myOffers {
           id
           address
+          city
           state
           zip
           unitNumber
@@ -863,6 +755,7 @@ export const getDeveloper = /* GraphQL */ `
         myReservations {
           id
           address
+          city
           state
           zip
           unitNumber
@@ -920,10 +813,7 @@ export const listDevelopers = /* GraphQL */ `
         id
         name
         address
-        city {
-          id
-          name
-        }
+        city
         state
         zip
         webAddress
@@ -970,6 +860,7 @@ export const getArchitect = /* GraphQL */ `
         items {
           id
           name
+          city
           addres
           state
           zip
@@ -1060,6 +951,7 @@ export const getCommunity = /* GraphQL */ `
         items {
           id
           name
+          city
           addres
           state
           zip
@@ -1153,19 +1045,7 @@ export const getBuilding = /* GraphQL */ `
         }
       }
       name
-      city {
-        id
-        name
-        buildings {
-          nextToken
-        }
-        developers {
-          nextToken
-        }
-        units {
-          nextToken
-        }
-      }
+      city
       addres
       state
       zip
@@ -1183,10 +1063,7 @@ export const getBuilding = /* GraphQL */ `
         id
         name
         address
-        city {
-          id
-          name
-        }
+        city
         state
         zip
         webAddress
@@ -1247,6 +1124,7 @@ export const getBuilding = /* GraphQL */ `
         building {
           id
           name
+          city
           addres
           state
           zip
@@ -1289,6 +1167,7 @@ export const getBuilding = /* GraphQL */ `
           id
           name
           address
+          city
           state
           zip
           webAddress
@@ -1329,6 +1208,7 @@ export const getBuilding = /* GraphQL */ `
         items {
           id
           address
+          city
           state
           zip
           unitNumber
@@ -1384,10 +1264,7 @@ export const listBuildings = /* GraphQL */ `
           name
         }
         name
-        city {
-          id
-          name
-        }
+        city
         addres
         state
         zip
@@ -1405,6 +1282,7 @@ export const listBuildings = /* GraphQL */ `
           id
           name
           address
+          city
           state
           zip
           webAddress
@@ -1453,9 +1331,7 @@ export const listBuildings = /* GraphQL */ `
         nickname
         condoDues
         units {
-          items{
-          id
-          }
+          nextToken
         }
         userAccess
         createdDate
@@ -1488,10 +1364,7 @@ export const getUnit = /* GraphQL */ `
           name
         }
         name
-        city {
-          id
-          name
-        }
+        city
         addres
         state
         zip
@@ -1509,6 +1382,7 @@ export const getUnit = /* GraphQL */ `
           id
           name
           address
+          city
           state
           zip
           webAddress
@@ -1569,19 +1443,7 @@ export const getUnit = /* GraphQL */ `
         }
       }
       address
-      city {
-        id
-        name
-        buildings {
-          nextToken
-        }
-        developers {
-          nextToken
-        }
-        units {
-          nextToken
-        }
-      }
+      city
       state
       zip
       unitNumber
@@ -1599,6 +1461,7 @@ export const getUnit = /* GraphQL */ `
         building {
           id
           name
+          city
           addres
           state
           zip
@@ -1641,6 +1504,7 @@ export const getUnit = /* GraphQL */ `
           id
           name
           address
+          city
           state
           zip
           webAddress
@@ -1706,6 +1570,7 @@ export const listUnits = /* GraphQL */ `
         buildingName {
           id
           name
+          city
           addres
           state
           zip
@@ -1742,10 +1607,7 @@ export const listUnits = /* GraphQL */ `
           owner
         }
         address
-        city {
-          id
-          name
-        }
+        city
         state
         zip
         unitNumber
@@ -1800,10 +1662,7 @@ export const getDeal = /* GraphQL */ `
           name
         }
         name
-        city {
-          id
-          name
-        }
+        city
         addres
         state
         zip
@@ -1821,6 +1680,7 @@ export const getDeal = /* GraphQL */ `
           id
           name
           address
+          city
           state
           zip
           webAddress
@@ -1884,6 +1744,7 @@ export const getDeal = /* GraphQL */ `
         items {
           id
           address
+          city
           state
           zip
           unitNumber
@@ -1914,10 +1775,7 @@ export const getDeal = /* GraphQL */ `
         id
         name
         address
-        city {
-          id
-          name
-        }
+        city
         state
         zip
         webAddress
@@ -1993,6 +1851,7 @@ export const listDeals = /* GraphQL */ `
         building {
           id
           name
+          city
           addres
           state
           zip
@@ -2035,6 +1894,7 @@ export const listDeals = /* GraphQL */ `
           id
           name
           address
+          city
           state
           zip
           webAddress
@@ -2077,10 +1937,7 @@ export const getAccessRequest = /* GraphQL */ `
           name
         }
         name
-        city {
-          id
-          name
-        }
+        city
         addres
         state
         zip
@@ -2098,6 +1955,7 @@ export const getAccessRequest = /* GraphQL */ `
           id
           name
           address
+          city
           state
           zip
           webAddress
@@ -2166,6 +2024,7 @@ export const getAccessRequest = /* GraphQL */ `
         buildingName {
           id
           name
+          city
           addres
           state
           zip
@@ -2202,10 +2061,7 @@ export const getAccessRequest = /* GraphQL */ `
           owner
         }
         address
-        city {
-          id
-          name
-        }
+        city
         state
         zip
         unitNumber
@@ -2250,6 +2106,7 @@ export const getAccessRequest = /* GraphQL */ `
         building {
           id
           name
+          city
           addres
           state
           zip
@@ -2292,6 +2149,7 @@ export const getAccessRequest = /* GraphQL */ `
           id
           name
           address
+          city
           state
           zip
           webAddress
@@ -2335,6 +2193,7 @@ export const listAccessRequests = /* GraphQL */ `
         building {
           id
           name
+          city
           addres
           state
           zip
@@ -2373,6 +2232,7 @@ export const listAccessRequests = /* GraphQL */ `
         unit {
           id
           address
+          city
           state
           zip
           unitNumber
@@ -2428,6 +2288,7 @@ export const getLead = /* GraphQL */ `
         building {
           id
           name
+          city
           addres
           state
           zip
@@ -2470,6 +2331,7 @@ export const getLead = /* GraphQL */ `
           id
           name
           address
+          city
           state
           zip
           webAddress

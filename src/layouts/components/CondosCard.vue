@@ -16,7 +16,7 @@
           <div>{{unit.squareFootage}} m2</div>
         </div>
         <div v-if="unit.name != null" class="rates">
-          <div>{{unit.units.items.length}} units in building</div>
+          <div v-if="unit.units.items != null">{{unit.units.items.length}} units in building</div>
           <div>$100k+ /mo Rental</div>
         </div>
         <div v-if="unit.name == null && unit.nickname == null " class="rates">

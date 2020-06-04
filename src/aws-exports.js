@@ -12,7 +12,10 @@ const awsmobile = {
     "aws_appsync_region": "us-east-2",
     "aws_appsync_authenticationType": "AMAZON_COGNITO_USER_POOLS",
     "aws_user_files_s3_bucket": "condos5bd79dce04934e24b24f7f607f13c41d161122-devfix",
-    "aws_user_files_s3_bucket_region": "us-east-2"
+    "aws_user_files_s3_bucket_region": "us-east-2",
+    "aws_content_delivery_bucket": "dev.condos.com-devfix",
+    "aws_content_delivery_bucket_region": "us-east-2",
+    "aws_content_delivery_url": "http://dev.condos.com-devfix.s3-website.us-east-2.amazonaws.com"
 };
 
 

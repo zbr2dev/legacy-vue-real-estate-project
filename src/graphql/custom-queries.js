@@ -12,10 +12,7 @@ export const listBuildings = /* GraphQL */ `
           name
         }
         name
-        city {
-          id
-          name
-        }
+        city
         addres
         state
         zip
@@ -138,10 +135,7 @@ export const listUnits = /* GraphQL */ `
           status
         }
         address
-        city {
-          id
-          name
-        }
+        city
         state
         zip
         unitNumber
@@ -231,10 +225,7 @@ export const listMyUnits = /* GraphQL */ `
           owner
         }
         address
-        city {
-          id
-          name
-        }
+        city
         state
         zip
         unitNumber
@@ -388,10 +379,7 @@ export const listMyBuildings = /* GraphQL */ `
           name
         }
         name
-        city {
-          id
-          name
-        }
+        city
         addres
         state
         zip

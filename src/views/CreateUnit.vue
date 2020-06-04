@@ -5,6 +5,7 @@
       <div class="w-1/2 inputs">
         <vs-input label-placeholder="Unit Nickname" v-model="newUnit.nickname" class="w-1/3"></vs-input>
         <vs-input label-placeholder="Unit Address" v-model="newUnit.address" class="w-1/3"></vs-input>
+        <vs-input label-placeholder="Unit City" v-model="newUnit.city" class="w-1/3"></vs-input>
         <vs-input label-placeholder="Unit State" v-model="newUnit.state" class="w-1/3"></vs-input>
         <vs-input label-placeholder="Unit ZIP" v-model="newUnit.zip" class="w-1/3"></vs-input>
         <vs-input label-placeholder="Unit Price" v-model="newUnit.price" class="w-1/3"></vs-input>
@@ -13,7 +14,6 @@
         <vs-input label-placeholder="Unit Square Footage" v-model="newUnit.squareFootage" class="w-1/3"></vs-input>
         <vs-input label-placeholder="Unit Description" v-model="newUnit.description" class="w-1/3"></vs-input>
         <vs-input label-placeholder="Unit Developer Incentive" v-model="newUnit.devIncentive" class="w-1/3"></vs-input>
-        <v-select placeholder="Select City" label="name" :options="cities.data.listCitys.items" v-model="selectedCity" class="w-1/3"></v-select>
         <v-select placeholder="Select Building" label="name" :options="buildings.data.listBuildings.items" v-model="selectedBuilding" class="w-1/3"></v-select>
         <v-select placeholder="Select Community" label="name" :options="communities.data.listCommunitys.items" v-model="selectedCommunity" class="w-1/3"></v-select>
         <v-select placeholder="Select Privacy" :options="['Private', 'Public', 'Hidden']" class="w-1/3" v-model="selectedPrivacy"></v-select>

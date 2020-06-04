@@ -21,7 +21,7 @@
 				"s3TemplateURL": "https://s3.amazonaws.com/amplify-condos-devfix-161122-deployment/amplify-cfn-templates/auth/condosd3761e03-cloudformation-template.yml",
 				"logicalId": "authcondosd3761e03"
 			},
-			"lastPushTimeStamp": "2020-06-01T15:51:24.848Z",
+			"lastPushTimeStamp": "2020-06-04T11:08:07.172Z",
 			"output": {
 				"AppClientSecret": "112vptb5bn03epq7333jkit0ukiach9283c54sro50e88mfnb27i",
 				"UserPoolId": "us-east-2_W9Ht7GbRb",
@@ -55,8 +55,8 @@
 				"s3TemplateURL": "https://s3.amazonaws.com/amplify-condos-devfix-161122-deployment/amplify-cfn-templates/api/cloudformation-template.json",
 				"logicalId": "apicondostest"
 			},
-			"lastPushTimeStamp": "2020-06-01T15:51:33.540Z",
-			"lastPushDirHash": "kHW8M2NIHCqxvYgapkmc3oPgNg4="
+			"lastPushTimeStamp": "2020-06-04T11:08:15.270Z",
+			"lastPushDirHash": "sMtm/yL1PSKQUwHcxKiDgjxDTbc="
 		}
 	},
 	"function": {
@@ -71,7 +71,7 @@
 				"s3TemplateURL": "https://s3.amazonaws.com/amplify-condos-devfix-161122-deployment/amplify-cfn-templates/function/S3Trigger97290a95-cloudformation-template.json",
 				"logicalId": "functionS3Trigger97290a95"
 			},
-			"lastPushTimeStamp": "2020-06-01T15:51:24.855Z",
+			"lastPushTimeStamp": "2020-06-04T11:08:07.178Z",
 			"output": {
 				"Region": "us-east-2",
 				"Arn": "arn:aws:lambda:us-east-2:972347561772:function:S3Trigger97290a95-devfix",
@@ -100,12 +100,30 @@
 				"s3TemplateURL": "https://s3.amazonaws.com/amplify-condos-devfix-161122-deployment/amplify-cfn-templates/storage/s3-cloudformation-template.json",
 				"logicalId": "storagecondoss3"
 			},
-			"lastPushTimeStamp": "2020-06-01T15:51:24.860Z",
+			"lastPushTimeStamp": "2020-06-04T11:08:07.180Z",
 			"output": {
 				"BucketName": "condos5bd79dce04934e24b24f7f607f13c41d161122-devfix",
 				"Region": "us-east-2"
 			},
 			"lastPushDirHash": "WaP4ss8rAilDSHOQ6w4iCnK73WM="
+		}
+	},
+	"hosting": {
+		"S3AndCloudFront": {
+			"service": "S3AndCloudFront",
+			"providerPlugin": "awscloudformation",
+			"providerMetadata": {
+				"s3TemplateURL": "https://s3.amazonaws.com/amplify-condos-devfix-161122-deployment/amplify-cfn-templates/hosting/template.json",
+				"logicalId": "hostingS3AndCloudFront"
+			},
+			"lastPushTimeStamp": "2020-06-04T11:08:07.181Z",
+			"output": {
+				"S3BucketSecureURL": "https://dev.condos.com-devfix.s3.amazonaws.com",
+				"WebsiteURL": "http://dev.condos.com-devfix.s3-website.us-east-2.amazonaws.com",
+				"Region": "us-east-2",
+				"HostingBucketName": "dev.condos.com-devfix"
+			},
+			"lastPushDirHash": "L4liq/TgsKGGwVkoygTwUcTFcqc="
 		}
 	}
 }

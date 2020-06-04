@@ -14,10 +14,7 @@ export const onCreateUser = /* GraphQL */ `
         id
         name
         address
-        city {
-          id
-          name
-        }
+        city
         state
         zip
         webAddress
@@ -69,6 +66,7 @@ export const onCreateUser = /* GraphQL */ `
         buildingName {
           id
           name
+          city
           addres
           state
           zip
@@ -105,10 +103,7 @@ export const onCreateUser = /* GraphQL */ `
           owner
         }
         address
-        city {
-          id
-          name
-        }
+        city
         state
         zip
         unitNumber
@@ -156,6 +151,7 @@ export const onCreateUser = /* GraphQL */ `
         buildingName {
           id
           name
+          city
           addres
           state
           zip
@@ -192,10 +188,7 @@ export const onCreateUser = /* GraphQL */ `
           owner
         }
         address
-        city {
-          id
-          name
-        }
+        city
         state
         zip
         unitNumber
@@ -240,6 +233,7 @@ export const onCreateUser = /* GraphQL */ `
         building {
           id
           name
+          city
           addres
           state
           zip
@@ -282,6 +276,7 @@ export const onCreateUser = /* GraphQL */ `
           id
           name
           address
+          city
           state
           zip
           webAddress
@@ -332,10 +327,7 @@ export const onUpdateUser = /* GraphQL */ `
         id
         name
         address
-        city {
-          id
-          name
-        }
+        city
         state
         zip
         webAddress
@@ -387,6 +379,7 @@ export const onUpdateUser = /* GraphQL */ `
         buildingName {
           id
           name
+          city
           addres
           state
           zip
@@ -423,10 +416,7 @@ export const onUpdateUser = /* GraphQL */ `
           owner
         }
         address
-        city {
-          id
-          name
-        }
+        city
         state
         zip
         unitNumber
@@ -474,6 +464,7 @@ export const onUpdateUser = /* GraphQL */ `
         buildingName {
           id
           name
+          city
           addres
           state
           zip
@@ -510,10 +501,7 @@ export const onUpdateUser = /* GraphQL */ `
           owner
         }
         address
-        city {
-          id
-          name
-        }
+        city
         state
         zip
         unitNumber
@@ -558,6 +546,7 @@ export const onUpdateUser = /* GraphQL */ `
         building {
           id
           name
+          city
           addres
           state
           zip
@@ -600,6 +589,7 @@ export const onUpdateUser = /* GraphQL */ `
           id
           name
           address
+          city
           state
           zip
           webAddress
@@ -650,10 +640,7 @@ export const onDeleteUser = /* GraphQL */ `
         id
         name
         address
-        city {
-          id
-          name
-        }
+        city
         state
         zip
         webAddress
@@ -705,6 +692,7 @@ export const onDeleteUser = /* GraphQL */ `
         buildingName {
           id
           name
+          city
           addres
           state
           zip
@@ -741,10 +729,7 @@ export const onDeleteUser = /* GraphQL */ `
           owner
         }
         address
-        city {
-          id
-          name
-        }
+        city
         state
         zip
         unitNumber
@@ -792,6 +777,7 @@ export const onDeleteUser = /* GraphQL */ `
         buildingName {
           id
           name
+          city
           addres
           state
           zip
@@ -828,10 +814,7 @@ export const onDeleteUser = /* GraphQL */ `
           owner
         }
         address
-        city {
-          id
-          name
-        }
+        city
         state
         zip
         unitNumber
@@ -876,6 +859,7 @@ export const onDeleteUser = /* GraphQL */ `
         building {
           id
           name
+          city
           addres
           state
           zip
@@ -918,6 +902,7 @@ export const onDeleteUser = /* GraphQL */ `
           id
           name
           address
+          city
           state
           zip
           webAddress
@@ -960,97 +945,6 @@ export const onCreateCity = /* GraphQL */ `
     onCreateCity {
       id
       name
-      buildings {
-        items {
-          id
-          name
-          addres
-          state
-          zip
-          priceRange
-          beds
-          baths
-          yearBuilt
-          unitBreakout
-          totalUnits
-          floors
-          views
-          coordinates
-          amenities
-          description
-          avgLPrice
-          avgSFPrice
-          avgRPrice
-          avgDOM
-          fhaApproval
-          fnmaApproval
-          devIncentive
-          images
-          videos
-          sitePlan
-          floorPlans
-          marketingCollateral
-          offeringMemorandum
-          nickname
-          condoDues
-          userAccess
-          createdDate
-          privacy
-          status
-          owner
-        }
-        nextToken
-      }
-      developers {
-        items {
-          id
-          name
-          address
-          state
-          zip
-          webAddress
-          email
-          tel
-          mobile
-          nonCircumvent
-          dealsPosted
-          numberOfProjects
-          yearFormed
-          reservationAssignmentTerms
-          contractFlippingTerms
-        }
-        nextToken
-      }
-      units {
-        items {
-          id
-          address
-          state
-          zip
-          unitNumber
-          price
-          bed
-          bath
-          squareFootage
-          priceSF
-          views
-          description
-          amenities
-          devIncentive
-          images
-          videos
-          floorPlan
-          marketingCollateral
-          offeringMemorandum
-          nickname
-          userAccess
-          createdDate
-          privacy
-          status
-          owner
-        }
-        nextToken
-      }
     }
   }
 `;
@@ -1059,97 +953,6 @@ export const onUpdateCity = /* GraphQL */ `
     onUpdateCity {
       id
       name
-      buildings {
-        items {
-          id
-          name
-          addres
-          state
-          zip
-          priceRange
-          beds
-          baths
-          yearBuilt
-          unitBreakout
-          totalUnits
-          floors
-          views
-          coordinates
-          amenities
-          description
-          avgLPrice
-          avgSFPrice
-          avgRPrice
-          avgDOM
-          fhaApproval
-          fnmaApproval
-          devIncentive
-          images
-          videos
-          sitePlan
-          floorPlans
-          marketingCollateral
-          offeringMemorandum
-          nickname
-          condoDues
-          userAccess
-          createdDate
-          privacy
-          status
-          owner
-        }
-        nextToken
-      }
-      developers {
-        items {
-          id
-          name
-          address
-          state
-          zip
-          webAddress
-          email
-          tel
-          mobile
-          nonCircumvent
-          dealsPosted
-          numberOfProjects
-          yearFormed
-          reservationAssignmentTerms
-          contractFlippingTerms
-        }
-        nextToken
-      }
-      units {
-        items {
-          id
-          address
-          state
-          zip
-          unitNumber
-          price
-          bed
-          bath
-          squareFootage
-          priceSF
-          views
-          description
-          amenities
-          devIncentive
-          images
-          videos
-          floorPlan
-          marketingCollateral
-          offeringMemorandum
-          nickname
-          userAccess
-          createdDate
-          privacy
-          status
-          owner
-        }
-        nextToken
-      }
     }
   }
 `;
@@ -1158,97 +961,6 @@ export const onDeleteCity = /* GraphQL */ `
     onDeleteCity {
       id
       name
-      buildings {
-        items {
-          id
-          name
-          addres
-          state
-          zip
-          priceRange
-          beds
-          baths
-          yearBuilt
-          unitBreakout
-          totalUnits
-          floors
-          views
-          coordinates
-          amenities
-          description
-          avgLPrice
-          avgSFPrice
-          avgRPrice
-          avgDOM
-          fhaApproval
-          fnmaApproval
-          devIncentive
-          images
-          videos
-          sitePlan
-          floorPlans
-          marketingCollateral
-          offeringMemorandum
-          nickname
-          condoDues
-          userAccess
-          createdDate
-          privacy
-          status
-          owner
-        }
-        nextToken
-      }
-      developers {
-        items {
-          id
-          name
-          address
-          state
-          zip
-          webAddress
-          email
-          tel
-          mobile
-          nonCircumvent
-          dealsPosted
-          numberOfProjects
-          yearFormed
-          reservationAssignmentTerms
-          contractFlippingTerms
-        }
-        nextToken
-      }
-      units {
-        items {
-          id
-          address
-          state
-          zip
-          unitNumber
-          price
-          bed
-          bath
-          squareFootage
-          priceSF
-          views
-          description
-          amenities
-          devIncentive
-          images
-          videos
-          floorPlan
-          marketingCollateral
-          offeringMemorandum
-          nickname
-          userAccess
-          createdDate
-          privacy
-          status
-          owner
-        }
-        nextToken
-      }
     }
   }
 `;
@@ -1267,6 +979,7 @@ export const onCreateTransaction = /* GraphQL */ `
           id
           name
           address
+          city
           state
           zip
           webAddress
@@ -1289,6 +1002,7 @@ export const onCreateTransaction = /* GraphQL */ `
         myOffers {
           id
           address
+          city
           state
           zip
           unitNumber
@@ -1316,6 +1030,7 @@ export const onCreateTransaction = /* GraphQL */ `
         myReservations {
           id
           address
+          city
           state
           zip
           unitNumber
@@ -1377,6 +1092,7 @@ export const onUpdateTransaction = /* GraphQL */ `
           id
           name
           address
+          city
           state
           zip
           webAddress
@@ -1399,6 +1115,7 @@ export const onUpdateTransaction = /* GraphQL */ `
         myOffers {
           id
           address
+          city
           state
           zip
           unitNumber
@@ -1426,6 +1143,7 @@ export const onUpdateTransaction = /* GraphQL */ `
         myReservations {
           id
           address
+          city
           state
           zip
           unitNumber
@@ -1487,6 +1205,7 @@ export const onDeleteTransaction = /* GraphQL */ `
           id
           name
           address
+          city
           state
           zip
           webAddress
@@ -1509,6 +1228,7 @@ export const onDeleteTransaction = /* GraphQL */ `
         myOffers {
           id
           address
+          city
           state
           zip
           unitNumber
@@ -1536,6 +1256,7 @@ export const onDeleteTransaction = /* GraphQL */ `
         myReservations {
           id
           address
+          city
           state
           zip
           unitNumber
@@ -1612,19 +1333,7 @@ export const onCreateDeveloper = /* GraphQL */ `
       id
       name
       address
-      city {
-        id
-        name
-        buildings {
-          nextToken
-        }
-        developers {
-          nextToken
-        }
-        units {
-          nextToken
-        }
-      }
+      city
       state
       zip
       webAddress
@@ -1655,6 +1364,7 @@ export const onCreateDeveloper = /* GraphQL */ `
         items {
           id
           name
+          city
           addres
           state
           zip
@@ -1703,6 +1413,7 @@ export const onCreateDeveloper = /* GraphQL */ `
           id
           name
           address
+          city
           state
           zip
           webAddress
@@ -1725,6 +1436,7 @@ export const onCreateDeveloper = /* GraphQL */ `
         myOffers {
           id
           address
+          city
           state
           zip
           unitNumber
@@ -1752,6 +1464,7 @@ export const onCreateDeveloper = /* GraphQL */ `
         myReservations {
           id
           address
+          city
           state
           zip
           unitNumber
@@ -1804,19 +1517,7 @@ export const onUpdateDeveloper = /* GraphQL */ `
       id
       name
       address
-      city {
-        id
-        name
-        buildings {
-          nextToken
-        }
-        developers {
-          nextToken
-        }
-        units {
-          nextToken
-        }
-      }
+      city
       state
       zip
       webAddress
@@ -1847,6 +1548,7 @@ export const onUpdateDeveloper = /* GraphQL */ `
         items {
           id
           name
+          city
           addres
           state
           zip
@@ -1895,6 +1597,7 @@ export const onUpdateDeveloper = /* GraphQL */ `
           id
           name
           address
+          city
           state
           zip
           webAddress
@@ -1917,6 +1620,7 @@ export const onUpdateDeveloper = /* GraphQL */ `
         myOffers {
           id
           address
+          city
           state
           zip
           unitNumber
@@ -1944,6 +1648,7 @@ export const onUpdateDeveloper = /* GraphQL */ `
         myReservations {
           id
           address
+          city
           state
           zip
           unitNumber
@@ -1996,19 +1701,7 @@ export const onDeleteDeveloper = /* GraphQL */ `
       id
       name
       address
-      city {
-        id
-        name
-        buildings {
-          nextToken
-        }
-        developers {
-          nextToken
-        }
-        units {
-          nextToken
-        }
-      }
+      city
       state
       zip
       webAddress
@@ -2039,6 +1732,7 @@ export const onDeleteDeveloper = /* GraphQL */ `
         items {
           id
           name
+          city
           addres
           state
           zip
@@ -2087,6 +1781,7 @@ export const onDeleteDeveloper = /* GraphQL */ `
           id
           name
           address
+          city
           state
           zip
           webAddress
@@ -2109,6 +1804,7 @@ export const onDeleteDeveloper = /* GraphQL */ `
         myOffers {
           id
           address
+          city
           state
           zip
           unitNumber
@@ -2136,6 +1832,7 @@ export const onDeleteDeveloper = /* GraphQL */ `
         myReservations {
           id
           address
+          city
           state
           zip
           unitNumber
@@ -2191,6 +1888,7 @@ export const onCreateArchitect = /* GraphQL */ `
         items {
           id
           name
+          city
           addres
           state
           zip
@@ -2240,6 +1938,7 @@ export const onUpdateArchitect = /* GraphQL */ `
         items {
           id
           name
+          city
           addres
           state
           zip
@@ -2289,6 +1988,7 @@ export const onDeleteArchitect = /* GraphQL */ `
         items {
           id
           name
+          city
           addres
           state
           zip
@@ -2362,6 +2062,7 @@ export const onCreateCommunity = /* GraphQL */ `
         items {
           id
           name
+          city
           addres
           state
           zip
@@ -2411,6 +2112,7 @@ export const onUpdateCommunity = /* GraphQL */ `
         items {
           id
           name
+          city
           addres
           state
           zip
@@ -2460,6 +2162,7 @@ export const onDeleteCommunity = /* GraphQL */ `
         items {
           id
           name
+          city
           addres
           state
           zip
@@ -2536,19 +2239,7 @@ export const onCreateBuilding = /* GraphQL */ `
         }
       }
       name
-      city {
-        id
-        name
-        buildings {
-          nextToken
-        }
-        developers {
-          nextToken
-        }
-        units {
-          nextToken
-        }
-      }
+      city
       addres
       state
       zip
@@ -2566,10 +2257,7 @@ export const onCreateBuilding = /* GraphQL */ `
         id
         name
         address
-        city {
-          id
-          name
-        }
+        city
         state
         zip
         webAddress
@@ -2630,6 +2318,7 @@ export const onCreateBuilding = /* GraphQL */ `
         building {
           id
           name
+          city
           addres
           state
           zip
@@ -2672,6 +2361,7 @@ export const onCreateBuilding = /* GraphQL */ `
           id
           name
           address
+          city
           state
           zip
           webAddress
@@ -2712,6 +2402,7 @@ export const onCreateBuilding = /* GraphQL */ `
         items {
           id
           address
+          city
           state
           zip
           unitNumber
@@ -2765,19 +2456,7 @@ export const onUpdateBuilding = /* GraphQL */ `
         }
       }
       name
-      city {
-        id
-        name
-        buildings {
-          nextToken
-        }
-        developers {
-          nextToken
-        }
-        units {
-          nextToken
-        }
-      }
+      city
       addres
       state
       zip
@@ -2795,10 +2474,7 @@ export const onUpdateBuilding = /* GraphQL */ `
         id
         name
         address
-        city {
-          id
-          name
-        }
+        city
         state
         zip
         webAddress
@@ -2859,6 +2535,7 @@ export const onUpdateBuilding = /* GraphQL */ `
         building {
           id
           name
+          city
           addres
           state
           zip
@@ -2901,6 +2578,7 @@ export const onUpdateBuilding = /* GraphQL */ `
           id
           name
           address
+          city
           state
           zip
           webAddress
@@ -2941,6 +2619,7 @@ export const onUpdateBuilding = /* GraphQL */ `
         items {
           id
           address
+          city
           state
           zip
           unitNumber
@@ -2994,19 +2673,7 @@ export const onDeleteBuilding = /* GraphQL */ `
         }
       }
       name
-      city {
-        id
-        name
-        buildings {
-          nextToken
-        }
-        developers {
-          nextToken
-        }
-        units {
-          nextToken
-        }
-      }
+      city
       addres
       state
       zip
@@ -3024,10 +2691,7 @@ export const onDeleteBuilding = /* GraphQL */ `
         id
         name
         address
-        city {
-          id
-          name
-        }
+        city
         state
         zip
         webAddress
@@ -3088,6 +2752,7 @@ export const onDeleteBuilding = /* GraphQL */ `
         building {
           id
           name
+          city
           addres
           state
           zip
@@ -3130,6 +2795,7 @@ export const onDeleteBuilding = /* GraphQL */ `
           id
           name
           address
+          city
           state
           zip
           webAddress
@@ -3170,6 +2836,7 @@ export const onDeleteBuilding = /* GraphQL */ `
         items {
           id
           address
+          city
           state
           zip
           unitNumber
@@ -3229,10 +2896,7 @@ export const onCreateUnit = /* GraphQL */ `
           name
         }
         name
-        city {
-          id
-          name
-        }
+        city
         addres
         state
         zip
@@ -3250,6 +2914,7 @@ export const onCreateUnit = /* GraphQL */ `
           id
           name
           address
+          city
           state
           zip
           webAddress
@@ -3310,19 +2975,7 @@ export const onCreateUnit = /* GraphQL */ `
         }
       }
       address
-      city {
-        id
-        name
-        buildings {
-          nextToken
-        }
-        developers {
-          nextToken
-        }
-        units {
-          nextToken
-        }
-      }
+      city
       state
       zip
       unitNumber
@@ -3340,6 +2993,7 @@ export const onCreateUnit = /* GraphQL */ `
         building {
           id
           name
+          city
           addres
           state
           zip
@@ -3382,6 +3036,7 @@ export const onCreateUnit = /* GraphQL */ `
           id
           name
           address
+          city
           state
           zip
           webAddress
@@ -3449,10 +3104,7 @@ export const onUpdateUnit = /* GraphQL */ `
           name
         }
         name
-        city {
-          id
-          name
-        }
+        city
         addres
         state
         zip
@@ -3470,6 +3122,7 @@ export const onUpdateUnit = /* GraphQL */ `
           id
           name
           address
+          city
           state
           zip
           webAddress
@@ -3530,19 +3183,7 @@ export const onUpdateUnit = /* GraphQL */ `
         }
       }
       address
-      city {
-        id
-        name
-        buildings {
-          nextToken
-        }
-        developers {
-          nextToken
-        }
-        units {
-          nextToken
-        }
-      }
+      city
       state
       zip
       unitNumber
@@ -3560,6 +3201,7 @@ export const onUpdateUnit = /* GraphQL */ `
         building {
           id
           name
+          city
           addres
           state
           zip
@@ -3602,6 +3244,7 @@ export const onUpdateUnit = /* GraphQL */ `
           id
           name
           address
+          city
           state
           zip
           webAddress
@@ -3669,10 +3312,7 @@ export const onDeleteUnit = /* GraphQL */ `
           name
         }
         name
-        city {
-          id
-          name
-        }
+        city
         addres
         state
         zip
@@ -3690,6 +3330,7 @@ export const onDeleteUnit = /* GraphQL */ `
           id
           name
           address
+          city
           state
           zip
           webAddress
@@ -3750,19 +3391,7 @@ export const onDeleteUnit = /* GraphQL */ `
         }
       }
       address
-      city {
-        id
-        name
-        buildings {
-          nextToken
-        }
-        developers {
-          nextToken
-        }
-        units {
-          nextToken
-        }
-      }
+      city
       state
       zip
       unitNumber
@@ -3780,6 +3409,7 @@ export const onDeleteUnit = /* GraphQL */ `
         building {
           id
           name
+          city
           addres
           state
           zip
@@ -3822,6 +3452,7 @@ export const onDeleteUnit = /* GraphQL */ `
           id
           name
           address
+          city
           state
           zip
           webAddress
@@ -3883,10 +3514,7 @@ export const onCreateDeal = /* GraphQL */ `
           name
         }
         name
-        city {
-          id
-          name
-        }
+        city
         addres
         state
         zip
@@ -3904,6 +3532,7 @@ export const onCreateDeal = /* GraphQL */ `
           id
           name
           address
+          city
           state
           zip
           webAddress
@@ -3967,6 +3596,7 @@ export const onCreateDeal = /* GraphQL */ `
         items {
           id
           address
+          city
           state
           zip
           unitNumber
@@ -3997,10 +3627,7 @@ export const onCreateDeal = /* GraphQL */ `
         id
         name
         address
-        city {
-          id
-          name
-        }
+        city
         state
         zip
         webAddress
@@ -4075,10 +3702,7 @@ export const onUpdateDeal = /* GraphQL */ `
           name
         }
         name
-        city {
-          id
-          name
-        }
+        city
         addres
         state
         zip
@@ -4096,6 +3720,7 @@ export const onUpdateDeal = /* GraphQL */ `
           id
           name
           address
+          city
           state
           zip
           webAddress
@@ -4159,6 +3784,7 @@ export const onUpdateDeal = /* GraphQL */ `
         items {
           id
           address
+          city
           state
           zip
           unitNumber
@@ -4189,10 +3815,7 @@ export const onUpdateDeal = /* GraphQL */ `
         id
         name
         address
-        city {
-          id
-          name
-        }
+        city
         state
         zip
         webAddress
@@ -4267,10 +3890,7 @@ export const onDeleteDeal = /* GraphQL */ `
           name
         }
         name
-        city {
-          id
-          name
-        }
+        city
         addres
         state
         zip
@@ -4288,6 +3908,7 @@ export const onDeleteDeal = /* GraphQL */ `
           id
           name
           address
+          city
           state
           zip
           webAddress
@@ -4351,6 +3972,7 @@ export const onDeleteDeal = /* GraphQL */ `
         items {
           id
           address
+          city
           state
           zip
           unitNumber
@@ -4381,10 +4003,7 @@ export const onDeleteDeal = /* GraphQL */ `
         id
         name
         address
-        city {
-          id
-          name
-        }
+        city
         state
         zip
         webAddress
@@ -4458,10 +4077,7 @@ export const onCreateAccessRequest = /* GraphQL */ `
           name
         }
         name
-        city {
-          id
-          name
-        }
+        city
         addres
         state
         zip
@@ -4479,6 +4095,7 @@ export const onCreateAccessRequest = /* GraphQL */ `
           id
           name
           address
+          city
           state
           zip
           webAddress
@@ -4547,6 +4164,7 @@ export const onCreateAccessRequest = /* GraphQL */ `
         buildingName {
           id
           name
+          city
           addres
           state
           zip
@@ -4583,10 +4201,7 @@ export const onCreateAccessRequest = /* GraphQL */ `
           owner
         }
         address
-        city {
-          id
-          name
-        }
+        city
         state
         zip
         unitNumber
@@ -4631,6 +4246,7 @@ export const onCreateAccessRequest = /* GraphQL */ `
         building {
           id
           name
+          city
           addres
           state
           zip
@@ -4673,6 +4289,7 @@ export const onCreateAccessRequest = /* GraphQL */ `
           id
           name
           address
+          city
           state
           zip
           webAddress
@@ -4715,10 +4332,7 @@ export const onUpdateAccessRequest = /* GraphQL */ `
           name
         }
         name
-        city {
-          id
-          name
-        }
+        city
         addres
         state
         zip
@@ -4736,6 +4350,7 @@ export const onUpdateAccessRequest = /* GraphQL */ `
           id
           name
           address
+          city
           state
           zip
           webAddress
@@ -4804,6 +4419,7 @@ export const onUpdateAccessRequest = /* GraphQL */ `
         buildingName {
           id
           name
+          city
           addres
           state
           zip
@@ -4840,10 +4456,7 @@ export const onUpdateAccessRequest = /* GraphQL */ `
           owner
         }
         address
-        city {
-          id
-          name
-        }
+        city
         state
         zip
         unitNumber
@@ -4888,6 +4501,7 @@ export const onUpdateAccessRequest = /* GraphQL */ `
         building {
           id
           name
+          city
           addres
           state
           zip
@@ -4930,6 +4544,7 @@ export const onUpdateAccessRequest = /* GraphQL */ `
           id
           name
           address
+          city
           state
           zip
           webAddress
@@ -4972,10 +4587,7 @@ export const onDeleteAccessRequest = /* GraphQL */ `
           name
         }
         name
-        city {
-          id
-          name
-        }
+        city
         addres
         state
         zip
@@ -4993,6 +4605,7 @@ export const onDeleteAccessRequest = /* GraphQL */ `
           id
           name
           address
+          city
           state
           zip
           webAddress
@@ -5061,6 +4674,7 @@ export const onDeleteAccessRequest = /* GraphQL */ `
         buildingName {
           id
           name
+          city
           addres
           state
           zip
@@ -5097,10 +4711,7 @@ export const onDeleteAccessRequest = /* GraphQL */ `
           owner
         }
         address
-        city {
-          id
-          name
-        }
+        city
         state
         zip
         unitNumber
@@ -5145,6 +4756,7 @@ export const onDeleteAccessRequest = /* GraphQL */ `
         building {
           id
           name
+          city
           addres
           state
           zip
@@ -5187,6 +4799,7 @@ export const onDeleteAccessRequest = /* GraphQL */ `
           id
           name
           address
+          city
           state
           zip
           webAddress
@@ -5232,6 +4845,7 @@ export const onCreateLead = /* GraphQL */ `
         building {
           id
           name
+          city
           addres
           state
           zip
@@ -5274,6 +4888,7 @@ export const onCreateLead = /* GraphQL */ `
           id
           name
           address
+          city
           state
           zip
           webAddress
@@ -5320,6 +4935,7 @@ export const onUpdateLead = /* GraphQL */ `
         building {
           id
           name
+          city
           addres
           state
           zip
@@ -5362,6 +4978,7 @@ export const onUpdateLead = /* GraphQL */ `
           id
           name
           address
+          city
           state
           zip
           webAddress
@@ -5408,6 +5025,7 @@ export const onDeleteLead = /* GraphQL */ `
         building {
           id
           name
+          city
           addres
           state
           zip
@@ -5450,6 +5068,7 @@ export const onDeleteLead = /* GraphQL */ `
           id
           name
           address
+          city
           state
           zip
           webAddress

@@ -16,7 +16,7 @@
         <div class="building-hidden-info flex flex-col items-start w-full lg:width-auto">
           <span>
             <span class="font-bold">City:</span>
-            {{building.city.name}}
+            {{building.city}}
           </span>
           <span v-if="building.privacy == 'Public' || building.userAccess.includes(this.$store.state.userObject.id) || building.owner == this.$store.state.userObject.id">
             <span class="font-bold">Address:</span>
@@ -109,8 +109,8 @@
                 v-for="(item, index) in this.building.images"
                 @click="clickOnSlide(index)"
               >
-                <video :src="item.link" v-if="item.type === 'video'"></video>
-                <img v-if="!item.type" :src="item.link" />
+                <video :src="item.link" v-if="item.type === 'video'" class="cursor-pointer"></video>
+                <img v-if="!item.type" :src="item.link" class="cursor-pointer"/>
               </div>
             </VueSlickCarousel>
           </div>

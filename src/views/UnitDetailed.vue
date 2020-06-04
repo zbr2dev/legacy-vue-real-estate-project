@@ -31,8 +31,8 @@
           :asNavFor="$refs.thumbs"
         >
           <div :key="index" class="slide" v-for="(item, index) in this.unit.images">
-            <iframe :src="item.link" v-if="item.type === 'video'"></iframe>
-            <img v-if="!item.type" :src="item.link" />
+            <iframe :src="item.link" v-if="item.type === 'video'" class="cursor-pointer"></iframe>
+            <img v-if="!item.type" :src="item.link" class="cursor-pointer"/>
           </div>
         </VueSlickCarousel>
 
@@ -48,8 +48,8 @@
             v-for="(item, index) in this.unit.images"
             @click="clickOnSlide(index)"
           >
-            <video :src="item.link" v-if="item.type === 'video'"></video>
-            <img v-if="!item.type" :src="item.link" />
+            <video :src="item.link" v-if="item.type === 'video'" class="cursor-pointer"></video>
+            <img v-if="!item.type" :src="item.link" class="cursor-pointer"/>
           </div>
         </VueSlickCarousel>
 

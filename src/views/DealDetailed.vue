@@ -5,7 +5,7 @@
         <div class="location-info w-full flex flex-col justify-center items-start mb-8">
           <span>{{this.deal.building.name}}</span>
           <span>{{this.deal.building.addres}}</span>
-          <span>{{this.deal.building.city.name}}</span>
+          <span>{{this.deal.building.city}}</span>
           <span
             v-if="this.deal.privacy == 'Public' || this.deal.userAccess.includes(this.$store.state.userObject.id) || this.deal.owner == this.$store.state.userObject.id"
             class="access-list-container flex flex-col"
@@ -49,7 +49,7 @@
             v-for="(image, index) in this.images"
             @click="clickOnSlide(index)"
           >
-            <img :src="image" />
+            <img :src="image" class="cursor-pointer"/>
           </div>
         </VueSlickCarousel>
       </div>

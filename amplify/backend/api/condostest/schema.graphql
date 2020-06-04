@@ -22,9 +22,6 @@ type User @model{
 type City @model{
   id: ID!
   name: String!
-  buildings: [Building] @connection(name: "CityBuildings")
-  developers: [Developer] @connection(name: "CityDevelopers")
-  units: [Unit] @connection(name: "CityUnits")
 }
 
 type Transaction @model{
@@ -41,7 +38,7 @@ type Developer @model{
   id: ID!
   name: String!
   address: String
-  city: City @connection(name: "CityDevelopers")
+  city: String
   state: String
   zip: String
   webAddress: String
@@ -81,7 +78,7 @@ type Building @model{
   id: ID!
   community: Community @connection(name: "CommunityBuildings")
   name: String!
-  city: City @connection(name: "CityBuildings")
+  city: String
   addres: String
   state: String
   zip: String
@@ -128,7 +125,7 @@ type Unit @model{
   community: Community @connection
   buildingName: Building @connection(name: "BuildingUnits")
   address: String
-  city: City @connection(name: "CityUnits")
+  city: String
   state: String
   zip: String
   unitNumber: Int
