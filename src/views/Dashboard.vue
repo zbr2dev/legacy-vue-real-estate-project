@@ -117,7 +117,7 @@
 		methods: {
 			async listUnits(){
 				this.units = {};
-				this.$vs.loading()
+				this.$vs.loading({background: 'white'})
 				this.units = await API.graphql(graphqlOperation(listUnits, {limit: 1000, filter: {or: [{privacy: {eq: "Public"}},{privacy: {eq: "Private"}}]}}));
 				this.units = this.units.data.listUnits.items;
 				console.log(this.units);
@@ -125,7 +125,7 @@
 			},
 			async listBuildings(){
 				this.units = {};
-				this.$vs.loading()
+				this.$vs.loading({background: 'white'})
 				this.units = await API.graphql(graphqlOperation(listBuildings, {limit: 1000}));
 				this.units = this.units.data.listBuildings.items;
 				console.log(this.units);

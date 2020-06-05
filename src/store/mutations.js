@@ -47,6 +47,9 @@ const mutations = {
   updateUserFav(state, val){
     state.userObject.favorites.push(val);
   },
+  deleteUserFav(state, val){
+    state.userObject.favorites = state.userObject.favorites.filter(id => id !== val);
+  },
   updateUserDev(state,val){
     state.userObject.developer = val;
   },

@@ -7,18 +7,22 @@
       <div class="flex tag-container">
         <span class="tag">Downtown</span>
         <span class="tag">100 units</span>
-        <span class="tag">200,000 sf in total</span>
+        <span class="tag">{{this.sf}} sf in total</span>
         <span class="tag font-light">10% Cap Rate, $100k+ /mo Rental</span>
       </div>
     </div>
     <div class="flex w-full flex-wrap">
-      <div class="col-wrapper order-1 lg:order-none lg:w-1/2 flex flex-col items-start mb-8 lg:mb-0">
+      <div
+        class="col-wrapper order-1 lg:order-none lg:w-1/2 flex flex-col items-start mb-8 lg:mb-0"
+      >
         <div class="building-hidden-info flex flex-col items-start w-full lg:width-auto">
           <span>
             <span class="font-bold">City:</span>
             {{building.city}}
           </span>
-          <span v-if="building.privacy == 'Public' || building.userAccess.includes(this.$store.state.userObject.id) || building.owner == this.$store.state.userObject.id">
+          <span
+            v-if="building.privacy == 'Public' || building.userAccess.includes(this.$store.state.userObject.id) || building.owner == this.$store.state.userObject.id"
+          >
             <span class="font-bold">Address:</span>
             {{building.addres}}
           </span>
@@ -26,7 +30,9 @@
             <span class="font-bold">State:</span>
             {{building.state}}
           </span>
-          <span v-if="building.privacy == 'Public' || building.userAccess.includes(this.$store.state.userObject.id) || building.owner == this.$store.state.userObject.id">
+          <span
+            v-if="building.privacy == 'Public' || building.userAccess.includes(this.$store.state.userObject.id) || building.owner == this.$store.state.userObject.id"
+          >
             <span class="font-bold">ZIP:</span>
             {{building.zip}}
           </span>
@@ -39,7 +45,10 @@
             {{building.floors}} floors
           </span>
           <span>
-            <span v-if="building.privacy == 'Public' || building.userAccess.includes(this.$store.state.userObject.id) || building.owner == this.$store.state.userObject.id" class="font-bold">Price Range:</span>
+            <span
+              v-if="building.privacy == 'Public' || building.userAccess.includes(this.$store.state.userObject.id) || building.owner == this.$store.state.userObject.id"
+              class="font-bold"
+            >Price Range:</span>
             {{min_price.toLocaleString("en-US", {style: "currency", currency: "USD"})}} - {{max_price.toLocaleString("en-US", {style: "currency", currency: "USD"})}}
           </span>
           <span>
@@ -61,10 +70,19 @@
           <span>
             <span class="font-bold">Condo dues:</span>
           </span>
-          <div v-if="building.privacy == 'Private' || building.privacy == 'Hidden'" class="mt-4 mb-4">
-          <vs-button @click="requestAccess()" v-if="!building.userAccess.includes(this.$store.state.userObject.id) && building.owner != this.$store.state.userObject.id">Request Access</vs-button>
+          <div
+            v-if="building.privacy == 'Private' || building.privacy == 'Hidden'"
+            class="mt-4 mb-4"
+          >
+            <vs-button
+              @click="requestAccess()"
+              v-if="!building.userAccess.includes(this.$store.state.userObject.id) && building.owner != this.$store.state.userObject.id"
+            >Request Access</vs-button>
           </div>
-            <div v-if="building.privacy == 'Public' || building.userAccess.includes(this.$store.state.userObject.id) || building.owner == this.$store.state.userObject.id" class="flex flex-wrap sm:flex-no-wrap w-full mt-5 sm:-mx-3 justify-center xl:justify-start">
+          <div
+            v-if="building.privacy == 'Public' || building.userAccess.includes(this.$store.state.userObject.id) || building.owner == this.$store.state.userObject.id"
+            class="flex flex-wrap sm:flex-no-wrap w-full mt-5 sm:-mx-3 justify-center xl:justify-start"
+          >
             <div class="card mb-3 w-full sm:w-5/12 mx-3 p-2">
               <div class="card-wrapper">
                 <span>Estimated rental income in this building</span>
@@ -110,35 +128,37 @@
                 @click="clickOnSlide(index)"
               >
                 <video :src="item.link" v-if="item.type === 'video'" class="cursor-pointer"></video>
-                <img v-if="!item.type" :src="item.link" class="cursor-pointer"/>
+                <img v-if="!item.type" :src="item.link" class="cursor-pointer" />
               </div>
             </VueSlickCarousel>
           </div>
         </div>
         <div class="building-desc flex flex-col">
-        <p class="text-lg mb-1 font-medium">Description:</p>
-        <p class="mb-8">{{building.description}}</p>
-        <div class="card broker-card w-full mb-10">
-          <div class="card-wrapper">
-            <p class="font-bold">Exclusive broker</p>
-            <p class="font-bold">Prefered mortgage partner</p>
+          <p class="text-lg mb-1 font-medium">Description:</p>
+          <p class="mb-8">{{building.description}}</p>
+          <div class="card broker-card w-full mb-10">
+            <div class="card-wrapper">
+              <p class="font-bold">Exclusive broker</p>
+              <p class="font-bold">Prefered mortgage partner</p>
+            </div>
           </div>
         </div>
       </div>
-      </div>
-
     </div>
 
     <div class="ml-0 mr-0 contact-us card w-full flex-col mb-8 lg:mb-10">
       <p>Condos.com Incentive</p>
       <p>CONTACT US TO LEARN MORE</p>
     </div>
-    <div class="deal-units w-full flex flex-wrap justify-around mt-4 mb-4" v-if="building.privacy == 'Public' || building.userAccess.includes(this.$store.state.userObject.id) || building.owner == this.$store.state.userObject.id">
+    <div
+      class="deal-units w-full flex flex-wrap justify-around mt-4 mb-4"
+      v-if="building.privacy == 'Public' || building.userAccess.includes(this.$store.state.userObject.id) || building.owner == this.$store.state.userObject.id"
+    >
       <h2 class="w-full text-center mb-10 text-4xl">My Units In This Building</h2>
-      <div v-for="unit in this.building.units.items" class="unit-card">
+      <div v-for="unit,index in this.building.units.items" class="unit-card">
         <div class="unit-info">
-          <img src="../../public/heart.svg" class="save" @click="addToFavorites(unit.id)"/>
-          <img src="../../public/unit.jpg" class="unit-picture" />
+          <vs-icon size="medium" color="#fbbf81" @click.stop="addToFavorites(unit.id)" class="save cursor-pointer" :icon="($store.state.userObject.favorites.includes(unit.id)) ? 'favorite' : 'favorite_border'"></vs-icon>
+          <img :key="image_count" :src="unit.images[0]" class="unit-picture" />
         </div>
         <div class="unit-stats flex flex-wrap">
           <div class="w-1/2 stat flex flex-col">
@@ -172,7 +192,10 @@
         </div>
       </div>
     </div>
-    <div class="deal-units w-full flex flex-wrap justify-around mt-4 mb-4" v-if="building.privacy == 'Public' || building.userAccess.includes(this.$store.state.userObject.id) || building.owner == this.$store.state.userObject.id">
+    <div
+      class="deal-units w-full flex flex-wrap justify-around mt-4 mb-4"
+      v-if="building.privacy == 'Public' || building.userAccess.includes(this.$store.state.userObject.id) || building.owner == this.$store.state.userObject.id"
+    >
       <h2 class="w-full text-center mb-10 text-4xl">My Deals In This Building</h2>
       <div class="unit-card">
         <div class="unit-info">
@@ -321,7 +344,10 @@
                   color="#fbbf81"
                   class="float-right options-btn w-full"
                 >Inspection Contingency</vs-button>
-                <vs-button color="#fbbf81" class="float-right options-btn w-full">Roofstock Exclusive</vs-button>
+                <vs-button
+                  color="#fbbf81"
+                  class="float-right options-btn w-full"
+                >Roofstock Exclusive</vs-button>
                 <vs-button
                   color="#fbbf81"
                   class="float-right options-btn w-full"
@@ -329,7 +355,9 @@
               </div>
               <div class="desc w-full sm:w-1/2 lg:w-2/3">
                 <p class="pl-3 text-2xl">Open House</p>
-                <span class="inline-block pl-3">Lorem ipsum dolor sit amet, consectetur adipisicing elit. At corporis impedit laudantium libero minima quis quo. Animi deserunt, dolor dolorem facilis maxime minima minus, nihil omnis quibusdam quisquam, sed temporibus!</span>
+                <span
+                  class="inline-block pl-3"
+                >Lorem ipsum dolor sit amet, consectetur adipisicing elit. At corporis impedit laudantium libero minima quis quo. Animi deserunt, dolor dolorem facilis maxime minima minus, nihil omnis quibusdam quisquam, sed temporibus!</span>
                 <ul>
                   <li>
                     <span class="li-desc">Access of newest listings:</span>
@@ -375,7 +403,7 @@ import "vue-slick-carousel/dist/vue-slick-carousel-theme.css";
 import vSelect from "vue-select";
 import { getBuilding, getUnit } from "../graphql/queries";
 import { API, graphqlOperation, Storage } from "aws-amplify";
-import {createAccessRequest, updateUser} from "../graphql/mutations";
+import { createAccessRequest, updateUser } from "../graphql/mutations";
 export default {
   data() {
     return {
@@ -393,6 +421,7 @@ export default {
         description: "Studio appartment on the top floor in Downtown"
       },
       loaded: false,
+      image_count: 0,
       building: {},
       activePrompt: false,
       activePrompt2: false,
@@ -400,6 +429,7 @@ export default {
       min_price: 1000000,
       rating: 4.7,
       count: 0,
+      sf: 0,
       discount: "5000$",
       starStyle: {
         fullStarColor: "#ed8a19",
@@ -433,8 +463,6 @@ export default {
         graphqlOperation(getBuilding, { id: this.$route.params.id })
       );
       this.building = this.building.data.getBuilding;
-      console.log(this.building.owner);
-      console.log(this.$store.state.userObject.id);
       let buildingAssets = [
         ...this.building.images.map(item => ({ link: item }))
       ].concat(
@@ -446,11 +474,20 @@ export default {
           Storage.get(asset.link).then(result => ({ ...asset, link: result }))
         );
       }
-      console.log(this.building);
       Promise.all(buildingAssets).then(
         result => (this.building.images = [...result])
       );
-
+      console.log(this.building);
+      //get units images
+      if (this.building.units.items) {
+        this.building.units.items.forEach((unit, index) => {
+          sf = sf + unit.squareFootage;
+          Storage.get(unit.images[0]).then(result => {
+            this.building.units.items[index].images[0] = result;
+            this.image_count++;
+          });
+        });
+      }
       let min = this.min_price;
       let max = this.max_price;
       this.building.units.items.forEach(function(item, index) {
@@ -465,48 +502,55 @@ export default {
       this.max_price = max;
       this.query_loaded = true;
       this.images_loaded = true;
-      if(this.building.userAccess == null) this.building.userAccess = [];
-      console.log(this.building);
-      console.log("I'm building!")
+      if (this.building.userAccess == null) this.building.userAccess = [];
     },
-      async addToFavorites(id){
-          let currentFavorites = this.$store.state.userObject;
-          if(currentFavorites.favorites == null) currentFavorites.favorites = [];
-          let updateFavorites = {
-              id: this.$store.state.currentUserID,
-              favorites: [...currentFavorites.favorites],
-          }
-          console.log(updateFavorites.favorites.includes(id));
-          if(updateFavorites.favorites.includes(id) == false)
-          {
-              updateFavorites.favorites.push(id);
-              this.$store.commit('updateUserFav', id);
-              await API.graphql(graphqlOperation(updateUser, {input: updateFavorites}))
-          }
-      },
-      async requestAccess() {
-          let request = {
-              user: this.$store.state.userObject.id,
-              accessRequestBuildingId: this.$route.params.id,
-          };
-          let check = await API.graphql(
-              graphqlOperation(createAccessRequest, { input: request })
-          );
-          console.log(check);
+    async addToFavorites(id) {
+      let currentFavorites = this.$store.state.userObject;
+      if (currentFavorites.favorites == null) currentFavorites.favorites = [];
+      let updateFavorites = {
+        id: this.$store.state.currentUserID,
+        favorites: [...currentFavorites.favorites]
+      };
+      console.log(updateFavorites.favorites.includes(id));
+      if (updateFavorites.favorites.includes(id) == false) {
+        updateFavorites.favorites.push(id);
+        this.$store.commit("updateUserFav", id);
+        await API.graphql(
+          graphqlOperation(updateUser, { input: updateFavorites })
+        );
+      } else {
+        updateFavorites.favorites = updateFavorites.favorites.filter(
+          item => item !== id
+        );
+        this.$store.commit("deleteUserFav", id);
+        await API.graphql(
+          graphqlOperation(updateUser, { input: updateFavorites })
+        );
       }
-      //transformImage(image){
-//
-       // let imgLink = image;
-      //  if(imgLink!=undefined) {
-       // let resultLink = 0;
-       //     Storage.get(imgLink).then(result => {
-       //         resultLink = result;
-               //console.log(imgLink);
-          //  })
-       // console.log(resultLink[0]);
-       // }
+    },
+    async requestAccess() {
+      let request = {
+        user: this.$store.state.userObject.id,
+        accessRequestBuildingId: this.$route.params.id
+      };
+      let check = await API.graphql(
+        graphqlOperation(createAccessRequest, { input: request })
+      );
+      console.log(check);
+    }
+    //transformImage(image){
+    //
+    // let imgLink = image;
+    //  if(imgLink!=undefined) {
+    // let resultLink = 0;
+    //     Storage.get(imgLink).then(result => {
+    //         resultLink = result;
+    //console.log(imgLink);
+    //  })
+    // console.log(resultLink[0]);
+    // }
 
-     // }
+    // }
   },
   created() {
     this.getBuilding();
@@ -515,9 +559,9 @@ export default {
 </script>
 
 <style lang="scss">
-.col-wrapper{
+.col-wrapper {
   max-width: 100%;
-  @media screen and (max-width: 991px){
+  @media screen and (max-width: 991px) {
     width: 100%;
   }
 }
@@ -530,23 +574,23 @@ export default {
   border-radius: 20px;
   height: 150px;
 }
-.unit-card{
+.unit-card {
   margin-bottom: 3rem;
-  .unit-picture{
+  .unit-picture {
     width: 100%;
     height: auto;
   }
-  .unit-stats{
+  .unit-stats {
     width: 100%;
   }
-  @media screen and (min-width:1200px){
+  @media screen and (min-width: 1200px) {
     flex-basis: 24%;
   }
   @media screen and (max-width: 991px) {
     max-width: 375px;
   }
 }
-.broker-card{
+.broker-card {
   height: auto;
   padding: 30px 20px;
 }
@@ -572,17 +616,17 @@ export default {
     align-items: center;
     justify-content: center;
   }
-  @media screen and (max-width: 767px){
-    .tag{
-      font-size: .85rem;
+  @media screen and (max-width: 767px) {
+    .tag {
+      font-size: 0.85rem;
     }
   }
-  @media screen and (max-width: 576px){
+  @media screen and (max-width: 576px) {
     flex-wrap: wrap;
     justify-content: center;
-    .tag{
+    .tag {
       text-align: center;
-      font-size: .7rem;
+      font-size: 0.7rem;
       width: 43%;
     }
   }
@@ -601,9 +645,9 @@ export default {
     }
   }
   margin-bottom: 15px;
-  @media screen and (max-width: 767px){
+  @media screen and (max-width: 767px) {
     height: 300px;
-    .slide{
+    .slide {
       height: 300px;
     }
   }
@@ -717,7 +761,7 @@ export default {
   border-bottom-right-radius: 5px;
 }
 .about {
-  @media screen and (max-width: 992px){
+  @media screen and (max-width: 992px) {
     flex-direction: column;
     .management {
       border-left: 0;

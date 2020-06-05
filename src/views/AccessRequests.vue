@@ -77,7 +77,7 @@
                 console.log(this.myDeals);
             },
             async allowAccess(id, user, accessArray, requestID, parent_index, index){
-                this.$vs.loading()
+                this.$vs.loading({background: 'white'})
                 if(accessArray == null)  accessArray = []
                     let updateInput = {
                         id: id,
@@ -95,7 +95,7 @@
                 this.$vs.loading.close();
             },
             async allowBuildingAccess(id, user, accessArray, requestID, parent_index, index){
-                this.$vs.loading()
+                this.$vs.loading({background: 'white'})
                 if(accessArray == null)  accessArray = []
                 let updateInput = {
                     id: id,
@@ -113,7 +113,7 @@
                 this.$vs.loading.close();
             },
             async allowDealAccess(id, user, accessArray, requestID, parent_index, index){
-                this.$vs.loading()
+                this.$vs.loading({background: 'white'})
                 if(accessArray == null)  accessArray = []
                 let updateInput = {
                     id: id,
@@ -131,7 +131,7 @@
                 this.$vs.loading.close();
             },
             async denyAccess(requestID, parent_index, index){
-                this.$vs.loading();
+                this.$vs.loading({background: 'white'});
                 let deleteRequest = {
                     id: requestID
                 }
