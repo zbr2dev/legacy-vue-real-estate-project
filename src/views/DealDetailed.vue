@@ -518,14 +518,10 @@
     <div v-if="hasAccess()">
       <h1 class="w-full text-center mb-4">Units In This Deal</h1>
       <div class="deal-units w-full flex justify-around">
-        <div class="unit-card" v-for="unit in this.deal.unitNumbers.items">
+        <div  class="unit-card" v-for="unit,index in this.deal.unitNumbers.items">
           <div class="unit-info">
-            <img
-              @click.stop="addToFavorites(unit.id)"
-              src="../../public/heart.svg"
-              class="save cursor-pointer"
-            />
-            <img src="../../public/unit.jpg" class="unit-picture" />
+            <vs-icon size="medium" color="#fbbf81" @click.stop="addToFavorites(unit.id)" class="save cursor-pointer" :icon="($store.state.userObject.favorites.includes(unit.id)) ? 'favorite' : 'favorite_border'"></vs-icon>
+            <img :key="image_count" :src="unit.images[0]" class="unit-picture" />
           </div>
           <div class="unit-stats flex flex-wrap">
             <div class="w-1/2 stat flex flex-col">
@@ -646,6 +642,7 @@ export default {
       activePrompt2: false,
       rating: 4.7,
       count: 0,
+      image_count: 0,
       images: [],
       favorites: [],
       discount: "5000$",
@@ -694,15 +691,20 @@ export default {
       }
       let sf = 0;
       let imageLinks = [];
-      this.deal.unitNumbers.items.forEach(function(item, index) {
+
+      this.deal.unitNumbers.items.forEach((item, index) => {
         sf = sf + item.squareFootage;
-        item.images.map(function(item) {
-          Storage.get(item).then(result => {
-            imageLinks.push(result);
+         item.images.forEach(function(item) {
+           Storage.get(item).then(result => {
+             imageLinks.push(result);
+            });
           });
-        });
+        Storage.get(item.images[0]).then(result => {
+          this.deal.unitNumbers.items[index].images[0] = result;
+          this.image_count++;
+          });
       });
-      this.images = imageLinks;
+        this.images = imageLinks;
       this.$vs.loading.close();
       this.totalSF = sf;
       if (this.deal.createdDate != null) {
@@ -718,11 +720,16 @@ export default {
         id: this.$store.state.currentUserID,
         favorites: [...currentFavorites.favorites]
       };
-      console.log(updateFavorites.favorites.includes(id));
-      if (updateFavorites.favorites.includes(id) == false) {
+      if (updateFavorites.favorites.includes(id) === false) {
         updateFavorites.favorites.push(id);
         this.$store.commit("updateUserFav", id);
         await API.graphql(
+          graphqlOperation(updateUser, { input: updateFavorites })
+        );
+      }else {
+         updateFavorites.favorites = updateFavorites.favorites.filter(item => item !== id);
+         this.$store.commit("deleteUserFav", id);
+         await API.graphql(
           graphqlOperation(updateUser, { input: updateFavorites })
         );
       }
