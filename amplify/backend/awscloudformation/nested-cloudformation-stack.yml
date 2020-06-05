@@ -71,7 +71,7 @@
 		"authcondosd3761e03": {
 			"Type": "AWS::CloudFormation::Stack",
 			"Properties": {
-				"TemplateURL": "https://s3.amazonaws.com/amplify-condos-devfix-161122-deployment/amplify-cfn-templates/auth/condosd3761e03-cloudformation-template.yml",
+				"TemplateURL": "https://s3.amazonaws.com/amplify-condos-testing-223510-deployment/amplify-cfn-templates/auth/condosd3761e03-cloudformation-template.yml",
 				"Parameters": {
 					"identityPoolName": "condosd3761e03_identitypool_d3761e03",
 					"allowUnauthenticatedIdentities": false,
@@ -111,14 +111,14 @@
 					"useDefault": "default",
 					"userPoolGroupList": "",
 					"dependsOn": "",
-					"env": "devfix"
+					"env": "testing"
 				}
 			}
 		},
 		"apicondostest": {
 			"Type": "AWS::CloudFormation::Stack",
 			"Properties": {
-				"TemplateURL": "https://s3.amazonaws.com/amplify-condos-devfix-161122-deployment/amplify-cfn-templates/api/cloudformation-template.json",
+				"TemplateURL": "https://s3.amazonaws.com/amplify-condos-testing-223510-deployment/amplify-cfn-templates/api/cloudformation-template.json",
 				"Parameters": {
 					"CreateAPIKey": 0,
 					"AppSyncApiName": "condostest",
@@ -130,25 +130,25 @@
 							"Outputs.UserPoolId"
 						]
 					},
-					"S3DeploymentBucket": "amplify-condos-devfix-161122-deployment",
-					"S3DeploymentRootKey": "amplify-appsync-files/e63fc9dddad37dcdb96f14d0fe17252504b5c917",
-					"env": "devfix"
+					"S3DeploymentBucket": "amplify-condos-testing-223510-deployment",
+					"S3DeploymentRootKey": "amplify-appsync-files/752e1a0f7092e0f00b01de677386b0a11131001a",
+					"env": "testing"
 				}
 			}
 		},
 		"functionS3Trigger97290a95": {
 			"Type": "AWS::CloudFormation::Stack",
 			"Properties": {
-				"TemplateURL": "https://s3.amazonaws.com/amplify-condos-devfix-161122-deployment/amplify-cfn-templates/function/S3Trigger97290a95-cloudformation-template.json",
+				"TemplateURL": "https://s3.amazonaws.com/amplify-condos-testing-223510-deployment/amplify-cfn-templates/function/S3Trigger97290a95-cloudformation-template.json",
 				"Parameters": {
-					"env": "devfix"
+					"env": "testing"
 				}
 			}
 		},
 		"storagecondoss3": {
 			"Type": "AWS::CloudFormation::Stack",
 			"Properties": {
-				"TemplateURL": "https://s3.amazonaws.com/amplify-condos-devfix-161122-deployment/amplify-cfn-templates/storage/s3-cloudformation-template.json",
+				"TemplateURL": "https://s3.amazonaws.com/amplify-condos-testing-223510-deployment/amplify-cfn-templates/storage/s3-cloudformation-template.json",
 				"Parameters": {
 					"bucketName": "condos5bd79dce04934e24b24f7f607f13c41d",
 					"authPolicyName": "s3_amplify_077c1807",
@@ -193,7 +193,7 @@
 							"Outputs.LambdaExecutionRole"
 						]
 					},
-					"env": "devfix"
+					"env": "testing"
 				}
 			}
 		},

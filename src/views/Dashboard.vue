@@ -15,7 +15,6 @@
 			</div>
 		</div>
 	<div class="flex flex-wrap justify-between">
-	<condos-card-big></condos-card-big>
 		<condos-card :unit="item" v-for="item in this.units" class=""></condos-card>
 	</div>
 		<div class="w-full flex justify-between favorites mt-4 items-center">
@@ -24,7 +23,7 @@
 			<span v-show="!collapseFav" @click="collapseFav=!collapseFav, favorites=[1,2,3,4]"class="view-all font-bold cursor-pointer">Collapse</span>
 		</div>
 		<div class="flex flex-wrap justify-between">
-
+			<condos-card :unit="item" v-for="item in this.favorites" class=""></condos-card>
 		</div>
 		<div class="w-full flex justify-between my-deals mt-4 items-center">
 			<span class="section-header">My Deals</span>
@@ -32,7 +31,7 @@
 			<span v-show="!collapseDeals" @click="collapseDeals=!collapseDeals, myDeals=[1,2,3,4]"class="view-all font-bold cursor-pointer">Collapse</span>
 		</div>
 		<div class="flex flex-wrap justify-between">
-
+			<condos-card :unit="item" v-for="item in this.myDeals" class=""></condos-card>
 		</div>
 	</div>
 </template>
@@ -88,7 +87,8 @@
 	import CondosCard from '../layouts/components/CondosCard.vue';
 	import CondosCardBig from '../layouts/components/CondosCardBig.vue';
 	import { API, graphqlOperation } from 'aws-amplify'
-	import { listUnits, listBuildings } from '../graphql/queries';
+	import { listUnits, listBuildings, getUser, getUnit } from '../graphql/queries';
+	import {listDeals} from "../graphql/custom-queries";
 	export default{
 		data(){
 			return {
@@ -123,6 +123,19 @@
 				console.log(this.units);
 				this.$vs.loading.close();
 			},
+			getFavorites(){
+				let unitIDS = []
+				this.$store.state.userObject.favorites.forEach(async function(item,index){
+					let unitObject = await API.graphql(graphqlOperation(getUnit, {id: item}))
+					unitIDS.push(unitObject.data.getUnit);
+				})
+				this.favorites = unitIDS;
+				console.log(this.favorites);
+			},
+			async getMyDeals(){
+				this.myDeals = await API.graphql(graphqlOperation(listDeals, {filter: {owner: {eq: this.$store.state.userObject.id}}}))
+				this.myDeals = this.myDeals.data.listDeals.items;
+			},
 			async listBuildings(){
 				this.units = {};
 				this.$vs.loading({background: 'white'})
@@ -145,6 +158,8 @@
 		},
 		created() {
 			this.listUnits();
+			this.getFavorites();
+			this.getMyDeals();
 		}
 	}
 </script>

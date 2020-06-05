@@ -263,6 +263,8 @@ export default {
         currentUser = currentUser.data.getUser;
         this.$store.commit('setUserObject', currentUser)
         console.log(this.$store.state.userObject);
+        if(this.$store.state.userObject.favorites == null)
+            this.$store.state.userObject.favorites = [];
         console.log("I'm here :))")
     }
   },

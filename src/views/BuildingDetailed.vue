@@ -1,8 +1,7 @@
 <template>
-  <div class="flex flex-wrap">
+  <div v-if="this.building != {}" class="flex flex-wrap">
     <div class="w-full flex flex-col items-center desc mb-12">
       <span class="font-bold text-lg">New Construction</span>
-
       <h1 class="text-center text-5xl mb-3">{{building.name}}</h1>
       <div class="flex tag-container">
         <span class="tag">Downtown</span>
@@ -44,6 +43,22 @@
             <span class="font-bold">Floors:</span>
             {{building.floors}} floors
           </span>
+          <div class="flex amn">
+            <span class="font-bold">Views: </span>
+            <ul>
+              <li v-for="item in building.views">
+                {{item}}
+              </li>
+            </ul>
+          </div>
+          <div class="flex amn">
+            <span class="font-bold">Amenities: </span>
+            <ul>
+              <li v-for="item in building.amenities">
+                {{item}}
+              </li>
+            </ul>
+          </div>
           <span>
             <span
               v-if="building.privacy == 'Public' || building.userAccess.includes(this.$store.state.userObject.id) || building.owner == this.$store.state.userObject.id"
@@ -108,6 +123,7 @@
               v-bind="configCarousel.main"
               ref="main"
               :asNavFor="$refs.thumbs"
+              v-if="this.building.images"
             >
               <div :key="index" class="slide" v-for="(item, index) in this.building.images">
                 <iframe :src="item.link" v-if="item.type === 'video'"></iframe>
@@ -120,6 +136,7 @@
               v-bind="configCarousel.thumbnail"
               :asNavFor="$refs.main"
               ref="thumbs"
+              v-if="this.building.images"
             >
               <div
                 :key="index"
@@ -152,13 +169,14 @@
     </div>
     <div
       class="deal-units w-full flex flex-wrap justify-around mt-4 mb-4"
-      v-if="building.privacy == 'Public' || building.userAccess.includes(this.$store.state.userObject.id) || building.owner == this.$store.state.userObject.id"
+      v-if="(building.privacy == 'Public' || building.userAccess.includes(this.$store.state.userObject.id) || building.owner == this.$store.state.userObject.id) && this.building.units.items.length>0"
     >
-      <h2 class="w-full text-center mb-10 text-4xl">My Units In This Building</h2>
+      <h2 class="w-full text-center mb-10 text-4xl">Units In This Building</h2>
       <div v-for="unit,index in this.building.units.items" class="unit-card">
         <div class="unit-info">
           <vs-icon size="medium" color="#fbbf81" @click.stop="addToFavorites(unit.id)" class="save cursor-pointer" :icon="($store.state.userObject.favorites.includes(unit.id)) ? 'favorite' : 'favorite_border'"></vs-icon>
-          <img :key="image_count" :src="unit.images[0]" class="unit-picture" />
+          <img v-if="unit.images.length > 0" :key="image_count" :src="unit.images[0]" class="unit-picture" />
+          <div v-else class="fill-unit">No image</div>
         </div>
         <div class="unit-stats flex flex-wrap">
           <div class="w-1/2 stat flex flex-col">
@@ -196,7 +214,7 @@
       class="deal-units w-full flex flex-wrap justify-around mt-4 mb-4"
       v-if="building.privacy == 'Public' || building.userAccess.includes(this.$store.state.userObject.id) || building.owner == this.$store.state.userObject.id"
     >
-      <h2 class="w-full text-center mb-10 text-4xl">My Deals In This Building</h2>
+      <!--<h2 class="w-full text-center mb-10 text-4xl">Deals In This Building</h2>
       <div class="unit-card">
         <div class="unit-info">
           <img src="../../public/heart.svg" class="save" />
@@ -325,7 +343,7 @@
             <span>West Columbia, SC 29170</span>
           </div>
         </div>
-      </div>
+      </div>-->
     </div>
 
     <div class="about-section w-full">
@@ -463,6 +481,8 @@ export default {
         graphqlOperation(getBuilding, { id: this.$route.params.id })
       );
       this.building = this.building.data.getBuilding;
+        console.log(this.building);
+        console.log("Check here");
       let buildingAssets = [
         ...this.building.images.map(item => ({ link: item }))
       ].concat(
@@ -477,17 +497,21 @@ export default {
       Promise.all(buildingAssets).then(
         result => (this.building.images = [...result])
       );
-      console.log(this.building);
       //get units images
       if (this.building.units.items) {
         this.building.units.items.forEach((unit, index) => {
-          sf = sf + unit.squareFootage;
+          this.sf = this.sf + unit.squareFootage;
+          if(unit.images.length > 0){
           Storage.get(unit.images[0]).then(result => {
-            this.building.units.items[index].images[0] = result;
-            this.image_count++;
-          });
+              console.log(result);
+              console.log("I'm result");
+              this.building.units.items[index].images[0] = result;
+              this.image_count++;
+
+          })};
         });
       }
+
       let min = this.min_price;
       let max = this.max_price;
       this.building.units.items.forEach(function(item, index) {
@@ -585,6 +609,7 @@ export default {
   }
   @media screen and (min-width: 1200px) {
     flex-basis: 24%;
+    max-width: 375px;
   }
   @media screen and (max-width: 991px) {
     max-width: 375px;
@@ -838,6 +863,18 @@ export default {
   width: 1em;
   margin-left: -1em;
 }
+.amn ul li {
+  margin-bottom: 12px;
+  margin-left: 14px;
+  margin-right: 8px;
+}
+.amn ul li::before {
+  content: "\2022";
+  color: #f5bf81;
+  font-weight: 1000;
+  display: inline-block;
+  width: 1em;
+}
 .li-desc {
   font-weight: 700;
 }
@@ -900,4 +937,12 @@ export default {
   align-items: center;
   margin-top: 15px;
 }
+  .fill-unit{
+    display: flex;
+    width: 100%;
+    height: 200px;
+    justify-content: center;
+    align-items: center;
+    background-color: lightgray;
+  }
 </style>

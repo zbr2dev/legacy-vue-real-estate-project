@@ -973,6 +973,30 @@ export const onDeleteCity = /* GraphQL */ `
     }
   }
 `;
+export const onCreateView = /* GraphQL */ `
+  subscription OnCreateView {
+    onCreateView {
+      id
+      name
+    }
+  }
+`;
+export const onUpdateView = /* GraphQL */ `
+  subscription OnUpdateView {
+    onUpdateView {
+      id
+      name
+    }
+  }
+`;
+export const onDeleteView = /* GraphQL */ `
+  subscription OnDeleteView {
+    onDeleteView {
+      id
+      name
+    }
+  }
+`;
 export const onCreateTransaction = /* GraphQL */ `
   subscription OnCreateTransaction {
     onCreateTransaction {

@@ -77,9 +77,22 @@
             <span class="font-bold">Square footage:</span>
             {{this.unit.squareFootage}}
           </span>
-          <span>
-            <span class="font-bold">Views:</span>
-          </span>
+          <div class="flex amn">
+            <span class="font-bold">Views: </span>
+            <ul>
+              <li v-for="item in unit.views">
+                {{item}}
+              </li>
+            </ul>
+          </div>
+          <div class="flex amn">
+          <span class="font-bold">Amenities: </span>
+            <ul>
+              <li v-for="item in unit.amenities">
+                {{item}}
+              </li>
+            </ul>
+          </div>
           <span>
             <span class="font-bold">Decrption:</span>
             {{this.unit.description}}
@@ -447,6 +460,18 @@ export default {
   display: inline-block;
   width: 1em;
   margin-left: -1em;
+}
+.amn ul li {
+  margin-bottom: 12px;
+  margin-left: 14px;
+  margin-right: 8px;
+}
+.amn ul li::before {
+  content: "\2022";
+  color: #f5bf81;
+  font-weight: 1000;
+  display: inline-block;
+  width: 1em;
 }
 .li-desc {
   font-weight: 700;

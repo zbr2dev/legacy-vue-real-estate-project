@@ -991,6 +991,39 @@ export const deleteCity = /* GraphQL */ `
     }
   }
 `;
+export const createView = /* GraphQL */ `
+  mutation CreateView(
+    $input: CreateViewInput!
+    $condition: ModelViewConditionInput
+  ) {
+    createView(input: $input, condition: $condition) {
+      id
+      name
+    }
+  }
+`;
+export const updateView = /* GraphQL */ `
+  mutation UpdateView(
+    $input: UpdateViewInput!
+    $condition: ModelViewConditionInput
+  ) {
+    updateView(input: $input, condition: $condition) {
+      id
+      name
+    }
+  }
+`;
+export const deleteView = /* GraphQL */ `
+  mutation DeleteView(
+    $input: DeleteViewInput!
+    $condition: ModelViewConditionInput
+  ) {
+    deleteView(input: $input, condition: $condition) {
+      id
+      name
+    }
+  }
+`;
 export const createTransaction = /* GraphQL */ `
   mutation CreateTransaction(
     $input: CreateTransactionInput!

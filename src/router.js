@@ -99,7 +99,6 @@ const router = new Router({
                     component: () => import('./views/DetailedView'),
                     meta: {
                         nav: true,
-                        detailedView: true,
                         isDeals: true,
                     }
                 },
@@ -133,7 +132,6 @@ const router = new Router({
                     component: () => import('./views/DealDetailed'),
                     meta: {
                         nav: true,
-                        detailedView: true,
                     }
                 },
                 {
@@ -142,7 +140,6 @@ const router = new Router({
                     component: () => import('./views/BuildingDetailed'),
                     meta: {
                         nav: true,
-                        detailedView: true,
                     }
                 },
                 {
@@ -151,7 +148,6 @@ const router = new Router({
                     component: () => import('./views/UnitDetailed'),
                     meta: {
                         nav: true,
-                        detailedView: true,
                     }
                 },
                 {

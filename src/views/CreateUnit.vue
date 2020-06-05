@@ -41,10 +41,11 @@
         <vs-textarea label="Unit Description" v-model="newUnit.description" class="w-full sm:w-11/12"></vs-textarea>
         <v-select placeholder="Select Building" label="name" :options="buildings.data.listBuildings.items" v-model="selectedBuilding" class="w-full md:w-5/12"></v-select>
         <v-select placeholder="Select Privacy" :options="['Private', 'Public', 'Hidden']" v-model="selectedPrivacy" class="w-full md:w-5/12"></v-select>
-        <v-select multiple placeholder="Select Amenities" :options="this.amenities" v-model="selectedAmenities" class="w-full md:w-5/12"></v-select>
+        <v-select multiple placeholder="Select Amenities" label="name" :options="this.amenities" v-model="selectedAmenities" class="w-11/12"></v-select>
+        <v-select multiple placeholder="Select Views" label="name" :options="this.views" v-model="selectedViews" class="w-11/12"></v-select>
         <div class="w-full upload md:w-2/5 flex flex-col"><h4>Upload Unit Images</h4><input type="file" multiple id="uploadUnitImages"></div>
         <div class="w-full upload md:w-2/5 flex flex-col"><h4>Upload Unit Videos</h4><input type="file" multiple id="uploadUnitVideos"></div>
-        <vs-button @click="cna" class="sm:w-1/4">Create</vs-button>
+        <vs-button @click="createUnit" :disabled="!validateForm" class="sm:w-1/4">Create</vs-button>
       </div>
     </div>
   </div>
@@ -52,7 +53,7 @@
 
 <script>
     import { createUnit } from "../graphql/mutations";
-    import { listCitys, listAmenitys, listBuildings, listCommunitys } from "../graphql/queries";
+    import { listCitys, listAmenitys, listBuildings, listCommunitys, listViews } from "../graphql/queries";
     import { API, graphqlOperation, Storage } from 'aws-amplify'
     import vSelect from 'vue-select'
     import moment from 'moment'
@@ -71,9 +72,11 @@
                 selectedPrivacy: "",
                 selectedBuilding: "",
                 selectedAmenities: [],
+                selectedViews: [],
                 createdUnit: {},
                 uuid: "",
                 amenities: [],
+                views: [],
             }
         },
         components: {
@@ -84,6 +87,16 @@
                 this.createNewUnit = this.newUnit;
                 this.createNewUnit.unitBuildingNameId = this.selectedBuilding.id;
                 //this.createNewUnit.unitCommunityId = this.selectedCommunity.id;
+                let amenities_array = [];
+                this.selectedAmenities.forEach(function(item){
+                    amenities_array.push(item.name);
+                })
+                let views_array = [];
+                this.selectedViews.forEach(function(item){
+                    views_array.push(item.name);
+                })
+                this.createNewUnit.amenities = amenities_array;
+                this.createNewUnit.views = views_array;
                 this.createNewUnit.createdDate = moment().format("YYYY.M.DD")
                 this.createNewUnit.privacy = this.selectedPrivacy
                 this.createNewUnit.owner = this.$store.state.userObject.id;
@@ -93,12 +106,13 @@
                 console.log(this.createdUnit);
                 this.$router.push('../unit-details/' + this.createdUnit.data.createUnit.id);
             },
-            cna(){
-                console.log(this.selectedAmenities);
-            },
             async listAmenities(){
                 let buffer = await API.graphql(graphqlOperation(listAmenitys));
                 this.amenities = buffer.data.listAmenitys.items;
+            },
+            async listViews(){
+                let buffer = await API.graphql(graphqlOperation(listViews));
+                this.views = buffer.data.listViews.items;
             },
             async listCommunities(){
                 this.communities = await API.graphql(graphqlOperation(listCommunitys));
@@ -113,7 +127,7 @@
                 (c ^ crypto.getRandomValues(new Uint8Array(1))[0] & 15 >> c / 4).toString(16));
             },
             storagePutUnitImage(){
-                this.$vs.loading();
+
                 const selectedFile = document.getElementById('uploadUnitImages').files;
                 let uuidImageName = this.uuid;
                 let unitImagesArray = [];
@@ -129,7 +143,6 @@
                 })
                 console.log(unitImagesArray);
                 this.createNewUnit.images = unitImagesArray;
-                this.$vs.loading.close();
             },
             storagePutUnitVideo(){
                 const selectedVideo = document.getElementById('uploadUnitVideos').files;
@@ -157,6 +170,7 @@
             this.listCommunities();
             this.listBuildings();
             this.listAmenities();
+            this.listViews();
             this.uuidv4();
         }
     }

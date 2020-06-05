@@ -45,16 +45,19 @@
 
   </div>
         <div class="input-wrapper md:w-2/5 w-full">
-        <v-select placeholder="Select Building Status" :options="['New Construction', 'Pre-Construction', '']" class="w-full" v-model="newBuilding.status"></v-select>
+        <v-select placeholder="Select Building Status" :options="['New Construction', 'Pre-Construction']" class="w-full" v-model="newBuilding.status"></v-select>
 
         </div>
         <div class="input-wrapper md:w-2/5 w-full">
-          <v-select placeholder="Select Building Status" :options="['New Construction', 'Pre-Construction', '']" class="w-full" v-model="newBuilding.status"></v-select>
+          <v-select multiple placeholder="Select Views" label="name" :options="this.views" class="w-full" v-model="selectedViews"></v-select>
+        </div>
+        <div class="input-wrapper md:w-2/5 w-full">
+          <v-select multiple placeholder="Select Amenities" label="name" :options="this.amenities" class="w-full" v-model="selectedAmenities"></v-select>
         </div>
         <vs-textarea label="Building Description" v-model="newBuilding.description" class="w-full sm:w-11/12"></vs-textarea>
         <div class="w-full upload md:w-2/5 flex flex-col"><h4>Upload Building Images</h4><input type="file" multiple id="uploadBuildingImages"></div>
         <div class="w-full upload md:w-2/5 flex flex-col"><h4>Upload Building Videos</h4><input type="file" multiple id="uploadBuildingVideos"></div>
-        <vs-button :disabled="!validateForm"@click="createBuilding()" v-model="selectedAmenities" class="sm:w-1/4 mt-8">Create</vs-button>
+        <vs-button :disabled="!validateForm" @click="createBuilding()" class="sm:w-1/4 mt-8">Create</vs-button>
       </div>
     </div>
   </div>
@@ -62,7 +65,7 @@
 
 <script>
     import { createBuilding } from "../graphql/mutations";
-    import { listCitys, listAmenitys, listBuildings } from "../graphql/queries";
+    import { listCitys, listAmenitys, listViews, listBuildings } from "../graphql/queries";
     import {API, graphqlOperation, Storage} from "aws-amplify";
     import vSelect from 'vue-select'
     import moment from 'moment';
@@ -74,9 +77,9 @@
                 },
                 createNewBuilding: {},
                 cities: {},
-                amenities: {},
                 selected: "",
                 selectedAmenities: [],
+                selectedViews: [],
                 buildings: {},
                 createdBuilding: {},
                 old_moment: [2020, 5, 29],
@@ -84,6 +87,8 @@
                 from_now: "",
                 uuid: "",
                 selectedPrivacy: "",
+                amenitites: [],
+                views: [],
             }
         },
         components: {
@@ -95,6 +100,16 @@
                   this.createNewBuilding.buildingCityId = this.selected.id;
                   this.createNewBuilding.building
                   this.createNewBuilding.createdDate = moment().format("YYYY.M.DD")
+                  let amenities_array = [];
+                this.selectedAmenities.forEach(function(item){
+                    amenities_array.push(item.name);
+                })
+                let views_array = [];
+                this.selectedViews.forEach(function(item){
+                    views_array.push(item.name);
+                })
+                  this.createNewBuilding.views = views_array;
+                  this.createNewBuilding.amenities = amenities_array;
                   this.storagePutBuildingImage();
                   this.storagePutBuildingVideo();
                   this.createNewBuilding.privacy = this.selectedPrivacy;
@@ -118,7 +133,6 @@
                 }
             },
             storagePutBuildingImage(){
-                this.$vs.loading();
                 const selectedFile = document.getElementById('uploadBuildingImages').files;
                 let uuidImageName = this.uuid;
                 let unitImagesArray = [];
@@ -132,10 +146,8 @@
                 })
                 console.log(unitImagesArray);
                 this.createNewBuilding.images = unitImagesArray;
-                this.$vs.loading.close();
             },
             storagePutBuildingVideo(){
-                this.$vs.loading();
                 const selectedVideo = document.getElementById('uploadBuildingVideos').files;
                 let uuidVideoName = this.uuid;
                 let unitVideosArray = [];
@@ -149,7 +161,6 @@
                 })
                 console.log(unitVideosArray)
                 this.createNewBuilding.videos = unitVideosArray;
-                this.$vs.loading.close();
             },
             uuidv4() {
                 this.uuid = ([1e7]+-1e3+-4e3+-8e3+-1e11).replace(/[018]/g, c =>
@@ -159,8 +170,14 @@
                 this.cities = await API.graphql(graphqlOperation(listCitys));
             },
             async listAmenities(){
-                this.amenities = await API.graphql(graphqlOperation(listAmenitys));
+                let buffer = await API.graphql(graphqlOperation(listAmenitys));
+                this.amenities = buffer.data.listAmenitys.items
                 console.log(this.amenities);
+            },
+            async listViews(){
+                let buffer = await API.graphql(graphqlOperation(listViews));
+                this.views = buffer.data.listViews.items
+                console.log(this.views  );
             },
             async listBuildings(){
                 this.buildings = await API.graphql(graphqlOperation(listBuildings));
@@ -178,6 +195,7 @@
             this.listCities();
             this.listAmenities();
             this.listBuildings();
+            this.listViews();
         }
     }
 </script>

@@ -457,6 +457,29 @@ export const listCitys = /* GraphQL */ `
     }
   }
 `;
+export const getView = /* GraphQL */ `
+  query GetView($id: ID!) {
+    getView(id: $id) {
+      id
+      name
+    }
+  }
+`;
+export const listViews = /* GraphQL */ `
+  query ListViews(
+    $filter: ModelViewFilterInput
+    $limit: Int
+    $nextToken: String
+  ) {
+    listViews(filter: $filter, limit: $limit, nextToken: $nextToken) {
+      items {
+        id
+        name
+      }
+      nextToken
+    }
+  }
+`;
 export const getTransaction = /* GraphQL */ `
   query GetTransaction($id: ID!) {
     getTransaction(id: $id) {

@@ -521,7 +521,8 @@
         <div  class="unit-card" v-for="unit,index in this.deal.unitNumbers.items">
           <div class="unit-info">
             <vs-icon size="medium" color="#fbbf81" @click.stop="addToFavorites(unit.id)" class="save cursor-pointer" :icon="($store.state.userObject.favorites.includes(unit.id)) ? 'favorite' : 'favorite_border'"></vs-icon>
-            <img :key="image_count" :src="unit.images[0]" class="unit-picture" />
+            <img v-if="unit.images.length > 0" :key="image_count" :src="unit.images[0]" class="unit-picture" />
+            <div v-else class="fill-unit">No image</div>
           </div>
           <div class="unit-stats flex flex-wrap">
             <div class="w-1/2 stat flex flex-col">
@@ -685,24 +686,26 @@ export default {
       this.deal = await API.graphql(
         graphqlOperation(getDeal, { id: this.$route.params.id })
       );
+        console.log(this.deal);
       this.deal = this.deal.data.getDeal;
       if (this.deal.userAccess === null) {
         this.deal.userAccess = [];
       }
       let sf = 0;
       let imageLinks = [];
-
       this.deal.unitNumbers.items.forEach((item, index) => {
         sf = sf + item.squareFootage;
+        if(item.images.length > 0){
          item.images.forEach(function(item) {
+             if(item.images.length > 0){
            Storage.get(item).then(result => {
              imageLinks.push(result);
             });
-          });
+          }});
         Storage.get(item.images[0]).then(result => {
           this.deal.unitNumbers.items[index].images[0] = result;
           this.image_count++;
-          });
+          })};
       });
         this.images = imageLinks;
       this.$vs.loading.close();
@@ -1077,5 +1080,13 @@ export default {
   justify-content: space-between;
   align-items: center;
   margin-top: 15px;
+}
+.fill-unit{
+  display: flex;
+  width: 100%;
+  height: 200px;
+  justify-content: center;
+  align-items: center;
+  background-color: lightgray;
 }
 </style>

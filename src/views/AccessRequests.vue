@@ -1,5 +1,6 @@
 <template>
   <div class="h-full">
+    <h1>Unit Access Requests</h1>
     <div :key="parent_index" v-for="item, parent_index in myUnits" class="access-request flex flex-col w-1/2 justify-between items-start">
       <div class="h-full" v-if="item.accessRequets.items.length > null">
         <h2>Unit Nickname: {{item.nickname}}</h2>
@@ -15,6 +16,7 @@
         Nothing here right now...
       </div>
       </div>
+    <h1>Building Access Requests</h1>
     <div :key="parent_index" v-for="item, parent_index in myBuildings" class="access-request flex flex-col w-1/2 justify-between items-start">
       <div class="h-full" v-if="item.accessRequets.items.length > null">
         <h2>Building Name: {{item.name}}</h2>
@@ -30,6 +32,7 @@
         Nothing here right now...
       </div>
     </div>
+    <h1>Deal Access Requests</h1>
     <div :key="parent_index" v-for="item, parent_index in myDeals" class="access-request flex flex-col w-1/2 justify-between items-start">
       <div class="h-full" v-if="item.accessRequets.items.length > null">
         <h2>Deal: {{item.id}}</h2>
