@@ -80,6 +80,7 @@ export const onCreateUser = /* GraphQL */ `
           views
           coordinates
           amenities
+          architect
           description
           avgLPrice
           avgSFPrice
@@ -165,6 +166,7 @@ export const onCreateUser = /* GraphQL */ `
           views
           coordinates
           amenities
+          architect
           description
           avgLPrice
           avgSFPrice
@@ -247,6 +249,7 @@ export const onCreateUser = /* GraphQL */ `
           views
           coordinates
           amenities
+          architect
           description
           avgLPrice
           avgSFPrice
@@ -393,6 +396,7 @@ export const onUpdateUser = /* GraphQL */ `
           views
           coordinates
           amenities
+          architect
           description
           avgLPrice
           avgSFPrice
@@ -478,6 +482,7 @@ export const onUpdateUser = /* GraphQL */ `
           views
           coordinates
           amenities
+          architect
           description
           avgLPrice
           avgSFPrice
@@ -560,6 +565,7 @@ export const onUpdateUser = /* GraphQL */ `
           views
           coordinates
           amenities
+          architect
           description
           avgLPrice
           avgSFPrice
@@ -706,6 +712,7 @@ export const onDeleteUser = /* GraphQL */ `
           views
           coordinates
           amenities
+          architect
           description
           avgLPrice
           avgSFPrice
@@ -791,6 +798,7 @@ export const onDeleteUser = /* GraphQL */ `
           views
           coordinates
           amenities
+          architect
           description
           avgLPrice
           avgSFPrice
@@ -873,6 +881,7 @@ export const onDeleteUser = /* GraphQL */ `
           views
           coordinates
           amenities
+          architect
           description
           avgLPrice
           avgSFPrice
@@ -1378,6 +1387,7 @@ export const onCreateDeveloper = /* GraphQL */ `
           views
           coordinates
           amenities
+          architect
           description
           avgLPrice
           avgSFPrice
@@ -1562,6 +1572,7 @@ export const onUpdateDeveloper = /* GraphQL */ `
           views
           coordinates
           amenities
+          architect
           description
           avgLPrice
           avgSFPrice
@@ -1746,6 +1757,7 @@ export const onDeleteDeveloper = /* GraphQL */ `
           views
           coordinates
           amenities
+          architect
           description
           avgLPrice
           avgSFPrice
@@ -1884,48 +1896,6 @@ export const onCreateArchitect = /* GraphQL */ `
     onCreateArchitect {
       id
       name
-      buildings {
-        items {
-          id
-          name
-          city
-          addres
-          state
-          zip
-          priceRange
-          beds
-          baths
-          yearBuilt
-          unitBreakout
-          totalUnits
-          floors
-          views
-          coordinates
-          amenities
-          description
-          avgLPrice
-          avgSFPrice
-          avgRPrice
-          avgDOM
-          fhaApproval
-          fnmaApproval
-          devIncentive
-          images
-          videos
-          sitePlan
-          floorPlans
-          marketingCollateral
-          offeringMemorandum
-          nickname
-          condoDues
-          userAccess
-          createdDate
-          privacy
-          status
-          owner
-        }
-        nextToken
-      }
     }
   }
 `;
@@ -1934,48 +1904,6 @@ export const onUpdateArchitect = /* GraphQL */ `
     onUpdateArchitect {
       id
       name
-      buildings {
-        items {
-          id
-          name
-          city
-          addres
-          state
-          zip
-          priceRange
-          beds
-          baths
-          yearBuilt
-          unitBreakout
-          totalUnits
-          floors
-          views
-          coordinates
-          amenities
-          description
-          avgLPrice
-          avgSFPrice
-          avgRPrice
-          avgDOM
-          fhaApproval
-          fnmaApproval
-          devIncentive
-          images
-          videos
-          sitePlan
-          floorPlans
-          marketingCollateral
-          offeringMemorandum
-          nickname
-          condoDues
-          userAccess
-          createdDate
-          privacy
-          status
-          owner
-        }
-        nextToken
-      }
     }
   }
 `;
@@ -1984,48 +1912,6 @@ export const onDeleteArchitect = /* GraphQL */ `
     onDeleteArchitect {
       id
       name
-      buildings {
-        items {
-          id
-          name
-          city
-          addres
-          state
-          zip
-          priceRange
-          beds
-          baths
-          yearBuilt
-          unitBreakout
-          totalUnits
-          floors
-          views
-          coordinates
-          amenities
-          description
-          avgLPrice
-          avgSFPrice
-          avgRPrice
-          avgDOM
-          fhaApproval
-          fnmaApproval
-          devIncentive
-          images
-          videos
-          sitePlan
-          floorPlans
-          marketingCollateral
-          offeringMemorandum
-          nickname
-          condoDues
-          userAccess
-          createdDate
-          privacy
-          status
-          owner
-        }
-        nextToken
-      }
     }
   }
 `;
@@ -2076,6 +1962,7 @@ export const onCreateCommunity = /* GraphQL */ `
           views
           coordinates
           amenities
+          architect
           description
           avgLPrice
           avgSFPrice
@@ -2126,6 +2013,7 @@ export const onUpdateCommunity = /* GraphQL */ `
           views
           coordinates
           amenities
+          architect
           description
           avgLPrice
           avgSFPrice
@@ -2176,6 +2064,7 @@ export const onDeleteCommunity = /* GraphQL */ `
           views
           coordinates
           amenities
+          architect
           description
           avgLPrice
           avgSFPrice
@@ -2291,13 +2180,7 @@ export const onCreateBuilding = /* GraphQL */ `
           favorites
         }
       }
-      architect {
-        id
-        name
-        buildings {
-          nextToken
-        }
-      }
+      architect
       description
       avgLPrice
       avgSFPrice
@@ -2332,6 +2215,7 @@ export const onCreateBuilding = /* GraphQL */ `
           views
           coordinates
           amenities
+          architect
           description
           avgLPrice
           avgSFPrice
@@ -2508,13 +2392,7 @@ export const onUpdateBuilding = /* GraphQL */ `
           favorites
         }
       }
-      architect {
-        id
-        name
-        buildings {
-          nextToken
-        }
-      }
+      architect
       description
       avgLPrice
       avgSFPrice
@@ -2549,6 +2427,7 @@ export const onUpdateBuilding = /* GraphQL */ `
           views
           coordinates
           amenities
+          architect
           description
           avgLPrice
           avgSFPrice
@@ -2725,13 +2604,7 @@ export const onDeleteBuilding = /* GraphQL */ `
           favorites
         }
       }
-      architect {
-        id
-        name
-        buildings {
-          nextToken
-        }
-      }
+      architect
       description
       avgLPrice
       avgSFPrice
@@ -2766,6 +2639,7 @@ export const onDeleteBuilding = /* GraphQL */ `
           views
           coordinates
           amenities
+          architect
           description
           avgLPrice
           avgSFPrice
@@ -2928,10 +2802,7 @@ export const onCreateUnit = /* GraphQL */ `
           reservationAssignmentTerms
           contractFlippingTerms
         }
-        architect {
-          id
-          name
-        }
+        architect
         description
         avgLPrice
         avgSFPrice
@@ -3007,6 +2878,7 @@ export const onCreateUnit = /* GraphQL */ `
           views
           coordinates
           amenities
+          architect
           description
           avgLPrice
           avgSFPrice
@@ -3136,10 +3008,7 @@ export const onUpdateUnit = /* GraphQL */ `
           reservationAssignmentTerms
           contractFlippingTerms
         }
-        architect {
-          id
-          name
-        }
+        architect
         description
         avgLPrice
         avgSFPrice
@@ -3215,6 +3084,7 @@ export const onUpdateUnit = /* GraphQL */ `
           views
           coordinates
           amenities
+          architect
           description
           avgLPrice
           avgSFPrice
@@ -3344,10 +3214,7 @@ export const onDeleteUnit = /* GraphQL */ `
           reservationAssignmentTerms
           contractFlippingTerms
         }
-        architect {
-          id
-          name
-        }
+        architect
         description
         avgLPrice
         avgSFPrice
@@ -3423,6 +3290,7 @@ export const onDeleteUnit = /* GraphQL */ `
           views
           coordinates
           amenities
+          architect
           description
           avgLPrice
           avgSFPrice
@@ -3546,10 +3414,7 @@ export const onCreateDeal = /* GraphQL */ `
           reservationAssignmentTerms
           contractFlippingTerms
         }
-        architect {
-          id
-          name
-        }
+        architect
         description
         avgLPrice
         avgSFPrice
@@ -3734,10 +3599,7 @@ export const onUpdateDeal = /* GraphQL */ `
           reservationAssignmentTerms
           contractFlippingTerms
         }
-        architect {
-          id
-          name
-        }
+        architect
         description
         avgLPrice
         avgSFPrice
@@ -3922,10 +3784,7 @@ export const onDeleteDeal = /* GraphQL */ `
           reservationAssignmentTerms
           contractFlippingTerms
         }
-        architect {
-          id
-          name
-        }
+        architect
         description
         avgLPrice
         avgSFPrice
@@ -4109,10 +3968,7 @@ export const onCreateAccessRequest = /* GraphQL */ `
           reservationAssignmentTerms
           contractFlippingTerms
         }
-        architect {
-          id
-          name
-        }
+        architect
         description
         avgLPrice
         avgSFPrice
@@ -4178,6 +4034,7 @@ export const onCreateAccessRequest = /* GraphQL */ `
           views
           coordinates
           amenities
+          architect
           description
           avgLPrice
           avgSFPrice
@@ -4260,6 +4117,7 @@ export const onCreateAccessRequest = /* GraphQL */ `
           views
           coordinates
           amenities
+          architect
           description
           avgLPrice
           avgSFPrice
@@ -4364,10 +4222,7 @@ export const onUpdateAccessRequest = /* GraphQL */ `
           reservationAssignmentTerms
           contractFlippingTerms
         }
-        architect {
-          id
-          name
-        }
+        architect
         description
         avgLPrice
         avgSFPrice
@@ -4433,6 +4288,7 @@ export const onUpdateAccessRequest = /* GraphQL */ `
           views
           coordinates
           amenities
+          architect
           description
           avgLPrice
           avgSFPrice
@@ -4515,6 +4371,7 @@ export const onUpdateAccessRequest = /* GraphQL */ `
           views
           coordinates
           amenities
+          architect
           description
           avgLPrice
           avgSFPrice
@@ -4619,10 +4476,7 @@ export const onDeleteAccessRequest = /* GraphQL */ `
           reservationAssignmentTerms
           contractFlippingTerms
         }
-        architect {
-          id
-          name
-        }
+        architect
         description
         avgLPrice
         avgSFPrice
@@ -4688,6 +4542,7 @@ export const onDeleteAccessRequest = /* GraphQL */ `
           views
           coordinates
           amenities
+          architect
           description
           avgLPrice
           avgSFPrice
@@ -4770,6 +4625,7 @@ export const onDeleteAccessRequest = /* GraphQL */ `
           views
           coordinates
           amenities
+          architect
           description
           avgLPrice
           avgSFPrice
@@ -4859,6 +4715,7 @@ export const onCreateLead = /* GraphQL */ `
           views
           coordinates
           amenities
+          architect
           description
           avgLPrice
           avgSFPrice
@@ -4949,6 +4806,7 @@ export const onUpdateLead = /* GraphQL */ `
           views
           coordinates
           amenities
+          architect
           description
           avgLPrice
           avgSFPrice
@@ -5039,6 +4897,7 @@ export const onDeleteLead = /* GraphQL */ `
           views
           coordinates
           amenities
+          architect
           description
           avgLPrice
           avgSFPrice

@@ -131,7 +131,7 @@
 						]
 					},
 					"S3DeploymentBucket": "amplify-condos-devfix-161122-deployment",
-					"S3DeploymentRootKey": "amplify-appsync-files/2201aa5eef58804cbdd00bc5fb98ab29fb8a5565",
+					"S3DeploymentRootKey": "amplify-appsync-files/e63fc9dddad37dcdb96f14d0fe17252504b5c917",
 					"env": "devfix"
 				}
 			}
@@ -193,16 +193,6 @@
 							"Outputs.LambdaExecutionRole"
 						]
 					},
-					"env": "devfix"
-				}
-			}
-		},
-		"hostingS3AndCloudFront": {
-			"Type": "AWS::CloudFormation::Stack",
-			"Properties": {
-				"TemplateURL": "https://s3.amazonaws.com/amplify-condos-devfix-161122-deployment/amplify-cfn-templates/hosting/template.json",
-				"Parameters": {
-					"bucketName": "dev.condos.com",
 					"env": "devfix"
 				}
 			}

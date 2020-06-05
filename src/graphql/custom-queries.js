@@ -42,10 +42,7 @@ export const listBuildings = /* GraphQL */ `
           reservationAssignmentTerms
           contractFlippingTerms
         }
-        architect {
-          id
-          name
-        }
+        architect
         description
         avgLPrice
         avgSFPrice
@@ -410,10 +407,7 @@ export const listMyBuildings = /* GraphQL */ `
           reservationAssignmentTerms
           contractFlippingTerms
         }
-        architect {
-          id
-          name
-        }
+        architect
         description
         avgLPrice
         avgSFPrice

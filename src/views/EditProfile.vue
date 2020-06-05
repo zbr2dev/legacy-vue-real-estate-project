@@ -137,7 +137,7 @@
   }
   @media(min-width:1024px){
   .edit-profile{
-    margin-top: 5rem;
+    margin-top: 6rem;
   }
   }
   .content-wrapper{

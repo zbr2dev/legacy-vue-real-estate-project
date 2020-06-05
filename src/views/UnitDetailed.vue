@@ -22,6 +22,14 @@
               <span class="font-bold">Address:</span>
               {{this.unit.address}}
             </span>
+            <span>
+              <span class="font-bold">Unit Price:</span>
+              {{this.unit.price}}
+            </span>
+            <span>
+              <span class="font-bold">Unit Price/SF:</span>
+              {{Math.round( (this.unit.price / this.unit.squareFootage) * 100 + Number.EPSILON ) / 100}}
+            </span>
           </div>
         </div>
         <VueSlickCarousel
@@ -128,15 +136,15 @@
                 >Lorem ipsum dolor sit amet, consectetur adipisicing elit. At corporis impedit laudantium libero minima quis quo. Animi deserunt, dolor dolorem facilis maxime minima minus, nihil omnis quibusdam quisquam, sed temporibus!</span>
                 <ul>
                   <li>
-                    <span class="li-desc">Access of newest listings:</span>
+                    <span class="li-desc">Access of newest listings: </span>
                     <span>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Accusantium delectus deleniti dolore hic ipsum itaque laborum minus, molestiae nisi porro ratione, reprehenderit rerum saepe sed sint soluta unde veniam voluptatem!</span>
                   </li>
                   <li>
-                    <span class="li-desc">Engage sooner with sellers:</span>
+                    <span class="li-desc">Engage sooner with sellers: </span>
                     <span>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Amet asperiores dignissimos expedita natus nostrum omnis quasi vel, voluptates! Architecto, cumque dicta doloribus magnam mollitia nemo quidem quod quos rem saepe.</span>
                   </li>
                   <li>
-                    <span class="li-desc">Tip - Make your bid more competitive:</span>
+                    <span class="li-desc">Tip - Make your bid more competitive: </span>
                     <span>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Assumenda consequatur dicta dolore eligendi enim, explicabo facere impedit ipsam, iure laborum officia omnis quaerat quisquam sed suscipit tempore ullam velit voluptatem!</span>
                   </li>
                 </ul>

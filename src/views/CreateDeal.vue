@@ -1,18 +1,33 @@
 <template>
   <div>
-    <h1>Create New Deal</h1>
     <div class="flex">
-      <div class="w-full inputs">
-        <vs-input v-validate="'decimal:2'" name="Buyer Rebate" label-placeholder="Buyer Rebate" v-model="newDeal.buyerRebate" class="lg:w-1/3 w-full"></vs-input>
+      <div class="w-full inputs items-center flex flex-wrap justify-around">
+        <h1 class="w-full text-center">Create New Deal</h1>
+        <div class="input-wrapper md:w-2/5 w-full">
+        <vs-input v-validate="'decimal:2'" name="Buyer Rebate" label-placeholder="Buyer Rebate" v-model="newDeal.buyerRebate" class="w-full"></vs-input>
         <span class="text-danger text-sm">{{ errors.first('Buyer Rebate') }}</span>
-        <vs-input v-validate="'decimal:2'" name="Developer Incentive" label-placeholder="Developer Incentive" v-model="newDeal.devIncentive" class="lg:w-1/3 w-full"></vs-input>
+        </div>
+        <div class="input-wrapper md:w-2/5 w-full">
+        <vs-input v-validate="'decimal:2'" name="Developer Incentive" label-placeholder="Developer Incentive" v-model="newDeal.devIncentive" class="w-full"></vs-input>
         <span class="text-danger text-sm">{{ errors.first('Developer Incentive') }}</span>
-        <vs-input v-validate="'decimal:2'" name="Dollar Values" label-placeholder="Dollar Values" v-model="newDeal.dollarValues" class="lg:w-1/3 w-full"></vs-input>
+        </div>
+        <div class="input-wrapper md:w-2/5 w-full">
+        <vs-input v-validate="'decimal:2'" name="Dollar Values" label-placeholder="Dollar Values" v-model="newDeal.dollarValues" class="w-full"></vs-input>
         <span class="text-danger text-sm">{{ errors.first('Dollar Values') }}</span>
-        <v-select placeholder="Select Building" label="name" :options="buildings.data.listBuildings.items" v-model="selectedBuilding" class="lg:w-1/3 w-full"></v-select>
-        <v-select placeholder="Select Units" multiple v-if="selectedBuilding.units != null" label="nickname" :options="selectedBuilding.units.items" v-model="selectedUnits" class="lg:w-1/3 w-full"></v-select>
-        <v-select placeholder="Select Privacy" :options="['Private', 'Public', 'Hidden']" class="w-1/3 w-full" v-model="newDeal.privacy"></v-select>
-        <vs-button @click="createDeal()">Create</vs-button>
+        </div>
+        <div class="input-wrapper md:w-2/5 w-full">
+          <v-select name="Privacy" placeholder="Select Privacy" :options="['Private', 'Public', 'Hidden']" class="w-full" v-model="newDeal.privacy"></v-select>
+          <span class="text-danger text-sm" v-show="errors.has('Privacy')">{{ errors.first('Privacy') }}</span>
+        </div>
+        <div class="input-wrapper md:w-2/5 w-full">
+        <v-select v-validate="'required'" name="Building" placeholder="Select Building" label="name" :options="buildings.data.listBuildings.items" v-model="selectedBuilding" class="w-full"></v-select>
+        <span class="text-danger text-sm">{{ errors.first('Building') }}</span>
+        </div>
+        <div class="input-wrapper md:w-2/5 w-full">
+        <v-select v-validate="'required'" name="Units" placeholder="Select Units" multiple v-if="selectedBuilding.units != null" label="nickname" :options="selectedBuilding.units.items" v-model="selectedUnits" class="w-full"></v-select>
+        <span class="text-danger text-sm">{{ errors.first('Units') }}</span>
+      </div>
+        <vs-button :disabled="!validateForm" @click="createDeal()" class="w-1/4">Create</vs-button>
       </div>
     </div>
   </div>
@@ -39,7 +54,7 @@
                 communities: {},
                 selectedCity: {},
                 selectedUnits: [],
-                selectedBuilding: {},
+                selectedBuilding: "",
                 selectedCommunity: {},
                 createdDeal: {},
                 updatedUnits: [],
@@ -63,6 +78,7 @@
                   unit.unitDealId = dealContext.data.createDeal.id;
                   await API.graphql(graphqlOperation(updateUnit, {input: unit}))
               })
+              this.$router.push('../deal-details/'+ dealContext.data.createDeal.id);
           },
             addUnitToDeal(){
                 let params = 0;
@@ -82,6 +98,11 @@
                 })
             },
         },
+        computed: {
+          validateForm(){
+              return !this.errors.any() && this.newDeal.buyerRebate && this.newDeal.dollarValues && this.selectedBuilding && this.selectedUnits.length > 0 && this.newDeal.privacy;
+          }
+        },
         created() {
           this.listBuildings();
         }
@@ -95,5 +116,9 @@
   .v-select{
     margin-top: 40px;
     margin-bottom: 20px;
+  }
+  .input-wrapper{
+    display: flex;
+    flex-direction: column;
   }
 </style>

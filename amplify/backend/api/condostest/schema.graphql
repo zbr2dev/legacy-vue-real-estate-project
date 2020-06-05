@@ -58,7 +58,6 @@ type Developer @model{
 type Architect @model{
   id: ID!
   name: String!
-  buildings: [Building] @connection(name: "ArchitectBuildings")
 }
 type Service @model{
   id: ID!
@@ -93,7 +92,7 @@ type Building @model{
   coordinates: String
   amenities: [String]
   developer: Developer @connection(name: "DeveloperBuildings")
-  architect: Architect @connection(name: "ArchitectBuildings")
+  architect: String
   description: String
   avgLPrice: Float
   avgSFPrice: Float
@@ -120,7 +119,7 @@ type Building @model{
   owner: String
   accessRequets: [AccessRequest] @connection(name: "BuildingAccessRequests")
 }
-type Unit @model{
+type Unit @aws_api_key @aws_cognito_user_pools @model{
   id: ID!
   community: Community @connection
   buildingName: Building @connection(name: "BuildingUnits")

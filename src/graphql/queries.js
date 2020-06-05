@@ -80,6 +80,7 @@ export const getUser = /* GraphQL */ `
           views
           coordinates
           amenities
+          architect
           description
           avgLPrice
           avgSFPrice
@@ -165,6 +166,7 @@ export const getUser = /* GraphQL */ `
           views
           coordinates
           amenities
+          architect
           description
           avgLPrice
           avgSFPrice
@@ -247,6 +249,7 @@ export const getUser = /* GraphQL */ `
           views
           coordinates
           amenities
+          architect
           description
           avgLPrice
           avgSFPrice
@@ -669,6 +672,7 @@ export const getDeveloper = /* GraphQL */ `
           views
           coordinates
           amenities
+          architect
           description
           avgLPrice
           avgSFPrice
@@ -856,48 +860,6 @@ export const getArchitect = /* GraphQL */ `
     getArchitect(id: $id) {
       id
       name
-      buildings {
-        items {
-          id
-          name
-          city
-          addres
-          state
-          zip
-          priceRange
-          beds
-          baths
-          yearBuilt
-          unitBreakout
-          totalUnits
-          floors
-          views
-          coordinates
-          amenities
-          description
-          avgLPrice
-          avgSFPrice
-          avgRPrice
-          avgDOM
-          fhaApproval
-          fnmaApproval
-          devIncentive
-          images
-          videos
-          sitePlan
-          floorPlans
-          marketingCollateral
-          offeringMemorandum
-          nickname
-          condoDues
-          userAccess
-          createdDate
-          privacy
-          status
-          owner
-        }
-        nextToken
-      }
     }
   }
 `;
@@ -911,9 +873,6 @@ export const listArchitects = /* GraphQL */ `
       items {
         id
         name
-        buildings {
-          nextToken
-        }
       }
       nextToken
     }
@@ -965,6 +924,7 @@ export const getCommunity = /* GraphQL */ `
           views
           coordinates
           amenities
+          architect
           description
           avgLPrice
           avgSFPrice
@@ -1097,13 +1057,7 @@ export const getBuilding = /* GraphQL */ `
           favorites
         }
       }
-      architect {
-        id
-        name
-        buildings {
-          nextToken
-        }
-      }
+      architect
       description
       avgLPrice
       avgSFPrice
@@ -1138,6 +1092,7 @@ export const getBuilding = /* GraphQL */ `
           views
           coordinates
           amenities
+          architect
           description
           avgLPrice
           avgSFPrice
@@ -1296,10 +1251,7 @@ export const listBuildings = /* GraphQL */ `
           reservationAssignmentTerms
           contractFlippingTerms
         }
-        architect {
-          id
-          name
-        }
+        architect
         description
         avgLPrice
         avgSFPrice
@@ -1396,10 +1348,7 @@ export const getUnit = /* GraphQL */ `
           reservationAssignmentTerms
           contractFlippingTerms
         }
-        architect {
-          id
-          name
-        }
+        architect
         description
         avgLPrice
         avgSFPrice
@@ -1475,6 +1424,7 @@ export const getUnit = /* GraphQL */ `
           views
           coordinates
           amenities
+          architect
           description
           avgLPrice
           avgSFPrice
@@ -1584,6 +1534,7 @@ export const listUnits = /* GraphQL */ `
           views
           coordinates
           amenities
+          architect
           description
           avgLPrice
           avgSFPrice
@@ -1694,10 +1645,7 @@ export const getDeal = /* GraphQL */ `
           reservationAssignmentTerms
           contractFlippingTerms
         }
-        architect {
-          id
-          name
-        }
+        architect
         description
         avgLPrice
         avgSFPrice
@@ -1865,6 +1813,7 @@ export const listDeals = /* GraphQL */ `
           views
           coordinates
           amenities
+          architect
           description
           avgLPrice
           avgSFPrice
@@ -1969,10 +1918,7 @@ export const getAccessRequest = /* GraphQL */ `
           reservationAssignmentTerms
           contractFlippingTerms
         }
-        architect {
-          id
-          name
-        }
+        architect
         description
         avgLPrice
         avgSFPrice
@@ -2038,6 +1984,7 @@ export const getAccessRequest = /* GraphQL */ `
           views
           coordinates
           amenities
+          architect
           description
           avgLPrice
           avgSFPrice
@@ -2120,6 +2067,7 @@ export const getAccessRequest = /* GraphQL */ `
           views
           coordinates
           amenities
+          architect
           description
           avgLPrice
           avgSFPrice
@@ -2207,6 +2155,7 @@ export const listAccessRequests = /* GraphQL */ `
           views
           coordinates
           amenities
+          architect
           description
           avgLPrice
           avgSFPrice
@@ -2302,6 +2251,7 @@ export const getLead = /* GraphQL */ `
           views
           coordinates
           amenities
+          architect
           description
           avgLPrice
           avgSFPrice

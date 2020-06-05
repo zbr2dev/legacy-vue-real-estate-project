@@ -1,33 +1,60 @@
 <template>
   <div>
-    <h1>Create New Building</h1>
     <div class="flex">
-      <div class="w-1/2 inputs">
-        <vs-input label-placeholder="Building Name" v-model="newBuilding.name" class="w-1/3"></vs-input>
-        <vs-input label-placeholder="City" v-model="newBuilding.city" class="w-1/3"></vs-input>
-        <vs-input label-placeholder="Address" v-model="newBuilding.addres" class="w-1/3"></vs-input>
-        <vs-input label-placeholder="State" v-model="newBuilding.state" class="w-1/3"></vs-input>
-        <vs-input label-placeholder="ZIP" v-model="newBuilding.zip" class="w-1/3"></vs-input>
-        <vs-input label-placeholder="Architect" class="w-1/3"></vs-input>
-        <vs-input label-placeholder="Year Built" v-model="newBuilding.yearBuilt" class="w-1/3"></vs-input>
-        <vs-input label-placeholder="Floors" v-model="newBuilding.floors" class="w-1/3"></vs-input>
-        <vs-input label-placeholder="Units count" v-model="newBuilding.totalUnits" class="w-1/3"></vs-input>
-        <vs-input label-placeholder="Total Square Footage" class="w-1/3"></vs-input>
-        <v-select placeholder="Select Amenities" multiple label="name" :options="amenities.data.listAmenitys.items" class="w-1/3"></v-select>
-        <v-select placeholder="Select Privacy" :options="['Private', 'Public', 'Hidden']" class="w-1/3" v-model="selectedPrivacy"></v-select>
-        <v-select placeholder="Select Building Status" :options="['New Construction', 'Pre-Construction', '']" class="w-1/3" v-model="selectedPrivacy"></v-select>
-        <input type="file" multiple id="uploadBuildingImages">
-        <input type="file" multiple id="uploadBuildingVideos">
-        <vs-button @click="createBuilding()" v-model="selectedAmenities">Create</vs-button>
+      <div class="w-full flex flex-wrap inputs justify-around">
+        <h1 class="w-full text-center">Create New Building</h1>
+        <div class="input-wrapper md:w-2/5 w-full">
+        <vs-input label-placeholder="Building Name" name="Building Name" v-model="newBuilding.name" class="w-full"></vs-input>
+
+        </div>
+        <div class="input-wrapper md:w-2/5 w-full">
+        <vs-input label-placeholder="City" name="City" v-model="newBuilding.city" class="w-full"></vs-input>
+
       </div>
-      <div class="w-1/2 preview">
-        {{cities}}
-        <hr>
-        {{buildings}}
-        <hr>
-        {{moment}}
-        <hr>
-        {{from_now}}
+        <div class="input-wrapper md:w-2/5 w-full">
+        <vs-input label-placeholder="Address" name="Address" v-model="newBuilding.addres" class="w-full"></vs-input>
+
+    </div>
+        <div class="input-wrapper md:w-2/5 w-full">
+        <vs-input label-placeholder="State" name="State" v-model="newBuilding.state" class="w-full"></vs-input>
+
+  </div>
+        <div class="input-wrapper md:w-2/5 w-full">
+        <vs-input label-placeholder="ZIP" name="ZIP" v-model="newBuilding.zip" class="w-full"></vs-input>
+
+  </div>
+        <div class="input-wrapper md:w-2/5 w-full">
+        <vs-input label-placeholder="Architect" name="Architect" class="w-full"></vs-input>
+
+  </div>
+        <div class="input-wrapper md:w-2/5 w-full">
+        <vs-input v-validate="'numeric'" label-placeholder="Year Built" name="Year Built" v-model="newBuilding.yearBuilt" class="w-full"></vs-input>
+        <span v-show="errors.has('Year Built')" class="text-danger text-sm">{{ errors.first('Year Built') }}</span>
+  </div>
+        <div class="input-wrapper md:w-2/5 w-full">
+        <vs-input v-validate="'numeric'" label-placeholder="Floors" name="Floors" v-model="newBuilding.floors" class="w-full"></vs-input>
+          <span v-show="errors.has('Floors')" class="text-danger text-sm">{{ errors.first('Floors') }}</span>
+  </div>
+        <div class="input-wrapper md:w-2/5 w-full">
+        <vs-input v-validate="'numeric'" label-placeholder="Units Count" name="Units Count" v-model="newBuilding.totalUnits" class="w-full"></vs-input>
+          <span v-show="errors.has('Total Units')" class="text-danger text-sm">{{ errors.first('Total Units') }}</span>
+  </div>
+       <!-- <v-select placeholder="Select Amenities" multiple label="name" :options="amenities.data.listAmenitys.items" class="w-full"></v-select> -->
+        <div class="input-wrapper md:w-2/5 w-full">
+  <v-select placeholder="Select Privacy" :options="['Private', 'Public', 'Hidden']" class="w-full" v-model="selectedPrivacy"></v-select>
+
+  </div>
+        <div class="input-wrapper md:w-2/5 w-full">
+        <v-select placeholder="Select Building Status" :options="['New Construction', 'Pre-Construction', '']" class="w-full" v-model="newBuilding.status"></v-select>
+
+        </div>
+        <div class="input-wrapper md:w-2/5 w-full">
+          <v-select placeholder="Select Building Status" :options="['New Construction', 'Pre-Construction', '']" class="w-full" v-model="newBuilding.status"></v-select>
+        </div>
+        <vs-textarea label="Building Description" v-model="newBuilding.description" class="w-full sm:w-11/12"></vs-textarea>
+        <div class="w-full upload md:w-2/5 flex flex-col"><h4>Upload Building Images</h4><input type="file" multiple id="uploadBuildingImages"></div>
+        <div class="w-full upload md:w-2/5 flex flex-col"><h4>Upload Building Videos</h4><input type="file" multiple id="uploadBuildingVideos"></div>
+        <vs-button :disabled="!validateForm"@click="createBuilding()" v-model="selectedAmenities" class="sm:w-1/4 mt-8">Create</vs-button>
       </div>
     </div>
   </div>
@@ -73,7 +100,7 @@
                   this.createNewBuilding.privacy = this.selectedPrivacy;
                   this.createNewBuilding.owner = this.$store.state.userObject.id;
                   this.createdBuilding = await API.graphql(graphqlOperation(createBuilding, {input: this.createNewBuilding}));
-
+                  this.$router.push('../building-details/' + this.createdBuilding.data.createBuilding.id);
                   console.log(this.createdBuilding);
             },
             moment1(){
@@ -91,6 +118,7 @@
                 }
             },
             storagePutBuildingImage(){
+                this.$vs.loading();
                 const selectedFile = document.getElementById('uploadBuildingImages').files;
                 let uuidImageName = this.uuid;
                 let unitImagesArray = [];
@@ -104,8 +132,10 @@
                 })
                 console.log(unitImagesArray);
                 this.createNewBuilding.images = unitImagesArray;
+                this.$vs.loading.close();
             },
             storagePutBuildingVideo(){
+                this.$vs.loading();
                 const selectedVideo = document.getElementById('uploadBuildingVideos').files;
                 let uuidVideoName = this.uuid;
                 let unitVideosArray = [];
@@ -119,7 +149,7 @@
                 })
                 console.log(unitVideosArray)
                 this.createNewBuilding.videos = unitVideosArray;
-
+                this.$vs.loading.close();
             },
             uuidv4() {
                 this.uuid = ([1e7]+-1e3+-4e3+-8e3+-1e11).replace(/[018]/g, c =>
@@ -135,6 +165,11 @@
             async listBuildings(){
                 this.buildings = await API.graphql(graphqlOperation(listBuildings));
                 console.log(this.buildings);
+            }
+        },
+        computed: {
+            validateForm(){
+                return !this.errors.any() && this.newBuilding.name && this.newBuilding.city && this.newBuilding.addres && this.newBuilding.state && this.newBuilding.zip && this.newBuilding.yearBuilt && this.newBuilding.floors && this.newBuilding.totalUnits && this.selectedPrivacy && this.newBuilding.status;
             }
         },
         mounted() {
@@ -155,5 +190,13 @@
   .v-select{
     margin-top: 25px;
     margin-bottom: 25px;
+  }
+  .input-wrapper{
+    display: flex;
+    flex-direction: column;
+  }
+  h4{
+    margin-bottom: 12px;
+    margin-top: 12px;
   }
 </style>
