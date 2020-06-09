@@ -65,7 +65,7 @@ import VeeValidate from 'vee-validate';
 
 Vue.use(VeeValidate);
 
-
+import vSelect from 'vue-select';
 // AWS
 import Amplify, { Storage } from 'aws-amplify';
 import '@aws-amplify/ui-vue';

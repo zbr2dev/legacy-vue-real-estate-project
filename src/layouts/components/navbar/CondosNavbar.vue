@@ -8,21 +8,9 @@
       <router-link tag="div" to="/dashboard" class="vx-logo cursor-pointer mr-auto flex items-center">
         <span class="vx-logo-text text-primary condos-logo-text">CONDOS</span>
       </router-link>
-<div class="flex justify-between items-center w-1/2 xxl:w-2/5 condos-navbar">
-      <vs-navbar-item index="0">
-        <router-link to="">Live Chat</router-link>
-      </vs-navbar-item>
-      <vs-navbar-item index="1">
-        <router-link to="">Support</router-link>
-      </vs-navbar-item>
-      <vs-navbar-item index="2">
-        <router-link to="">Notifications</router-link>
-      </vs-navbar-item>
-      <vs-navbar-item index="3">
-        <router-link to="">Profile</router-link>
-      </vs-navbar-item>
+<div class="flex justify-end items-center w-1/2 xxl:w-2/5 condos-navbar">
 
-      <profile-drop-down />
+      <profile-drop-down class="self-end"/>
 </div>
 
     </vs-navbar>

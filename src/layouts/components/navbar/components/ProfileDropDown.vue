@@ -1,10 +1,7 @@
 <template>
   <div class="the-navbar__user-meta flex items-center" v-if="activeUserInfo.displayName">
 
-    <div class="text-right leading-tight block">
-      <p v-if="this.$store.state.userObject.firstName != null || this.$store.state.userObject.lastName != null" class="name-navbar">{{ this.$store.state.userObject.firstName }} {{this.$store.state.userObject.lastName}}</p>
-      <p v-else>John Doe</p>
-    </div>
+
 
     <vs-dropdown vs-custom-content vs-trigger-click class="cursor-pointer">
 

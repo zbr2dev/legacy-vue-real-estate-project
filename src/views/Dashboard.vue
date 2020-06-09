@@ -4,14 +4,12 @@
 			<div class="flex tab-nav">
 				<router-link @click.native="type = 1" v-bind:class="type == 1 ? 'active' : ''" to="">Units</router-link>
 				<router-link @click.native="type = 2" v-bind:class="type == 2 ? 'active' : ''" to="">Buildings</router-link>
-				<router-link @click.native="type = 3" v-bind:class="type == 3 ? 'active' : ''" to="">Developers</router-link>
+				<router-link @click.native="type = 3" v-bind:class="type == 3 ? 'active' : ''" to="">Sellers</router-link>
 				<router-link @click.native="type = 4" v-bind:class="type == 4 ? 'active' : ''" class="last" to="">Cities</router-link>
 			</div>
-			<div class="flex sort justify-end lg:justify-between mt-4 md:mt-0">
+			<div class="flex sort w-2/12 justify-end lg:justify-between items-center mt-4 md:mt-0">
 				<span>Sort by</span>
-				<span v-show="activeSort==1" @click="activeSort=2" class="font-bold cursor-pointer">Most Savings</span>
-				<span v-show="activeSort==2" @click="activeSort=3" class="font-bold cursor-pointer">Most Recent</span>
-				<span v-show="activeSort==3" @click="activeSort=1" class="font-bold cursor-pointer">Rating</span>
+				<v-select placeholder="Alphabetical" v-model="sort" :options="['Alphabetical','Price','Most Recent']" class="border-0 sort-select ml-2 w-9/12"></v-select>
 			</div>
 		</div>
 	<div class="flex flex-wrap justify-between">
@@ -53,12 +51,11 @@
 	.tab-nav .active{
 		color: #fbbf81;
 	}
-	.sort span{
-		margin-left: 1rem;
-	}
 
 		.sort{
 			margin-right: 1.5%;
+			min-width: 286px;
+			max-width: 286px;
 		}
 		.view-all{
 			margin-right: 1.5%;
@@ -80,6 +77,9 @@
 			width: 100%;
 		}
 	}
+	.sort-select *{
+		border: 0;
+	}
 </style>
 
 <script>
@@ -87,8 +87,10 @@
 	import CondosCard from '../layouts/components/CondosCard.vue';
 	import CondosCardBig from '../layouts/components/CondosCardBig.vue';
 	import { API, graphqlOperation } from 'aws-amplify'
-	import { listUnits, listBuildings, getUser, getUnit } from '../graphql/queries';
+	import { listUnits, getUser, getUnit } from '../graphql/queries';
+	import { listBuildingsDashboard } from '../graphql/custom-queries';
 	import {listDeals} from "../graphql/custom-queries";
+	import vSelect from 'vue-select';
 	export default{
 		data(){
 			return {
@@ -103,6 +105,7 @@
 				myBuildings: 'Boulevard Royale',
 				favBuilding: 'Downtown Brickell',
 				units: {},
+				sort: "Alphabetical",
 				type: 1,
 				active: "unit",
 				getAccesibleFilter: {
@@ -137,13 +140,13 @@
 			async listBuildings(){
 				this.units = {};
 				this.$vs.loading({background: 'white'})
-				this.units = await API.graphql(graphqlOperation(listBuildings, {limit: 1000}));
+				this.units = await API.graphql(graphqlOperation(listBuildingsDashboard, {limit: 1000, filter: {or: [{privacy: {eq: "Public"}},{privacy: {eq: "Private"}}]}}));
 				this.units = this.units.data.listBuildings.items;
 				this.$vs.loading.close();
 			}
 		},
 		components: {
-			HNavMenu, CondosCard, CondosCardBig,
+			HNavMenu, CondosCard, CondosCardBig, vSelect,
 		},
 		watch: {
 			type: function(){

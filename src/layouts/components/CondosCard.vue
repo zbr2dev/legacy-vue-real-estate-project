@@ -11,7 +11,8 @@
       <div class="card-info-container">
         <h1 v-if="unit.name" class="name">{{ unit.name }}</h1>
         <h1 v-if="unit.nickname" class="name">{{ unit.nickname }}</h1>
-        <h1 v-if="!unit.name && !unit.nickname" class="name">Deal</h1>
+        <h1 v-if="!unit.name && !unit.nickname && unit.title == null" class="name">Deal</h1>
+        <h1 v-if="unit.title != null" class="name">{{unit.title}}</h1>
         <div v-if="unit.nickname" class="rates">
           <div>10% Cap Rate, </div>
           <div>$100k+ /mo Rental</div>
@@ -19,7 +20,7 @@
           <div v-else-if="unit.squareFootage">{{unit.squareFootage}}</div>
         </div>
         <div v-if="unit.name" class="rates">
-          <div v-if="unit.units.items">{{unit.units.items.length}} units in building</div>
+          <div v-if="unit.units.items">{{units()}}</div>
           <div>$100k+ /mo Rental</div>
         </div>
         <div v-if="!unit.name && !unit.nickname" class="rates">
@@ -75,7 +76,17 @@
                } else {
                    this.link = '../deal-details/' + this.unit.id;
                }
+               console.log(this.unit);
            },
+            units() {
+                let string = "";
+                if(this.unit.units.items.length == 1) return "1 unit in this building"
+                else {
+                    string = string + this.unit.units.items.length + " units in this building";
+                    return string;
+                }
+
+            }
         },
         beforeMount() {
             this.calculateDiff();

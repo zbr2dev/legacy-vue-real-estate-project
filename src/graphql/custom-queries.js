@@ -284,6 +284,7 @@ export const listDeals = /* GraphQL */ `
       items {
         id
         active
+        title
         building {
           id
           name
@@ -551,6 +552,103 @@ export const listMyDeals = /* GraphQL */ `
             userAccess
           }
           }
+        }
+      }
+      nextToken
+    }
+  }
+`;
+
+export const listBuildingsDashboard = /* GraphQL */ `
+  query ListBuildings(
+    $filter: ModelBuildingFilterInput
+    $limit: Int
+    $nextToken: String
+  ) {
+    listBuildings(filter: $filter, limit: $limit, nextToken: $nextToken) {
+      items {
+        id
+        community {
+          id
+          name
+        }
+        name
+        city
+        addres
+        state
+        zip
+        priceRange
+        beds
+        baths
+        yearBuilt
+        unitBreakout
+        totalUnits
+        floors
+        views
+        coordinates
+        amenities
+        developer {
+          id
+          name
+          address
+          city
+          state
+          zip
+          webAddress
+          email
+          tel
+          mobile
+          nonCircumvent
+          dealsPosted
+          numberOfProjects
+          yearFormed
+          reservationAssignmentTerms
+          contractFlippingTerms
+        }
+        architect
+        description
+        avgLPrice
+        avgSFPrice
+        avgRPrice
+        avgDOM
+        fhaApproval
+        fnmaApproval
+        rentalApproval {
+          nextToken
+        }
+        deal {
+          id
+          active
+          title
+          buyerRebate
+          devIncentive
+          dollarValues
+          userAccess
+          createdDate
+          privacy
+          owner
+        }
+        devIncentive
+        images
+        videos
+        sitePlan
+        floorPlans
+        marketingCollateral
+        offeringMemorandum
+        nickname
+        condoDues
+        units {
+          items{
+          id
+          }
+        }
+        userAccess
+        createdDate
+        privacy
+        status
+        owner
+        accessRequets {
+          nextToken
         }
       }
       nextToken

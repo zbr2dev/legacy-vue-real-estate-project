@@ -8,7 +8,7 @@
         <div class="vx-row no-gutter justify-center items-center h-full w-full">
 
           <div class="vx-col hidden xl:block xl:w-1/2 h-screen relative login-left">
-            <!--<img src="@/assets/images/pages/login.png" alt="login" class="mx-auto login-background object-none">-->
+            <div class="overlay"></div>
             <p class="slogan">Opportunity is everywhere, if you know where to look.</p>
           </div>
 
@@ -178,7 +178,16 @@
       background-color: #f7f7f7;
     }
     .login-left{
-      background-color: #EAEAEA;
+      background-image: url('https://i.pinimg.com/474x/70/d3/55/70d3551d3a4270163e985f7cd5d15ce6.jpg');
+      color: #FBBF81;
+      background-repeat: no-repeat;
+      background-size: cover;
+    }
+    .login-left .overlay{
+      width: 100%;
+      height: 100%;
+      background: black;
+      opacity: 0.4;
     }
     .login-link{
       color: #fbbf81;

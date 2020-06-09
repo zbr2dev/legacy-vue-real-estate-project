@@ -103,7 +103,7 @@
                     <label>Purchase Price</label>
                     <label>{{deal.dollarValues.toLocaleString("en-US", {style: "currency", currency: "USD"})}}</label>
                   </div>
-                  <vs-slider  :min="dollarValuesInitial * 0.5" :max="dollarValuesInitial * 1.5" v-model="localDollarValues"></vs-slider>
+                  <vs-slider :min="dollarValuesInitial * 0.5" :max="dollarValuesInitial * 1.5" v-model="localDollarValues"></vs-slider>
                 </div>
                 <div class="mt-12">
                   <div class="flex w-full justify-between">
