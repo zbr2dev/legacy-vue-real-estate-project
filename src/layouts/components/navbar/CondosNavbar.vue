@@ -8,7 +8,7 @@
       <router-link tag="div" to="/dashboard" class="vx-logo cursor-pointer mr-auto flex items-center">
         <span class="vx-logo-text text-primary condos-logo-text">CONDOS</span>
       </router-link>
-<div class="flex justify-between items-center w-1/2 xl:w-2/5 condos-navbar">
+<div class="flex justify-between items-center w-1/2 xxl:w-2/5 condos-navbar">
       <vs-navbar-item index="0">
         <router-link to="">Live Chat</router-link>
       </vs-navbar-item>

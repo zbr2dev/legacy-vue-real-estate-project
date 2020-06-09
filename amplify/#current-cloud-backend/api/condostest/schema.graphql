@@ -17,6 +17,9 @@ type User @model{
   newsletter: String
   avatar: String
   favorites: [String]
+  favoriteBuildings: [String]
+  favoriteDeals: [String]
+  accessRequests: [String]
 }
 
 type City @model{
@@ -107,7 +110,7 @@ type Building @model{
   fnmaApproval: Boolean
   rentalApproval: [Service] @connection
   deal: Deal @connection(name: "DealBuilding")
-  devIncentive: Float
+  devIncentive: String
   images: [String]
   videos: [String]
   sitePlan: String
@@ -142,7 +145,7 @@ type Unit @aws_api_key @aws_cognito_user_pools @model{
   description: String
   amenities: [String]
   deal: Deal @connection(name: "DealUnits")
-  devIncentive: Float
+  devIncentive: String
   images: [String]
   videos: [String]
   floorPlan: String
@@ -159,11 +162,12 @@ type Unit @aws_api_key @aws_cognito_user_pools @model{
 type Deal @model{
   id: ID!
   active: Boolean
+  title: String
   building: Building @connection(name: "DealBuilding")
   unitNumbers: [Unit] @connection(name: "DealUnits")
   developer: Developer @connection(name: "DeveloperDeals")
   buyerRebate: Float
-  devIncentive: Float
+  devIncentive: String
   dollarValues: Float
   leads: [Lead] @connection(name: "DealLeads")
   userAccess: [String]

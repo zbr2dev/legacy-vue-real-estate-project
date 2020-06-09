@@ -22,12 +22,13 @@
               class="font-bold"
             >{{(deal.dollarValues / totalSF).toLocaleString("en-US", {style: "currency", currency: "USD"})}}/sf</span>
             <span v-if="discount">
-              <span class="font-bold">Your personal discount:</span>5000$
+              <span class="font-bold">Your personal discount: </span>5000$
             </span>
           </span>
         </div>
         <VueSlickCarousel
           class="page-carousel carousel-main w-full"
+          v-if="this.images.length > 0"
           v-bind="configCarousel.main"
           ref="main"
           :asNavFor="$refs.thumbs"
@@ -38,6 +39,7 @@
         </VueSlickCarousel>
 
         <VueSlickCarousel
+            v-if="this.images.length > 0"
           class="page-carousel carousel-thumbnails w-full"
           v-bind="configCarousel.thumbnail"
           :asNavFor="$refs.main"
@@ -59,22 +61,25 @@
           v-if="(!this.deal.userAccess.includes(this.$store.state.userObject.id) && !(this.deal.owner === this.$store.state.userObject.id)) && !(this.deal.privacy === 'Public')"
         >
           <p
-            class="mb-5 text-lg"
+            class="mb-5 text-lg self-center"
+            v-if="!this.$store.state.userObject.accessRequests.includes(this.$route.params.id)"
           >To view full information on this deal please send an access request to owner of this deal</p>
           <vs-button
             class="self-center w-full text-lg lg:w-1/2"
+            :disabled="this.$store.state.userObject.accessRequests != null && this.$store.state.userObject.accessRequests.includes(this.$route.params.id)"
             @click="requestAccess()"
           >Request Access</vs-button>
+          <span v-if="this.$store.state.userObject.accessRequests.includes(this.$route.params.id)" class="self-center mt-2 text-lg">You have requested access</span>
         </div>
 
-        <div v-if="hasAccess()">
+        <div v-if="hasAccess()" class="money-wrapper">
           <div class="investment-type w-full flex">
-            <button class="invest-type-btn type-selected w-1/2 flex justify-center">
+            <button @click="investmentType = 1" v-bind:class="investmentType == 1 ? 'btn-active' : 'btn-na'" class="invest-type-btn type-selected w-1/2 flex justify-center">
               <p>
                 <span class="font-bold">Investment Type:</span> RENTAL
               </p>
             </button>
-            <button class="invest-type-btn w-1/2 flex justify-center">
+            <button @click="investmentType = 2" v-bind:class="investmentType == 2 ? 'btn-active' : 'btn-na'" class="invest-type-btn w-1/2 flex justify-center">
               <p>
                 <span class="font-bold">Investment Type:</span> $ per SF
               </p>
@@ -94,19 +99,27 @@
               </div>
               <div class="sliders">
                 <div class="mt-12">
-                  <vs-slider class></vs-slider>
+                  <div class="flex w-full justify-between">
+                    <label>Purchase Price</label>
+                    <label>{{deal.dollarValues.toLocaleString("en-US", {style: "currency", currency: "USD"})}}</label>
+                  </div>
+                  <vs-slider  :min="dollarValuesInitial * 0.5" :max="dollarValuesInitial * 1.5" v-model="localDollarValues"></vs-slider>
                 </div>
                 <div class="mt-12">
-                  <vs-slider></vs-slider>
+                  <div class="flex w-full justify-between">
+                    <label>Down Payment</label>
+                    <label>{{downPayment}}%</label>
+                  </div>
+                  <vs-slider :min="20" :max="100" v-model="downPayment"></vs-slider>
                 </div>
                 <div class="flex justify-between mt-12 mb-4">
                   <span class="font-bold">Rent</span>
                   <span>$900</span>
                 </div>
                 <div class="btn-group flex justify-center">
-                  <vs-button class="left-btn">Current</vs-button>
-                  <vs-button disabled class="mid-btn">Est. Market</vs-button>
-                  <vs-button disabled class="right-btn">Custom</vs-button>
+                  <vs-button :color="rent==1 ? '#FBBF81' : '#FDDFC0'" @click="rent = 1" class="left-btn">Current</vs-button>
+                  <vs-button :color="rent==2 ? '#FBBF81' : '#FDDFC0'" @click="rent = 2" class="mid-btn">Est. Market</vs-button>
+                  <vs-button :color="rent==3 ? '#FBBF81' : '#FDDFC0'" @click="rent = 3" class="right-btn">Custom</vs-button>
                 </div>
                 <vx-input-group class="mb-8 mt-8">
                   <template slot="prepend">
@@ -115,7 +128,7 @@
                     </div>
                   </template>
 
-                  <vs-input v-model="title1" />
+                  <vs-input v-model="bidAmount" />
                 </vx-input-group>
                 <div>
                   <vs-button class="w-full">Review Bid</vs-button>
@@ -141,11 +154,11 @@
                 <span class="font-bold">Total Return</span>
                 <span>$26,829</span>
               </div>
-              <div class="btn-group flex justify-center mb-4">
-                <vs-button class="left-btn">5 Yrs</vs-button>
-                <vs-button disabled class="mid-btn">10 Yrs</vs-button>
-                <vs-button disabled class="mid-btn">20 Yrs</vs-button>
-                <vs-button disabled class="right-btn">30 Yrs</vs-button>
+              <div class="btn-group flex justify-center mb-4 years">
+                <vs-button :color="holdPeriod==5 ? '#FBBF81' : '#FDDFC0'"  @click="holdPeriod=5" class="left-btn">5 Yrs</vs-button>
+                <vs-button :color="holdPeriod==10 ? '#FBBF81' : '#FDDFC0'" @click="holdPeriod=10" class="mid-btn">10 Yrs</vs-button>
+                <vs-button :color="holdPeriod==20 ? '#FBBF81' : '#FDDFC0'" @click="holdPeriod=20" class="mid-btn">20 Yrs</vs-button>
+                <vs-button :color="holdPeriod==30 ? '#FBBF81' : '#FDDFC0'" @click="holdPeriod=30" class="right-btn">30 Yrs</vs-button>
               </div>
               <div class="flex justify-between calculated">
                 <span class="font-medium">Annualized Return</span>
@@ -201,9 +214,9 @@
             @click="activePrompt = true"
           >DETAILS</vs-button>
           <vs-prompt
-              @cancel="val=''"
-              @accept="acceptAlert"
-              @close="close"
+              @cancel=""
+              @accept=""
+              @close=""
               :active.sync="activePrompt"
               title="Edit Assumptions">
           <div class="w-full">
@@ -341,9 +354,9 @@
             @click="activePrompt2 = true"
           >DETAILS</vs-button>
           <vs-prompt
-              @cancel="val=''"
-              @accept="acceptAlert"
-              @close="close"
+              @cancel=""
+              @accept=""
+              @close=""
               :active.sync="activePrompt2"
               title="Edit Assumptions">
             <div class="w-full">
@@ -515,7 +528,7 @@
       <p>Condos.com Incentive</p>
       <p>CONTACT US TO LEARN MORE</p>
     </div>
-    <div v-if="hasAccess()">
+    <div v-if="hasAccess()" class="w-full">
       <h1 class="w-full text-center mb-4">Units In This Deal</h1>
       <div class="deal-units w-full flex justify-around">
         <div  class="unit-card" v-for="unit,index in this.deal.unitNumbers.items">
@@ -633,6 +646,7 @@ import VueSlickCarousel from "vue-slick-carousel";
 import "vue-slick-carousel/dist/vue-slick-carousel.css";
 import "vue-slick-carousel/dist/vue-slick-carousel-theme.css";
 import vSelect from "vue-select";
+import moment from 'moment';
 export default {
   data() {
     return {
@@ -645,8 +659,16 @@ export default {
       count: 0,
       image_count: 0,
       images: [],
+        title1: 0,
       favorites: [],
+        rent: 1,
+        investmentType: 1,
+        bidAmount: "",
       discount: "5000$",
+        dollarValuesInitial: 0,
+        localDollarValues: 0,
+        downPayment: 20,
+        holdPeriod: 5,
       starStyle: {
         fullStarColor: "#ed8a19",
         emptyStarColor: "#737373",
@@ -697,17 +719,19 @@ export default {
         sf = sf + item.squareFootage;
         if(item.images.length > 0){
          item.images.forEach(function(item) {
-             if(item.images.length > 0){
+
            Storage.get(item).then(result => {
              imageLinks.push(result);
             });
-          }});
+          });
         Storage.get(item.images[0]).then(result => {
           this.deal.unitNumbers.items[index].images[0] = result;
           this.image_count++;
           })};
       });
         this.images = imageLinks;
+        this.dollarValuesInitial = this.deal.dollarValues;
+        this.localDollarValues = this.deal.dollarValues;
       this.$vs.loading.close();
       this.totalSF = sf;
       if (this.deal.createdDate != null) {
@@ -745,10 +769,28 @@ export default {
           let check = await API.graphql(
               graphqlOperation(createAccessRequest, { input: request })
           );
+          let updatedUser = {}
+          updatedUser.id = this.$store.state.userObject.id;
+          updatedUser.accessRequests = this.$store.state.userObject.accessRequests;
+          this.$store.commit('updateUserAccessRequests', this.$route.params.id);
+          if(updatedUser.accessRequests == null) updatedUser.accessRequests = [];
+          updatedUser.accessRequests.push(this.$route.params.id)
+          console.log(this.$store.state.userObject.accessRequests);
+          console.log(updatedUser);
+
+          await API.graphql(graphqlOperation(updateUser, { input: updatedUser }));
           console.log(check);
       }
   },
-  created() {
+    watch: {
+      downPayment: function(){
+    this.bidAmount = (this.localDollarValues * this.downPayment / 100)
+},
+localDollarValues: function(){
+    this.bidAmount = (this.localDollarValues * this.downPayment / 100)
+}
+    },
+  beforeMount() {
     this.getDeal();
   }
 };
@@ -886,6 +928,12 @@ export default {
 }
 .left-btn {
   border-radius: 9999px;
+}
+.years .vs-button{
+  font-size: 12px;
+}
+.btn-group .vs-button{
+  font-size: 12px;
 }
 .right-btn {
   border-radius: 9999px;
@@ -1089,4 +1137,14 @@ export default {
   align-items: center;
   background-color: lightgray;
 }
+  .money-wrapper{
+    min-width: 70%;
+  }
+  .btn-active{
+    background-color: #FBBF81 !important;
+  }
+  .btn-na{
+    background-color: #FFFFFF !important;
+    color: #FBBF81 !important;
+  }
 </style>

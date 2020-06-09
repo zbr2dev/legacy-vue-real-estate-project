@@ -181,6 +181,11 @@ const router = new Router({
                     meta: {
                         nav: true,
                     }
+                },
+                {
+                    path: '/profile',
+                    name: 'profile',
+                    component: () => import('./views/Profile'),
                 }
             ],
         },

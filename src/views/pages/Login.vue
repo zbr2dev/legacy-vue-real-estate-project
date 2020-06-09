@@ -8,7 +8,7 @@
           <div class="vx-row no-gutter justify-center items-center h-screen w-full">
 
             <div class="vx-col hidden xl:block xl:w-1/2 h-screen relative login-left">
-              <!--<img src="@/assets/images/pages/login.png" alt="login" class="mx-auto login-background object-none">-->
+              <div class="overlay"></div>
               <p class="slogan">Opportunity is everywhere, if you know where to look.</p>
             </div>
 
@@ -16,7 +16,7 @@
               <div class="login-tabs-container">
 
                 <div class="title mb-4">
-                  <h2 class="mb-4">Sign in to your account</h2>
+                  <h2 class="mb-4">Login in to your account</h2>
                 </div>
 
                 <div>
@@ -70,7 +70,7 @@ export default{
       checkbox_remember_me: false,
         activeItem: 4,
         errmsg: "",
-        login_btn: "Sign In",
+        login_btn: "Login",
         newUser: {},
     }
   },
@@ -93,10 +93,13 @@ export default{
 
                  this.$router.push('/dashboard').catch(() => {})
              })
-             .catch(err=>{this.errmsg="Invalid credentials"; this.login_btn="Sign In"})
+             .catch(err=>{this.errmsg="Invalid credentials"; this.login_btn="Login"})
             //Auth.currentUserInfo()
             //.then(date=>console.log(data))
            // .catch(err=>console.log(err))
+        },
+        checkIfLogged(){
+            if(this.$store.state.isLoggedIn) this.$router.push('/dashboard');
         }
     },
     computed: {
@@ -105,6 +108,7 @@ export default{
         },
     },
     created() {
+      this.checkIfLogged();
       console.log(this.$store.state.currentUser)
     }
 }
@@ -161,7 +165,16 @@ export default{
   background-color: #f7f7f7;
   }
   .login-left{
-    background-color: #EAEAEA;
+    background-image: url('https://i.pinimg.com/474x/70/d3/55/70d3551d3a4270163e985f7cd5d15ce6.jpg');
+    color: #FBBF81;
+    background-repeat: no-repeat;
+    background-size: cover;
+  }
+  .login-left .overlay{
+    width: 100%;
+    height: 100%;
+    background: black;
+    opacity: 0.4;
   }
   .login-link{
     color: #fbbf81;

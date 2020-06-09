@@ -1,7 +1,6 @@
 <template>
 	<div>
 		<div class="flex flex-wrap justify-between">
-			<condos-card-big></condos-card-big>
 			<condos-card :unit="item"v-for="item in deals"></condos-card>
 		</div>
 	</div>

@@ -19,16 +19,20 @@
         placeholder="Enter your last name"
         color="#707070"
         class="w-full lg:w-2/5 xxl:w-3/12 m-3"/>
+    <div class="flex flex-col w-full lg:w-2/5 xxl:w-3/12 m-3">
     <vs-input
         name="email"
         label="Email"
         v-model="user.email"
+        v-validate="'email'"
         placeholder="Enter your email"
         color="#707070"
-        class="w-full lg:w-2/5 xxl:w-3/12 m-3"/>
+        class="w-full"/>
+    <span class="text-danger text-sm">{{errors.first('email')}}</span>
+    </div>
     <vs-input
-        name="phone_number"
-        label="Phone Number"
+        name="mobile_phone_number"
+        label="Mobile Phone Number"
         v-model="user.mobile"
         placeholder="Enter your mobile phone number"
         color="#707070"
@@ -89,6 +93,7 @@
              console.log(this.user);
          },
          async updateUser(){
+             this.$vs.loading({background: 'white'});
              let updatedUser = {};
              updatedUser.id = this.user.id;
              updatedUser.firstName = this.user.firstName;
@@ -112,14 +117,17 @@
              let mergeUser = { ...this.$store.state.userObject, ...this.user};
              console.log(mergeUser);
              this.$store.commit('setUserObject', mergeUser);
-             Storage.get(this.user.avatar).then(result => {
-                 this.userImage = result;
-             })
+             if(selectedFile[0]) {setTimeout(this.waitUpload, 10000);}
+             else this.$vs.loading.close();
+         },
+         waitUpload(){
+             this.$router.go(0);
          }
      },
      mounted() {
          setTimeout((console.log(this.birthdate)),3000)
          this.getCurrentUser();
+         this.$vs.loading.close();
      },
      components: {
          Datepicker, vSelect

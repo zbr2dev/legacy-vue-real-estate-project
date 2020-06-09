@@ -24,7 +24,7 @@
 
   </div>
         <div class="input-wrapper md:w-2/5 w-full">
-        <vs-input label-placeholder="Architect" name="Architect" class="w-full"></vs-input>
+        <vs-input label-placeholder="Architect" name="Architect" class="w-full" v-model="newBuilding.architect"></vs-input>
 
   </div>
         <div class="input-wrapper md:w-2/5 w-full">
@@ -45,7 +45,7 @@
 
   </div>
         <div class="input-wrapper md:w-2/5 w-full">
-        <v-select placeholder="Select Building Status" :options="['New Construction', 'Pre-Construction']" class="w-full" v-model="newBuilding.status"></v-select>
+        <v-select placeholder="Select Building Status" :options="['New Construction', 'Pre-Construction', 'Resale', 'Bulk', 'Single-Unit']" class="w-full" v-model="newBuilding.status"></v-select>
 
         </div>
         <div class="input-wrapper md:w-2/5 w-full">

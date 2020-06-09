@@ -8,7 +8,7 @@
         <span class="text-danger text-sm">{{ errors.first('Buyer Rebate') }}</span>
         </div>
         <div class="input-wrapper md:w-2/5 w-full">
-        <vs-input v-validate="'decimal:2'" name="Developer Incentive" label-placeholder="Developer Incentive" v-model="newDeal.devIncentive" class="w-full"></vs-input>
+        <vs-input v-validate="'required'" name="Developer Incentive" label-placeholder="Developer Incentive" v-model="newDeal.devIncentive" class="w-full"></vs-input>
         <span class="text-danger text-sm">{{ errors.first('Developer Incentive') }}</span>
         </div>
         <div class="input-wrapper md:w-2/5 w-full">
@@ -16,7 +16,7 @@
         <span class="text-danger text-sm">{{ errors.first('Dollar Values') }}</span>
         </div>
         <div class="input-wrapper md:w-2/5 w-full">
-          <v-select name="Privacy" placeholder="Select Privacy" :options="['Private', 'Public', 'Hidden']" class="w-full" v-model="newDeal.privacy"></v-select>
+          <v-select name="Privacy" placeholder="Select Privacy" :options="['Private', 'Public', 'Hidden']" class="w-full mb-0" v-model="newDeal.privacy"></v-select>
           <span class="text-danger text-sm" v-show="errors.has('Privacy')">{{ errors.first('Privacy') }}</span>
         </div>
         <div class="input-wrapper md:w-2/5 w-full">

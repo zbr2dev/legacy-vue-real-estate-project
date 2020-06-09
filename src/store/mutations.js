@@ -45,6 +45,8 @@ const mutations = {
     state.userObject = val
   },
   updateUserFav(state, val){
+    if(val==[]) state.userObject.favorites = [];
+    if(state.userObject.favorites == null) state.userObject.favorites = [];
     state.userObject.favorites.push(val);
   },
   deleteUserFav(state, val){
@@ -52,6 +54,10 @@ const mutations = {
   },
   updateUserDev(state,val){
     state.userObject.developer = val;
+  },
+  updateUserAccessRequests(state, val){
+    if(state.userObject.accessRequests == null) state.userObject.accessRequests = [];
+    state.userObject.accessRequests.push(val);
   },
 
 

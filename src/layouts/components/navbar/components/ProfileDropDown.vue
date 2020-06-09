@@ -92,6 +92,7 @@ export default {
         Auth.signOut()
         .then(data=>console.log(data))
         this.$store.commit('setCurrentUser', this.username)
+        this.$store.commit('setUserObject', {});
         this.$router.push('/login').catch(() => {})
     },
   },

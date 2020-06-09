@@ -75,7 +75,7 @@
           }
         },
         components: {
-            HNavMenu, CondosCard, CondosCardBig,
+            CondosCard
         },
         mounted() {
             this.getFavorites();

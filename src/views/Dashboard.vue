@@ -19,16 +19,16 @@
 	</div>
 		<div class="w-full flex justify-between favorites mt-4 items-center">
 			<span class="section-header">My Favorites</span>
-			<span v-show="collapseFav" @click="collapseFav=!collapseFav, favorites=[1,2,3,4,5,6]"class="view-all font-bold cursor-pointer">View All</span>
-			<span v-show="!collapseFav" @click="collapseFav=!collapseFav, favorites=[1,2,3,4]"class="view-all font-bold cursor-pointer">Collapse</span>
+			<span v-show="collapseFav" @click="collapseFav=!collapseFav" class="view-all font-bold cursor-pointer">View All</span>
+			<span v-show="!collapseFav" @click="collapseFav=!collapseFav" class="view-all font-bold cursor-pointer">Collapse</span>
 		</div>
 		<div class="flex flex-wrap justify-between">
 			<condos-card :unit="item" v-for="item in this.favorites" class=""></condos-card>
 		</div>
 		<div class="w-full flex justify-between my-deals mt-4 items-center">
 			<span class="section-header">My Deals</span>
-			<span v-show="collapseDeals" @click="collapseDeals=!collapseDeals, myDeals=[1,2,3,4,5,6,7]"class="view-all font-bold cursor-pointer">View All</span>
-			<span v-show="!collapseDeals" @click="collapseDeals=!collapseDeals, myDeals=[1,2,3,4]"class="view-all font-bold cursor-pointer">Collapse</span>
+			<span v-show="collapseDeals" @click="collapseDeals=!collapseDeals" class="view-all font-bold cursor-pointer">View All</span>
+			<span v-show="!collapseDeals" @click="collapseDeals=!collapseDeals" class="view-all font-bold cursor-pointer">Collapse</span>
 		</div>
 		<div class="flex flex-wrap justify-between">
 			<condos-card :unit="item" v-for="item in this.myDeals" class=""></condos-card>
@@ -92,9 +92,9 @@
 	export default{
 		data(){
 			return {
-				items: [1,2,3,4,5,6,7,8],
-				favorites: [1,2,3,4],
-				myDeals: [1,2,3,4],
+				items: [],
+				favorites: [],
+				myDeals: [],
 				collapseDeals: true,
 				activeItem: true,
 				collapseFav: true,
@@ -120,7 +120,6 @@
 				this.$vs.loading({background: 'white'})
 				this.units = await API.graphql(graphqlOperation(listUnits, {limit: 1000, filter: {or: [{privacy: {eq: "Public"}},{privacy: {eq: "Private"}}]}}));
 				this.units = this.units.data.listUnits.items;
-				console.log(this.units);
 				this.$vs.loading.close();
 			},
 			getFavorites(){
@@ -130,7 +129,6 @@
 					unitIDS.push(unitObject.data.getUnit);
 				})
 				this.favorites = unitIDS;
-				console.log(this.favorites);
 			},
 			async getMyDeals(){
 				this.myDeals = await API.graphql(graphqlOperation(listDeals, {filter: {owner: {eq: this.$store.state.userObject.id}}}))
@@ -141,7 +139,6 @@
 				this.$vs.loading({background: 'white'})
 				this.units = await API.graphql(graphqlOperation(listBuildings, {limit: 1000}));
 				this.units = this.units.data.listBuildings.items;
-				console.log(this.units);
 				this.$vs.loading.close();
 			}
 		},
@@ -156,7 +153,7 @@
 				if(this.type==4) this.active="city"
 			}
 		},
-		created() {
+		mounted() {
 			this.listUnits();
 			this.getFavorites();
 			this.getMyDeals();

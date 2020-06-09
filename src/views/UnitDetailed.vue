@@ -37,6 +37,7 @@
           v-bind="configCarousel.main"
           ref="main"
           :asNavFor="$refs.thumbs"
+          v-if="this.unit.images.length > 0"
         >
           <div :key="index" class="slide" v-for="(item, index) in this.unit.images">
             <iframe :src="item.link" v-if="item.type === 'video'" class="cursor-pointer"></iframe>
@@ -49,6 +50,7 @@
           v-bind="configCarousel.thumbnail"
           :asNavFor="$refs.main"
           ref="thumbs"
+          v-if="this.unit.images.length > 0"
         >
           <div
             :key="index"
@@ -102,7 +104,7 @@
           </span>
         </div>
 
-        <div class="flex justify-center w-full">
+        <div class="flex flex-col items-center justify-center w-full">
           <vs-button
             @click="$router.push(link)"
             v-if="this.unit.privacy == 'Public' || this.unit.userAccess.includes(this.$store.state.userObject.id) || this.unit.owner == this.$store.state.userObject.id"
@@ -110,9 +112,11 @@
           >Add unit to a deal / Create deal</vs-button>
           <vs-button
             v-else-if="!this.unit.userAccess.includes(this.$store.state.userObject.id)"
+            :disabled="this.$store.state.userObject.accessRequests != null && this.$store.state.userObject.accessRequests.includes(this.$route.params.id)"
             class="self-center w-full text-lg"
             @click="requestAccess()"
           >Request Access</vs-button>
+          <span class="mb-4 mt-4"  v-show="!unit.userAccess.includes(this.$store.state.userObject.id) && this.$store.state.userObject.accessRequests != null && this.$store.state.userObject.accessRequests.includes(this.$route.params.id)">You have requested access</span>
         </div>
       </div>
     </div>
@@ -192,7 +196,7 @@ import StarRating from "vue-dynamic-star-rating";
 import { VueAgile } from "vue-agile";
 import vSelect from "vue-select";
 import { listDeals, getUnit } from "../graphql/queries";
-import { createAccessRequest } from "../graphql/mutations";
+import { createAccessRequest, updateUser } from "../graphql/mutations";
 import { API, graphqlOperation, Storage } from "aws-amplify";
 import pdf from "vue-pdf";
 export default {
@@ -282,6 +286,16 @@ export default {
       await API.graphql(
         graphqlOperation(createAccessRequest, { input: request })
       );
+        let updatedUser = {}
+        updatedUser.id = this.$store.state.userObject.id;
+        updatedUser.accessRequests = this.$store.state.userObject.accessRequests;
+        this.$store.commit('updateUserAccessRequests', this.$route.params.id);
+        if(updatedUser.accessRequests == null) updatedUser.accessRequests = [];
+        updatedUser.accessRequests.push(this.$route.params.id)
+        console.log(this.$store.state.userObject.accessRequests);
+        console.log(updatedUser);
+
+        await API.graphql(graphqlOperation(updateUser, { input: updatedUser }));
     }
   },
   created() {

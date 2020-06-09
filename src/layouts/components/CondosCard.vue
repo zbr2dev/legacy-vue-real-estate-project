@@ -2,26 +2,29 @@
   <vx-card actionable no-shadow class="card-alignment flex-grow" style="">
     <router-link :to="link">
     <div class="flex flex-col items-end justify-between h-full">
-      <div class="h-1/3" style="height: 33%;">
+      <div class="h-1/3 flex flex-col items-end" style="height: 33%;">
         <span class="">{{from_now}}</span>
+        <span v-if="unit.name || unit.nickname" class="ml-4 font-bold">{{unit.status}}</span>
+        <span v-if="unit.city && unit.state" class="ml-4">{{unit.city}}, {{unit.state}}</span>
+        <span></span>
       </div>
       <div class="card-info-container">
-        <span v-if="unit.name != null || unit.nickname != null" class="ml-4 font-bold">Pre-Construction</span>
-        <h1 v-if="unit.name != null" class="name">{{ unit.name }}</h1>
-        <h1 v-if="unit.nickname != null" class="name">{{ unit.nickname }}</h1>
-        <h1 v-if="unit.name == null && unit.nickname == null" class="name">Deal</h1>
-        <div v-if="unit.nickname != null" class="rates">
+        <h1 v-if="unit.name" class="name">{{ unit.name }}</h1>
+        <h1 v-if="unit.nickname" class="name">{{ unit.nickname }}</h1>
+        <h1 v-if="!unit.name && !unit.nickname" class="name">Deal</h1>
+        <div v-if="unit.nickname" class="rates">
           <div>10% Cap Rate, </div>
           <div>$100k+ /mo Rental</div>
-          <div>{{unit.squareFootage}} m2</div>
+          <div v-if="unit.price">{{(unit.price/unit.squareFootage).toLocaleString("en-US", {style: "currency", currency: "USD"})}}/sf</div>
+          <div v-else-if="unit.squareFootage">{{unit.squareFootage}}</div>
         </div>
-        <div v-if="unit.name != null" class="rates">
-          <div v-if="unit.units.items != null">{{unit.units.items.length}} units in building</div>
+        <div v-if="unit.name" class="rates">
+          <div v-if="unit.units.items">{{unit.units.items.length}} units in building</div>
           <div>$100k+ /mo Rental</div>
         </div>
-        <div v-if="unit.name == null && unit.nickname == null " class="rates">
+        <div v-if="!unit.name && !unit.nickname" class="rates">
           <div>{{unit.unitNumbers.items.length}} unit deal</div>
-          <div v-if="unit.developer != null">{{unit.developer.name}}</div>
+          <div v-if="unit.developer">{{unit.developer.name}}</div>
         </div>
       </div>
     </div>
@@ -41,15 +44,18 @@
         },
         name: "card",
         props: {
-          unit: Object,
+          unit: {
+              type: Object,
+              default: {
+                  createdDate: [1971,1,1],
+                  name: "LOL",
+              },
+          },
         },
         methods: {
             calculateDiff() {
                 this.moment = moment().format("YYYY.M.DD");
                 this.moment = this.moment.split('.').map(Number)
-                console.log(123);
-                console.log(this.unit)
-                console.log(this.unit.createdDate);
                 if(this.unit.createdDate != null) { this.unit.createdDate = this.unit.createdDate.split('.').map(Number);}
                 this.from_now = moment(this.unit.createdDate).diff(moment(this.moment))
 
@@ -60,20 +66,18 @@
                 else {
                     this.from_now == 1 ? this.from_now = this.from_now + " day ago" : this.from_now = this.from_now + " days ago"
                 }
-            },
+                },
             seeType() {
-                console.log(this.unit.name);
-               if(this.unit.name == null && this.unit.nickname != null) {
+               if(!this.unit.name && this.unit.nickname) {
                  this.link = '../unit-details/' + this.unit.id;
-               } else if(this.unit.name != null){
+               } else if(this.unit.name){
                    this.link = '../building-details/' + this.unit.id;
                } else {
                    this.link = '../deal-details/' + this.unit.id;
                }
-               console.log(this.link);
            },
         },
-        created() {
+        beforeMount() {
             this.calculateDiff();
             this.seeType();
         }

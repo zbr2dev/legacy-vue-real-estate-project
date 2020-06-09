@@ -46,6 +46,9 @@ export const onCreateUser = /* GraphQL */ `
           newsletter
           avatar
           favorites
+          favoriteBuildings
+          favoriteDeals
+          accessRequests
         }
       }
       nonCircumvent
@@ -119,6 +122,7 @@ export const onCreateUser = /* GraphQL */ `
         deal {
           id
           active
+          title
           buyerRebate
           devIncentive
           dollarValues
@@ -205,6 +209,7 @@ export const onCreateUser = /* GraphQL */ `
         deal {
           id
           active
+          title
           buyerRebate
           devIncentive
           dollarValues
@@ -232,6 +237,7 @@ export const onCreateUser = /* GraphQL */ `
       savedDeals {
         id
         active
+        title
         building {
           id
           name
@@ -314,6 +320,9 @@ export const onCreateUser = /* GraphQL */ `
       newsletter
       avatar
       favorites
+      favoriteBuildings
+      favoriteDeals
+      accessRequests
     }
   }
 `;
@@ -362,6 +371,9 @@ export const onUpdateUser = /* GraphQL */ `
           newsletter
           avatar
           favorites
+          favoriteBuildings
+          favoriteDeals
+          accessRequests
         }
       }
       nonCircumvent
@@ -435,6 +447,7 @@ export const onUpdateUser = /* GraphQL */ `
         deal {
           id
           active
+          title
           buyerRebate
           devIncentive
           dollarValues
@@ -521,6 +534,7 @@ export const onUpdateUser = /* GraphQL */ `
         deal {
           id
           active
+          title
           buyerRebate
           devIncentive
           dollarValues
@@ -548,6 +562,7 @@ export const onUpdateUser = /* GraphQL */ `
       savedDeals {
         id
         active
+        title
         building {
           id
           name
@@ -630,6 +645,9 @@ export const onUpdateUser = /* GraphQL */ `
       newsletter
       avatar
       favorites
+      favoriteBuildings
+      favoriteDeals
+      accessRequests
     }
   }
 `;
@@ -678,6 +696,9 @@ export const onDeleteUser = /* GraphQL */ `
           newsletter
           avatar
           favorites
+          favoriteBuildings
+          favoriteDeals
+          accessRequests
         }
       }
       nonCircumvent
@@ -751,6 +772,7 @@ export const onDeleteUser = /* GraphQL */ `
         deal {
           id
           active
+          title
           buyerRebate
           devIncentive
           dollarValues
@@ -837,6 +859,7 @@ export const onDeleteUser = /* GraphQL */ `
         deal {
           id
           active
+          title
           buyerRebate
           devIncentive
           dollarValues
@@ -864,6 +887,7 @@ export const onDeleteUser = /* GraphQL */ `
       savedDeals {
         id
         active
+        title
         building {
           id
           name
@@ -946,6 +970,9 @@ export const onDeleteUser = /* GraphQL */ `
       newsletter
       avatar
       favorites
+      favoriteBuildings
+      favoriteDeals
+      accessRequests
     }
   }
 `;
@@ -1091,6 +1118,7 @@ export const onCreateTransaction = /* GraphQL */ `
         savedDeals {
           id
           active
+          title
           buyerRebate
           devIncentive
           dollarValues
@@ -1106,6 +1134,9 @@ export const onCreateTransaction = /* GraphQL */ `
         newsletter
         avatar
         favorites
+        favoriteBuildings
+        favoriteDeals
+        accessRequests
       }
     }
   }
@@ -1204,6 +1235,7 @@ export const onUpdateTransaction = /* GraphQL */ `
         savedDeals {
           id
           active
+          title
           buyerRebate
           devIncentive
           dollarValues
@@ -1219,6 +1251,9 @@ export const onUpdateTransaction = /* GraphQL */ `
         newsletter
         avatar
         favorites
+        favoriteBuildings
+        favoriteDeals
+        accessRequests
       }
     }
   }
@@ -1317,6 +1352,7 @@ export const onDeleteTransaction = /* GraphQL */ `
         savedDeals {
           id
           active
+          title
           buyerRebate
           devIncentive
           dollarValues
@@ -1332,6 +1368,9 @@ export const onDeleteTransaction = /* GraphQL */ `
         newsletter
         avatar
         favorites
+        favoriteBuildings
+        favoriteDeals
+        accessRequests
       }
     }
   }
@@ -1383,6 +1422,7 @@ export const onCreateDeveloper = /* GraphQL */ `
         items {
           id
           active
+          title
           buyerRebate
           devIncentive
           dollarValues
@@ -1526,6 +1566,7 @@ export const onCreateDeveloper = /* GraphQL */ `
         savedDeals {
           id
           active
+          title
           buyerRebate
           devIncentive
           dollarValues
@@ -1541,6 +1582,9 @@ export const onCreateDeveloper = /* GraphQL */ `
         newsletter
         avatar
         favorites
+        favoriteBuildings
+        favoriteDeals
+        accessRequests
       }
     }
   }
@@ -1568,6 +1612,7 @@ export const onUpdateDeveloper = /* GraphQL */ `
         items {
           id
           active
+          title
           buyerRebate
           devIncentive
           dollarValues
@@ -1711,6 +1756,7 @@ export const onUpdateDeveloper = /* GraphQL */ `
         savedDeals {
           id
           active
+          title
           buyerRebate
           devIncentive
           dollarValues
@@ -1726,6 +1772,9 @@ export const onUpdateDeveloper = /* GraphQL */ `
         newsletter
         avatar
         favorites
+        favoriteBuildings
+        favoriteDeals
+        accessRequests
       }
     }
   }
@@ -1753,6 +1802,7 @@ export const onDeleteDeveloper = /* GraphQL */ `
         items {
           id
           active
+          title
           buyerRebate
           devIncentive
           dollarValues
@@ -1896,6 +1946,7 @@ export const onDeleteDeveloper = /* GraphQL */ `
         savedDeals {
           id
           active
+          title
           buyerRebate
           devIncentive
           dollarValues
@@ -1911,6 +1962,9 @@ export const onDeleteDeveloper = /* GraphQL */ `
         newsletter
         avatar
         favorites
+        favoriteBuildings
+        favoriteDeals
+        accessRequests
       }
     }
   }
@@ -2202,6 +2256,9 @@ export const onCreateBuilding = /* GraphQL */ `
           newsletter
           avatar
           favorites
+          favoriteBuildings
+          favoriteDeals
+          accessRequests
         }
       }
       architect
@@ -2222,6 +2279,7 @@ export const onCreateBuilding = /* GraphQL */ `
       deal {
         id
         active
+        title
         building {
           id
           name
@@ -2414,6 +2472,9 @@ export const onUpdateBuilding = /* GraphQL */ `
           newsletter
           avatar
           favorites
+          favoriteBuildings
+          favoriteDeals
+          accessRequests
         }
       }
       architect
@@ -2434,6 +2495,7 @@ export const onUpdateBuilding = /* GraphQL */ `
       deal {
         id
         active
+        title
         building {
           id
           name
@@ -2626,6 +2688,9 @@ export const onDeleteBuilding = /* GraphQL */ `
           newsletter
           avatar
           favorites
+          favoriteBuildings
+          favoriteDeals
+          accessRequests
         }
       }
       architect
@@ -2646,6 +2711,7 @@ export const onDeleteBuilding = /* GraphQL */ `
       deal {
         id
         active
+        title
         building {
           id
           name
@@ -2840,6 +2906,7 @@ export const onCreateUnit = /* GraphQL */ `
         deal {
           id
           active
+          title
           buyerRebate
           devIncentive
           dollarValues
@@ -2885,6 +2952,7 @@ export const onCreateUnit = /* GraphQL */ `
       deal {
         id
         active
+        title
         building {
           id
           name
@@ -3046,6 +3114,7 @@ export const onUpdateUnit = /* GraphQL */ `
         deal {
           id
           active
+          title
           buyerRebate
           devIncentive
           dollarValues
@@ -3091,6 +3160,7 @@ export const onUpdateUnit = /* GraphQL */ `
       deal {
         id
         active
+        title
         building {
           id
           name
@@ -3252,6 +3322,7 @@ export const onDeleteUnit = /* GraphQL */ `
         deal {
           id
           active
+          title
           buyerRebate
           devIncentive
           dollarValues
@@ -3297,6 +3368,7 @@ export const onDeleteUnit = /* GraphQL */ `
       deal {
         id
         active
+        title
         building {
           id
           name
@@ -3399,6 +3471,7 @@ export const onCreateDeal = /* GraphQL */ `
     onCreateDeal {
       id
       active
+      title
       building {
         id
         community {
@@ -3452,6 +3525,7 @@ export const onCreateDeal = /* GraphQL */ `
         deal {
           id
           active
+          title
           buyerRebate
           devIncentive
           dollarValues
@@ -3548,6 +3622,9 @@ export const onCreateDeal = /* GraphQL */ `
           newsletter
           avatar
           favorites
+          favoriteBuildings
+          favoriteDeals
+          accessRequests
         }
       }
       buyerRebate
@@ -3584,6 +3661,7 @@ export const onUpdateDeal = /* GraphQL */ `
     onUpdateDeal {
       id
       active
+      title
       building {
         id
         community {
@@ -3637,6 +3715,7 @@ export const onUpdateDeal = /* GraphQL */ `
         deal {
           id
           active
+          title
           buyerRebate
           devIncentive
           dollarValues
@@ -3733,6 +3812,9 @@ export const onUpdateDeal = /* GraphQL */ `
           newsletter
           avatar
           favorites
+          favoriteBuildings
+          favoriteDeals
+          accessRequests
         }
       }
       buyerRebate
@@ -3769,6 +3851,7 @@ export const onDeleteDeal = /* GraphQL */ `
     onDeleteDeal {
       id
       active
+      title
       building {
         id
         community {
@@ -3822,6 +3905,7 @@ export const onDeleteDeal = /* GraphQL */ `
         deal {
           id
           active
+          title
           buyerRebate
           devIncentive
           dollarValues
@@ -3918,6 +4002,9 @@ export const onDeleteDeal = /* GraphQL */ `
           newsletter
           avatar
           favorites
+          favoriteBuildings
+          favoriteDeals
+          accessRequests
         }
       }
       buyerRebate
@@ -4006,6 +4093,7 @@ export const onCreateAccessRequest = /* GraphQL */ `
         deal {
           id
           active
+          title
           buyerRebate
           devIncentive
           dollarValues
@@ -4097,6 +4185,7 @@ export const onCreateAccessRequest = /* GraphQL */ `
         deal {
           id
           active
+          title
           buyerRebate
           devIncentive
           dollarValues
@@ -4124,6 +4213,7 @@ export const onCreateAccessRequest = /* GraphQL */ `
       deal {
         id
         active
+        title
         building {
           id
           name
@@ -4260,6 +4350,7 @@ export const onUpdateAccessRequest = /* GraphQL */ `
         deal {
           id
           active
+          title
           buyerRebate
           devIncentive
           dollarValues
@@ -4351,6 +4442,7 @@ export const onUpdateAccessRequest = /* GraphQL */ `
         deal {
           id
           active
+          title
           buyerRebate
           devIncentive
           dollarValues
@@ -4378,6 +4470,7 @@ export const onUpdateAccessRequest = /* GraphQL */ `
       deal {
         id
         active
+        title
         building {
           id
           name
@@ -4514,6 +4607,7 @@ export const onDeleteAccessRequest = /* GraphQL */ `
         deal {
           id
           active
+          title
           buyerRebate
           devIncentive
           dollarValues
@@ -4605,6 +4699,7 @@ export const onDeleteAccessRequest = /* GraphQL */ `
         deal {
           id
           active
+          title
           buyerRebate
           devIncentive
           dollarValues
@@ -4632,6 +4727,7 @@ export const onDeleteAccessRequest = /* GraphQL */ `
       deal {
         id
         active
+        title
         building {
           id
           name
@@ -4722,6 +4818,7 @@ export const onCreateLead = /* GraphQL */ `
       deal {
         id
         active
+        title
         building {
           id
           name
@@ -4813,6 +4910,7 @@ export const onUpdateLead = /* GraphQL */ `
       deal {
         id
         active
+        title
         building {
           id
           name
@@ -4904,6 +5002,7 @@ export const onDeleteLead = /* GraphQL */ `
       deal {
         id
         active
+        title
         building {
           id
           name

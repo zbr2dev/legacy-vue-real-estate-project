@@ -5,7 +5,7 @@
       <h1 class="text-center text-5xl mb-3">{{building.name}}</h1>
       <div class="flex tag-container">
         <span class="tag">Downtown</span>
-        <span class="tag">100 units</span>
+        <span class="tag">{{building.totalUnits}} units</span>
         <span class="tag">{{this.sf}} sf in total</span>
         <span class="tag font-light">10% Cap Rate, $100k+ /mo Rental</span>
       </div>
@@ -91,9 +91,11 @@
           >
             <vs-button
               @click="requestAccess()"
+              :disabled="this.$store.state.userObject.accessRequests != null && this.$store.state.userObject.accessRequests.includes(this.$route.params.id)"
               v-if="!building.userAccess.includes(this.$store.state.userObject.id) && building.owner != this.$store.state.userObject.id"
             >Request Access</vs-button>
           </div>
+          <span class="mb-4"  v-show="!building.userAccess.includes(this.$store.state.userObject.id) && this.$store.state.userObject.accessRequests != null && this.$store.state.userObject.accessRequests.includes(this.$route.params.id)">You have requested access</span>
           <div
             v-if="building.privacy == 'Public' || building.userAccess.includes(this.$store.state.userObject.id) || building.owner == this.$store.state.userObject.id"
             class="flex flex-wrap sm:flex-no-wrap w-full mt-5 sm:-mx-3 justify-center xl:justify-start"
@@ -123,7 +125,7 @@
               v-bind="configCarousel.main"
               ref="main"
               :asNavFor="$refs.thumbs"
-              v-if="this.building.images"
+              v-if="this.building.images.length > 0"
             >
               <div :key="index" class="slide" v-for="(item, index) in this.building.images">
                 <iframe :src="item.link" v-if="item.type === 'video'"></iframe>
@@ -136,7 +138,7 @@
               v-bind="configCarousel.thumbnail"
               :asNavFor="$refs.main"
               ref="thumbs"
-              v-if="this.building.images"
+              v-if="this.building.images.length > 0"
             >
               <div
                 :key="index"
@@ -477,6 +479,7 @@ export default {
       this.$refs.thumbs.goTo(index);
     },
     async getBuilding() {
+        console.log(this.$store.state.userObject.accessRequests);
       this.building = await API.graphql(
         graphqlOperation(getBuilding, { id: this.$route.params.id })
       );
@@ -560,7 +563,17 @@ export default {
       let check = await API.graphql(
         graphqlOperation(createAccessRequest, { input: request })
       );
-      console.log(check);
+      let updatedUser = {}
+          updatedUser.id = this.$store.state.userObject.id;
+      updatedUser.accessRequests = this.$store.state.userObject.accessRequests;
+        this.$store.commit('updateUserAccessRequests', this.$route.params.id);
+      if(updatedUser.accessRequests == null) updatedUser.accessRequests = [];
+        updatedUser.accessRequests.push(this.$route.params.id)
+        console.log(this.$store.state.userObject.accessRequests);
+        console.log(updatedUser);
+
+        await API.graphql(graphqlOperation(updateUser, { input: updatedUser }));
+      //console.log(check);
     }
     //transformImage(image){
     //

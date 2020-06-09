@@ -10,7 +10,7 @@
 
 
 <template>
-    <footer class="the-footer flex-wrap  justify-between mt-8 items-start" id="footer" :class="classes">
+    <footer class="the-footer flex-wrap  justify-between mt-8 items-start" id="footer">
        <div class="block-one">
           <p class="vx-logo-text text-primary logo">CONDOS</p>
          <div class="copyright hidden xl:inline-block">

@@ -29,12 +29,6 @@
       </the-navbar-horizontal>
       <div style="height: 62px" v-if="navbarType === 'static'"></div>
 
-      <h-nav-menu
-        :class="[
-          {'text-white' : isNavbarDark  && !isThemeDark},
-          {'text-base'  : !isNavbarDark && isThemeDark}
-        ]"
-        :navMenuItems="navMenuItems" />
     </template>
 
     <template v-else>
@@ -150,11 +144,9 @@ import {getUser} from "../../graphql/queries"
 export default {
   components: {
     BackToTop,
-    HNavMenu,
     TheFooter,
     TheNavbarHorizontal,
     TheNavbarVertical,
-    VNavMenu,
   },
   data() {
     return {
@@ -254,17 +246,15 @@ export default {
       console.log(this.$store.state.isLoggedIn);
       this.$router.push('/login');
     },
-    getCurrentUser() {
-        console.log(this.$store.state.currentUser)
-        console.log(this.$store.state.currentUserID)
-    },
     async getUser() {
         let currentUser = await API.graphql(graphqlOperation(getUser, {id: this.$store.state.currentUserID}));
         currentUser = currentUser.data.getUser;
         this.$store.commit('setUserObject', currentUser)
         console.log(this.$store.state.userObject);
         if(this.$store.state.userObject.favorites == null)
-            this.$store.state.userObject.favorites = [];
+            this.$store.commit('updateUserFav', 1);
+        if(this.$store.state.userObject.accessRequests == null)
+            this.$store.commit('updateUserAccessRequests', 1);
         console.log("I'm here :))")
     }
   },
@@ -273,7 +263,6 @@ export default {
     this.updateNavbarColor(color)
     this.setNavMenuVisibility(this.$store.state.mainLayoutType)
     if(!this.$store.state.isLoggedIn) this.pushBack()
-    this.getCurrentUser()
     this.getUser();
   }
 }
