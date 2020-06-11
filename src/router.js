@@ -151,7 +151,7 @@ const router = new Router({
                     }
                 },
                 {
-                    path:'/create-deal/:id',
+                    path:'/create-deal/:id/:mode?',
                     name: 'create-deal',
                     component: () => import('./views/CreateDeal'),
                     meta: {
@@ -159,7 +159,7 @@ const router = new Router({
                     }
                 },
                 {
-                    path:'/create-unit',
+                    path:'/create-unit/:id?/:mode?',
                     name: 'create-unit',
                     component: () => import('./views/CreateUnit'),
                     meta: {
@@ -167,7 +167,7 @@ const router = new Router({
                     }
                 },
                 {
-                    path:'/create-building',
+                    path:'/create-building/:id?/:mode?',
                     name: 'create-building',
                     component: () => import('./views/CreateBuilding'),
                     meta: {
@@ -186,7 +186,15 @@ const router = new Router({
                     path: '/profile',
                     name: 'profile',
                     component: () => import('./views/Profile'),
-                }
+                },
+                {
+                    path: '/devtools',
+                    name: 'devtools',
+                    component: () => import('./views/DeveloperTools'),
+                    meta: {
+                        nav: true,
+                    }
+                },
             ],
         },
     // =============================================================================

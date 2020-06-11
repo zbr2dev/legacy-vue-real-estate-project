@@ -38,7 +38,7 @@ export default new Vuex.Store({
     state,
     actions,
     plugins: [createPersistedState({
-        storage: window.sessionStorage,
+        storage: window.localStorage,
     })],
     strict: process.env.NODE_ENV !== 'production'
 })

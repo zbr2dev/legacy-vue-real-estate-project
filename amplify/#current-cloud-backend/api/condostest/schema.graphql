@@ -108,7 +108,7 @@ type Building @model{
   avgDOM: Float
   fhaApproval: Boolean
   fnmaApproval: Boolean
-  rentalApproval: [Service] @connection
+  rentalApproval: Boolean
   deal: Deal @connection(name: "DealBuilding")
   devIncentive: String
   images: [String]
@@ -157,6 +157,7 @@ type Unit @aws_api_key @aws_cognito_user_pools @model{
   privacy: String
   status: String
   owner: String
+  rentalApproval: Boolean
   accessRequets: [AccessRequest] @connection(name: "UnitAccessRequests")
 }
 type Deal @model{
@@ -174,6 +175,7 @@ type Deal @model{
   createdDate: String
   privacy: String
   owner: String
+  rentalApproval: Boolean
   accessRequets: [AccessRequest] @connection(name: "DealAccessRequests")
 }
 type AccessRequest @model{

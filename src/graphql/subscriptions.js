@@ -91,6 +91,7 @@ export const onCreateUser = /* GraphQL */ `
           avgDOM
           fhaApproval
           fnmaApproval
+          rentalApproval
           devIncentive
           images
           videos
@@ -130,6 +131,7 @@ export const onCreateUser = /* GraphQL */ `
           createdDate
           privacy
           owner
+          rentalApproval
         }
         devIncentive
         images
@@ -143,6 +145,7 @@ export const onCreateUser = /* GraphQL */ `
         privacy
         status
         owner
+        rentalApproval
         accessRequets {
           nextToken
         }
@@ -178,6 +181,7 @@ export const onCreateUser = /* GraphQL */ `
           avgDOM
           fhaApproval
           fnmaApproval
+          rentalApproval
           devIncentive
           images
           videos
@@ -217,6 +221,7 @@ export const onCreateUser = /* GraphQL */ `
           createdDate
           privacy
           owner
+          rentalApproval
         }
         devIncentive
         images
@@ -230,6 +235,7 @@ export const onCreateUser = /* GraphQL */ `
         privacy
         status
         owner
+        rentalApproval
         accessRequets {
           nextToken
         }
@@ -263,6 +269,7 @@ export const onCreateUser = /* GraphQL */ `
           avgDOM
           fhaApproval
           fnmaApproval
+          rentalApproval
           devIncentive
           images
           videos
@@ -309,6 +316,7 @@ export const onCreateUser = /* GraphQL */ `
         createdDate
         privacy
         owner
+        rentalApproval
         accessRequets {
           nextToken
         }
@@ -416,6 +424,7 @@ export const onUpdateUser = /* GraphQL */ `
           avgDOM
           fhaApproval
           fnmaApproval
+          rentalApproval
           devIncentive
           images
           videos
@@ -455,6 +464,7 @@ export const onUpdateUser = /* GraphQL */ `
           createdDate
           privacy
           owner
+          rentalApproval
         }
         devIncentive
         images
@@ -468,6 +478,7 @@ export const onUpdateUser = /* GraphQL */ `
         privacy
         status
         owner
+        rentalApproval
         accessRequets {
           nextToken
         }
@@ -503,6 +514,7 @@ export const onUpdateUser = /* GraphQL */ `
           avgDOM
           fhaApproval
           fnmaApproval
+          rentalApproval
           devIncentive
           images
           videos
@@ -542,6 +554,7 @@ export const onUpdateUser = /* GraphQL */ `
           createdDate
           privacy
           owner
+          rentalApproval
         }
         devIncentive
         images
@@ -555,6 +568,7 @@ export const onUpdateUser = /* GraphQL */ `
         privacy
         status
         owner
+        rentalApproval
         accessRequets {
           nextToken
         }
@@ -588,6 +602,7 @@ export const onUpdateUser = /* GraphQL */ `
           avgDOM
           fhaApproval
           fnmaApproval
+          rentalApproval
           devIncentive
           images
           videos
@@ -634,6 +649,7 @@ export const onUpdateUser = /* GraphQL */ `
         createdDate
         privacy
         owner
+        rentalApproval
         accessRequets {
           nextToken
         }
@@ -741,6 +757,7 @@ export const onDeleteUser = /* GraphQL */ `
           avgDOM
           fhaApproval
           fnmaApproval
+          rentalApproval
           devIncentive
           images
           videos
@@ -780,6 +797,7 @@ export const onDeleteUser = /* GraphQL */ `
           createdDate
           privacy
           owner
+          rentalApproval
         }
         devIncentive
         images
@@ -793,6 +811,7 @@ export const onDeleteUser = /* GraphQL */ `
         privacy
         status
         owner
+        rentalApproval
         accessRequets {
           nextToken
         }
@@ -828,6 +847,7 @@ export const onDeleteUser = /* GraphQL */ `
           avgDOM
           fhaApproval
           fnmaApproval
+          rentalApproval
           devIncentive
           images
           videos
@@ -867,6 +887,7 @@ export const onDeleteUser = /* GraphQL */ `
           createdDate
           privacy
           owner
+          rentalApproval
         }
         devIncentive
         images
@@ -880,6 +901,7 @@ export const onDeleteUser = /* GraphQL */ `
         privacy
         status
         owner
+        rentalApproval
         accessRequets {
           nextToken
         }
@@ -913,6 +935,7 @@ export const onDeleteUser = /* GraphQL */ `
           avgDOM
           fhaApproval
           fnmaApproval
+          rentalApproval
           devIncentive
           images
           videos
@@ -959,6 +982,7 @@ export const onDeleteUser = /* GraphQL */ `
         createdDate
         privacy
         owner
+        rentalApproval
         accessRequets {
           nextToken
         }
@@ -1086,6 +1110,7 @@ export const onCreateTransaction = /* GraphQL */ `
           privacy
           status
           owner
+          rentalApproval
         }
         myReservations {
           id
@@ -1114,6 +1139,7 @@ export const onCreateTransaction = /* GraphQL */ `
           privacy
           status
           owner
+          rentalApproval
         }
         savedDeals {
           id
@@ -1126,6 +1152,7 @@ export const onCreateTransaction = /* GraphQL */ `
           createdDate
           privacy
           owner
+          rentalApproval
         }
         alerts {
           id
@@ -1203,6 +1230,7 @@ export const onUpdateTransaction = /* GraphQL */ `
           privacy
           status
           owner
+          rentalApproval
         }
         myReservations {
           id
@@ -1231,6 +1259,7 @@ export const onUpdateTransaction = /* GraphQL */ `
           privacy
           status
           owner
+          rentalApproval
         }
         savedDeals {
           id
@@ -1243,6 +1272,7 @@ export const onUpdateTransaction = /* GraphQL */ `
           createdDate
           privacy
           owner
+          rentalApproval
         }
         alerts {
           id
@@ -1320,6 +1350,7 @@ export const onDeleteTransaction = /* GraphQL */ `
           privacy
           status
           owner
+          rentalApproval
         }
         myReservations {
           id
@@ -1348,6 +1379,7 @@ export const onDeleteTransaction = /* GraphQL */ `
           privacy
           status
           owner
+          rentalApproval
         }
         savedDeals {
           id
@@ -1360,6 +1392,7 @@ export const onDeleteTransaction = /* GraphQL */ `
           createdDate
           privacy
           owner
+          rentalApproval
         }
         alerts {
           id
@@ -1430,6 +1463,7 @@ export const onCreateDeveloper = /* GraphQL */ `
           createdDate
           privacy
           owner
+          rentalApproval
         }
         nextToken
       }
@@ -1459,6 +1493,7 @@ export const onCreateDeveloper = /* GraphQL */ `
           avgDOM
           fhaApproval
           fnmaApproval
+          rentalApproval
           devIncentive
           images
           videos
@@ -1534,6 +1569,7 @@ export const onCreateDeveloper = /* GraphQL */ `
           privacy
           status
           owner
+          rentalApproval
         }
         myReservations {
           id
@@ -1562,6 +1598,7 @@ export const onCreateDeveloper = /* GraphQL */ `
           privacy
           status
           owner
+          rentalApproval
         }
         savedDeals {
           id
@@ -1574,6 +1611,7 @@ export const onCreateDeveloper = /* GraphQL */ `
           createdDate
           privacy
           owner
+          rentalApproval
         }
         alerts {
           id
@@ -1620,6 +1658,7 @@ export const onUpdateDeveloper = /* GraphQL */ `
           createdDate
           privacy
           owner
+          rentalApproval
         }
         nextToken
       }
@@ -1649,6 +1688,7 @@ export const onUpdateDeveloper = /* GraphQL */ `
           avgDOM
           fhaApproval
           fnmaApproval
+          rentalApproval
           devIncentive
           images
           videos
@@ -1724,6 +1764,7 @@ export const onUpdateDeveloper = /* GraphQL */ `
           privacy
           status
           owner
+          rentalApproval
         }
         myReservations {
           id
@@ -1752,6 +1793,7 @@ export const onUpdateDeveloper = /* GraphQL */ `
           privacy
           status
           owner
+          rentalApproval
         }
         savedDeals {
           id
@@ -1764,6 +1806,7 @@ export const onUpdateDeveloper = /* GraphQL */ `
           createdDate
           privacy
           owner
+          rentalApproval
         }
         alerts {
           id
@@ -1810,6 +1853,7 @@ export const onDeleteDeveloper = /* GraphQL */ `
           createdDate
           privacy
           owner
+          rentalApproval
         }
         nextToken
       }
@@ -1839,6 +1883,7 @@ export const onDeleteDeveloper = /* GraphQL */ `
           avgDOM
           fhaApproval
           fnmaApproval
+          rentalApproval
           devIncentive
           images
           videos
@@ -1914,6 +1959,7 @@ export const onDeleteDeveloper = /* GraphQL */ `
           privacy
           status
           owner
+          rentalApproval
         }
         myReservations {
           id
@@ -1942,6 +1988,7 @@ export const onDeleteDeveloper = /* GraphQL */ `
           privacy
           status
           owner
+          rentalApproval
         }
         savedDeals {
           id
@@ -1954,6 +2001,7 @@ export const onDeleteDeveloper = /* GraphQL */ `
           createdDate
           privacy
           owner
+          rentalApproval
         }
         alerts {
           id
@@ -2048,6 +2096,7 @@ export const onCreateCommunity = /* GraphQL */ `
           avgDOM
           fhaApproval
           fnmaApproval
+          rentalApproval
           devIncentive
           images
           videos
@@ -2099,6 +2148,7 @@ export const onUpdateCommunity = /* GraphQL */ `
           avgDOM
           fhaApproval
           fnmaApproval
+          rentalApproval
           devIncentive
           images
           videos
@@ -2150,6 +2200,7 @@ export const onDeleteCommunity = /* GraphQL */ `
           avgDOM
           fhaApproval
           fnmaApproval
+          rentalApproval
           devIncentive
           images
           videos
@@ -2269,13 +2320,7 @@ export const onCreateBuilding = /* GraphQL */ `
       avgDOM
       fhaApproval
       fnmaApproval
-      rentalApproval {
-        items {
-          id
-          name
-        }
-        nextToken
-      }
+      rentalApproval
       deal {
         id
         active
@@ -2305,6 +2350,7 @@ export const onCreateBuilding = /* GraphQL */ `
           avgDOM
           fhaApproval
           fnmaApproval
+          rentalApproval
           devIncentive
           images
           videos
@@ -2351,6 +2397,7 @@ export const onCreateBuilding = /* GraphQL */ `
         createdDate
         privacy
         owner
+        rentalApproval
         accessRequets {
           nextToken
         }
@@ -2392,6 +2439,7 @@ export const onCreateBuilding = /* GraphQL */ `
           privacy
           status
           owner
+          rentalApproval
         }
         nextToken
       }
@@ -2485,13 +2533,7 @@ export const onUpdateBuilding = /* GraphQL */ `
       avgDOM
       fhaApproval
       fnmaApproval
-      rentalApproval {
-        items {
-          id
-          name
-        }
-        nextToken
-      }
+      rentalApproval
       deal {
         id
         active
@@ -2521,6 +2563,7 @@ export const onUpdateBuilding = /* GraphQL */ `
           avgDOM
           fhaApproval
           fnmaApproval
+          rentalApproval
           devIncentive
           images
           videos
@@ -2567,6 +2610,7 @@ export const onUpdateBuilding = /* GraphQL */ `
         createdDate
         privacy
         owner
+        rentalApproval
         accessRequets {
           nextToken
         }
@@ -2608,6 +2652,7 @@ export const onUpdateBuilding = /* GraphQL */ `
           privacy
           status
           owner
+          rentalApproval
         }
         nextToken
       }
@@ -2701,13 +2746,7 @@ export const onDeleteBuilding = /* GraphQL */ `
       avgDOM
       fhaApproval
       fnmaApproval
-      rentalApproval {
-        items {
-          id
-          name
-        }
-        nextToken
-      }
+      rentalApproval
       deal {
         id
         active
@@ -2737,6 +2776,7 @@ export const onDeleteBuilding = /* GraphQL */ `
           avgDOM
           fhaApproval
           fnmaApproval
+          rentalApproval
           devIncentive
           images
           videos
@@ -2783,6 +2823,7 @@ export const onDeleteBuilding = /* GraphQL */ `
         createdDate
         privacy
         owner
+        rentalApproval
         accessRequets {
           nextToken
         }
@@ -2824,6 +2865,7 @@ export const onDeleteBuilding = /* GraphQL */ `
           privacy
           status
           owner
+          rentalApproval
         }
         nextToken
       }
@@ -2900,9 +2942,7 @@ export const onCreateUnit = /* GraphQL */ `
         avgDOM
         fhaApproval
         fnmaApproval
-        rentalApproval {
-          nextToken
-        }
+        rentalApproval
         deal {
           id
           active
@@ -2914,6 +2954,7 @@ export const onCreateUnit = /* GraphQL */ `
           createdDate
           privacy
           owner
+          rentalApproval
         }
         devIncentive
         images
@@ -2978,6 +3019,7 @@ export const onCreateUnit = /* GraphQL */ `
           avgDOM
           fhaApproval
           fnmaApproval
+          rentalApproval
           devIncentive
           images
           videos
@@ -3024,6 +3066,7 @@ export const onCreateUnit = /* GraphQL */ `
         createdDate
         privacy
         owner
+        rentalApproval
         accessRequets {
           nextToken
         }
@@ -3040,6 +3083,7 @@ export const onCreateUnit = /* GraphQL */ `
       privacy
       status
       owner
+      rentalApproval
       accessRequets {
         items {
           id
@@ -3108,9 +3152,7 @@ export const onUpdateUnit = /* GraphQL */ `
         avgDOM
         fhaApproval
         fnmaApproval
-        rentalApproval {
-          nextToken
-        }
+        rentalApproval
         deal {
           id
           active
@@ -3122,6 +3164,7 @@ export const onUpdateUnit = /* GraphQL */ `
           createdDate
           privacy
           owner
+          rentalApproval
         }
         devIncentive
         images
@@ -3186,6 +3229,7 @@ export const onUpdateUnit = /* GraphQL */ `
           avgDOM
           fhaApproval
           fnmaApproval
+          rentalApproval
           devIncentive
           images
           videos
@@ -3232,6 +3276,7 @@ export const onUpdateUnit = /* GraphQL */ `
         createdDate
         privacy
         owner
+        rentalApproval
         accessRequets {
           nextToken
         }
@@ -3248,6 +3293,7 @@ export const onUpdateUnit = /* GraphQL */ `
       privacy
       status
       owner
+      rentalApproval
       accessRequets {
         items {
           id
@@ -3316,9 +3362,7 @@ export const onDeleteUnit = /* GraphQL */ `
         avgDOM
         fhaApproval
         fnmaApproval
-        rentalApproval {
-          nextToken
-        }
+        rentalApproval
         deal {
           id
           active
@@ -3330,6 +3374,7 @@ export const onDeleteUnit = /* GraphQL */ `
           createdDate
           privacy
           owner
+          rentalApproval
         }
         devIncentive
         images
@@ -3394,6 +3439,7 @@ export const onDeleteUnit = /* GraphQL */ `
           avgDOM
           fhaApproval
           fnmaApproval
+          rentalApproval
           devIncentive
           images
           videos
@@ -3440,6 +3486,7 @@ export const onDeleteUnit = /* GraphQL */ `
         createdDate
         privacy
         owner
+        rentalApproval
         accessRequets {
           nextToken
         }
@@ -3456,6 +3503,7 @@ export const onDeleteUnit = /* GraphQL */ `
       privacy
       status
       owner
+      rentalApproval
       accessRequets {
         items {
           id
@@ -3519,9 +3567,7 @@ export const onCreateDeal = /* GraphQL */ `
         avgDOM
         fhaApproval
         fnmaApproval
-        rentalApproval {
-          nextToken
-        }
+        rentalApproval
         deal {
           id
           active
@@ -3533,6 +3579,7 @@ export const onCreateDeal = /* GraphQL */ `
           createdDate
           privacy
           owner
+          rentalApproval
         }
         devIncentive
         images
@@ -3583,6 +3630,7 @@ export const onCreateDeal = /* GraphQL */ `
           privacy
           status
           owner
+          rentalApproval
         }
         nextToken
       }
@@ -3646,6 +3694,7 @@ export const onCreateDeal = /* GraphQL */ `
       createdDate
       privacy
       owner
+      rentalApproval
       accessRequets {
         items {
           id
@@ -3709,9 +3758,7 @@ export const onUpdateDeal = /* GraphQL */ `
         avgDOM
         fhaApproval
         fnmaApproval
-        rentalApproval {
-          nextToken
-        }
+        rentalApproval
         deal {
           id
           active
@@ -3723,6 +3770,7 @@ export const onUpdateDeal = /* GraphQL */ `
           createdDate
           privacy
           owner
+          rentalApproval
         }
         devIncentive
         images
@@ -3773,6 +3821,7 @@ export const onUpdateDeal = /* GraphQL */ `
           privacy
           status
           owner
+          rentalApproval
         }
         nextToken
       }
@@ -3836,6 +3885,7 @@ export const onUpdateDeal = /* GraphQL */ `
       createdDate
       privacy
       owner
+      rentalApproval
       accessRequets {
         items {
           id
@@ -3899,9 +3949,7 @@ export const onDeleteDeal = /* GraphQL */ `
         avgDOM
         fhaApproval
         fnmaApproval
-        rentalApproval {
-          nextToken
-        }
+        rentalApproval
         deal {
           id
           active
@@ -3913,6 +3961,7 @@ export const onDeleteDeal = /* GraphQL */ `
           createdDate
           privacy
           owner
+          rentalApproval
         }
         devIncentive
         images
@@ -3963,6 +4012,7 @@ export const onDeleteDeal = /* GraphQL */ `
           privacy
           status
           owner
+          rentalApproval
         }
         nextToken
       }
@@ -4026,6 +4076,7 @@ export const onDeleteDeal = /* GraphQL */ `
       createdDate
       privacy
       owner
+      rentalApproval
       accessRequets {
         items {
           id
@@ -4087,9 +4138,7 @@ export const onCreateAccessRequest = /* GraphQL */ `
         avgDOM
         fhaApproval
         fnmaApproval
-        rentalApproval {
-          nextToken
-        }
+        rentalApproval
         deal {
           id
           active
@@ -4101,6 +4150,7 @@ export const onCreateAccessRequest = /* GraphQL */ `
           createdDate
           privacy
           owner
+          rentalApproval
         }
         devIncentive
         images
@@ -4154,6 +4204,7 @@ export const onCreateAccessRequest = /* GraphQL */ `
           avgDOM
           fhaApproval
           fnmaApproval
+          rentalApproval
           devIncentive
           images
           videos
@@ -4193,6 +4244,7 @@ export const onCreateAccessRequest = /* GraphQL */ `
           createdDate
           privacy
           owner
+          rentalApproval
         }
         devIncentive
         images
@@ -4206,6 +4258,7 @@ export const onCreateAccessRequest = /* GraphQL */ `
         privacy
         status
         owner
+        rentalApproval
         accessRequets {
           nextToken
         }
@@ -4239,6 +4292,7 @@ export const onCreateAccessRequest = /* GraphQL */ `
           avgDOM
           fhaApproval
           fnmaApproval
+          rentalApproval
           devIncentive
           images
           videos
@@ -4285,6 +4339,7 @@ export const onCreateAccessRequest = /* GraphQL */ `
         createdDate
         privacy
         owner
+        rentalApproval
         accessRequets {
           nextToken
         }
@@ -4344,9 +4399,7 @@ export const onUpdateAccessRequest = /* GraphQL */ `
         avgDOM
         fhaApproval
         fnmaApproval
-        rentalApproval {
-          nextToken
-        }
+        rentalApproval
         deal {
           id
           active
@@ -4358,6 +4411,7 @@ export const onUpdateAccessRequest = /* GraphQL */ `
           createdDate
           privacy
           owner
+          rentalApproval
         }
         devIncentive
         images
@@ -4411,6 +4465,7 @@ export const onUpdateAccessRequest = /* GraphQL */ `
           avgDOM
           fhaApproval
           fnmaApproval
+          rentalApproval
           devIncentive
           images
           videos
@@ -4450,6 +4505,7 @@ export const onUpdateAccessRequest = /* GraphQL */ `
           createdDate
           privacy
           owner
+          rentalApproval
         }
         devIncentive
         images
@@ -4463,6 +4519,7 @@ export const onUpdateAccessRequest = /* GraphQL */ `
         privacy
         status
         owner
+        rentalApproval
         accessRequets {
           nextToken
         }
@@ -4496,6 +4553,7 @@ export const onUpdateAccessRequest = /* GraphQL */ `
           avgDOM
           fhaApproval
           fnmaApproval
+          rentalApproval
           devIncentive
           images
           videos
@@ -4542,6 +4600,7 @@ export const onUpdateAccessRequest = /* GraphQL */ `
         createdDate
         privacy
         owner
+        rentalApproval
         accessRequets {
           nextToken
         }
@@ -4601,9 +4660,7 @@ export const onDeleteAccessRequest = /* GraphQL */ `
         avgDOM
         fhaApproval
         fnmaApproval
-        rentalApproval {
-          nextToken
-        }
+        rentalApproval
         deal {
           id
           active
@@ -4615,6 +4672,7 @@ export const onDeleteAccessRequest = /* GraphQL */ `
           createdDate
           privacy
           owner
+          rentalApproval
         }
         devIncentive
         images
@@ -4668,6 +4726,7 @@ export const onDeleteAccessRequest = /* GraphQL */ `
           avgDOM
           fhaApproval
           fnmaApproval
+          rentalApproval
           devIncentive
           images
           videos
@@ -4707,6 +4766,7 @@ export const onDeleteAccessRequest = /* GraphQL */ `
           createdDate
           privacy
           owner
+          rentalApproval
         }
         devIncentive
         images
@@ -4720,6 +4780,7 @@ export const onDeleteAccessRequest = /* GraphQL */ `
         privacy
         status
         owner
+        rentalApproval
         accessRequets {
           nextToken
         }
@@ -4753,6 +4814,7 @@ export const onDeleteAccessRequest = /* GraphQL */ `
           avgDOM
           fhaApproval
           fnmaApproval
+          rentalApproval
           devIncentive
           images
           videos
@@ -4799,6 +4861,7 @@ export const onDeleteAccessRequest = /* GraphQL */ `
         createdDate
         privacy
         owner
+        rentalApproval
         accessRequets {
           nextToken
         }
@@ -4844,6 +4907,7 @@ export const onCreateLead = /* GraphQL */ `
           avgDOM
           fhaApproval
           fnmaApproval
+          rentalApproval
           devIncentive
           images
           videos
@@ -4890,6 +4954,7 @@ export const onCreateLead = /* GraphQL */ `
         createdDate
         privacy
         owner
+        rentalApproval
         accessRequets {
           nextToken
         }
@@ -4936,6 +5001,7 @@ export const onUpdateLead = /* GraphQL */ `
           avgDOM
           fhaApproval
           fnmaApproval
+          rentalApproval
           devIncentive
           images
           videos
@@ -4982,6 +5048,7 @@ export const onUpdateLead = /* GraphQL */ `
         createdDate
         privacy
         owner
+        rentalApproval
         accessRequets {
           nextToken
         }
@@ -5028,6 +5095,7 @@ export const onDeleteLead = /* GraphQL */ `
           avgDOM
           fhaApproval
           fnmaApproval
+          rentalApproval
           devIncentive
           images
           videos
@@ -5074,6 +5142,7 @@ export const onDeleteLead = /* GraphQL */ `
         createdDate
         privacy
         owner
+        rentalApproval
         accessRequets {
           nextToken
         }

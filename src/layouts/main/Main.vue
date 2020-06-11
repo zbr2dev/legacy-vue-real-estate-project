@@ -49,14 +49,10 @@
         <vs-dropdown-item>
           <router-link to="../dashboard">Dashboard</router-link>
         </vs-dropdown-item>
-        <vs-dropdown-item>
-          <router-link to="../offers">Offers</router-link>
-        </vs-dropdown-item>
       </vs-dropdown-menu>
     </vs-dropdown>
     <router-link to="../deals" v-bind:class="{active: isDeals}">Deals</router-link>
     <span v-show="detailedView" class="text-2xl" >CND-4201</span>
-    <router-link v-show="!detailedView" to="../offers" v-bind:class="{active: isOffers}">Offers</router-link>
   </div>
   <div class="nav-section">
     <router-link to="../favorites" v-bind:class="{active: isFavorites}">Favorites</router-link>
