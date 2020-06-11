@@ -323,7 +323,9 @@ export const listDeals = /* GraphQL */ `
         }
         unitNumbers {
           items{
+          id
           nickname
+          images
           }
         }
         developer {

@@ -1,7 +1,8 @@
 <template>
 	<div>
-		<div class="flex flex-wrap justify-between">
-			<condos-card :unit="item"v-for="item in deals"></condos-card>
+		<div class="flex flex-wrap justify-center sm:justify-around">
+
+			<condos-deal-card :deal="item" v-for="item in deals"></condos-deal-card>
 		</div>
 	</div>
 </template>
@@ -51,8 +52,7 @@
 
 <script>
 	import HNavMenu from '@/layouts/components/horizontal-nav-menu/HorizontalNavMenu.vue';
-	import CondosCard from '../layouts/components/CondosCard.vue';
-	import CondosCardBig from '../layouts/components/CondosCardBig.vue';
+	import CondosDealCard from '../layouts/components/CondosDealCard.vue';
 	import { API, graphqlOperation } from 'aws-amplify'
 	import {listDeals} from "../graphql/custom-queries";
 	export default{
@@ -83,7 +83,7 @@
 			this.listDeals();
 		},
 		components: {
-			HNavMenu, CondosCard, CondosCardBig,
+			HNavMenu, CondosDealCard
 		}
 	}
 </script>

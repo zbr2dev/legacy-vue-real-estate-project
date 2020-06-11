@@ -73,4 +73,7 @@ export default {
   .condos-navbar a{
     font-size: 13px;
   }
+  .condos-navbar{
+    max-width: 300px;
+  }
 </style>

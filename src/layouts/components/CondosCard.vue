@@ -95,7 +95,7 @@
     }
 </script>
 
-<style>
+<style scoped>
   .vx-card{
     border-radius: 15px;
     height: 364px;

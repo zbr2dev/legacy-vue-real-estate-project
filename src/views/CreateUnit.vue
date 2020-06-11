@@ -2,7 +2,8 @@
   <div>
     <div class="flex">
       <div class="sm:w-full flex flex-wrap justify-around inputs">
-        <h1 class="w-full text-center">Create New Unit</h1>
+        <h1 v-if="this.$route.params.mode != 'edit'" class="w-full text-center">Create New Unit</h1>
+        <h1 v-else class="w-full text-center">Update Unit</h1>
         <div class="input-container">
         <vs-input label-placeholder="Unit Nickname" v-model="newUnit.nickname" class="w-full"></vs-input>
         </div>
@@ -39,21 +40,22 @@
           <span v-show="errors.has('Developer Incentive')" class="text-danger text-sm">{{ errors.first('Unit Price') }}</span>
         </div>
         <vs-textarea label="Unit Description" v-model="newUnit.description" class="w-full sm:w-11/12"></vs-textarea>
-        <v-select placeholder="Select Building" label="name" :options="buildings.data.listBuildings.items" v-model="selectedBuilding" class="w-full md:w-5/12"></v-select>
+        <v-select :disabled="this.$route.params.mode == 'edit'" placeholder="Select Building" label="name" :options="buildings.data.listBuildings.items" v-model="selectedBuilding" class="w-full md:w-5/12"></v-select>
         <v-select placeholder="Select Privacy" :options="['Private', 'Public', 'Hidden']" v-model="selectedPrivacy" class="w-full md:w-5/12"></v-select>
-        <v-select multiple placeholder="Select Amenities" label="name" :options="this.amenities" v-model="selectedAmenities" class="w-11/12"></v-select>
-        <v-select multiple placeholder="Select Views" label="name" :options="this.views" v-model="selectedViews" class="w-11/12"></v-select>
-        <div class="w-full upload md:w-2/5 flex flex-col"><h4>Upload Unit Images</h4><input type="file" multiple id="uploadUnitImages"></div>
-        <div class="w-full upload md:w-2/5 flex flex-col"><h4>Upload Unit Videos</h4><input type="file" multiple id="uploadUnitVideos"></div>
-        <vs-button @click="createUnit" :disabled="!validateForm" class="sm:w-1/4">Create</vs-button>
+        <v-select multiple placeholder="Select Amenities" :options="this.amenities" v-model="selectedAmenities" class="w-11/12"></v-select>
+        <v-select multiple placeholder="Select Views" :options="this.views" v-model="selectedViews" class="w-11/12"></v-select>
+        <div v-if="this.$route.params.mode != 'edit'" class="w-full upload md:w-2/5 flex flex-col"><h4>Upload Unit Images</h4><input type="file" multiple id="uploadUnitImages"></div>
+        <div v-if="this.$route.params.mode != 'edit'" class="w-full upload md:w-2/5 flex flex-col"><h4>Upload Unit Videos</h4><input type="file" multiple id="uploadUnitVideos"></div>
+        <vs-button v-if="this.$route.params.mode != 'edit'" @click="createUnit()" :disabled="!validateForm" class="sm:w-1/4">Create</vs-button>
+        <vs-button v-else @click="createUnit()" :disabled="!validateForm" class="sm:w-1/4">Update</vs-button>
       </div>
     </div>
   </div>
 </template>
 
 <script>
-    import { createUnit } from "../graphql/mutations";
-    import { listCitys, listAmenitys, listBuildings, listCommunitys, listViews } from "../graphql/queries";
+    import { createUnit, updateUnit } from "../graphql/mutations";
+    import { listCitys, listAmenitys, listBuildings, listCommunitys, listViews, getUnit } from "../graphql/queries";
     import { API, graphqlOperation, Storage } from 'aws-amplify'
     import vSelect from 'vue-select'
     import moment from 'moment'
@@ -77,6 +79,8 @@
                 uuid: "",
                 amenities: [],
                 views: [],
+                startAmenities: [],
+                startViews: [],
             }
         },
         components: {
@@ -84,35 +88,56 @@
         },
         methods: {
             async createUnit(){
-                this.createNewUnit = this.newUnit;
-                this.createNewUnit.unitBuildingNameId = this.selectedBuilding.id;
-                //this.createNewUnit.unitCommunityId = this.selectedCommunity.id;
-                let amenities_array = [];
-                this.selectedAmenities.forEach(function(item){
-                    amenities_array.push(item.name);
-                })
-                let views_array = [];
-                this.selectedViews.forEach(function(item){
-                    views_array.push(item.name);
-                })
-                this.createNewUnit.amenities = amenities_array;
-                this.createNewUnit.views = views_array;
-                this.createNewUnit.createdDate = moment().format("YYYY.M.DD")
-                this.createNewUnit.privacy = this.selectedPrivacy
-                this.createNewUnit.owner = this.$store.state.userObject.id;
-                this.storagePutUnitImage();
-                this.storagePutUnitVideo();
-                this.createdUnit = await API.graphql(graphqlOperation(createUnit, {input: this.createNewUnit}));
-                console.log(this.createdUnit);
-                this.$router.push('../unit-details/' + this.createdUnit.data.createUnit.id);
+                if(this.$route.params.mode != 'edit') {
+                    this.createNewUnit = this.newUnit;
+                    this.createNewUnit.unitBuildingNameId = this.selectedBuilding.id;
+                    //this.createNewUnit.unitCommunityId = this.selectedCommunity.id;
+                    this.createNewUnit.amenities = this.selectedAmenities;
+                    this.createNewUnit.views = this.selectedViews;
+                    this.createNewUnit.createdDate = moment().format("YYYY.M.DD")
+                    this.createNewUnit.privacy = this.selectedPrivacy
+                    this.createNewUnit.owner = this.$store.state.userObject.id;
+                    this.storagePutUnitImage();
+                    this.storagePutUnitVideo();
+                    this.createdUnit = await API.graphql(graphqlOperation(createUnit, {input: this.createNewUnit}));
+                    console.log(this.createdUnit);
+                    this.$router.push('../../unit-details/' + this.createdUnit.data.createUnit.id);
+                } else {
+                    let unitInput = this.newUnit;
+                    delete unitInput.accessRequets;
+                    delete unitInput.buildingName;
+                    delete unitInput.createdDate;
+                    delete unitInput.deal;
+                    delete unitInput.images;
+                    delete unitInput.owner;
+                    delete unitInput.videos;
+                    delete unitInput.community;
+                    unitInput.amenities = this.selectedAmenities;
+                    unitInput.views = this.selectedViews;
+                    unitInput.privacy = this.selectedPrivacy;
+                    this.createdUnit = await API.graphql(graphqlOperation(updateUnit, {input: unitInput}));
+                    this.$router.push('../../unit-details/' + this.createdUnit.data.updateUnit.id);
+                }
             },
             async listAmenities(){
                 let buffer = await API.graphql(graphqlOperation(listAmenitys));
                 this.amenities = buffer.data.listAmenitys.items;
+                let newAmenities = [];
+                this.amenities.forEach(function (item){
+                    newAmenities.push(item.name);
+                    console.log(newAmenities);
+                })
+                this.amenities = newAmenities;
             },
             async listViews(){
                 let buffer = await API.graphql(graphqlOperation(listViews));
                 this.views = buffer.data.listViews.items;
+                let newViews = [];
+                this.views.forEach(function (item){
+                    newViews.push(item.name);
+                    console.log(newViews);
+                })
+                this.views = newViews;
             },
             async listCommunities(){
                 this.communities = await API.graphql(graphqlOperation(listCommunitys));
@@ -121,6 +146,18 @@
             async listBuildings(){
                 this.buildings = await API.graphql(graphqlOperation(listBuildings));
                 console.log(this.buildings);
+            },
+            async getUnit(){
+                if(this.$route.params.mode == "edit"){
+                let buffer = await API.graphql(graphqlOperation(getUnit, {id: this.$route.params.id }))
+                console.log(buffer);
+                buffer = buffer.data.getUnit;
+                this.newUnit = buffer;
+                this.selectedBuilding = buffer.buildingName;
+                this.selectedPrivacy = buffer.privacy;
+                this.selectedAmenities = buffer.amenities;
+                this.selectedViews = buffer.views;
+                }
             },
             uuidv4() {
                 this.uuid = ([1e7]+-1e3+-4e3+-8e3+-1e11).replace(/[018]/g, c =>
@@ -172,6 +209,7 @@
             this.listAmenities();
             this.listViews();
             this.uuidv4();
+            this.getUnit();
         }
     }
 </script>

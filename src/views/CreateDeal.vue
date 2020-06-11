@@ -65,6 +65,8 @@
                 createdDeal: {},
                 updatedUnits: [],
                 selectedPrivacy: "",
+                startUnits: [],
+                unitsToDelete: [],
             }
         },
         components: {
@@ -101,6 +103,13 @@
                      unit.unitDealId = dealContext.data.updateDeal.id;
                      await API.graphql(graphqlOperation(updateUnit, {input: unit}))
                  })
+                 this.compareUnits();
+                 if(this.unitsToDelete.length > 0){
+                     this.unitsToDelete.forEach(async function(unit){
+                         unit.unitDealId = null;
+                         await API.graphql(graphqlOperation(updateUnit, {input: unit}))
+                     })
+                 }
                  this.$router.push('../../deal-details/'+ dealContext.data.updateDeal.id);
              }
 
@@ -137,13 +146,20 @@
                   this.selectedBuilding[0] = {};
                   this.selectedBuilding[0].name = this.newDeal.building.name;
                   this.selectedBuilding[0].units = response.data.getDeal.unitNumbers.items;
+                  this.startUnits = response.data.getDeal.unitNumbers.items;
                   this.selectedUnits = response.data.getDeal.unitNumbers.items;
                   console.log(this.newDeal.building.units.items);
+                  console.log(this.startUnits);
+                  console.log("Start Units");
                   //console.log(this.newDeal);
                   //console.log(this.selectedBuilding[0]);
                   //console.log("We're here!!!");
                   //this.newDeal = await API.graphql(graphqlOperation(getDeal, {input: this.$route.params.id}));
               }
+            },
+            compareUnits(){
+              this.unitsToDelete = this.startUnits.filter(x => this.selectedUnits.indexOf(x) === -1);
+              console.log(this.unitsToDelete);
             },
         },
         computed: {
