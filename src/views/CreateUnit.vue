@@ -46,7 +46,10 @@
         <v-select multiple placeholder="Select Views" :options="this.views" v-model="selectedViews" class="w-11/12"></v-select>
         <div v-if="this.$route.params.mode != 'edit'" class="w-full upload md:w-1/3 flex flex-col"><h4>Upload Unit Images</h4><input type="file" multiple id="uploadUnitImages"></div>
         <div v-if="this.$route.params.mode != 'edit'" class="w-full upload md:w-1/3 flex flex-col"><h4>Upload Unit Videos</h4><input type="file" multiple id="uploadUnitVideos"></div>
-        <div v-if="this.$route.params.mode != 'edit'" class="w-full upload md:w-1/3 flex flex-col"><h4>Upload Unit Brochure</h4><input type="file" id="uploadUnitBrochure"></div>
+        <div v-if="this.$route.params.mode != 'edit'" class="w-full upload md:w-1/3 flex flex-col justify-center"><h4>Upload Unit Brochure</h4><input type="file" id="uploadUnitBrochure"></div>
+        <div class="input-wrapper w-full flex items-center justify-center">
+          <vs-checkbox v-model="rentalAllowed">Rental Approved?</vs-checkbox>
+        </div>
         <vs-button v-if="this.$route.params.mode != 'edit'" @click="createUnit()" :disabled="!validateForm" class="sm:w-1/4">Create</vs-button>
         <vs-button v-else @click="createUnit()" :disabled="!validateForm" class="sm:w-1/4">Update</vs-button>
       </div>
@@ -82,6 +85,7 @@
                 views: [],
                 startAmenities: [],
                 startViews: [],
+                rentalAllowed: false,
             }
         },
         components: {
@@ -98,6 +102,7 @@
                     this.createNewUnit.createdDate = moment().format("YYYY.M.DD")
                     this.createNewUnit.privacy = this.selectedPrivacy
                     this.createNewUnit.owner = this.$store.state.userObject.id;
+                    this.createNewUnit.rentalApproval = this.rentalAllowed;
                     this.storagePutUnitImage();
                     this.storagePutUnitVideo();
                     this.storagePutUnitBrochure();
@@ -117,6 +122,7 @@
                     unitInput.amenities = this.selectedAmenities;
                     unitInput.views = this.selectedViews;
                     unitInput.privacy = this.selectedPrivacy;
+                    unitInput.rentalApproval = this.rentalAllowed;
                     this.createdUnit = await API.graphql(graphqlOperation(updateUnit, {input: unitInput}));
                     this.$router.push('../../unit-details/' + this.createdUnit.data.updateUnit.id);
                 }

@@ -3,6 +3,7 @@
     <template slot="no-body">
       <img v-if="titleImage == ''" src="https://sydneyexpert.com/wp-content/uploads/2019/11/Sydney-street-in-the-Rocks-at-night.jpg" alt="user-profile-cover" class="responsive overlay-img">
       <img v-else :src="titleImage" alt="user-profile-cover" class="responsive overlay-img">
+      <vs-icon size="medium" color="#fbbf81" @click.stop="addToFavorites(deal.id)" class="save cursor-pointer" :icon="($store.state.userObject.favorites.includes(deal.id)) ? 'favorite' : 'favorite_border'"></vs-icon>
       <div class="card-overlay text-white h-full flex flex-col justify-center">
         <p v-if="deal.building!=null" class="building-status text-center mb-2">{{deal.building.status}}</p>
         <h4 class="text-white text-center mb-4 deal-title">{{deal.title}}</h4>
@@ -46,10 +47,6 @@
         props: {
             deal: {
                 type: Object,
-                default: {
-                    createdDate: [1971,1,1],
-                    title: "Deal",
-                },
             },
         },
         methods: {
@@ -71,12 +68,40 @@
                 if(updatedUser.accessRequests == null) updatedUser.accessRequests = [];
                 updatedUser.accessRequests.push(id)
                 await API.graphql(graphqlOperation(updateUser, { input: updatedUser }));
+                this.$vs.notify({
+                    color:'success',
+                    title:'Access Requested',
+                    text:'You have succesfully requested access'
+                })
             },
             cl(){
                 if(this.deal.userAccess == null) {
                     this.deal.userAccess = [1]
                 }
                 console.log(this.deal);
+                console.log("I'm deal");
+            },
+            async addToFavorites(id) {
+                let currentFavorites = this.$store.state.userObject;
+                if (currentFavorites.favorites == null) currentFavorites.favorites = [];
+                let updateFavorites = {
+                    id: this.$store.state.currentUserID,
+                    favorites: [...currentFavorites.favorites]
+                };
+                if (updateFavorites.favorites.includes(id) === false) {
+                    updateFavorites.favorites.push(id);
+                    this.$store.commit("updateUserFav", id);
+                    await API.graphql(
+                        graphqlOperation(updateUser, { input: updateFavorites })
+                    );
+                }else {
+                    updateFavorites.favorites = updateFavorites.favorites.filter(item => item !== id);
+                    this.$store.commit("deleteUserFav", id);
+                    this.$emit('unFav');
+                    await API.graphql(
+                        graphqlOperation(updateUser, { input: updateFavorites })
+                    );
+                }
             },
             findImage(){
                 if(this.deal.unitNumbers != null && this.deal.unitNumbers.items.length > 0){
@@ -167,5 +192,11 @@ mounted(){
       width: 100%;
       max-width: unset;
     }
+  }
+  .save {
+    position: absolute;
+    right: 2%;
+    top: 2%;
+    z-index: 1000;
   }
 </style>

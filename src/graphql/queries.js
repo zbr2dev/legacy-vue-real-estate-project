@@ -132,6 +132,8 @@ export const getUser = /* GraphQL */ `
           privacy
           owner
           rentalApproval
+          offeringMemorandum
+          otherDocs
         }
         devIncentive
         images
@@ -222,6 +224,8 @@ export const getUser = /* GraphQL */ `
           privacy
           owner
           rentalApproval
+          offeringMemorandum
+          otherDocs
         }
         devIncentive
         images
@@ -320,6 +324,8 @@ export const getUser = /* GraphQL */ `
         accessRequets {
           nextToken
         }
+        offeringMemorandum
+        otherDocs
       }
       alerts {
         id
@@ -442,6 +448,8 @@ export const listUsers = /* GraphQL */ `
           privacy
           owner
           rentalApproval
+          offeringMemorandum
+          otherDocs
         }
         alerts {
           id
@@ -609,6 +617,8 @@ export const getTransaction = /* GraphQL */ `
           privacy
           owner
           rentalApproval
+          offeringMemorandum
+          otherDocs
         }
         alerts {
           id
@@ -710,6 +720,8 @@ export const getDeveloper = /* GraphQL */ `
           privacy
           owner
           rentalApproval
+          offeringMemorandum
+          otherDocs
         }
         nextToken
       }
@@ -858,6 +870,8 @@ export const getDeveloper = /* GraphQL */ `
           privacy
           owner
           rentalApproval
+          offeringMemorandum
+          otherDocs
         }
         alerts {
           id
@@ -1220,6 +1234,8 @@ export const getBuilding = /* GraphQL */ `
         accessRequets {
           nextToken
         }
+        offeringMemorandum
+        otherDocs
       }
       devIncentive
       images
@@ -1344,6 +1360,8 @@ export const listBuildings = /* GraphQL */ `
           privacy
           owner
           rentalApproval
+          offeringMemorandum
+          otherDocs
         }
         devIncentive
         images
@@ -1441,6 +1459,8 @@ export const getUnit = /* GraphQL */ `
           privacy
           owner
           rentalApproval
+          offeringMemorandum
+          otherDocs
         }
         devIncentive
         images
@@ -1556,6 +1576,8 @@ export const getUnit = /* GraphQL */ `
         accessRequets {
           nextToken
         }
+        offeringMemorandum
+        otherDocs
       }
       devIncentive
       images
@@ -1659,6 +1681,8 @@ export const listUnits = /* GraphQL */ `
           privacy
           owner
           rentalApproval
+          offeringMemorandum
+          otherDocs
         }
         devIncentive
         images
@@ -1747,6 +1771,8 @@ export const getDeal = /* GraphQL */ `
           privacy
           owner
           rentalApproval
+          offeringMemorandum
+          otherDocs
         }
         devIncentive
         images
@@ -1869,6 +1895,8 @@ export const getDeal = /* GraphQL */ `
         }
         nextToken
       }
+      offeringMemorandum
+      otherDocs
     }
   }
 `;
@@ -1959,6 +1987,8 @@ export const listDeals = /* GraphQL */ `
         accessRequets {
           nextToken
         }
+        offeringMemorandum
+        otherDocs
       }
       nextToken
     }
@@ -2028,6 +2058,8 @@ export const getAccessRequest = /* GraphQL */ `
           privacy
           owner
           rentalApproval
+          offeringMemorandum
+          otherDocs
         }
         devIncentive
         images
@@ -2122,6 +2154,8 @@ export const getAccessRequest = /* GraphQL */ `
           privacy
           owner
           rentalApproval
+          offeringMemorandum
+          otherDocs
         }
         devIncentive
         images
@@ -2220,6 +2254,8 @@ export const getAccessRequest = /* GraphQL */ `
         accessRequets {
           nextToken
         }
+        offeringMemorandum
+        otherDocs
       }
       user
     }
@@ -2316,6 +2352,8 @@ export const listAccessRequests = /* GraphQL */ `
           privacy
           owner
           rentalApproval
+          offeringMemorandum
+          otherDocs
         }
         user
       }
@@ -2411,6 +2449,8 @@ export const getLead = /* GraphQL */ `
         accessRequets {
           nextToken
         }
+        offeringMemorandum
+        otherDocs
       }
       submissionDT
       offerAmount
@@ -2442,6 +2482,8 @@ export const listLeads = /* GraphQL */ `
           privacy
           owner
           rentalApproval
+          offeringMemorandum
+          otherDocs
         }
         submissionDT
         offerAmount

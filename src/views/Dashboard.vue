@@ -30,13 +30,6 @@
 		</div>
 		<div class="flex flex-wrap justify-between">
 			<!--<condos-card :unit="item" v-for="item in this.myDeals" class=""></condos-card>-->
-
-			<pdf
-					v-for="i in numPages"
-					:key="i"
-					:page="i"
-					:src="src"
-			</pdf>
 		</div>
 	</div>
 </template>
@@ -99,7 +92,6 @@
 	import {listDeals} from "../graphql/custom-queries";
 	import vSelect from 'vue-select';
 	import pdf from 'vue-pdf'
-	var loadingTask = pdf.createLoadingTask('https://condos5bd79dce04934e24b24f7f607f13c41d161122-devfix.s3.us-east-2.amazonaws.com/public/gre_research_validity_data.pdf?response-content-disposition=inline&X-Amz-Security-Token=IQoJb3JpZ2luX2VjEOL%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCmV1LW5vcnRoLTEiSDBGAiEAoaDKptOAlJxRbFnNVFeL4NgGQMmj%2B5oqadRhue3HjZYCIQC6MaP8LzkkvK0UNiWUVDcaEB1aEZO8f24R2%2FAs7%2BQ0DyqPAghbEAAaDDk3MjM0NzU2MTc3MiIM8171JLChX0mwBTS9KuwBqjDuJo%2F9uEmZcl0gNNqQPLCUKZ8p7JkDhAmrcKpZD6uOyCKk2%2FVfRFojHpRFS5NDpszMD6daeFROl0kcduFoCWizgt0B%2BwQa7Jt2ok2YtAklknl3XoEz%2ByUUZrm3uZ%2FTx9koZRaVa1S6NKuktuigorpuuOEWBK%2FGDqBAYj1Xc2oXj6eCAPzL3OA%2BfudWV0Sy0V8oYpy%2FlvITzGKYa6DugRYk2pagM60aN7Cgm3HI%2FQ6riro4boBiDOkXkQfLvjowHtGGjV8YFeFLaYn2mfXmH66%2B6NdNOwCg3n0XpbmJQ%2FUBLwHjfUbyvLXkJkkwrq2N9wU69QJgYxesH0gAO5SdcTgVRgnS3nH1yWmTyxO8TOiPayCYi9I2iQIec914PbFhmTn7IPucIfT8cSFt2dDour1aSTgYiIeVGCXcLG%2B0M3TKhTp7Wwk%2Boh7oc1XnOJ%2FGoZ50JXM6zr8xkAiyoEEyPlVX2dwmhk3aH9AgPW2mMpJs%2BQp6YxNvWzJcbMsCbLimZ6j0%2BW6K%2BD10ZAmAdClntrW4U7dwnxEokOhAYgQWPGUR%2FyLRonSs%2Fd%2FtMgPI%2BYOXPohGkOz7N5fxcJ3QC7jCyuHLuxOdzKLtC8%2BnfE7I%2B6mQly%2FTLIf%2FhuRXNFch%2BUJz%2BLsoZB1k%2BWD9VCt5ZLCSdepFIAKCWvz2qWzkNwCJoVjJV8Rjj9Rp9WvnSec%2FhlKklnGraCWZi4vjBntg3s490jGSK8ZaHftxX3uA0%2BQoqRyeXDXjKn52PcBkpszdcvyc7BmfcHOKAo7AIoXW9le5XHZ5QKcOepBenrasdAz0Orv5roKFHxzrfRTq&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20200612T105500Z&X-Amz-SignedHeaders=host&X-Amz-Expires=300&X-Amz-Credential=ASIA6EZDOK4WKH2PE5GZ%2F20200612%2Fus-east-2%2Fs3%2Faws4_request&X-Amz-Signature=56c56d65df5b57f2cd30ee35b562fff38150bf35b9e5be8c26dcdf9a3726557f');
 	export default{
 		data(){
 			return {
@@ -117,8 +109,6 @@
 				sort: "Alphabetical",
 				type: 1,
 				active: "unit",
-				src: loadingTask,
-				numPages: undefined,
 				getAccesibleFilter: {
 					or: [
 							{privacy: {eq: "Public"}},
@@ -171,9 +161,6 @@
 			this.listUnits();
 			this.getFavorites();
 			this.getMyDeals();
-			this.src.promise.then(pdf => {
-				this.numPages = pdf.numPages;
-			});
 		}
 	}
 </script>

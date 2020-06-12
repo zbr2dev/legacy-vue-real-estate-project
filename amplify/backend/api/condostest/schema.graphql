@@ -177,6 +177,8 @@ type Deal @model{
   owner: String
   rentalApproval: Boolean
   accessRequets: [AccessRequest] @connection(name: "DealAccessRequests")
+  offeringMemorandum: String
+  otherDocs: [String]
 }
 type AccessRequest @model{
   id: ID!

@@ -77,14 +77,10 @@
             <span class="font-bold">Building site plan:</span>
           </span>
           <span>
-            <span class="font-bold">Marketing collateral:</span>
-          </span>
-          <span>
-            <span class="font-bold">Offering memorandum:</span>
-          </span>
-          <span>
             <span class="font-bold">Condo dues:</span>
           </span>
+          <span v-if="building.rentalApproval"><span class="font-bold">Rental Allowed:</span> Yes</span>
+          <span v-else><span class="font-bold">Rental Allowed:</span> No</span>
           <div
             v-if="building.privacy == 'Private' || building.privacy == 'Hidden'"
             class="mt-4 mb-4"
@@ -150,7 +146,6 @@
                 <img v-if="!item.type" :src="item.link" class="cursor-pointer" />
               </div>
             </VueSlickCarousel>
-            <pdf :src="pdfLink"></pdf>
           </div>
         </div>
         <div class="building-desc flex flex-col">
@@ -165,7 +160,7 @@
         </div>
       </div>
     </div>
-
+    <div v-if="pdfLink != ''" class="w-full flex flex-col items-center"><h1>Marketing Collateral</h1><div class="brochure-wrapper m-4" @click="viewBrochure()"><pdf :src="pdfLink" class="brochure"></pdf></div></div>
     <div class="ml-0 mr-0 contact-us card w-full flex-col mb-8 lg:mb-10">
       <p>Condos.com Incentive</p>
       <p>CONTACT US TO LEARN MORE</p>
@@ -177,7 +172,6 @@
       <h2 class="w-full text-center mb-10 text-4xl">Units In This Building</h2>
       <div v-for="unit,index in this.building.units.items" class="unit-card">
         <div class="unit-info">
-          <vs-icon size="medium" color="#fbbf81" @click.stop="addToFavorites(unit.id)" class="save cursor-pointer" :icon="($store.state.userObject.favorites.includes(unit.id)) ? 'favorite' : 'favorite_border'"></vs-icon>
           <img v-if="unit.images.length > 0" :key="image_count" :src="unit.images[0]" class="unit-picture" />
           <div v-else class="fill-unit">No image</div>
         </div>
@@ -453,6 +447,7 @@ export default {
       count: 0,
       sf: 0,
       discount: "5000$",
+        pdfLink: "",
       starStyle: {
         fullStarColor: "#ed8a19",
         emptyStarColor: "#737373",
@@ -474,7 +469,8 @@ export default {
   components: {
     StarRating,
     vSelect,
-    VueSlickCarousel
+    VueSlickCarousel,
+      pdf,
   },
   methods: {
     clickOnSlide(index) {
@@ -503,6 +499,11 @@ export default {
         result => (this.building.images = [...result])
       );
       //get units images
+        if(this.building.floorPlans != null) {
+            let brochureLink = this.building.floorPlans;
+            Storage.get(brochureLink).then(result => this.pdfLink = result)
+            console.log(this.pdfLink);
+        }
       if (this.building.units.items) {
         this.building.units.items.forEach((unit, index) => {
           this.sf = this.sf + unit.squareFootage;
@@ -576,7 +577,10 @@ export default {
 
         await API.graphql(graphqlOperation(updateUser, { input: updatedUser }));
       //console.log(check);
-    }
+    },
+      viewBrochure(){
+          window.open(this.pdfLink);
+      }
     //transformImage(image){
     //
     // let imgLink = image;
@@ -613,6 +617,11 @@ export default {
   border-radius: 20px;
   height: 150px;
 }
+.brochure-wrapper{
+  width: 50%;
+  height: auto;
+  cursor: pointer;
+}
 .unit-card {
   margin-bottom: 3rem;
   .unit-picture {
@@ -643,6 +652,12 @@ export default {
       border: 1px solid lightgray;
     }
   }
+}
+.brochure-wrapper{
+  cursor: pointer;
+  width: 50%;
+  height: auto;
+  border: 1px solid black;
 }
 .tag-container {
   margin: -10px;

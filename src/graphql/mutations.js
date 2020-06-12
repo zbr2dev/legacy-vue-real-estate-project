@@ -135,6 +135,8 @@ export const createUser = /* GraphQL */ `
           privacy
           owner
           rentalApproval
+          offeringMemorandum
+          otherDocs
         }
         devIncentive
         images
@@ -225,6 +227,8 @@ export const createUser = /* GraphQL */ `
           privacy
           owner
           rentalApproval
+          offeringMemorandum
+          otherDocs
         }
         devIncentive
         images
@@ -323,6 +327,8 @@ export const createUser = /* GraphQL */ `
         accessRequets {
           nextToken
         }
+        offeringMemorandum
+        otherDocs
       }
       alerts {
         id
@@ -471,6 +477,8 @@ export const updateUser = /* GraphQL */ `
           privacy
           owner
           rentalApproval
+          offeringMemorandum
+          otherDocs
         }
         devIncentive
         images
@@ -561,6 +569,8 @@ export const updateUser = /* GraphQL */ `
           privacy
           owner
           rentalApproval
+          offeringMemorandum
+          otherDocs
         }
         devIncentive
         images
@@ -659,6 +669,8 @@ export const updateUser = /* GraphQL */ `
         accessRequets {
           nextToken
         }
+        offeringMemorandum
+        otherDocs
       }
       alerts {
         id
@@ -807,6 +819,8 @@ export const deleteUser = /* GraphQL */ `
           privacy
           owner
           rentalApproval
+          offeringMemorandum
+          otherDocs
         }
         devIncentive
         images
@@ -897,6 +911,8 @@ export const deleteUser = /* GraphQL */ `
           privacy
           owner
           rentalApproval
+          offeringMemorandum
+          otherDocs
         }
         devIncentive
         images
@@ -995,6 +1011,8 @@ export const deleteUser = /* GraphQL */ `
         accessRequets {
           nextToken
         }
+        offeringMemorandum
+        otherDocs
       }
       alerts {
         id
@@ -1183,6 +1201,8 @@ export const createTransaction = /* GraphQL */ `
           privacy
           owner
           rentalApproval
+          offeringMemorandum
+          otherDocs
         }
         alerts {
           id
@@ -1306,6 +1326,8 @@ export const updateTransaction = /* GraphQL */ `
           privacy
           owner
           rentalApproval
+          offeringMemorandum
+          otherDocs
         }
         alerts {
           id
@@ -1429,6 +1451,8 @@ export const deleteTransaction = /* GraphQL */ `
           privacy
           owner
           rentalApproval
+          offeringMemorandum
+          otherDocs
         }
         alerts {
           id
@@ -1512,6 +1536,8 @@ export const createDeveloper = /* GraphQL */ `
           privacy
           owner
           rentalApproval
+          offeringMemorandum
+          otherDocs
         }
         nextToken
       }
@@ -1660,6 +1686,8 @@ export const createDeveloper = /* GraphQL */ `
           privacy
           owner
           rentalApproval
+          offeringMemorandum
+          otherDocs
         }
         alerts {
           id
@@ -1710,6 +1738,8 @@ export const updateDeveloper = /* GraphQL */ `
           privacy
           owner
           rentalApproval
+          offeringMemorandum
+          otherDocs
         }
         nextToken
       }
@@ -1858,6 +1888,8 @@ export const updateDeveloper = /* GraphQL */ `
           privacy
           owner
           rentalApproval
+          offeringMemorandum
+          otherDocs
         }
         alerts {
           id
@@ -1908,6 +1940,8 @@ export const deleteDeveloper = /* GraphQL */ `
           privacy
           owner
           rentalApproval
+          offeringMemorandum
+          otherDocs
         }
         nextToken
       }
@@ -2056,6 +2090,8 @@ export const deleteDeveloper = /* GraphQL */ `
           privacy
           owner
           rentalApproval
+          offeringMemorandum
+          otherDocs
         }
         alerts {
           id
@@ -2494,6 +2530,8 @@ export const createBuilding = /* GraphQL */ `
         accessRequets {
           nextToken
         }
+        offeringMemorandum
+        otherDocs
       }
       devIncentive
       images
@@ -2710,6 +2748,8 @@ export const updateBuilding = /* GraphQL */ `
         accessRequets {
           nextToken
         }
+        offeringMemorandum
+        otherDocs
       }
       devIncentive
       images
@@ -2926,6 +2966,8 @@ export const deleteBuilding = /* GraphQL */ `
         accessRequets {
           nextToken
         }
+        offeringMemorandum
+        otherDocs
       }
       devIncentive
       images
@@ -3057,6 +3099,8 @@ export const createUnit = /* GraphQL */ `
           privacy
           owner
           rentalApproval
+          offeringMemorandum
+          otherDocs
         }
         devIncentive
         images
@@ -3172,6 +3216,8 @@ export const createUnit = /* GraphQL */ `
         accessRequets {
           nextToken
         }
+        offeringMemorandum
+        otherDocs
       }
       devIncentive
       images
@@ -3270,6 +3316,8 @@ export const updateUnit = /* GraphQL */ `
           privacy
           owner
           rentalApproval
+          offeringMemorandum
+          otherDocs
         }
         devIncentive
         images
@@ -3385,6 +3433,8 @@ export const updateUnit = /* GraphQL */ `
         accessRequets {
           nextToken
         }
+        offeringMemorandum
+        otherDocs
       }
       devIncentive
       images
@@ -3483,6 +3533,8 @@ export const deleteUnit = /* GraphQL */ `
           privacy
           owner
           rentalApproval
+          offeringMemorandum
+          otherDocs
         }
         devIncentive
         images
@@ -3598,6 +3650,8 @@ export const deleteUnit = /* GraphQL */ `
         accessRequets {
           nextToken
         }
+        offeringMemorandum
+        otherDocs
       }
       devIncentive
       images
@@ -3691,6 +3745,8 @@ export const createDeal = /* GraphQL */ `
           privacy
           owner
           rentalApproval
+          offeringMemorandum
+          otherDocs
         }
         devIncentive
         images
@@ -3813,6 +3869,8 @@ export const createDeal = /* GraphQL */ `
         }
         nextToken
       }
+      offeringMemorandum
+      otherDocs
     }
   }
 `;
@@ -3885,6 +3943,8 @@ export const updateDeal = /* GraphQL */ `
           privacy
           owner
           rentalApproval
+          offeringMemorandum
+          otherDocs
         }
         devIncentive
         images
@@ -4007,6 +4067,8 @@ export const updateDeal = /* GraphQL */ `
         }
         nextToken
       }
+      offeringMemorandum
+      otherDocs
     }
   }
 `;
@@ -4079,6 +4141,8 @@ export const deleteDeal = /* GraphQL */ `
           privacy
           owner
           rentalApproval
+          offeringMemorandum
+          otherDocs
         }
         devIncentive
         images
@@ -4201,6 +4265,8 @@ export const deleteDeal = /* GraphQL */ `
         }
         nextToken
       }
+      offeringMemorandum
+      otherDocs
     }
   }
 `;
@@ -4271,6 +4337,8 @@ export const createAccessRequest = /* GraphQL */ `
           privacy
           owner
           rentalApproval
+          offeringMemorandum
+          otherDocs
         }
         devIncentive
         images
@@ -4365,6 +4433,8 @@ export const createAccessRequest = /* GraphQL */ `
           privacy
           owner
           rentalApproval
+          offeringMemorandum
+          otherDocs
         }
         devIncentive
         images
@@ -4463,6 +4533,8 @@ export const createAccessRequest = /* GraphQL */ `
         accessRequets {
           nextToken
         }
+        offeringMemorandum
+        otherDocs
       }
       user
     }
@@ -4535,6 +4607,8 @@ export const updateAccessRequest = /* GraphQL */ `
           privacy
           owner
           rentalApproval
+          offeringMemorandum
+          otherDocs
         }
         devIncentive
         images
@@ -4629,6 +4703,8 @@ export const updateAccessRequest = /* GraphQL */ `
           privacy
           owner
           rentalApproval
+          offeringMemorandum
+          otherDocs
         }
         devIncentive
         images
@@ -4727,6 +4803,8 @@ export const updateAccessRequest = /* GraphQL */ `
         accessRequets {
           nextToken
         }
+        offeringMemorandum
+        otherDocs
       }
       user
     }
@@ -4799,6 +4877,8 @@ export const deleteAccessRequest = /* GraphQL */ `
           privacy
           owner
           rentalApproval
+          offeringMemorandum
+          otherDocs
         }
         devIncentive
         images
@@ -4893,6 +4973,8 @@ export const deleteAccessRequest = /* GraphQL */ `
           privacy
           owner
           rentalApproval
+          offeringMemorandum
+          otherDocs
         }
         devIncentive
         images
@@ -4991,6 +5073,8 @@ export const deleteAccessRequest = /* GraphQL */ `
         accessRequets {
           nextToken
         }
+        offeringMemorandum
+        otherDocs
       }
       user
     }
@@ -5087,6 +5171,8 @@ export const createLead = /* GraphQL */ `
         accessRequets {
           nextToken
         }
+        offeringMemorandum
+        otherDocs
       }
       submissionDT
       offerAmount
@@ -5184,6 +5270,8 @@ export const updateLead = /* GraphQL */ `
         accessRequets {
           nextToken
         }
+        offeringMemorandum
+        otherDocs
       }
       submissionDT
       offerAmount
@@ -5281,6 +5369,8 @@ export const deleteLead = /* GraphQL */ `
         accessRequets {
           nextToken
         }
+        offeringMemorandum
+        otherDocs
       }
       submissionDT
       offerAmount

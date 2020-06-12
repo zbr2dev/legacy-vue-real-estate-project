@@ -56,9 +56,12 @@
           <v-select multiple placeholder="Select Amenities" :options="this.amenities" class="w-full" v-model="selectedAmenities"></v-select>
         </div>
         <vs-textarea label="Building Description" v-model="newBuilding.description" class="w-full sm:w-11/12"></vs-textarea>
-        <div v-if="this.$route.params.mode != 'edit'" class="w-full upload md:w-1/3 flex flex-col"><h4>Upload Building Images</h4><input type="file" multiple id="uploadBuildingImages"></div>
-        <div v-if="this.$route.params.mode != 'edit'" class="w-full upload md:w-1/3 flex flex-col"><h4>Upload Building Videos</h4><input type="file" multiple id="uploadBuildingVideos"></div>
-        <div v-if="this.$route.params.mode != 'edit'" class="w-full upload md:w-1/3 flex flex-col"><h4>Upload Building Floor Plans PDF</h4><input type="file" id="uploadBuildingBrochure"></div>
+        <div v-if="this.$route.params.mode != 'edit'" class="w-full upload md:w-1/3 flex flex-col justify-end"><h4>Upload Building Images</h4><input type="file" multiple id="uploadBuildingImages"></div>
+        <div v-if="this.$route.params.mode != 'edit'" class="w-full upload md:w-1/3 flex flex-col justify-end"><h4>Upload Building Videos</h4><input type="file" multiple id="uploadBuildingVideos"></div>
+        <div v-if="this.$route.params.mode != 'edit'" class="w-full upload md:w-1/3 flex flex-col justify-end"><h4>Upload Building Floor Plans PDF</h4><input type="file" id="uploadBuildingBrochure"></div>
+        <div class="input-wrapper w-full flex items-center justify-center">
+          <vs-checkbox v-model="rentalAllowed">Rental Approved?</vs-checkbox>
+        </div>
         <vs-button v-if="this.$route.params.mode != 'edit'" :disabled="!validateForm" @click="createBuilding()" class="sm:w-1/4 mt-8">Create</vs-button>
         <vs-button v-else :disabled="!validateForm" @click="createBuilding()" class="sm:w-1/4 mt-8">Update</vs-button>
       </div>
@@ -92,6 +95,7 @@
                 selectedPrivacy: "",
                 amenitites: [],
                 views: [],
+                rentalAllowed: false,
             }
         },
         components: {
@@ -110,6 +114,7 @@
                   this.storagePutBuildingVideo();
                   this.storagePutBuildingBrochure();
                   this.createNewBuilding.privacy = this.selectedPrivacy;
+                  this.createNewBuilding.rentalApproval = this.rentalAllowed;
                   this.createNewBuilding.owner = this.$store.state.userObject.id;
                   this.createdBuilding = await API.graphql(graphqlOperation(createBuilding, {input: this.createNewBuilding}));
                   this.$router.push('../building-details/' + this.createdBuilding.data.createBuilding.id);
@@ -129,6 +134,7 @@
                     buildingInput.amenities = this.selectedAmenities;
                     buildingInput.views = this.selectedViews;
                     buildingInput.privacy = this.selectedPrivacy;
+                    buildingInput.rentalApproval = this.rentalAllowed;
                     this.createdBuilding = await API.graphql(graphqlOperation(updateBuilding, {input: buildingInput}));
                     this.$router.push('../../building-details/' + this.createdBuilding.data.updateBuilding.id);
                 }

@@ -1,7 +1,7 @@
 <template>
   <div>
     <div class="flex flex-wrap justify-between">
-      <condos-card  :unit="item" v-for="item in units" class="xl:flex-grow"></condos-card>
+     <condos-deal-card  @unFav="remove(index)" :deal="item" v-for="item,index in deals" class="xl:flex-grow"></condos-deal-card>
     </div>
   </div>
 </template>
@@ -43,10 +43,10 @@
 
 <script>
     import HNavMenu from '@/layouts/components/horizontal-nav-menu/HorizontalNavMenu.vue';
-    import CondosCard from '../layouts/components/CondosCard.vue';
-    import CondosCardBig from '../layouts/components/CondosCardBig.vue';
-    import {getUser, getUnit} from '../graphql/queries'
+    import CondosDealCard from '../layouts/components/CondosDealCard.vue';
+    import {getUser, getDeal} from '../graphql/queries'
     import {API, graphqlOperation, Storage} from "aws-amplify";
+
     export default{
         data(){
             return {
@@ -57,7 +57,7 @@
                 activeItem: true,
                 collapseFav: true,
                 activeSort: 1,
-                units: [],
+                deals: [],
                 buildingName: 'Sunny Hills',
                 myBuildings: 'Boulevard Royale',
                 favBuilding: 'Downtown Brickell',
@@ -65,19 +65,23 @@
         },
         methods: {
           getFavorites(){
-              let unitIDS = []
+              let dealIDS = []
               this.$store.state.userObject.favorites.forEach(async function(item,index){
-                  let unitObject = await API.graphql(graphqlOperation(getUnit, {id: item}))
-                  unitIDS.push(unitObject.data.getUnit);
+                  console.log("LOLOLO")
+                  let dealObject = await API.graphql(graphqlOperation(getDeal, {id: item}))
+                  dealIDS.push(dealObject.data.getDeal);
               })
-              this.units = unitIDS;
-              console.log(this.units);
-          }
+              this.deals = dealIDS;
+              console.log(this.deals);
+          },
+            remove(index){
+              this.deals.splice(index,1);
+            }
         },
         components: {
-            CondosCard
+            CondosDealCard
         },
-        mounted() {
+        created() {
             this.getFavorites();
         }
     }

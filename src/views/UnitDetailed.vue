@@ -30,6 +30,8 @@
               <span class="font-bold">Unit Price/SF:</span>
               {{Math.round( (this.unit.price / this.unit.squareFootage) * 100 + Number.EPSILON ) / 100}}
             </span>
+            <span v-if="this.unit.rentalApproval"><span class="font-bold">Rental Allowed:</span> Yes</span>
+            <span v-else><span class="font-bold">Rental Allowed:</span> No</span>
           </div>
         </div>
         <VueSlickCarousel
@@ -63,7 +65,6 @@
           </div>
         </VueSlickCarousel>
 
-        <div class="brochure-wrapper" @click="downloadBrochure()"><pdf :src="pdfLink" class="brochure"></pdf></div>
       </div>
       <div class="w-full lg:w-1/2 flex justify-start flex-col items-start col-wrapper">
         <div class="building-hidden-info w-full flex flex-col items-start mb-8">
@@ -120,7 +121,7 @@
         </div>
       </div>
     </div>
-
+    <div v-if="pdfLink != ''" class="w-full flex flex-col items-center"><h1>Marketing Collateral</h1><div class="brochure-wrapper m-4" @click="viewBrochure()"><pdf :src="pdfLink" class="brochure"></pdf></div></div>
     <div class="about-section w-full">
       <div class="about-unit w-full">
         <div class="section-header w-full flex justify-center">About the Unit</div>
@@ -306,7 +307,7 @@ export default {
 
         await API.graphql(graphqlOperation(updateUser, { input: updatedUser }));
     },
-    downloadBrochure(){
+    viewBrochure(){
         window.open(this.pdfLink);
     }
   },
@@ -339,6 +340,7 @@ export default {
   cursor: pointer;
   width: 50%;
   height: auto;
+  border: 1px solid black;
 }
 .rental {
   background: #fbbf81;

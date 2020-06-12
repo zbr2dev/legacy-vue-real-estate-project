@@ -32,6 +32,13 @@
         <v-select v-validate="'required'" name="Units" placeholder="Select Units" multiple v-if="selectedBuilding.units != null || this.$route.params.mode == 'edit'" label="nickname" :options="this.$route.params.mode != 'edit' ? selectedBuilding.units.items : newDeal.building.units.items" v-model="selectedUnits" class="w-full md:w-2/5"></v-select>
         <span v-show="errors.has('Units')" class="text-danger text-sm">{{ errors.first('Units') }}</span>
       </div>
+        <div class="input-wrapper w-full flex items-center justify-center">
+          <vs-checkbox v-model="rentalAllowed">Rental Approved?</vs-checkbox>
+        </div>
+        <div class="w-full flex flex-wrap justify-around">
+        <div v-if="this.$route.params.mode != 'edit'" class="w-full upload md:w-1/3 flex flex-col justify-end mb-4"><h4>Upload Offering Memorandum PDF</h4><input type="file" id="uploadOfferingMemorandum"></div>
+        <div v-if="this.$route.params.mode != 'edit'" class="w-full upload md:w-1/3 flex flex-col justify-end mb-4"><h4>Upload Other PDFs</h4><input type="file" multiple id="uploadOtherDocs"></div>
+        </div>
         <vs-button v-show="this.$route.params.mode != 'edit'" :disabled="!validateForm" @click="createDeal()" class="w-1/4">Create</vs-button>
         <vs-button v-show="this.$route.params.mode == 'edit'" :disabled="!validateForm" @click="createDeal()" class="w-1/4">Update</vs-button>
       </div>
@@ -67,100 +74,150 @@
                 selectedPrivacy: "",
                 startUnits: [],
                 unitsToDelete: [],
+                rentalAllowed: false,
+                uuid: "",
             }
         },
         components: {
             vSelect,
         },
         methods: {
-          async listBuildings(){
-              if(this.$route.params.mode != "edit"){
-              this.buildings = await API.graphql(graphqlOperation(listBuildings))
-              this.addUnitToDeal();
-              }
-          },
-          async createDeal(){
-             if(this.$route.params.mode != 'edit'){
-              this.newDeal.createdDate = moment().format("YYYY.M.DD");
-              this.newDeal.owner = this.$store.state.userObject.id;
-              this.newDeal.dealBuildingId = this.selectedBuilding.id;
-              const dealContext = await API.graphql(graphqlOperation(createDeal, {input: this.newDeal}))
-                 this.selectedUnits.forEach(async function(unit) {
-                     unit.unitDealId = dealContext.data.createDeal.id;
-                     await API.graphql(graphqlOperation(updateUnit, {input: unit}))
-                 })
-                 this.$router.push('../deal-details/'+ dealContext.data.createDeal.id);
-             } else {
-                 let updateInput = {};
-                 updateInput.id = this.newDeal.id;
-                 updateInput.title = this.newDeal.title;
-                 updateInput.buyerRebate = this.newDeal.buyerRebate;
-                 updateInput.devIncentive = this.newDeal.devIncentive;
-                 updateInput.dollarValues = this.newDeal.dollarValues;
-                 updateInput.privacy = this.newDeal.privacy;
-                 const dealContext = await API.graphql(graphqlOperation(updateDeal, {input: updateInput}))
-                 this.selectedUnits.forEach(async function(unit) {
-                     unit.unitDealId = dealContext.data.updateDeal.id;
-                     await API.graphql(graphqlOperation(updateUnit, {input: unit}))
-                 })
-                 this.compareUnits();
-                 if(this.unitsToDelete.length > 0){
-                     this.unitsToDelete.forEach(async function(unit){
-                         unit.unitDealId = null;
-                         await API.graphql(graphqlOperation(updateUnit, {input: unit}))
-                     })
-                 }
-                 this.$router.push('../../deal-details/'+ dealContext.data.updateDeal.id);
-             }
+            async listBuildings() {
+                if (this.$route.params.mode != "edit") {
+                    this.buildings = await API.graphql(graphqlOperation(listBuildings, {limit: 1000}))
+                    this.addUnitToDeal();
+                }
+            },
+            async createDeal() {
+                if (this.$route.params.mode != 'edit') {
+                    this.newDeal.createdDate = moment().format("YYYY.M.DD");
+                    this.newDeal.owner = this.$store.state.userObject.id;
+                    this.newDeal.dealBuildingId = this.selectedBuilding.id;
+                    this.newDeal.rentalApproval = this.rentalAllowed;
+                    this.storagePutOfferingMemorandum();
+                    this.storagePutOtherDocs();
+                    const dealContext = await API.graphql(graphqlOperation(createDeal, {input: this.newDeal}))
+                    this.selectedUnits.forEach(async function (unit) {
+                        unit.unitDealId = dealContext.data.createDeal.id;
+                        await API.graphql(graphqlOperation(updateUnit, {input: unit}))
+                    })
+                    this.$router.push('../deal-details/' + dealContext.data.createDeal.id);
+                } else {
+                    let updateInput = {};
+                    updateInput.id = this.newDeal.id;
+                    updateInput.title = this.newDeal.title;
+                    updateInput.buyerRebate = this.newDeal.buyerRebate;
+                    updateInput.devIncentive = this.newDeal.devIncentive;
+                    updateInput.dollarValues = this.newDeal.dollarValues;
+                    updateInput.privacy = this.newDeal.privacy;
+                    updateInput.rentalApproval = this.rentalAllowed;
+                    const dealContext = await API.graphql(graphqlOperation(updateDeal, {input: updateInput}))
+                    this.selectedUnits.forEach(async function (unit) {
+                        unit.unitDealId = dealContext.data.updateDeal.id;
+                        await API.graphql(graphqlOperation(updateUnit, {input: unit}))
+                    })
+                    this.compareUnits();
+                    if (this.unitsToDelete.length > 0) {
+                        this.unitsToDelete.forEach(async function (unit) {
+                            unit.unitDealId = null;
+                            await API.graphql(graphqlOperation(updateUnit, {input: unit}))
+                        })
+                    }
+                    this.$router.push('../../deal-details/' + dealContext.data.updateDeal.id);
+                }
 
 
-          },
-            addUnitToDeal(){
+            },
+            addUnitToDeal() {
                 let params = 0;
-              if(this.$route.params.id != "new" && this.$route.params.mode != "edit" && this.$route.params.id.includes('_')){
-                  params = this.$route.params.id.split('_');
+                if (this.$route.params.id != "new" && this.$route.params.mode != "edit" && this.$route.params.id.includes('_')) {
+                    params = this.$route.params.id.split('_');
 
 
-                this.buildings.data.listBuildings.items.forEach(item => {
-                    if(item.id == params[0]){
-                        this.selectedBuilding = item;
-                    }
-                })
-                this.selectedBuilding.units.items.forEach(item => {
-                    if(item.id == params[1]) {
-                        this.selectedUnits.push(item);
-                    }
-                })
-              }
+                    this.buildings.data.listBuildings.items.forEach(item => {
+                        if (item.id == params[0]) {
+                            this.selectedBuilding = item;
+                        }
+                    })
+                    this.selectedBuilding.units.items.forEach(item => {
+                        if (item.id == params[1]) {
+                            this.selectedUnits.push(item);
+                        }
+                    })
+                }
             },
-            async getEditDeal(){
-              if(this.$route.params.id != "new" && this.$route.params.mode == "edit" && !this.$route.params.id.includes('_')){
-                  let getDealInput = {}
-                  getDealInput.id = this.$route.params.id;
-                  //console.log(getDealInput);
-                  let response = await API.graphql(graphqlOperation(editDeal, {id: this.$route.params.id}));
-                  //console.log(response);
-                  this.newDeal = response.data.getDeal;
-                  if(this.newDeal.title == null) this.newDeal.title = "Deal";
-                  this.selectedBuilding = [];
-                  this.selectedBuilding[0] = {};
-                  this.selectedBuilding[0].name = this.newDeal.building.name;
-                  this.selectedBuilding[0].units = response.data.getDeal.unitNumbers.items;
-                  this.startUnits = response.data.getDeal.unitNumbers.items;
-                  this.selectedUnits = response.data.getDeal.unitNumbers.items;
-                  console.log(this.newDeal.building.units.items);
-                  console.log(this.startUnits);
-                  console.log("Start Units");
-                  //console.log(this.newDeal);
-                  //console.log(this.selectedBuilding[0]);
-                  //console.log("We're here!!!");
-                  //this.newDeal = await API.graphql(graphqlOperation(getDeal, {input: this.$route.params.id}));
-              }
+            async getEditDeal() {
+                if (this.$route.params.id != "new" && this.$route.params.mode == "edit" && !this.$route.params.id.includes('_')) {
+                    let getDealInput = {}
+                    getDealInput.id = this.$route.params.id;
+                    //console.log(getDealInput);
+                    let response = await API.graphql(graphqlOperation(editDeal, {id: this.$route.params.id}));
+                    //console.log(response);
+                    this.newDeal = response.data.getDeal;
+                    if (this.newDeal.title == null) this.newDeal.title = "Deal";
+                    this.selectedBuilding = [];
+                    this.selectedBuilding[0] = {};
+                    this.selectedBuilding[0].name = this.newDeal.building.name;
+                    this.selectedBuilding[0].units = response.data.getDeal.unitNumbers.items;
+                    this.startUnits = response.data.getDeal.unitNumbers.items;
+                    this.selectedUnits = response.data.getDeal.unitNumbers.items;
+                    this.rentalAllowed = response.data.getDeal.rentalApproval;
+                    console.log(this.newDeal.building.units.items);
+                    console.log(this.startUnits);
+                    console.log("Start Units");
+                    //console.log(this.newDeal);
+                    //console.log(this.selectedBuilding[0]);
+                    //console.log("We're here!!!");
+                    //this.newDeal = await API.graphql(graphqlOperation(getDeal, {input: this.$route.params.id}));
+                }
+                },
+            uuidv4() {
+                this.uuid = ([1e7]+-1e3+-4e3+-8e3+-1e11).replace(/[018]/g, c =>
+                    (c ^ crypto.getRandomValues(new Uint8Array(1))[0] & 15 >> c / 4).toString(16));
             },
-            compareUnits(){
-              this.unitsToDelete = this.startUnits.filter(x => this.selectedUnits.indexOf(x) === -1);
-              console.log(this.unitsToDelete);
-            },
+                storagePutOfferingMemorandum()
+                {
+                    const selectedBrochure = document.getElementById('uploadOfferingMemorandum').files;
+                    //console.log(selectedBrochure);
+                    let uuidBrochureName = this.uuid;
+                    let buildingOffringMemorandumArray = [];
+                    selectedBrochure.forEach(function (item) {
+                        buildingOffringMemorandumArray.push(uuidBrochureName + item.name);
+                        Storage.put(uuidBrochureName + item.name, item, {
+                            contentType: item.type
+                        })
+                            .then(result => console.log(result))
+                            .catch(err => console.log(err));
+                    })
+                    // console.log(uuidBrochureName)
+                    this.newDeal.offeringMemorandum = buildingOffringMemorandumArray[0];
+                    console.log(this.createNewDeal.offeringMemorandum);
+                    console.log(this.createNewDeal);
+                },
+
+                storagePutOtherDocs()
+                {
+                    const selectedDocs = document.getElementById('uploadOtherDocs').files;
+                    let uuidBrochureName = this.uuid;
+                    let buildingOtherDocsArray = [];
+                    selectedDocs.forEach(function (item) {
+                        buildingOtherDocsArray.push(uuidBrochureName + item.name);
+                        Storage.put(uuidBrochureName + item.name, item, {
+                            contentType: item.type
+                        })
+                            .then(result => console.log(result))
+                            .catch(err => console.log(err));
+                    })
+                    // console.log(uuidBrochureName)
+
+                    this.newDeal.otherDocs = buildingOtherDocsArray;
+                    console.log(this.createNewDeal.buildingOtherDocsArray);
+                    console.log(this.createNewDeal);
+                },
+                compareUnits() {
+                    this.unitsToDelete = this.startUnits.filter(x => this.selectedUnits.indexOf(x) === -1);
+                    console.log(this.unitsToDelete);
+                }
         },
         computed: {
           validateForm(){
@@ -170,6 +227,7 @@
         created() {
           this.listBuildings();
           this.getEditDeal();
+          this.uuidv4()
         }
     }
 </script>

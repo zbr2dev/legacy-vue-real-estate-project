@@ -24,6 +24,8 @@
             <span v-if="discount">
               <span class="font-bold">Your personal discount: </span>5000$
             </span>
+            <span v-if="deal.rentalApproval"><span class="font-bold">Rental Allowed:</span> Yes</span>
+            <span v-else><span class="font-bold">Rental Allowed:</span> No</span>
           </span>
         </div>
         <VueSlickCarousel
@@ -131,7 +133,7 @@
                   <vs-input v-model="bidAmount" />
                 </vx-input-group>
                 <div>
-                  <vs-button class="w-full">Review Bid</vs-button>
+                  <vs-button @click="printLinks()" class="w-full">Review Bid</vs-button>
                 </div>
               </div>
             </div>
@@ -193,7 +195,15 @@
         </div>
       </div>
     </div>
-
+    <div v-if="memorandumLink != '' || docLinks.length > 0" class="w-full flex flex-wrap  justify-around" :key="docLinks">
+      <h1 class="w-full text-center mb-4">Documents</h1>
+      <div @click="viewBrochure(memorandumLink)" class="w-5/12 border-pdf pdf-wrapper m-2">
+      <pdf :src="memorandumLink" class=""></pdf>
+      </div>
+      <div v-for="item in docLinks" @click="viewBrochure(item)" class="w-5/12 h-auto border-pdf pdf-wrapper m-2">
+      <pdf :src="item" class=""></pdf>
+      </div>
+    </div>
     <div class="flex flex-wrap w-full cards-info" v-if="hasAccess()">
       <div class="card w-10/12 sm:w-1/2 md:w-1/3 xl:w-1/5">
         <div class="card-wrapper">
@@ -533,7 +543,6 @@
       <div class="deal-units w-full flex justify-around">
         <div  class="unit-card" v-for="unit,index in this.deal.unitNumbers.items">
           <div class="unit-info">
-            <vs-icon size="medium" color="#fbbf81" @click.stop="addToFavorites(unit.id)" class="save cursor-pointer" :icon="($store.state.userObject.favorites.includes(unit.id)) ? 'favorite' : 'favorite_border'"></vs-icon>
             <img v-if="unit.images.length > 0" :key="image_count" :src="unit.images[0]" class="unit-picture" />
             <div v-else class="fill-unit">No image</div>
           </div>
@@ -647,6 +656,7 @@ import "vue-slick-carousel/dist/vue-slick-carousel.css";
 import "vue-slick-carousel/dist/vue-slick-carousel-theme.css";
 import vSelect from "vue-select";
 import moment from 'moment';
+import pdf from "vue-pdf";
 export default {
   data() {
     return {
@@ -657,6 +667,7 @@ export default {
       activePrompt2: false,
       rating: 4.7,
       count: 0,
+        displayPDF: false,
       image_count: 0,
       images: [],
         title1: 0,
@@ -685,12 +696,15 @@ export default {
         thumbnail: {
           slidesToShow: 5,
         }
-      }
+      },
+        memorandumLink: "",
+        docLinks: [],
     };
   },
   components: {
     StarRating,
-    VueSlickCarousel
+    VueSlickCarousel,
+      pdf,
   },
   methods: {
     clickOnSlide(index) {
@@ -729,6 +743,26 @@ export default {
           this.image_count++;
           })};
       });
+      if(this.deal.offeringMemorandum != null){
+          let getLink = this.deal.offeringMemorandum;
+          //console.log(getLink);
+          var resultLink = "";
+          Storage.get(getLink).then(result => {resultLink=result;this.memorandumLink=resultLink;})
+          console.log(resultLink);
+          console.log(this.memorandumLink);
+          console.log("lol");
+      }
+      if(this.deal.otherDocs != null && this.deal.otherDocs.length > 0){
+          let getLinks = this.deal.otherDocs;
+          let readyLinks = [];
+          getLinks.forEach(function(item) {
+              Storage.get(item).then(result => readyLinks.push(result));
+
+          })
+          //console.log(readyLinks);
+          this.docLinks = readyLinks;
+          //console.log(this.docLinks);
+      }
         this.images = imageLinks;
         this.dollarValuesInitial = this.deal.dollarValues;
         this.localDollarValues = this.deal.dollarValues;
@@ -780,6 +814,14 @@ export default {
 
           await API.graphql(graphqlOperation(updateUser, { input: updatedUser }));
           console.log(check);
+      },
+      printLinks(){
+        console.log(this.memorandumLink);
+        console.log(this.docLinks);
+          this.displayPDF = true;
+      },
+      viewBrochure(link){
+          window.open(link);
       }
   },
     watch: {
@@ -790,7 +832,7 @@ localDollarValues: function(){
     this.bidAmount = (this.localDollarValues * this.downPayment / 100)
 }
     },
-  beforeMount() {
+  created() {
     this.getDeal();
   }
 };
@@ -1009,6 +1051,9 @@ localDollarValues: function(){
 .characteristics {
   margin-top: 20px;
 }
+.border-pdf{
+  border: 1px solid black;
+}
 .characteristics .view {
   font-size: 12px;
   margin-bottom: 3px;
@@ -1146,5 +1191,8 @@ localDollarValues: function(){
   .btn-na{
     background-color: #FFFFFF !important;
     color: #FBBF81 !important;
+  }
+  .pdf-wrapper{
+    cursor: pointer;
   }
 </style>
