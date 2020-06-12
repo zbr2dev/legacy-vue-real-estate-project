@@ -56,8 +56,9 @@
           <v-select multiple placeholder="Select Amenities" :options="this.amenities" class="w-full" v-model="selectedAmenities"></v-select>
         </div>
         <vs-textarea label="Building Description" v-model="newBuilding.description" class="w-full sm:w-11/12"></vs-textarea>
-        <div class="w-full upload md:w-2/5 flex flex-col"><h4>Upload Building Images</h4><input type="file" multiple id="uploadBuildingImages"></div>
-        <div class="w-full upload md:w-2/5 flex flex-col"><h4>Upload Building Videos</h4><input type="file" multiple id="uploadBuildingVideos"></div>
+        <div v-if="this.$route.params.mode != 'edit'" class="w-full upload md:w-1/3 flex flex-col"><h4>Upload Building Images</h4><input type="file" multiple id="uploadBuildingImages"></div>
+        <div v-if="this.$route.params.mode != 'edit'" class="w-full upload md:w-1/3 flex flex-col"><h4>Upload Building Videos</h4><input type="file" multiple id="uploadBuildingVideos"></div>
+        <div v-if="this.$route.params.mode != 'edit'" class="w-full upload md:w-1/3 flex flex-col"><h4>Upload Building Floor Plans PDF</h4><input type="file" id="uploadBuildingBrochure"></div>
         <vs-button v-if="this.$route.params.mode != 'edit'" :disabled="!validateForm" @click="createBuilding()" class="sm:w-1/4 mt-8">Create</vs-button>
         <vs-button v-else :disabled="!validateForm" @click="createBuilding()" class="sm:w-1/4 mt-8">Update</vs-button>
       </div>
@@ -107,6 +108,7 @@
                   this.createNewBuilding.amenities = this.selectedViews;
                   this.storagePutBuildingImage();
                   this.storagePutBuildingVideo();
+                  this.storagePutBuildingBrochure();
                   this.createNewBuilding.privacy = this.selectedPrivacy;
                   this.createNewBuilding.owner = this.$store.state.userObject.id;
                   this.createdBuilding = await API.graphql(graphqlOperation(createBuilding, {input: this.createNewBuilding}));
@@ -190,6 +192,22 @@
                 })
                 console.log(unitVideosArray)
                 this.createNewBuilding.videos = unitVideosArray;
+            },
+            storagePutBuildingBrochure(){
+                const selectedBrochure = document.getElementById('uploadBuildingBrochure').files;
+                //console.log(selectedBrochure);
+                let uuidBrochureName = this.uuid;
+                let buildingBrochureArray = [];
+                selectedBrochure.forEach(function(item) {
+                    buildingBrochureArray.push(uuidBrochureName + item.name);
+                    Storage.put(uuidBrochureName + item.name, item, {
+                        contentType: item.type
+                    })
+                        .then (result => console.log(result))
+                        .catch(err => console.log(err));
+                })
+                this.createNewBuilding.floorPlans = buildingBrochureArray[0];
+                console.log(this.createNewUnit);
             },
             uuidv4() {
                 this.uuid = ([1e7]+-1e3+-4e3+-8e3+-1e11).replace(/[018]/g, c =>

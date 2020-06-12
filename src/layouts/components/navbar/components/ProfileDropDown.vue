@@ -26,15 +26,6 @@
           <li class="flex py-2 px-4 cursor-pointer hover:bg-primary hover:text-white">
             <router-link to="../access-requests" class="dropdown-link">Access Requests</router-link>
           </li>
-          <li class="flex py-2 px-4 cursor-pointer hover:bg-primary hover:text-white">
-            <router-link to="../create-building" class="dropdown-link">Create Building</router-link>
-          </li>
-          <li class="flex py-2 px-4 cursor-pointer hover:bg-primary hover:text-white">
-            <router-link to="../create-unit" class="dropdown-link">Create Unit</router-link>
-          </li>
-          <li class="flex py-2 px-4 cursor-pointer hover:bg-primary hover:text-white">
-            <router-link to="../create-deal/new" class="dropdown-link">Create Deal</router-link>
-          </li>
           <vs-divider class="m-1" />
           <li
               class="flex py-2 px-4 cursor-pointer hover:bg-primary hover:text-white"

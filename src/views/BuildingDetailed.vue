@@ -150,6 +150,7 @@
                 <img v-if="!item.type" :src="item.link" class="cursor-pointer" />
               </div>
             </VueSlickCarousel>
+            <pdf :src="pdfLink"></pdf>
           </div>
         </div>
         <div class="building-desc flex flex-col">
@@ -424,6 +425,7 @@ import vSelect from "vue-select";
 import { getBuilding, getUnit } from "../graphql/queries";
 import { API, graphqlOperation, Storage } from "aws-amplify";
 import { createAccessRequest, updateUser } from "../graphql/mutations";
+import pdf from "vue-pdf";
 export default {
   data() {
     return {

@@ -63,7 +63,7 @@
           </div>
         </VueSlickCarousel>
 
-        <!-- <pdf src="../../public/sample.pdf"></pdf> -->
+        <div class="brochure-wrapper" @click="downloadBrochure()"><pdf :src="pdfLink" class="brochure"></pdf></div>
       </div>
       <div class="w-full lg:w-1/2 flex justify-start flex-col items-start col-wrapper">
         <div class="building-hidden-info w-full flex flex-col items-start mb-8">
@@ -220,6 +220,7 @@ export default {
       rating: 4.7,
       count: 0,
       link: "",
+      pdfLink: "",
       discount: "5000$",
       unit: {
         images: false,
@@ -248,7 +249,8 @@ export default {
   components: {
     StarRating,
     vSelect,
-    VueSlickCarousel
+    VueSlickCarousel,
+      pdf,
   },
   methods: {
     clickOnSlide(index) {
@@ -273,8 +275,15 @@ export default {
           Storage.get(asset.link).then(result => ({ ...asset, link: result }))
         );
       }
+      let marketingCollateral = "";
+      let marketingCollateralLink = "";
+      if (this.unit.marketingCollateral != null){
+          marketingCollateral = this.unit.marketingCollateral;
+          console.log(marketingCollateral);
+          Storage.get(marketingCollateral).then(result => this.pdfLink=result);
+      }
       Promise.all(unitAssets).then(result => (this.unit.images = [...result]));
-
+      console.log(this.pdfLink);
       this.query_loaded = true;
       this.images_loaded = true;
     },
@@ -296,6 +305,9 @@ export default {
         console.log(updatedUser);
 
         await API.graphql(graphqlOperation(updateUser, { input: updatedUser }));
+    },
+    downloadBrochure(){
+        window.open(this.pdfLink);
     }
   },
   created() {
@@ -322,6 +334,11 @@ export default {
   @media screen and (max-width: 991px){
     width: 100%;
   }
+}
+.brochure-wrapper{
+  cursor: pointer;
+  width: 50%;
+  height: auto;
 }
 .rental {
   background: #fbbf81;

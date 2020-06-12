@@ -44,8 +44,9 @@
         <v-select placeholder="Select Privacy" :options="['Private', 'Public', 'Hidden']" v-model="selectedPrivacy" class="w-full md:w-5/12"></v-select>
         <v-select multiple placeholder="Select Amenities" :options="this.amenities" v-model="selectedAmenities" class="w-11/12"></v-select>
         <v-select multiple placeholder="Select Views" :options="this.views" v-model="selectedViews" class="w-11/12"></v-select>
-        <div v-if="this.$route.params.mode != 'edit'" class="w-full upload md:w-2/5 flex flex-col"><h4>Upload Unit Images</h4><input type="file" multiple id="uploadUnitImages"></div>
-        <div v-if="this.$route.params.mode != 'edit'" class="w-full upload md:w-2/5 flex flex-col"><h4>Upload Unit Videos</h4><input type="file" multiple id="uploadUnitVideos"></div>
+        <div v-if="this.$route.params.mode != 'edit'" class="w-full upload md:w-1/3 flex flex-col"><h4>Upload Unit Images</h4><input type="file" multiple id="uploadUnitImages"></div>
+        <div v-if="this.$route.params.mode != 'edit'" class="w-full upload md:w-1/3 flex flex-col"><h4>Upload Unit Videos</h4><input type="file" multiple id="uploadUnitVideos"></div>
+        <div v-if="this.$route.params.mode != 'edit'" class="w-full upload md:w-1/3 flex flex-col"><h4>Upload Unit Brochure</h4><input type="file" id="uploadUnitBrochure"></div>
         <vs-button v-if="this.$route.params.mode != 'edit'" @click="createUnit()" :disabled="!validateForm" class="sm:w-1/4">Create</vs-button>
         <vs-button v-else @click="createUnit()" :disabled="!validateForm" class="sm:w-1/4">Update</vs-button>
       </div>
@@ -99,6 +100,7 @@
                     this.createNewUnit.owner = this.$store.state.userObject.id;
                     this.storagePutUnitImage();
                     this.storagePutUnitVideo();
+                    this.storagePutUnitBrochure();
                     this.createdUnit = await API.graphql(graphqlOperation(createUnit, {input: this.createNewUnit}));
                     console.log(this.createdUnit);
                     this.$router.push('../../unit-details/' + this.createdUnit.data.createUnit.id);
@@ -196,6 +198,23 @@
                 console.log(unitVideosArray)
                 this.createNewUnit.videos = unitVideosArray;
 
+            },
+            storagePutUnitBrochure(){
+                const selectedBrochure = document.getElementById('uploadUnitBrochure').files;
+                //console.log(selectedBrochure);
+                let uuidBrochureName = this.uuid;
+                let unitBrochureArray = [];
+                selectedBrochure.forEach(function(item) {
+                    unitBrochureArray.push(uuidBrochureName + item.name);
+                    Storage.put(uuidBrochureName + item.name, item, {
+                        contentType: item.type
+                    })
+                        .then (result => console.log(result))
+                     .catch(err => console.log(err));
+                })
+               // console.log(uuidBrochureName)
+               this.createNewUnit.marketingCollateral = unitBrochureArray[0];
+                console.log(this.createNewUnit);
             }
         },
         computed: {
