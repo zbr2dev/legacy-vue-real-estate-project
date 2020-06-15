@@ -3,15 +3,15 @@
 
 const awsmobile = {
     "aws_project_region": "us-east-2",
-    "aws_cognito_identity_pool_id": "us-east-2:8af56694-a3b2-4bc4-92ab-135528f2144d",
+    "aws_cognito_identity_pool_id": "us-east-2:4c7af017-7e6a-41e7-a8d0-0f103bc53a3c",
     "aws_cognito_region": "us-east-2",
-    "aws_user_pools_id": "us-east-2_eR8K4dk7v",
-    "aws_user_pools_web_client_id": "4jndnjeoobrqjq8r5iet64erhk",
+    "aws_user_pools_id": "us-east-2_W9Ht7GbRb",
+    "aws_user_pools_web_client_id": "3q7kekdpvj6t0jhotqnuhhmnu5",
     "oauth": {},
-    "aws_appsync_graphqlEndpoint": "https://3vnil6gkwncx5jdkaehbw7ltpa.appsync-api.us-east-2.amazonaws.com/graphql",
+    "aws_appsync_graphqlEndpoint": "https://26f6wqvnknhk5fgro5xoodxbny.appsync-api.us-east-2.amazonaws.com/graphql",
     "aws_appsync_region": "us-east-2",
     "aws_appsync_authenticationType": "AMAZON_COGNITO_USER_POOLS",
-    "aws_user_files_s3_bucket": "condos5bd79dce04934e24b24f7f607f13c41d223510-testing",
+    "aws_user_files_s3_bucket": "condos5bd79dce04934e24b24f7f607f13c41d161122-devfix",
     "aws_user_files_s3_bucket_region": "us-east-2"
 };
 

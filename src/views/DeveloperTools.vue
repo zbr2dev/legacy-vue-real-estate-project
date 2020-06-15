@@ -1,6 +1,6 @@
 <template>
   <div>
-    <vs-tabs>
+    <vs-tabs :value="value">
       <vs-tab label="Create Deal">
         <div class="con-tab-ejemplo">
           <create-deal></create-deal>
@@ -47,12 +47,54 @@ import CreateDeal from "./CreateDeal"
   export default {
     data(){
         return{
-
+            value: undefined,
         }
     },
       components: {
           CreateDeal, CreateUnit, CreateBuilding, ManageUnits, ManageBuildings, ManageDeals
       },
+      methods: {
+        checkRoute() {
+              if(this.$route.params.index)  {
+                  this.value = this.$route.params.index;
+                  if(this.$route.params.index == 3){
+                  this.$vs.notify({
+                      color:'success',
+                      title:'Success',
+                      text:'Unit saved successfully'
+                  })
+                  }
+                  if(this.$route.params.index == 4){
+                      this.$vs.notify({
+                          color:'success',
+                          title:'Success',
+                          text:'Building saved successfully'
+                      })
+                  }
+                  if(this.$route.params.index == 5){
+                      this.$vs.notify({
+                          color:'success',
+                          title:'Success',
+                          text:'Deal saved successfully'
+                      })
+                  }
+              }
+        },
+      },
+      watch: {
+          "$route"() {
+              this.value = this.$route.params.index;
+              this.$vs.notify({
+                  color:'success',
+                  title:'Success',
+                  text:'Saved successfully'
+              })
+          },
+      },
+      created() {
+          this.checkRoute();
+
+      }
   }
 </script>
 

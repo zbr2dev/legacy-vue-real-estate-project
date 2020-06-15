@@ -24,7 +24,7 @@
             </span>
             <span>
               <span class="font-bold">Unit Price:</span>
-              {{this.unit.price}}
+              {{this.unit.price.toLocaleString("en-US", {style: "currency", currency: "USD"})}}
             </span>
             <span>
               <span class="font-bold">Unit Price/SF:</span>

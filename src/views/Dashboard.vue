@@ -122,7 +122,7 @@
 			async listUnits(){
 				this.units = {};
 				this.$vs.loading({background: 'white'})
-				this.units = await API.graphql(graphqlOperation(listUnits, {limit: 1000, filter: {or: [{privacy: {eq: "Public"}},{privacy: {eq: "Private"}}]}}));
+				this.units = await API.graphql(graphqlOperation(listUnits, {limit: 1000, filter: {or: [{privacy: {eq: "Public"}},{privacy: {eq: "Private"}},{owner: {eq: this.$store.state.currentUserID}}	]}}));
 				this.units = this.units.data.listUnits.items;
 				this.$vs.loading.close();
 			},
@@ -135,13 +135,13 @@
 				this.favorites = unitIDS;
 			},
 			async getMyDeals(){
-				this.myDeals = await API.graphql(graphqlOperation(listDeals, {filter: {owner: {eq: this.$store.state.userObject.id}}}))
+				this.myDeals = await API.graphql(graphqlOperation(listDeals, {limit: 1000, filter: {owner: {eq: this.$store.state.currentUserID}}}))
 				this.myDeals = this.myDeals.data.listDeals.items;
 			},
 			async listBuildings(){
 				this.units = {};
 				this.$vs.loading({background: 'white'})
-				this.units = await API.graphql(graphqlOperation(listBuildingsDashboard, {limit: 1000, filter: {or: [{privacy: {eq: "Public"}},{privacy: {eq: "Private"}}]}}));
+				this.units = await API.graphql(graphqlOperation(listBuildingsDashboard, {limit: 1000, filter: {or: [{privacy: {eq: "Public"}},{privacy: {eq: "Private"}},{owner: {eq: this.$store.state.currentUserID}}]}}));
 				this.units = this.units.data.listBuildings.items;
 				this.$vs.loading.close();
 			}

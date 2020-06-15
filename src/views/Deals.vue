@@ -73,7 +73,7 @@
 		},
 		methods: {
 			async listDeals(){
-				this.deals = await API.graphql(graphqlOperation(listDeals, {limit: 1000, filter: {or: [{privacy: {eq: "Public"}},{privacy: {eq: "Private"}}]}}));
+				this.deals = await API.graphql(graphqlOperation(listDeals, {limit: 1000, filter: {or: [{privacy: {eq: "Public"}},{privacy: {eq: "Private"}}, {owner:{eq:this.$store.state.userObject.id}}]}}));
 				this.deals = this.deals.data.listDeals.items
 				console.log(this.deals[0])
 				console.log(12)

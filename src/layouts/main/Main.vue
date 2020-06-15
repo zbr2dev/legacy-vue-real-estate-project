@@ -254,12 +254,12 @@ export default {
         console.log("I'm here :))")
     }
   },
-  created() {
+  mounted() {
+    this.getUser();
     const color = this.navbarColor == "#fff" && this.isThemeDark ? "#10163a" : this.navbarColor
     this.updateNavbarColor(color)
     this.setNavMenuVisibility(this.$store.state.mainLayoutType)
     if(!this.$store.state.isLoggedIn) this.pushBack()
-    this.getUser();
   }
 }
 

@@ -90,7 +90,6 @@ export default{
                  API.graphql(graphqlOperation(createUser, {input: this.newUser}))
                  this.$store.commit('log')
                  this.$store.commit('setCurrentUser',data.username)
-
                  this.$router.push('/dashboard').catch(() => {})
              })
              .catch(err=>{this.errmsg="Invalid credentials"; this.login_btn="Login"})

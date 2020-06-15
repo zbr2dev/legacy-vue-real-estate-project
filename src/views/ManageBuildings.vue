@@ -62,7 +62,7 @@
         },
         methods: {
             async listMyBuildings(){
-                this.myBuildings = await API.graphql(graphqlOperation(listMyBuildings, {filter: {owner: {eq: this.$store.state.userObject.id}}}))
+                this.myBuildings = await API.graphql(graphqlOperation(listMyBuildings, {limit: 1000, filter: {owner: {eq: this.$store.state.userObject.id}}}))
                 this.myBuildings = this.myBuildings.data.listBuildings.items;
             },
             async deleteBuilding(id, index){

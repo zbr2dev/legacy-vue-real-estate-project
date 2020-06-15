@@ -117,7 +117,7 @@
                   this.createNewBuilding.rentalApproval = this.rentalAllowed;
                   this.createNewBuilding.owner = this.$store.state.userObject.id;
                   this.createdBuilding = await API.graphql(graphqlOperation(createBuilding, {input: this.createNewBuilding}));
-                  this.$router.push('../building-details/' + this.createdBuilding.data.createBuilding.id);
+                    this.$router.push('../../devtools/4');
                 } else {
                     let buildingInput = this.newBuilding;
                     delete buildingInput.accessRequets;
@@ -136,7 +136,7 @@
                     buildingInput.privacy = this.selectedPrivacy;
                     buildingInput.rentalApproval = this.rentalAllowed;
                     this.createdBuilding = await API.graphql(graphqlOperation(updateBuilding, {input: buildingInput}));
-                    this.$router.push('../../building-details/' + this.createdBuilding.data.updateBuilding.id);
+                    this.$router.push('../../devtools/4');
                 }
                 console.log(this.createdBuilding);
             },

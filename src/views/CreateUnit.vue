@@ -20,8 +20,7 @@
         <vs-input label-placeholder="Unit ZIP" v-model="newUnit.zip" class="w-full"></vs-input>
         </div>
         <div class="input-container">
-        <vs-input v-validate="'decimal:2'" label-placeholder="Unit Price" name="Unit Price" v-model="newUnit.price" class="w-full"></vs-input>
-        <span v-show="errors.has('Unit Price')" class="text-danger text-sm">{{ errors.first('Unit Price') }}</span>
+        <vs-input label-placeholder="Unit Price" name="Unit Price" v-model.lazy="price" v-money="money" class="w-full"></vs-input>
         </div>
         <div class="input-container">
         <vs-input v-validate="'numeric'" name="Bed Count" label-placeholder="Unit Beds Count" v-model="newUnit.bed" class="w-full"></vs-input>
@@ -36,8 +35,7 @@
           <span v-show="errors.has('Square Footage')" class="text-danger text-sm">{{ errors.first('Unit Price') }}</span>
         </div>
         <div class="input-container">
-        <vs-input v-validate="'decimal:2'" name="Developer Incentive" label-placeholder="Unit Developer Incentive" v-model="newUnit.devIncentive" class="w-full"></vs-input>
-          <span v-show="errors.has('Developer Incentive')" class="text-danger text-sm">{{ errors.first('Unit Price') }}</span>
+        <vs-input name="Developer Incentive" label-placeholder="Unit Developer Incentive" v-model="newUnit.devIncentive" class="w-full"></vs-input>
         </div>
         <vs-textarea label="Unit Description" v-model="newUnit.description" class="w-full sm:w-11/12"></vs-textarea>
         <v-select :disabled="this.$route.params.mode == 'edit'" placeholder="Select Building" label="name" :options="buildings.data.listBuildings.items" v-model="selectedBuilding" class="w-full md:w-5/12"></v-select>
@@ -64,6 +62,7 @@
     import vSelect from 'vue-select'
     import moment from 'moment'
     import { ValidationProvider } from 'vee-validate';
+    import {VMoney} from 'v-money'
     export default {
         data() {
             return {
@@ -86,15 +85,27 @@
                 startAmenities: [],
                 startViews: [],
                 rentalAllowed: false,
+                price: "",
+                money: {
+                    decimal: '.',
+                    thousands: ',',
+                    precision: 2,
+                    masked: false
+                },
             }
         },
         components: {
             vSelect,
         },
+        directives: {money: VMoney},
         methods: {
             async createUnit(){
                 if(this.$route.params.mode != 'edit') {
                     this.createNewUnit = this.newUnit;
+                    this.createNewUnit.price = this.price.replace(/,/g, '');
+                    let transform = parseFloat(this.createNewUnit.price);
+                    this.createNewUnit.price = transform;
+                    //this.createNewUnit.price = 120;
                     this.createNewUnit.unitBuildingNameId = this.selectedBuilding.id;
                     //this.createNewUnit.unitCommunityId = this.selectedCommunity.id;
                     this.createNewUnit.amenities = this.selectedAmenities;
@@ -106,9 +117,10 @@
                     this.storagePutUnitImage();
                     this.storagePutUnitVideo();
                     this.storagePutUnitBrochure();
-                    this.createdUnit = await API.graphql(graphqlOperation(createUnit, {input: this.createNewUnit}));
-                    console.log(this.createdUnit);
-                    this.$router.push('../../unit-details/' + this.createdUnit.data.createUnit.id);
+                    console.log(this.createNewUnit.price);
+                    await API.graphql(graphqlOperation(createUnit, {input: this.createNewUnit}));
+                    //console.log(this.createdUnit);
+                    this.$router.push('../../devtools/3');
                 } else {
                     let unitInput = this.newUnit;
                     delete unitInput.accessRequets;
@@ -119,12 +131,14 @@
                     delete unitInput.owner;
                     delete unitInput.videos;
                     delete unitInput.community;
+                    unitInput.price = this.price.replace(/,/g, '');
+                    unitInput.price = parseFloat(unitInput.price);
                     unitInput.amenities = this.selectedAmenities;
                     unitInput.views = this.selectedViews;
                     unitInput.privacy = this.selectedPrivacy;
                     unitInput.rentalApproval = this.rentalAllowed;
                     this.createdUnit = await API.graphql(graphqlOperation(updateUnit, {input: unitInput}));
-                    this.$router.push('../../unit-details/' + this.createdUnit.data.updateUnit.id);
+                    this.$router.push('../../devtools/3');
                 }
             },
             async listAmenities(){
@@ -221,11 +235,16 @@
                // console.log(uuidBrochureName)
                this.createNewUnit.marketingCollateral = unitBrochureArray[0];
                 console.log(this.createNewUnit);
+            },
+            cl() {
+                this.newUnit.price = this.newUnit.price.replace(/,/g, '');
+                this.newUnit.price = this.newUnit.price.replace(/$/g, '');
+                console.log(parseFloat(this.newUnit.price));
             }
         },
         computed: {
             validateForm(){
-                return !this.errors.any() && this.newUnit.nickname && this.newUnit.address && this.newUnit.city  && this.newUnit.state && this.newUnit.zip && this.newUnit.price && this.newUnit.bed  && this.newUnit.bath && this.newUnit.price && this.newUnit.squareFootage && this.newUnit.devIncentive && this.selectedBuilding && this.selectedPrivacy
+                return !this.errors.any() && this.newUnit.nickname && this.newUnit.address && this.newUnit.city  && this.newUnit.state && this.newUnit.zip && this.price && this.newUnit.bed  && this.newUnit.bath && this.price && this.newUnit.squareFootage && this.selectedBuilding && this.selectedPrivacy
             }
         },
         mounted() {

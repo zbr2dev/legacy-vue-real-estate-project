@@ -65,7 +65,7 @@
      },
       methods: {
          async listMyUnits(){
-             this.myUnits = await API.graphql(graphqlOperation(listMyUnits, {filter: {owner: {eq: this.$store.state.userObject.id}}}))
+             this.myUnits = await API.graphql(graphqlOperation(listMyUnits, {limit: 1000, filter: {owner: {eq: this.$store.state.userObject.id}}}))
              this.myUnits = this.myUnits.data.listUnits.items;
          },
           async deleteUnit(id, index){

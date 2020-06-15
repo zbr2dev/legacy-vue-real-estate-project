@@ -66,7 +66,7 @@
         },
         methods: {
             async listMyDeals(){
-                this.myDeals = await API.graphql(graphqlOperation(listDeals, {filter: {owner: {eq: this.$store.state.userObject.id}}}))
+                this.myDeals = await API.graphql(graphqlOperation(listDeals, {limit: 1000, filter: {owner: {eq: this.$store.state.userObject.id}}}))
                 this.myDeals = this.myDeals.data.listDeals.items;
                 console.log(this.myDeals);
             },

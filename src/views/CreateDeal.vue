@@ -40,7 +40,7 @@
         <div v-if="this.$route.params.mode != 'edit'" class="w-full upload md:w-1/3 flex flex-col justify-end mb-4"><h4>Upload Other PDFs</h4><input type="file" multiple id="uploadOtherDocs"></div>
         </div>
         <vs-button v-show="this.$route.params.mode != 'edit'" :disabled="!validateForm" @click="createDeal()" class="w-1/4">Create</vs-button>
-        <vs-button v-show="this.$route.params.mode == 'edit'" :disabled="!validateForm" @click="createDeal()" class="w-1/4">Update</vs-button>
+        <vs-button v-show="this.$route.params.mode == 'edit'" :disabled="!validateForm" @click="createDeal()" class="w-1/4">Update Deal</vs-button>
       </div>
     </div>
   </div>
@@ -101,7 +101,7 @@
                         unit.unitDealId = dealContext.data.createDeal.id;
                         await API.graphql(graphqlOperation(updateUnit, {input: unit}))
                     })
-                    this.$router.push('../deal-details/' + dealContext.data.createDeal.id);
+                    this.$router.push('../../devtools/5');
                 } else {
                     let updateInput = {};
                     updateInput.id = this.newDeal.id;
@@ -123,7 +123,7 @@
                             await API.graphql(graphqlOperation(updateUnit, {input: unit}))
                         })
                     }
-                    this.$router.push('../../deal-details/' + dealContext.data.updateDeal.id);
+                    this.$router.push('../../devtools/5');
                 }
 
 
