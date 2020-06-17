@@ -68,6 +68,8 @@ export const getUser = /* GraphQL */ `
         }
         buildingName {
           id
+          neighborhood
+          totalSF
           name
           city
           addres
@@ -134,6 +136,10 @@ export const getUser = /* GraphQL */ `
           rentalApproval
           offeringMemorandum
           otherDocs
+          publicDesc
+          privateDesc
+          rentalAssumptions
+          discount
         }
         devIncentive
         images
@@ -151,6 +157,11 @@ export const getUser = /* GraphQL */ `
         accessRequets {
           nextToken
         }
+        quantity
+        dealPrice
+        number
+        quantityInDeal
+        rentalAssumptions
       }
       myReservations {
         id
@@ -160,6 +171,8 @@ export const getUser = /* GraphQL */ `
         }
         buildingName {
           id
+          neighborhood
+          totalSF
           name
           city
           addres
@@ -226,6 +239,10 @@ export const getUser = /* GraphQL */ `
           rentalApproval
           offeringMemorandum
           otherDocs
+          publicDesc
+          privateDesc
+          rentalAssumptions
+          discount
         }
         devIncentive
         images
@@ -243,6 +260,11 @@ export const getUser = /* GraphQL */ `
         accessRequets {
           nextToken
         }
+        quantity
+        dealPrice
+        number
+        quantityInDeal
+        rentalAssumptions
       }
       savedDeals {
         id
@@ -250,6 +272,8 @@ export const getUser = /* GraphQL */ `
         title
         building {
           id
+          neighborhood
+          totalSF
           name
           city
           addres
@@ -326,6 +350,10 @@ export const getUser = /* GraphQL */ `
         }
         offeringMemorandum
         otherDocs
+        publicDesc
+        privateDesc
+        rentalAssumptions
+        discount
       }
       alerts {
         id
@@ -406,6 +434,11 @@ export const listUsers = /* GraphQL */ `
           status
           owner
           rentalApproval
+          quantity
+          dealPrice
+          number
+          quantityInDeal
+          rentalAssumptions
         }
         myReservations {
           id
@@ -435,6 +468,11 @@ export const listUsers = /* GraphQL */ `
           status
           owner
           rentalApproval
+          quantity
+          dealPrice
+          number
+          quantityInDeal
+          rentalAssumptions
         }
         savedDeals {
           id
@@ -450,6 +488,10 @@ export const listUsers = /* GraphQL */ `
           rentalApproval
           offeringMemorandum
           otherDocs
+          publicDesc
+          privateDesc
+          rentalAssumptions
+          discount
         }
         alerts {
           id
@@ -575,6 +617,11 @@ export const getTransaction = /* GraphQL */ `
           status
           owner
           rentalApproval
+          quantity
+          dealPrice
+          number
+          quantityInDeal
+          rentalAssumptions
         }
         myReservations {
           id
@@ -604,6 +651,11 @@ export const getTransaction = /* GraphQL */ `
           status
           owner
           rentalApproval
+          quantity
+          dealPrice
+          number
+          quantityInDeal
+          rentalAssumptions
         }
         savedDeals {
           id
@@ -619,6 +671,10 @@ export const getTransaction = /* GraphQL */ `
           rentalApproval
           offeringMemorandum
           otherDocs
+          publicDesc
+          privateDesc
+          rentalAssumptions
+          discount
         }
         alerts {
           id
@@ -722,12 +778,18 @@ export const getDeveloper = /* GraphQL */ `
           rentalApproval
           offeringMemorandum
           otherDocs
+          publicDesc
+          privateDesc
+          rentalAssumptions
+          discount
         }
         nextToken
       }
       buildings {
         items {
           id
+          neighborhood
+          totalSF
           name
           city
           addres
@@ -828,6 +890,11 @@ export const getDeveloper = /* GraphQL */ `
           status
           owner
           rentalApproval
+          quantity
+          dealPrice
+          number
+          quantityInDeal
+          rentalAssumptions
         }
         myReservations {
           id
@@ -857,6 +924,11 @@ export const getDeveloper = /* GraphQL */ `
           status
           owner
           rentalApproval
+          quantity
+          dealPrice
+          number
+          quantityInDeal
+          rentalAssumptions
         }
         savedDeals {
           id
@@ -872,6 +944,10 @@ export const getDeveloper = /* GraphQL */ `
           rentalApproval
           offeringMemorandum
           otherDocs
+          publicDesc
+          privateDesc
+          rentalAssumptions
+          discount
         }
         alerts {
           id
@@ -993,6 +1069,8 @@ export const getCommunity = /* GraphQL */ `
       buildings {
         items {
           id
+          neighborhood
+          totalSF
           name
           city
           addres
@@ -1089,6 +1167,8 @@ export const getBuilding = /* GraphQL */ `
           nextToken
         }
       }
+      neighborhood
+      totalSF
       name
       city
       addres
@@ -1160,6 +1240,8 @@ export const getBuilding = /* GraphQL */ `
         title
         building {
           id
+          neighborhood
+          totalSF
           name
           city
           addres
@@ -1236,6 +1318,10 @@ export const getBuilding = /* GraphQL */ `
         }
         offeringMemorandum
         otherDocs
+        publicDesc
+        privateDesc
+        rentalAssumptions
+        discount
       }
       devIncentive
       images
@@ -1275,6 +1361,11 @@ export const getBuilding = /* GraphQL */ `
           status
           owner
           rentalApproval
+          quantity
+          dealPrice
+          number
+          quantityInDeal
+          rentalAssumptions
         }
         nextToken
       }
@@ -1306,6 +1397,8 @@ export const listBuildings = /* GraphQL */ `
           id
           name
         }
+        neighborhood
+        totalSF
         name
         city
         addres
@@ -1362,6 +1455,10 @@ export const listBuildings = /* GraphQL */ `
           rentalApproval
           offeringMemorandum
           otherDocs
+          publicDesc
+          privateDesc
+          rentalAssumptions
+          discount
         }
         devIncentive
         images
@@ -1405,6 +1502,8 @@ export const getUnit = /* GraphQL */ `
           id
           name
         }
+        neighborhood
+        totalSF
         name
         city
         addres
@@ -1461,6 +1560,10 @@ export const getUnit = /* GraphQL */ `
           rentalApproval
           offeringMemorandum
           otherDocs
+          publicDesc
+          privateDesc
+          rentalAssumptions
+          discount
         }
         devIncentive
         images
@@ -1502,6 +1605,8 @@ export const getUnit = /* GraphQL */ `
         title
         building {
           id
+          neighborhood
+          totalSF
           name
           city
           addres
@@ -1578,6 +1683,10 @@ export const getUnit = /* GraphQL */ `
         }
         offeringMemorandum
         otherDocs
+        publicDesc
+        privateDesc
+        rentalAssumptions
+        discount
       }
       devIncentive
       images
@@ -1599,6 +1708,11 @@ export const getUnit = /* GraphQL */ `
         }
         nextToken
       }
+      quantity
+      dealPrice
+      number
+      quantityInDeal
+      rentalAssumptions
     }
   }
 `;
@@ -1617,6 +1731,8 @@ export const listUnits = /* GraphQL */ `
         }
         buildingName {
           id
+          neighborhood
+          totalSF
           name
           city
           addres
@@ -1683,6 +1799,10 @@ export const listUnits = /* GraphQL */ `
           rentalApproval
           offeringMemorandum
           otherDocs
+          publicDesc
+          privateDesc
+          rentalAssumptions
+          discount
         }
         devIncentive
         images
@@ -1700,6 +1820,11 @@ export const listUnits = /* GraphQL */ `
         accessRequets {
           nextToken
         }
+        quantity
+        dealPrice
+        number
+        quantityInDeal
+        rentalAssumptions
       }
       nextToken
     }
@@ -1717,6 +1842,8 @@ export const getDeal = /* GraphQL */ `
           id
           name
         }
+        neighborhood
+        totalSF
         name
         city
         addres
@@ -1773,6 +1900,10 @@ export const getDeal = /* GraphQL */ `
           rentalApproval
           offeringMemorandum
           otherDocs
+          publicDesc
+          privateDesc
+          rentalAssumptions
+          discount
         }
         devIncentive
         images
@@ -1824,6 +1955,11 @@ export const getDeal = /* GraphQL */ `
           status
           owner
           rentalApproval
+          quantity
+          dealPrice
+          number
+          quantityInDeal
+          rentalAssumptions
         }
         nextToken
       }
@@ -1897,6 +2033,10 @@ export const getDeal = /* GraphQL */ `
       }
       offeringMemorandum
       otherDocs
+      publicDesc
+      privateDesc
+      rentalAssumptions
+      discount
     }
   }
 `;
@@ -1913,6 +2053,8 @@ export const listDeals = /* GraphQL */ `
         title
         building {
           id
+          neighborhood
+          totalSF
           name
           city
           addres
@@ -1989,6 +2131,10 @@ export const listDeals = /* GraphQL */ `
         }
         offeringMemorandum
         otherDocs
+        publicDesc
+        privateDesc
+        rentalAssumptions
+        discount
       }
       nextToken
     }
@@ -2004,6 +2150,8 @@ export const getAccessRequest = /* GraphQL */ `
           id
           name
         }
+        neighborhood
+        totalSF
         name
         city
         addres
@@ -2060,6 +2208,10 @@ export const getAccessRequest = /* GraphQL */ `
           rentalApproval
           offeringMemorandum
           otherDocs
+          publicDesc
+          privateDesc
+          rentalAssumptions
+          discount
         }
         devIncentive
         images
@@ -2090,6 +2242,8 @@ export const getAccessRequest = /* GraphQL */ `
         }
         buildingName {
           id
+          neighborhood
+          totalSF
           name
           city
           addres
@@ -2156,6 +2310,10 @@ export const getAccessRequest = /* GraphQL */ `
           rentalApproval
           offeringMemorandum
           otherDocs
+          publicDesc
+          privateDesc
+          rentalAssumptions
+          discount
         }
         devIncentive
         images
@@ -2173,6 +2331,11 @@ export const getAccessRequest = /* GraphQL */ `
         accessRequets {
           nextToken
         }
+        quantity
+        dealPrice
+        number
+        quantityInDeal
+        rentalAssumptions
       }
       deal {
         id
@@ -2180,6 +2343,8 @@ export const getAccessRequest = /* GraphQL */ `
         title
         building {
           id
+          neighborhood
+          totalSF
           name
           city
           addres
@@ -2256,6 +2421,10 @@ export const getAccessRequest = /* GraphQL */ `
         }
         offeringMemorandum
         otherDocs
+        publicDesc
+        privateDesc
+        rentalAssumptions
+        discount
       }
       user
     }
@@ -2272,6 +2441,8 @@ export const listAccessRequests = /* GraphQL */ `
         id
         building {
           id
+          neighborhood
+          totalSF
           name
           city
           addres
@@ -2339,6 +2510,11 @@ export const listAccessRequests = /* GraphQL */ `
           status
           owner
           rentalApproval
+          quantity
+          dealPrice
+          number
+          quantityInDeal
+          rentalAssumptions
         }
         deal {
           id
@@ -2354,6 +2530,10 @@ export const listAccessRequests = /* GraphQL */ `
           rentalApproval
           offeringMemorandum
           otherDocs
+          publicDesc
+          privateDesc
+          rentalAssumptions
+          discount
         }
         user
       }
@@ -2375,6 +2555,8 @@ export const getLead = /* GraphQL */ `
         title
         building {
           id
+          neighborhood
+          totalSF
           name
           city
           addres
@@ -2451,6 +2633,10 @@ export const getLead = /* GraphQL */ `
         }
         offeringMemorandum
         otherDocs
+        publicDesc
+        privateDesc
+        rentalAssumptions
+        discount
       }
       submissionDT
       offerAmount
@@ -2484,6 +2670,10 @@ export const listLeads = /* GraphQL */ `
           rentalApproval
           offeringMemorandum
           otherDocs
+          publicDesc
+          privateDesc
+          rentalAssumptions
+          discount
         }
         submissionDT
         offerAmount

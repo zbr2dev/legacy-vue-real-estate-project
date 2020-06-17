@@ -40,6 +40,9 @@
         <vs-input v-validate="'numeric'" label-placeholder="Units Count" name="Units Count" v-model="newBuilding.totalUnits" class="w-full"></vs-input>
           <span v-show="errors.has('Total Units')" class="text-danger text-sm">{{ errors.first('Total Units') }}</span>
   </div>
+        <div class="input-wrapper md:w-2/5 w-full">
+          <vs-input :key="loaded" v-money="money" label-placeholder="Condo Dues Per SF" name="Condo Dues" v-model.lazy="dues" class="w-full"></vs-input>
+        </div>
        <!-- <v-select placeholder="Select Amenities" multiple label="name" :options="amenities.data.listAmenitys.items" class="w-full"></v-select> -->
         <div class="input-wrapper md:w-2/5 w-full">
   <v-select placeholder="Select Privacy" :options="['Private', 'Public', 'Hidden']" class="w-full" v-model="selectedPrivacy"></v-select>
@@ -75,6 +78,7 @@
     import {API, graphqlOperation, Storage} from "aws-amplify";
     import vSelect from 'vue-select'
     import moment from 'moment';
+    import {VMoney} from 'v-money'
     export default {
         data() {
             return {
@@ -96,10 +100,22 @@
                 amenitites: [],
                 views: [],
                 rentalAllowed: false,
+                dues: 0,
+                money: {
+                    decimal: '.',
+                    thousands: ',',
+                    precision: 2,
+                    masked: false
+                },
+                loaded: false,
             }
         },
         components: {
             vSelect,
+        },
+        directives: {money: VMoney},
+        props: {
+            dealMode: Boolean
         },
         methods: {
             async createBuilding(){
@@ -113,11 +129,21 @@
                   this.storagePutBuildingImage();
                   this.storagePutBuildingVideo();
                   this.storagePutBuildingBrochure();
+                  let transform = this.dues;
+                  transform = transform.replace(/,/g, '');
+                  transform = parseFloat(transform)
+                  this.createNewBuilding.condoDues = transform;
                   this.createNewBuilding.privacy = this.selectedPrivacy;
                   this.createNewBuilding.rentalApproval = this.rentalAllowed;
                   this.createNewBuilding.owner = this.$store.state.userObject.id;
                   this.createdBuilding = await API.graphql(graphqlOperation(createBuilding, {input: this.createNewBuilding}));
-                    this.$router.push('../../devtools/4');
+                  let passToParent = {};
+                  passToParent.id = this.createdBuilding.data.createBuilding.id;
+                  passToParent.name = this.createdBuilding.data.createBuilding.name;
+                  passToParent.units = {};
+                  passToParent.units.items = [];
+                  this.$emit('buildingCreated', passToParent);
+                 if(this.dealMode != true){this.$router.push('../../devtools/4');}
                 } else {
                     let buildingInput = this.newBuilding;
                     delete buildingInput.accessRequets;
@@ -131,6 +157,10 @@
                     delete buildingInput.developer;
                     delete buildingInput.floorPlans;
                     console.log(buildingInput);
+                    let transform = this.dues;
+                    transform = transform.replace(/,/g, '');
+                    transform = parseFloat(transform)
+                    buildingInput.condoDues = transform;
                     buildingInput.amenities = this.selectedAmenities;
                     buildingInput.views = this.selectedViews;
                     buildingInput.privacy = this.selectedPrivacy;
@@ -146,6 +176,10 @@
                     console.log(buffer);
                     buffer = buffer.data.getBuilding;
                     this.newBuilding = buffer;
+                    console.log(buffer.condoDues);
+                    this.dues = this.newBuilding.condoDues;
+                    this.loaded = true;
+                    console.log(this.dues);
                     this.selectedPrivacy = buffer.privacy;
                     this.selectedViews = buffer.views;
                     this.selectedAmenities = buffer.amenities;
@@ -252,7 +286,7 @@
                 return !this.errors.any() && this.newBuilding.name && this.newBuilding.city && this.newBuilding.addres && this.newBuilding.state && this.newBuilding.zip && this.newBuilding.yearBuilt && this.newBuilding.floors && this.newBuilding.totalUnits && this.selectedPrivacy && this.newBuilding.status;
             }
         },
-        mounted() {
+        created() {
             this.uuidv4();
             this.moment1();
             this.listCities();

@@ -84,6 +84,8 @@ type Amenity @model{
 type Building @model{
   id: ID!
   community: Community @connection(name: "CommunityBuildings")
+  neighborhood: String
+  totalSF: String
   name: String!
   city: String
   addres: String
@@ -159,6 +161,11 @@ type Unit @aws_api_key @aws_cognito_user_pools @model{
   owner: String
   rentalApproval: Boolean
   accessRequets: [AccessRequest] @connection(name: "UnitAccessRequests")
+  quantity: Int
+  dealPrice: Float
+  number: Int
+  quantityInDeal: Float
+  rentalAssumptions: Float
 }
 type Deal @model{
   id: ID!
@@ -179,6 +186,10 @@ type Deal @model{
   accessRequets: [AccessRequest] @connection(name: "DealAccessRequests")
   offeringMemorandum: String
   otherDocs: [String]
+  publicDesc: String
+  privateDesc: String
+  rentalAssumptions: Float
+  discount: Float
 }
 type AccessRequest @model{
   id: ID!

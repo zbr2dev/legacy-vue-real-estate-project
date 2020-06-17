@@ -72,6 +72,8 @@ export const listBuildings = /* GraphQL */ `
           items{
           id
           nickname
+          price
+          dealPrice
           }
         }
         userAccess
@@ -658,6 +660,9 @@ export const editDeal = /* GraphQL */ `
       id
       active
       title
+      discount
+      offeringMemorandum
+      otherDocs
       building {
         id
         community {

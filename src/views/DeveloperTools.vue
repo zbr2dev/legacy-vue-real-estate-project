@@ -9,7 +9,7 @@
 
       <vs-tab label="Create Unit">
         <div class="con-tab-ejemplo">
-          <create-unit></create-unit>
+          <create-unit :dealMode="false"></create-unit>
         </div>
       </vs-tab>
 

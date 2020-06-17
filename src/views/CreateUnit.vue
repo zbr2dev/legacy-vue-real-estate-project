@@ -20,7 +20,13 @@
         <vs-input label-placeholder="Unit ZIP" v-model="newUnit.zip" class="w-full"></vs-input>
         </div>
         <div class="input-container">
-        <vs-input label-placeholder="Unit Price" name="Unit Price" v-model.lazy="price" v-money="money" class="w-full"></vs-input>
+          <vs-input label-placeholder="Unit ZIP" v-model="newUnit.unitNumber" class="w-full"></vs-input>
+        </div>
+        <div class="input-container">
+        <vs-input :key="loaded" label-placeholder="Unit Price" name="Unit Price" v-model="price" v-money="money" class="w-full"></vs-input>
+        </div>
+        <div class="input-container">
+          <vs-input :key="loaded" label-placeholder="Unit Deal Price" name="Unit Deal Price" v-model="dealPrice" v-money="money" class="w-full"></vs-input>
         </div>
         <div class="input-container">
         <vs-input v-validate="'numeric'" name="Bed Count" label-placeholder="Unit Beds Count" v-model="newUnit.bed" class="w-full"></vs-input>
@@ -38,7 +44,7 @@
         <vs-input name="Developer Incentive" label-placeholder="Unit Developer Incentive" v-model="newUnit.devIncentive" class="w-full"></vs-input>
         </div>
         <vs-textarea label="Unit Description" v-model="newUnit.description" class="w-full sm:w-11/12"></vs-textarea>
-        <v-select :disabled="this.$route.params.mode == 'edit'" placeholder="Select Building" label="name" :options="buildings.data.listBuildings.items" v-model="selectedBuilding" class="w-full md:w-5/12"></v-select>
+        <v-select :disabled="this.$route.params.mode == 'edit' || this.dealMode == true" placeholder="Select Building" label="name" :options="buildings.data.listBuildings.items" v-model="selectedBuilding" class="w-full md:w-5/12"></v-select>
         <v-select placeholder="Select Privacy" :options="['Private', 'Public', 'Hidden']" v-model="selectedPrivacy" class="w-full md:w-5/12"></v-select>
         <v-select multiple placeholder="Select Amenities" :options="this.amenities" v-model="selectedAmenities" class="w-11/12"></v-select>
         <v-select multiple placeholder="Select Views" :options="this.views" v-model="selectedViews" class="w-11/12"></v-select>
@@ -63,6 +69,7 @@
     import moment from 'moment'
     import { ValidationProvider } from 'vee-validate';
     import {VMoney} from 'v-money'
+    import pdf from "vue-pdf";
     export default {
         data() {
             return {
@@ -86,16 +93,25 @@
                 startViews: [],
                 rentalAllowed: false,
                 price: "",
+                dealPrice: "",
                 money: {
                     decimal: '.',
                     thousands: ',',
                     precision: 2,
                     masked: false
                 },
+                loaded: false,
             }
         },
         components: {
-            vSelect,
+            vSelect, pdf
+        },
+        props: {
+            dealMode: {
+                type: Boolean,
+                default: false
+            },
+            building: Object,
         },
         directives: {money: VMoney},
         methods: {
@@ -103,8 +119,11 @@
                 if(this.$route.params.mode != 'edit') {
                     this.createNewUnit = this.newUnit;
                     this.createNewUnit.price = this.price.replace(/,/g, '');
+                    this.createNewUnit.dealPrice = this.dealPrice.replace(/,/g, '');
                     let transform = parseFloat(this.createNewUnit.price);
+                    let transformDeal = parseFloat(this.createNewUnit.dealPrice);
                     this.createNewUnit.price = transform;
+                    this.createNewUnit.dealPrice = transformDeal;
                     //this.createNewUnit.price = 120;
                     this.createNewUnit.unitBuildingNameId = this.selectedBuilding.id;
                     //this.createNewUnit.unitCommunityId = this.selectedCommunity.id;
@@ -118,9 +137,13 @@
                     this.storagePutUnitVideo();
                     this.storagePutUnitBrochure();
                     console.log(this.createNewUnit.price);
-                    await API.graphql(graphqlOperation(createUnit, {input: this.createNewUnit}));
+                    this.createdUnit = await API.graphql(graphqlOperation(createUnit, {input: this.createNewUnit}));
                     //console.log(this.createdUnit);
-                    this.$router.push('../../devtools/3');
+                    let parentProp = {};
+                    parentProp.id = this.createdUnit.data.createUnit.id;
+                    parentProp.nickname = this.createdUnit.data.createUnit.nickname
+                    this.$emit('unitCreated', parentProp);
+                    if(this.dealMode != true) {this.$router.push('../../devtools/3');}
                 } else {
                     let unitInput = this.newUnit;
                     delete unitInput.accessRequets;
@@ -132,11 +155,14 @@
                     delete unitInput.videos;
                     delete unitInput.community;
                     unitInput.price = this.price.replace(/,/g, '');
+                    unitInput.dealPrice = this.dealPrice.replace(/,/g, '');
                     unitInput.price = parseFloat(unitInput.price);
+                    unitInput.dealPrice = parseFloat(unitInput.dealPrice);
                     unitInput.amenities = this.selectedAmenities;
                     unitInput.views = this.selectedViews;
                     unitInput.privacy = this.selectedPrivacy;
                     unitInput.rentalApproval = this.rentalAllowed;
+                    console.log(unitInput);
                     this.createdUnit = await API.graphql(graphqlOperation(updateUnit, {input: unitInput}));
                     this.$router.push('../../devtools/3');
                 }
@@ -175,6 +201,9 @@
                 console.log(buffer);
                 buffer = buffer.data.getUnit;
                 this.newUnit = buffer;
+                this.price = this.newUnit.price * 100;
+                this.dealPrice = this.newUnit.dealPrice * 100;
+                this.loaded = true;
                 this.selectedBuilding = buffer.buildingName;
                 this.selectedPrivacy = buffer.privacy;
                 this.selectedAmenities = buffer.amenities;
@@ -202,6 +231,13 @@
                 })
                 console.log(unitImagesArray);
                 this.createNewUnit.images = unitImagesArray;
+            },
+            fixBuilding(){
+                if(this.building != ''){
+                    console.log(this.building);
+                    console.log("I'm somewhere here")
+                    this.selectedBuilding = this.building
+                }
             },
             storagePutUnitVideo(){
                 const selectedVideo = document.getElementById('uploadUnitVideos').files;
@@ -247,13 +283,14 @@
                 return !this.errors.any() && this.newUnit.nickname && this.newUnit.address && this.newUnit.city  && this.newUnit.state && this.newUnit.zip && this.price && this.newUnit.bed  && this.newUnit.bath && this.price && this.newUnit.squareFootage && this.selectedBuilding && this.selectedPrivacy
             }
         },
-        mounted() {
+        created() {
             this.listCommunities();
             this.listBuildings();
             this.listAmenities();
             this.listViews();
             this.uuidv4();
             this.getUnit();
+            this.fixBuilding();
         }
     }
 </script>

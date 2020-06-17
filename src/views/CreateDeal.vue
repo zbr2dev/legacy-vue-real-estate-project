@@ -8,17 +8,18 @@
           <vs-input v-validate="'min:4'" name="Deal Title" label-placeholder="Deal Title" v-model="newDeal.title" class="w-full"></vs-input>
           <span class="text-danger text-sm" v-show="errors.has('Deal Title')">{{ errors.first('Deal Title') }}</span>
         </div>
-        <div class="input-wrapper md:w-2/5 w-full">
+        <!--<div class="input-wrapper md:w-2/5 w-full">
         <vs-input v-validate="'decimal:2'" name="Buyer Rebate" label-placeholder="Buyer Rebate" v-model="newDeal.buyerRebate" class="w-full"></vs-input>
         <span class="text-danger text-sm" v-show="errors.has('Buyer Rebate')">{{ errors.first('Buyer Rebate') }}</span>
-        </div>
-        <div class="input-wrapper md:w-2/5 w-full">
+        </div>-->
+        <!--<div class="input-wrapper md:w-2/5 w-full">
         <vs-input v-validate="'required'" name="Developer Incentive" label-placeholder="Developer Incentive" v-model="newDeal.devIncentive" class="w-full"></vs-input>
         <span class="text-danger text-sm" v-show="errors.has('Developer Incentive')">{{ errors.first('Developer Incentive') }}</span>
-        </div>
+        </div>-->
         <div class="input-wrapper md:w-2/5 w-full">
-        <vs-input v-validate="'decimal:2'" name="Dollar Values" label-placeholder="Dollar Values" v-model="newDeal.dollarValues" class="w-full"></vs-input>
-        <span class="text-danger text-sm" v-show="errors.has('Dollar Values')">{{ errors.first('Dollar Values') }}</span>
+        <vs-input v-if="overridePrice" v-money="money" name="Price" label-placeholder="Price" v-model.lazy="manualPrice" class="w-full"></vs-input>
+          <vs-input v-if="!overridePrice" v-money="money" :disabled="true" name="Price" label-placeholder="Price" v-model.lazy="price" class="w-full"></vs-input>
+          <vs-checkbox v-model="overridePrice">Override Price</vs-checkbox>
         </div>
         <div class="input-wrapper md:w-2/5 w-full">
           <v-select v-validate="'required'" name="Privacy" placeholder="Select Privacy" :options="['Private', 'Public', 'Hidden']" class="w-full mb-0" v-model="newDeal.privacy"></v-select>
@@ -28,16 +29,42 @@
         <v-select :disabled="this.$route.params.mode == 'edit'"  v-validate="'required'" name="Building" placeholder="Select Building" label="name" :options="this.$route.params.mode != 'edit' ? buildings.data.listBuildings.items : selectedBuilding" v-model="selectedBuilding" class="w-full"></v-select>
         <span v-show="errors.has('Building')" class="text-danger text-sm">{{ errors.first('Building') }}</span>
         </div>
-        <div class="input-wrapper w-full flex items-center justify-center">
-        <v-select v-validate="'required'" name="Units" placeholder="Select Units" multiple v-if="selectedBuilding.units != null || this.$route.params.mode == 'edit'" label="nickname" :options="this.$route.params.mode != 'edit' ? selectedBuilding.units.items : newDeal.building.units.items" v-model="selectedUnits" class="w-full md:w-2/5"></v-select>
+        <div v-if="selectedBuilding && selectedBuilding.id==0" class="w-full create-border">
+          <create-building @buildingCreated="selectBuilding" :dealMode="true" class="create"></create-building>
+        </div>
+        <div class="input-wrapper w-full flex items-center justify-center" v-if="selectedBuilding.units != null || this.$route.params.mode == 'edit'" >
+        <v-select v-validate="'required'" name="Units" placeholder="Select Units" multiple label="nickname" :options="this.$route.params.mode != 'edit' ? selectedBuilding.units.items : newDeal.building.units.items" v-model="selectedUnits" class="w-full md:w-2/5"></v-select>
         <span v-show="errors.has('Units')" class="text-danger text-sm">{{ errors.first('Units') }}</span>
-      </div>
+        <vs-button v-if="this.$route.params.mode != 'edit'" type="border" @click="unitCreation = true" :disabled="unitCreation">+ Add another unit</vs-button>
+        </div>
+        <div v-if="newBuildingDeal || unitCreation" class="w-full create-border">
+          <create-unit :building="selectedBuilding" @unitCreated="addUnit" :dealMode="true" class="create"></create-unit>
+        </div>
+        <div v-if="selectedBuilding && selectedUnits.length > 0" class="input-wrapper md:w-2/5 w-full">
+          <vs-input v-if="!overrideDiscount && this.$route.params.mode != 'edit'" v-money="money" name="Dollar Values" :disabled="true" label-placeholder="Dollar Values" v-model.lazy="discount" class="w-full"></vs-input>
+          <vs-input :key="loaded" v-else v-money="money" name="Dollar Values" label-placeholder="Dollar Values" v-model.lazy="manualDiscount" class="w-full"></vs-input>
+          <vs-checkbox v-model="overrideDiscount">Override Discount</vs-checkbox>
+        </div>
+        <div v-if="this.$route.params.mode == 'edit'" class="w-full flex justify-between flex-wrap">
+          <div class="flex flex-col w-full lg:w-5/12">
+            <div class="preview relative" v-if="this.newDeal.offeringMemorandum">
+              <pdf :src="pdfLink" class="brochure"></pdf>
+              <vs-button @click="deleteMemorandum" type="flat" class="absolute delete-btn">X</vs-button>
+            </div>
+          </div>
+          <div class="flex flex-col w-full lg:w-5/12">
+            <div v-for="item in docLinks" class="border-pdf pdf-wrapper m-2 relative">
+              <pdf :src="item" class=""></pdf>
+              <vs-button @click="deleteDoc(index)" type="flat" class="absolute delete-btn">X</vs-button>
+            </div>
+          </div>
+        </div>
         <div class="input-wrapper w-full flex items-center justify-center">
           <vs-checkbox v-model="rentalAllowed">Rental Approved?</vs-checkbox>
         </div>
         <div class="w-full flex flex-wrap justify-around">
-        <div v-if="this.$route.params.mode != 'edit'" class="w-full upload md:w-1/3 flex flex-col justify-end mb-4"><h4>Upload Offering Memorandum PDF</h4><input type="file" id="uploadOfferingMemorandum"></div>
-        <div v-if="this.$route.params.mode != 'edit'" class="w-full upload md:w-1/3 flex flex-col justify-end mb-4"><h4>Upload Other PDFs</h4><input type="file" multiple id="uploadOtherDocs"></div>
+        <div class="w-full upload md:w-1/3 flex flex-col justify-end mb-4"><h4>Upload Offering Memorandum PDF</h4><input type="file" id="uploadOfferingMemorandum"></div>
+        <div class="w-full upload md:w-1/3 flex flex-col justify-end mb-4"><h4>Upload Other PDFs</h4><input type="file" multiple id="uploadOtherDocs"></div>
         </div>
         <vs-button v-show="this.$route.params.mode != 'edit'" :disabled="!validateForm" @click="createDeal()" class="w-1/4">Create</vs-button>
         <vs-button v-show="this.$route.params.mode == 'edit'" :disabled="!validateForm" @click="createDeal()" class="w-1/4">Update Deal</vs-button>
@@ -54,6 +81,10 @@
     import { API, graphqlOperation, Storage } from 'aws-amplify'
     import vSelect from 'vue-select'
     import moment from 'moment';
+    import CreateBuilding from "./CreateBuilding";
+    import CreateUnit from "./CreateUnit";
+    import {VMoney} from 'v-money'
+    import pdf from "vue-pdf";
     export default {
         data() {
             return {
@@ -75,16 +106,37 @@
                 startUnits: [],
                 unitsToDelete: [],
                 rentalAllowed: false,
+                newBuildingDeal: false,
+                unitCreation: false,
                 uuid: "",
+                money: {
+                    decimal: '.',
+                    thousands: ',',
+                    precision: 2,
+                    masked: false
+                },
+                overrideDiscount: false,
+                manualDiscount: "",
+                overridePrice: false,
+                manualPrice: "",
+                loaded: false,
+                pdfLink: "",
+                docLinks: [],
             }
         },
         components: {
-            vSelect,
+            vSelect, CreateBuilding, CreateUnit, pdf
         },
+        directives: {money: VMoney},
         methods: {
             async listBuildings() {
                 if (this.$route.params.mode != "edit") {
                     this.buildings = await API.graphql(graphqlOperation(listBuildings, {limit: 1000}))
+                    let blankBuilding = {
+                        id: 0,
+                        name: "Create New Building"
+                    }
+                    this.buildings.data.listBuildings.items.unshift(blankBuilding);
                     this.addUnitToDeal();
                 }
             },
@@ -94,6 +146,20 @@
                     this.newDeal.owner = this.$store.state.userObject.id;
                     this.newDeal.dealBuildingId = this.selectedBuilding.id;
                     this.newDeal.rentalApproval = this.rentalAllowed;
+                    if(!this.overrideDiscount){
+                        this.newDeal.discount = this.discount;
+                    } else {
+                        let newDiscount = this.manualDiscount.replace(/,/g, '');
+                        newDiscount = parseFloat(newDiscount)
+                        this.newDeal.discount = newDiscount;
+                    }
+                    if(!this.overridePrice){
+                        this.newDeal.dollarValues = this.price;
+                    } else {
+                        let newPrice = this.manualPrice.replace(/,/g, '');
+                        newPrice = parseFloat(newPrice)
+                        this.newDeal.dollarValues = newPrice;
+                    }
                     this.storagePutOfferingMemorandum();
                     this.storagePutOtherDocs();
                     const dealContext = await API.graphql(graphqlOperation(createDeal, {input: this.newDeal}))
@@ -110,6 +176,24 @@
                     updateInput.devIncentive = this.newDeal.devIncentive;
                     updateInput.dollarValues = this.newDeal.dollarValues;
                     updateInput.privacy = this.newDeal.privacy;
+                    this.storagePutOtherDocsAdd()
+                    this.storagePutOfferingMemorandum();
+                    updateInput.offeringMemorandum = this.newDeal.offeringMemorandum;
+                    if(document.getElementById('uploadOtherDocs') != null) {updateInput.otherDocs = this.newDeal.otherDocs;}
+                    if(!this.overrideDiscount){
+                       updateInput.discount = this.discount;
+                    } else {
+                        let newDiscount = this.manualDiscount.replace(/,/g, '');
+                        newDiscount = parseFloat(newDiscount)
+                        updateInput.discount = newDiscount;
+                    }
+                    if(!this.overridePrice){
+                        updateInput.dollarValues = this.price;
+                    } else {
+                        let newPrice = this.manualPrice.replace(/,/g, '');
+                        newPrice = parseFloat(newPrice)
+                        updateInput.dollarValues = newPrice;
+                    }
                     updateInput.rentalApproval = this.rentalAllowed;
                     const dealContext = await API.graphql(graphqlOperation(updateDeal, {input: updateInput}))
                     this.selectedUnits.forEach(async function (unit) {
@@ -162,9 +246,32 @@
                     this.startUnits = response.data.getDeal.unitNumbers.items;
                     this.selectedUnits = response.data.getDeal.unitNumbers.items;
                     this.rentalAllowed = response.data.getDeal.rentalApproval;
+                    this.manualDiscount = response.data.getDeal.discount * 100;
+                    this.manualPrice = response.data.getDeal.dollarValues * 100;
+                    this.overridePrice = true;
+                    console.log(response);
+                    console.log(this.manualDiscount);
+                    console.log("123456")
+                    this.loaded = true;
+                    this.overrideDiscount = true;
                     console.log(this.newDeal.building.units.items);
                     console.log(this.startUnits);
                     console.log("Start Units");
+                    console.log(this.newDeal.offeringMemorandum);
+                    if(this.newDeal.offeringMemorandum != null) {
+                        Storage.get(this.newDeal.offeringMemorandum).then(result => this.pdfLink = result);
+                        console.log(this.pdfLink);
+                        console.log("I'm link");
+                    }
+                    if(this.newDeal.otherDocs != null && this.newDeal.otherDocs.length > 0){
+                        let newLinks = []
+                        this.newDeal.otherDocs.forEach(function(item){
+                            Storage.get(item).then(result => newLinks.push(result))
+                        })
+                        console.log(newLinks);
+                        console.log("We're new links");
+                        this.docLinks = newLinks;
+                    }
                     //console.log(this.newDeal);
                     //console.log(this.selectedBuilding[0]);
                     //console.log("We're here!!!");
@@ -177,6 +284,7 @@
             },
                 storagePutOfferingMemorandum()
                 {
+                    if(document.getElementById('uploadOfferingMemorandum') != null){
                     const selectedBrochure = document.getElementById('uploadOfferingMemorandum').files;
                     //console.log(selectedBrochure);
                     let uuidBrochureName = this.uuid;
@@ -193,10 +301,33 @@
                     this.newDeal.offeringMemorandum = buildingOffringMemorandumArray[0];
                     console.log(this.createNewDeal.offeringMemorandum);
                     console.log(this.createNewDeal);
+                    }
                 },
 
                 storagePutOtherDocs()
                 {
+                    if(document.getElementById('uploadOtherDocs').files.length > 0) {
+                        const selectedDocs = document.getElementById('uploadOtherDocs').files;
+                        let uuidBrochureName = this.uuid;
+                        let buildingOtherDocsArray = [];
+                        selectedDocs.forEach(function (item) {
+                            buildingOtherDocsArray.push(uuidBrochureName + item.name);
+                            Storage.put(uuidBrochureName + item.name, item, {
+                                contentType: item.type
+                            })
+                                .then(result => console.log(result))
+                                .catch(err => console.log(err));
+                        })
+                        // console.log(uuidBrochureName)
+
+                        this.newDeal.otherDocs = buildingOtherDocsArray;
+                        console.log(this.createNewDeal.buildingOtherDocsArray);
+                        console.log(this.createNewDeal);
+                    }
+                },
+            storagePutOtherDocsAdd()
+            {
+                if(document.getElementById('uploadOtherDocs').files.length > 0) {
                     const selectedDocs = document.getElementById('uploadOtherDocs').files;
                     let uuidBrochureName = this.uuid;
                     let buildingOtherDocsArray = [];
@@ -210,24 +341,72 @@
                     })
                     // console.log(uuidBrochureName)
 
-                    this.newDeal.otherDocs = buildingOtherDocsArray;
-                    console.log(this.createNewDeal.buildingOtherDocsArray);
-                    console.log(this.createNewDeal);
-                },
+                    this.newDeal.otherDocs = this.newDeal.otherDocs.concat(buildingOtherDocsArray);
+                    //console.log(this.createNewDeal.buildingOtherDocsArray);
+                    //console.log(this.createNewDeal);
+                }
+            },
                 compareUnits() {
                     this.unitsToDelete = this.startUnits.filter(x => this.selectedUnits.indexOf(x) === -1);
                     console.log(this.unitsToDelete);
-                }
+                },
+
+            selectBuilding(value){
+                this.selectedBuilding = value;
+                this.newBuildingDeal = true;
+                this.unitCreation = true;
+                console.log(value);
+            },
+            addUnit(value){
+                this.selectedUnits.push(value);
+                this.newBuildingDeal = false;
+                this.unitCreation = false;
+                console.log(value);
+            },
+            deleteMemorandum(){
+                this.pdfLink = "";
+                this.newDeal.offeringMemorandum = null;
+            },
+            deleteDoc(index){
+                this.newDeal.otherDocs.splice(index, 1);
+                this.docLinks.splice(index, 1);
+            }
         },
         computed: {
           validateForm(){
-              return !this.errors.any() && this.newDeal.buyerRebate && this.newDeal.dollarValues && this.selectedBuilding && this.selectedUnits.length > 0 && this.newDeal.privacy;
-          }
+              return !this.errors.any() && this.selectedBuilding && this.selectedUnits.length > 0 && this.newDeal.privacy;
+          },
+            discount(){
+                let newDiscount = 0;
+                this.selectedUnits.forEach(function(item){
+                    if(item.dealPrice != null){
+                    console.log(item);
+                    newDiscount = newDiscount + item.price;
+
+                        newDiscount = newDiscount - item.dealPrice;
+
+                    console.log(newDiscount);
+                    }
+                });
+                console.log(newDiscount);
+                return newDiscount
+            },
+            price(){
+                let newPrice = 0;
+                this.selectedUnits.forEach(function(item){
+                    console.log(item);
+                    newPrice = newPrice + item.price;
+                    console.log(newPrice);
+                });
+                console.log(newPrice);
+                return newPrice
+            }
         },
         created() {
           this.listBuildings();
           this.getEditDeal();
-          this.uuidv4()
+          this.uuidv4();
+            this.price();
         }
     }
 </script>
@@ -239,5 +418,16 @@
     margin-bottom: 20px;
     display: flex;
     flex-direction: column;
+  }
+
+  .create-border{
+    border: 1px black solid;
+  }
+  .create{
+    padding: 25px;
+  }
+  .delete-btn{
+    top: 0;
+    right: 0;
   }
 </style>

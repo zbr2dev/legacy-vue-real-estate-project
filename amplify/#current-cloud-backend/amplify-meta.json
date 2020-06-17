@@ -34,7 +34,7 @@
 				"IdentityPoolName": "condosd3761e03_identitypool_d3761e03__devfix",
 				"UserPoolName": "condosd3761e03_userpool_d3761e03"
 			},
-			"lastPushTimeStamp": "2020-06-12T15:32:19.095Z",
+			"lastPushTimeStamp": "2020-06-16T18:09:10.998Z",
 			"providerMetadata": {
 				"s3TemplateURL": "https://s3.amazonaws.com/amplify-condos-devfix-161122-deployment/amplify-cfn-templates/auth/condosd3761e03-cloudformation-template.yml",
 				"logicalId": "authcondosd3761e03"
@@ -58,12 +58,12 @@
 				"GraphQLAPIIdOutput": "5zsdtaunxffpnfcy5pdsoz22j4",
 				"GraphQLAPIEndpointOutput": "https://26f6wqvnknhk5fgro5xoodxbny.appsync-api.us-east-2.amazonaws.com/graphql"
 			},
-			"lastPushTimeStamp": "2020-06-12T15:32:26.121Z",
+			"lastPushTimeStamp": "2020-06-16T18:09:21.103Z",
 			"providerMetadata": {
 				"s3TemplateURL": "https://s3.amazonaws.com/amplify-condos-devfix-161122-deployment/amplify-cfn-templates/api/cloudformation-template.json",
 				"logicalId": "apicondostest"
 			},
-			"lastPushDirHash": "2gK5E5xUPa4A7+/Wr1AvDd65670="
+			"lastPushDirHash": "JEHI8KD55dXbejcLIetcPldgaWs="
 		}
 	},
 	"function": {
@@ -77,11 +77,14 @@
 				"Name": "S3Trigger97290a95-devfix",
 				"LambdaExecutionRole": "S3Trigger97290a95LambdaRole97290a95-devfix"
 			},
-			"lastPushTimeStamp": "2020-06-12T15:32:19.101Z",
+			"lastPushTimeStamp": "2020-06-16T18:09:11.003Z",
 			"providerMetadata": {
 				"s3TemplateURL": "https://s3.amazonaws.com/amplify-condos-devfix-161122-deployment/amplify-cfn-templates/function/S3Trigger97290a95-cloudformation-template.json",
 				"logicalId": "functionS3Trigger97290a95"
-			}
+			},
+			"lastBuildTimeStamp": "2020-06-16T11:49:57.204Z",
+			"lastPackageTimeStamp": "2020-06-16T11:49:57.305Z",
+			"distZipFilename": "S3Trigger97290a95-5570555842416676396a-build.zip"
 		}
 	},
 	"storage": {
@@ -103,7 +106,7 @@
 				"BucketName": "condos5bd79dce04934e24b24f7f607f13c41d161122-devfix",
 				"Region": "us-east-2"
 			},
-			"lastPushTimeStamp": "2020-06-12T15:32:19.102Z",
+			"lastPushTimeStamp": "2020-06-16T18:09:11.004Z",
 			"providerMetadata": {
 				"s3TemplateURL": "https://s3.amazonaws.com/amplify-condos-devfix-161122-deployment/amplify-cfn-templates/storage/s3-cloudformation-template.json",
 				"logicalId": "storagecondoss3"
