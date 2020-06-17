@@ -42,21 +42,21 @@
     <!-- /Navbar -->
 <div v-if="mainNav && windowWidth >= 1024" class="main-nav">
   <div class="nav-section items-center">
-    <router-link v-show="!detailedView" to="../dashboard" v-bind:class="{ active: isDashboard }">Dashboard</router-link>
+    <router-link v-show="!detailedView" :to="{name: 'dashboard'}" v-bind:class="{ active: isDashboard }">Dashboard</router-link>
     <vs-dropdown vs-trigger-click v-show="detailedView" class="ml-4">
     <feather-icon v-show="detailedView" class="cursor-pointer" icon="MenuIcon"/>
       <vs-dropdown-menu class="back">
         <vs-dropdown-item>
-          <router-link to="../dashboard">Dashboard</router-link>
+          <router-link :to="{name: 'dashboard'}">Dashboard</router-link>
         </vs-dropdown-item>
       </vs-dropdown-menu>
     </vs-dropdown>
-    <router-link to="../deals" v-bind:class="{active: isDeals}">Deals</router-link>
+    <router-link :to="{name: 'deals'}" v-bind:class="{active: isDeals}">Deals</router-link>
     <span v-show="detailedView" class="text-2xl" >CND-4201</span>
   </div>
   <div class="nav-section">
-    <router-link to="../favorites" v-bind:class="{active: isFavorites}">Favorites</router-link>
-    <router-link to="../my-deals" v-bind:class="{active: isMyDeals}">My Deals</router-link>
+    <router-link :to="{name: 'favorites'}" v-bind:class="{active: isFavorites}">Favorites</router-link>
+    <router-link :to="{name: 'my-deals'}" v-bind:class="{active: isMyDeals}">My Deals</router-link>
   </div>
 </div>
       <div class="content-wrapper">
