@@ -45,10 +45,13 @@
           <vs-input :key="loaded" v-else v-money="money" name="Discount" label-placeholder="Discount" v-model.lazy="manualDiscount" class="w-full"></vs-input>
           <vs-checkbox v-model="overrideDiscount">Override Discount</vs-checkbox>
         </div>
-        <div v-if="selectedBuilding && selectedUnits.length > 0" class="input-wrapper md:w-2/5 w-full">
-          <vs-input v-if="this.$route.params.mode != 'edit'" v-money="money" name="Rental Assumptions" :disabled="true" label-placeholder="Rental Per Month" v-model.lazy="rentalAssumptions" class="w-full"></vs-input>
-            <vs-input :key="finalAssumptions" v-if="this.$route.params.mode == 'edit'" v-money="money" name="Rental Assumptions" :disabled="true" label-placeholder="Rental Per Month" v-model.lazy="finalAssumptions" class="w-full"></vs-input>
-        </div>
+            <div v-if="selectedBuilding && selectedUnits.length > 0" class="input-wrapper md:w-2/5 w-full">
+            <vs-input v-if="this.$route.params.mode != 'edit'" v-money="money" name="Rental Assumptions" :disabled="true" label-placeholder="Rental Per Month" v-model.lazy="rentalAssumptions" class="w-full"></vs-input>
+                <vs-input :key="finalAssumptions" v-if="this.$route.params.mode == 'edit'" v-money="money" name="Rental Assumptions" :disabled="true" label-placeholder="Rental Per Month" v-model.lazy="finalAssumptions" class="w-full"></vs-input>
+            </div>
+            <div v-if="selectedBuilding && selectedUnits.length > 0" class="input-wrapper md:w-2/5 w-full">
+                <vs-input :key="perUnitPrice" v-money="money" name="Price Per Unit" :disabled="true" label-placeholder="Price Per Unit" v-model.lazy="perUnitPrice" class="w-full"></vs-input>
+            </div>
         <div v-if="this.$route.params.mode == 'edit'" class="w-full flex justify-between flex-wrap">
           <div class="flex flex-col w-full lg:w-5/12">
             <div class="preview relative" v-if="this.newDeal.offeringMemorandum">
@@ -130,6 +133,7 @@
                 doneFetching: false,
                 price: "",
                 discount: "",
+                perUnitPrice: "",
             }
         },
         components: {
@@ -418,7 +422,7 @@
                     }
                 })
                 console.log(newSum);
-                this.finalAssumptions = newSum;
+                this.finalAssumptions = newSum * 100;
 
                 let newPrice = 0;
                 this.selectedUnits.forEach(function(item){
@@ -427,7 +431,7 @@
                     console.log(newPrice);
                 });
                 console.log(newPrice);
-                this.price = newPrice;
+                this.price = newPrice * 100;
                 //this.manualPrice = newPrice;
 
                 let newDiscount = 0;
@@ -442,7 +446,51 @@
                     }
                 });
                 console.log(this.discount);
-                this.discount = newDiscount.toFixed(2);
+                this.discount = (newDiscount).toFixed(2);
+
+                if(this.selectedUnits != null && this.selectedUnits.length > 0){
+                let newPerUnitPrice = 0;
+                this.selectedUnits.forEach(function(item){
+                    if(item.dealPrice != null){
+                        newPerUnitPrice  = newPerUnitPrice + item.dealPrice
+                    }
+                    console.log(newPerUnitPrice )
+                })
+                if(this.overridePrice == false) this.perUnitPrice = (newPerUnitPrice  / this.selectedUnits.length).toFixed(2);
+                if(this.overridePrice == true && typeof this.manualPrice == 'string') this.perUnitPrice = ((parseFloat(this.manualPrice.replace(/,/g, ''))).toFixed(2) / this.selectedUnits.length).toFixed(2);
+                if(this.overridePrice == true && typeof this.manualPrice != 'string') this.perUnitPrice = ((parseFloat(this.manualPrice) / 100).toFixed(2) / this.selectedUnits.length).toFixed(2);
+                console.log(parseFloat(this.manualPrice));
+                }
+            },
+            overridePrice: function(){
+                 if(this.selectedUnits != null && this.selectedUnits.length > 0){
+                let newPerUnitPrice = 0;
+                this.selectedUnits.forEach(function(item){
+                    if(item.dealPrice != null){
+                        newPerUnitPrice  = newPerUnitPrice + item.dealPrice
+                    }
+                    console.log(newPerUnitPrice )
+                })
+                if(this.overridePrice == false) this.perUnitPrice = (newPerUnitPrice  / this.selectedUnits.length).toFixed(2);
+                if(this.overridePrice == true && typeof this.manualPrice == 'string') this.perUnitPrice = ((parseFloat(this.manualPrice.replace(/,/g, ''))).toFixed(2) / this.selectedUnits.length).toFixed(2);
+                if(this.overridePrice == true && typeof this.manualPrice != 'string') this.perUnitPrice = ((parseFloat(this.manualPrice) / 100).toFixed(2) / this.selectedUnits.length).toFixed(2);
+                console.log(parseFloat(this.manualPrice));
+                }
+            },
+            manualPrice: function(){
+                 if(this.selectedUnits != null && this.selectedUnits.length > 0){
+                let newPerUnitPrice = 0;
+                this.selectedUnits.forEach(function(item){
+                    if(item.dealPrice != null){
+                        newPerUnitPrice  = newPerUnitPrice + item.dealPrice
+                    }
+                    console.log(newPerUnitPrice )
+                })
+                if(this.overridePrice == false) this.perUnitPrice = (newPerUnitPrice  / this.selectedUnits.length).toFixed(2);
+                if(this.overridePrice == true && typeof this.manualPrice == 'string') this.perUnitPrice = ((parseFloat(this.manualPrice.replace(/,/g, ''))).toFixed(2) / this.selectedUnits.length).toFixed(2);
+                if(this.overridePrice == true && typeof this.manualPrice != 'string') this.perUnitPrice = ((parseFloat(this.manualPrice) / 100).toFixed(2) / this.selectedUnits.length).toFixed(2);
+                console.log(parseFloat(this.manualPrice));
+                }
             }
         },
         created() {
@@ -462,6 +510,8 @@
     margin-bottom: 20px;
     display: flex;
     flex-direction: column;
+    justify-content: flex-start;
+    min-height: 120px;
   }
 
   .create-border{

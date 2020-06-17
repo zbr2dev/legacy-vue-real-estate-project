@@ -173,6 +173,9 @@
                     let parentProp = {};
                     parentProp.id = this.createdUnit.data.createUnit.id;
                     parentProp.nickname = this.createdUnit.data.createUnit.nickname
+                    parentProp.price = this.createdUnit.data.createUnit.price
+                    parentProp.dealPrice = this.createdUnit.data.createUnit.dealPrice
+                    parentProp.rentalAssumptions = this.createdUnit.data.createUnit.rentalAssumptions
                     this.$emit('unitCreated', parentProp);
                     if(this.dealMode != true) {this.$router.push('../../devtools/3/create');}
                 } else {
