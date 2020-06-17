@@ -48,9 +48,29 @@
         <v-select placeholder="Select Privacy" :options="['Private', 'Public', 'Hidden']" v-model="selectedPrivacy" class="w-full md:w-5/12"></v-select>
         <v-select multiple placeholder="Select Amenities" :options="this.amenities" v-model="selectedAmenities" class="w-11/12"></v-select>
         <v-select multiple placeholder="Select Views" :options="this.views" v-model="selectedViews" class="w-11/12"></v-select>
-        <div v-if="this.$route.params.mode != 'edit'" class="w-full upload md:w-1/3 flex flex-col"><h4>Upload Unit Images</h4><input type="file" multiple id="uploadUnitImages"></div>
-        <div v-if="this.$route.params.mode != 'edit'" class="w-full upload md:w-1/3 flex flex-col"><h4>Upload Unit Videos</h4><input type="file" multiple id="uploadUnitVideos"></div>
-        <div v-if="this.$route.params.mode != 'edit'" class="w-full upload md:w-1/3 flex flex-col justify-center"><h4>Upload Unit Brochure</h4><input type="file" id="uploadUnitBrochure"></div>
+        <div v-if="this.$route.params.mode == 'edit'" class="w-full flex justify-between flex-wrap">
+          <div class="flex flex-col w-full lg:w-3/12">
+            <div v-for="item,index in imageLinks" class="border-pdf pdf-wrapper m-2 relative">
+              <img :src="item" class="img-preview"></img>
+              <vs-button @click="deleteImage(index)" type="flat" class="absolute delete-btn">X</vs-button>
+            </div>
+          </div>
+          <div class="flex flex-col w-full lg:w-3/12">
+            <div v-for="item,index in videoLinks" class="border-pdf pdf-wrapper m-2 relative">
+              <iframe :src="item" class="img-preview"></iframe>
+              <vs-button type="flat" @click="deleteVideo(index)" class="absolute delete-btn">X</vs-button>
+            </div>
+          </div>
+          <div class="flex flex-col w-full lg:w-4/12">
+            <div class="preview relative" v-if="this.newUnit.marketingCollateral">
+              <pdf :src="pdfLink" class="brochure"></pdf>
+              <vs-button @click="deleteCollateral" type="flat" class="absolute delete-btn">X</vs-button>
+            </div>
+          </div>
+        </div>
+        <div class="w-full upload md:w-1/3 flex flex-col"><h4>Upload Unit Images</h4><input type="file" multiple id="uploadUnitImages"></div>
+        <div class="w-full upload md:w-1/3 flex flex-col"><h4>Upload Unit Videos</h4><input type="file" multiple id="uploadUnitVideos"></div>
+        <div class="w-full upload md:w-1/3 flex flex-col justify-center"><h4>Upload Unit Brochure</h4><input type="file" id="uploadUnitBrochure"></div>
         <div class="input-wrapper w-full flex items-center justify-center">
           <vs-checkbox v-model="rentalAllowed">Rental Approved?</vs-checkbox>
         </div>
@@ -101,6 +121,9 @@
                     masked: false
                 },
                 loaded: false,
+                pdfLink: "",
+                imageLinks: [],
+                videoLinks: [],
             }
         },
         components: {
@@ -136,7 +159,8 @@
                     this.storagePutUnitImage();
                     this.storagePutUnitVideo();
                     this.storagePutUnitBrochure();
-                    console.log(this.createNewUnit.price);
+                    this.createNewUnit.marketingCollateral = this.newUnit.marketingCollateral;
+                    //console.log(this.createNewUnit.price);
                     this.createdUnit = await API.graphql(graphqlOperation(createUnit, {input: this.createNewUnit}));
                     //console.log(this.createdUnit);
                     let parentProp = {};
@@ -150,10 +174,20 @@
                     delete unitInput.buildingName;
                     delete unitInput.createdDate;
                     delete unitInput.deal;
-                    delete unitInput.images;
                     delete unitInput.owner;
-                    delete unitInput.videos;
                     delete unitInput.community;
+                    this.storagePutUnitBrochure();
+                    console.log(this.newUnit.marketingCollateral);
+                    console.log("ama collateral")
+                    unitInput.marketingCollateral = this.newUnit.marketingCollateral;
+                    //console.log(unitInput.marketingCollateral);
+                    //console.log("I'm collateral");
+                    this.storagePutUnitVideoAdd();
+                    unitInput.videos = this.newUnit.videos;
+                    if(unitInput.videos == undefined) unitInput.videos = null;
+                    this.storagePutUnitImageAdd();
+                    unitInput.images = this.newUnit.images;
+                    if(unitInput.images == undefined) unitInput.images = null;
                     unitInput.price = this.price.replace(/,/g, '');
                     unitInput.dealPrice = this.dealPrice.replace(/,/g, '');
                     unitInput.price = parseFloat(unitInput.price);
@@ -163,6 +197,7 @@
                     unitInput.privacy = this.selectedPrivacy;
                     unitInput.rentalApproval = this.rentalAllowed;
                     console.log(unitInput);
+                    console.log("ama input")
                     this.createdUnit = await API.graphql(graphqlOperation(updateUnit, {input: unitInput}));
                     this.$router.push('../../devtools/3');
                 }
@@ -173,7 +208,7 @@
                 let newAmenities = [];
                 this.amenities.forEach(function (item){
                     newAmenities.push(item.name);
-                    console.log(newAmenities);
+                    //console.log(newAmenities);
                 })
                 this.amenities = newAmenities;
             },
@@ -183,24 +218,25 @@
                 let newViews = [];
                 this.views.forEach(function (item){
                     newViews.push(item.name);
-                    console.log(newViews);
+                    //console.log(newViews);
                 })
                 this.views = newViews;
             },
             async listCommunities(){
                 this.communities = await API.graphql(graphqlOperation(listCommunitys));
-                console.log(this.communities);
+                //console.log(this.communities);
             },
             async listBuildings(){
                 this.buildings = await API.graphql(graphqlOperation(listBuildings));
-                console.log(this.buildings);
+                //console.log(this.buildings);
             },
             async getUnit(){
                 if(this.$route.params.mode == "edit"){
                 let buffer = await API.graphql(graphqlOperation(getUnit, {id: this.$route.params.id }))
-                console.log(buffer);
+                //console.log(buffer);
                 buffer = buffer.data.getUnit;
                 this.newUnit = buffer;
+
                 this.price = this.newUnit.price * 100;
                 this.dealPrice = this.newUnit.dealPrice * 100;
                 this.loaded = true;
@@ -208,6 +244,26 @@
                 this.selectedPrivacy = buffer.privacy;
                 this.selectedAmenities = buffer.amenities;
                 this.selectedViews = buffer.views;
+                    if(this.newUnit.marketingCollateral != null) {
+                        Storage.get(this.newUnit.marketingCollateral).then(result => this.pdfLink = result);
+                        //console.log(this.pdfLink);
+                        //console.log("I'm link");
+                    }
+                }
+                if(this.newUnit.images != null && this.newUnit.images.length > 0) {
+                    let imagesArray = []
+                    this.newUnit.images.forEach(function(item){
+                        Storage.get(item).then(result => imagesArray.push(result))
+                    })
+                    this.imageLinks = imagesArray;
+                }
+                console.log(this.newUnit);
+                if(this.newUnit.videos != null && this.newUnit.videos.length > 0) {
+                    let videosArray = []
+                    this.newUnit.videos.forEach(function(item){
+                        Storage.get(item).then(result => videosArray.push(result))
+                    })
+                    this.videoLinks = videosArray;
                 }
             },
             uuidv4() {
@@ -229,13 +285,35 @@
                       .catch(err => console.log(err));
 
                 })
-                console.log(unitImagesArray);
+                //console.log(unitImagesArray);
                 this.createNewUnit.images = unitImagesArray;
+            },
+            storagePutUnitImageAdd(){
+                if(document.getElementById('uploadUnitImages') != null & document.getElementById('uploadUnitImages').files.length > 0) {
+                    const selectedFile = document.getElementById('uploadUnitImages').files;
+                    let uuidImageName = this.uuid;
+                    let unitImagesArray = [];
+                    selectedFile.forEach(function (item) {
+
+                        unitImagesArray.push(uuidImageName + item.name);
+                        Storage.put(uuidImageName + item.name, item, {
+                            contentType: item.type
+                        })
+                            .then(result => console.log(result))
+                            .catch(err => console.log(err));
+
+                    })
+                    console.log(this.newUnit.images);
+
+                    if(this.newUnit.images == null) this.newUnit.images = [];
+                    this.newUnit.images = this.newUnit.images.concat(unitImagesArray);
+                    console.log(this.newUnit.images);
+                }
             },
             fixBuilding(){
                 if(this.building != ''){
-                    console.log(this.building);
-                    console.log("I'm somewhere here")
+                    //console.log(this.building);
+                    //console.log("I'm somewhere here")
                     this.selectedBuilding = this.building
                 }
             },
@@ -251,31 +329,68 @@
                     .then (result => console.log(result))
                     .catch(err => console.log(err));
                     })
-                console.log(unitVideosArray)
+                console.log(this.createNewUnit.videos)
                 this.createNewUnit.videos = unitVideosArray;
+                console.log(this.createNewUnit.videos)
 
             },
-            storagePutUnitBrochure(){
-                const selectedBrochure = document.getElementById('uploadUnitBrochure').files;
-                //console.log(selectedBrochure);
-                let uuidBrochureName = this.uuid;
-                let unitBrochureArray = [];
-                selectedBrochure.forEach(function(item) {
-                    unitBrochureArray.push(uuidBrochureName + item.name);
-                    Storage.put(uuidBrochureName + item.name, item, {
+            storagePutUnitVideoAdd(){
+                if(document.getElementById('uploadUnitVideos') != null & document.getElementById('uploadUnitVideos').files.length > 0) {
+                const selectedVideo = document.getElementById('uploadUnitVideos').files;
+                let uuidVideoName = this.uuid;
+                let unitVideosArray = [];
+                selectedVideo.forEach(function(item) {
+                    unitVideosArray.push(uuidVideoName + item.name);
+                    Storage.put(uuidVideoName + item.name, item, {
                         contentType: item.type
                     })
                         .then (result => console.log(result))
-                     .catch(err => console.log(err));
+                        .catch(err => console.log(err));
                 })
-               // console.log(uuidBrochureName)
-               this.createNewUnit.marketingCollateral = unitBrochureArray[0];
-                console.log(this.createNewUnit);
+                //console.log(unitVideosArray)
+                    if(this.newUnit.videos == null) this.newUnit.videos = [];
+                this.newUnit.videos = this.newUnit.videos.concat(unitVideosArray);
+                }
+            },
+            storagePutUnitBrochure(){
+                    if(document.getElementById('uploadUnitBrochure') != null && document.getElementById('uploadUnitBrochure').files.length > 0) {
+                        const selectedBrochure = document.getElementById('uploadUnitBrochure').files;
+                        ////console.log(selectedBrochure);
+                        let uuidBrochureName = this.uuid;
+                        let unitBrochureArray = [];
+                        selectedBrochure.forEach(function (item) {
+                            unitBrochureArray.push(uuidBrochureName + item.name);
+                            Storage.put(uuidBrochureName + item.name, item, {
+                                contentType: item.type
+                            })
+                                .then(result => console.log(result))
+                                .catch(err => console.log(err));
+                        })
+                        // //console.log(uuidBrochureName)
+                        //console.log(this.newUnit.marketingCollateral);
+                        this.newUnit.marketingCollateral = unitBrochureArray[0];
+                        console.log(this.newUnit.marketingCollateral);
+                        console.log("WEAREHERE")
+                    }
             },
             cl() {
                 this.newUnit.price = this.newUnit.price.replace(/,/g, '');
                 this.newUnit.price = this.newUnit.price.replace(/$/g, '');
-                console.log(parseFloat(this.newUnit.price));
+                //console.log(parseFloat(this.newUnit.price));
+            },
+            deleteCollateral(){
+                this.pdfLink = "";
+                this.newUnit.marketingCollateral = null;
+                console.log(this.newUnit.marketingCollateral);
+                console.log("I'm deleted")
+            },
+            deleteImage(index){
+                this.imageLinks.splice(index,1);
+                this.newUnit.images.splice(index,1);
+            },
+            deleteVideo(index){
+                this.videoLinks.splice(index,1);
+                this.newUnit.videos.splice(index,1);
             }
         },
         computed: {
@@ -332,5 +447,13 @@
   }
   .upload h4{
     margin-bottom: 12px;
+  }
+  .img-preview{
+    max-width: 100%;
+    height: auto;
+  }
+  .delete-btn{
+    top: 0;
+    right: 0;
   }
 </style>
