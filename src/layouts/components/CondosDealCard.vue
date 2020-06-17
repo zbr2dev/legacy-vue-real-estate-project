@@ -3,7 +3,7 @@
     <template slot="no-body">
       <img v-if="titleImage == ''" src="https://sydneyexpert.com/wp-content/uploads/2019/11/Sydney-street-in-the-Rocks-at-night.jpg" alt="user-profile-cover" class="responsive overlay-img">
       <img v-else :src="titleImage" alt="user-profile-cover" class="responsive overlay-img">
-      <vs-icon size="medium" color="#fbbf81" @click.stop="addToFavorites(deal.id)" class="save cursor-pointer" :icon="($store.state.userObject.favorites.includes(deal.id)) ? 'favorite' : 'favorite_border'"></vs-icon>
+      <vs-icon size="medium" color="#fbbf81" @click.stop="addToFavorites(deal.id)" class="save cursor-pointer" :icon="(this.$store.state.userObject.favorites.includes(deal.id)) ? 'favorite' : 'favorite_border'"></vs-icon>
       <div class="card-overlay text-white h-full flex flex-col justify-center">
         <p v-if="deal.building!=null" class="building-status text-center mb-2">{{deal.building.status}}</p>
         <h4 class="text-white text-center mb-4 deal-title">{{deal.title}}</h4>
@@ -118,7 +118,7 @@
                 }
             }
         },
-mounted(){
+created(){
             this.cl();
             this.findImage();
 }
@@ -128,7 +128,7 @@ mounted(){
 <style>
   .vx-card{
     border-radius: 15px;
-    height: 430px;
+    height: 430px !important;
     width:330px !important;
     background-color: #e6e6e6;
     margin-top: 20px;

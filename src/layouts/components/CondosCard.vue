@@ -1,5 +1,5 @@
 <template>
-  <vx-card actionable no-shadow class="card-alignment flex-grow" style="">
+  <vx-card actionable no-shadow class="card-alignment flex-grow" style="" id="dashboardcard">
     <router-link :to="link">
     <div class="flex flex-col items-end justify-between h-full">
       <div class="h-1/3 flex flex-col items-end" style="height: 33%;">
@@ -95,22 +95,27 @@
     }
 </script>
 
-<style scoped>
-  .vx-card{
+<style lang="scss" scoped>
+  #dashboardcard {
+
+  .vx-card {
     border-radius: 15px;
     height: 364px;
-    width:23%;
+    width: 23%;
     background-color: #e6e6e6;
     margin-top: 20px;
     cursor: pointer;
   }
-  .vx-card__collapsible-content{
+
+  .vx-card__collapsible-content {
     height: 100%;
   }
-  .vx-card__body{
+
+  .vx-card__body {
     height: 100%;
   }
-  .vx-card .card-info-container{
+
+  .vx-card .card-info-container {
     display: flex;
     flex-direction: column;
     align-items: flex-end;
@@ -118,10 +123,12 @@
     color: #707070;
     text-align: end;
   }
-  .vx-card a{
+
+  .vx-card a {
     color: #707070;
   }
-  .name{
+
+  .name {
     text-align: end;
     font-size: 31px;
     color: #fbbf81;
@@ -133,28 +140,35 @@
     margin-top: 1.5%;
   }
 
-  @media(max-width:1200px){
-    .vx-card{
+  @media (max-width: 1200px) {
+    .vx-card {
       width: 30%;
     }
-    .name{
+
+    .name {
       width: 100%;
     }
   }
-  @media(max-width: 800px){
+
+  @media (max-width: 800px) {
     .vx-card {
       width: 48%;
     }
-    .name{
+
+    .name {
       width: 80%;
     }
   }
-  @media(max-width: 602px){
-    .vx-card{
+
+  @media (max-width: 602px) {
+    .vx-card {
       width: 100%;
     }
-    .name{
+
+    .name {
       width: 100%;
     }
+  }
+
   }
 </style>
