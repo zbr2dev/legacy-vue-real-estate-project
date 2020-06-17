@@ -74,6 +74,7 @@ export const listBuildings = /* GraphQL */ `
           nickname
           price
           dealPrice
+          rentalAssumptions
           }
         }
         userAccess
@@ -737,6 +738,9 @@ export const editDeal = /* GraphQL */ `
           items{
           id
           nickname
+          rentalAssumptions
+          price
+          dealPrice
           }
         }
         userAccess
@@ -777,6 +781,9 @@ export const editDeal = /* GraphQL */ `
           status
           owner
           rentalApproval
+          rentalAssumptions
+          price
+          dealPrice
         }
         nextToken
       }

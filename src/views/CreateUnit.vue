@@ -43,6 +43,9 @@
         <div class="input-container">
         <vs-input name="Developer Incentive" label-placeholder="Unit Developer Incentive" v-model="newUnit.devIncentive" class="w-full"></vs-input>
         </div>
+        <div class="input-container">
+        <vs-input :key="loaded" name="Rental Assumptions" label-placeholder="Monthly Rental Price" v-money="money" v-model.lazy="rentalPrice" class="w-full"></vs-input>
+        </div>
         <vs-textarea label="Unit Description" v-model="newUnit.description" class="w-full sm:w-11/12"></vs-textarea>
         <v-select :disabled="this.$route.params.mode == 'edit' || this.dealMode == true" placeholder="Select Building" label="name" :options="buildings.data.listBuildings.items" v-model="selectedBuilding" class="w-full md:w-5/12"></v-select>
         <v-select placeholder="Select Privacy" :options="['Private', 'Public', 'Hidden']" v-model="selectedPrivacy" class="w-full md:w-5/12"></v-select>
@@ -74,8 +77,8 @@
         <div class="input-wrapper w-full flex items-center justify-center">
           <vs-checkbox v-model="rentalAllowed">Rental Approved?</vs-checkbox>
         </div>
-        <vs-button v-if="this.$route.params.mode != 'edit'" @click="createUnit()" :disabled="!validateForm" class="sm:w-1/4">Create</vs-button>
-        <vs-button v-else @click="createUnit()" :disabled="!validateForm" class="sm:w-1/4">Update</vs-button>
+        <vs-button v-if="this.$route.params.mode != 'edit'" @click="createUnit()" :disabled="!validateForm" class="sm:w-1/4 mt-2">Creat Unite</vs-button>
+        <vs-button v-else @click="createUnit()" :disabled="!validateForm" class="sm:w-1/4 mt-2">Update Unit</vs-button>
       </div>
     </div>
   </div>
@@ -124,6 +127,7 @@
                 pdfLink: "",
                 imageLinks: [],
                 videoLinks: [],
+                rentalPrice: "",
             }
         },
         components: {
@@ -156,6 +160,9 @@
                     this.createNewUnit.privacy = this.selectedPrivacy
                     this.createNewUnit.owner = this.$store.state.userObject.id;
                     this.createNewUnit.rentalApproval = this.rentalAllowed;
+                    this.createNewUnit.rentalAssumptions = this.rentalPrice.replace(/,/g, '');
+                    let transformRental = parseFloat(this.createNewUnit.rentalAssumptions);
+                    this.createNewUnit.rentalAssumptions = transformRental;
                     this.storagePutUnitImage();
                     this.storagePutUnitVideo();
                     this.storagePutUnitBrochure();
@@ -166,8 +173,11 @@
                     let parentProp = {};
                     parentProp.id = this.createdUnit.data.createUnit.id;
                     parentProp.nickname = this.createdUnit.data.createUnit.nickname
+                    parentProp.price = this.createdUnit.data.createUnit.price
+                    parentProp.dealPrice = this.createdUnit.data.createUnit.dealPrice
+                    parentProp.rentalAssumptions = this.createdUnit.data.createUnit.rentalAssumptions
                     this.$emit('unitCreated', parentProp);
-                    if(this.dealMode != true) {this.$router.push('../../devtools/3');}
+                    if(this.dealMode != true) {this.$router.push('../../devtools/3/create');}
                 } else {
                     let unitInput = this.newUnit;
                     delete unitInput.accessRequets;
@@ -196,10 +206,13 @@
                     unitInput.views = this.selectedViews;
                     unitInput.privacy = this.selectedPrivacy;
                     unitInput.rentalApproval = this.rentalAllowed;
+                    unitInput.rentalAssumptions = this.rentalPrice.replace(/,/g, '');
+                    let transformRental = parseFloat(unitInput.rentalAssumptions);
+                    unitInput.rentalAssumptions = transformRental;
                     console.log(unitInput);
                     console.log("ama input")
                     this.createdUnit = await API.graphql(graphqlOperation(updateUnit, {input: unitInput}));
-                    this.$router.push('../../devtools/3');
+                    this.$router.push('../../devtools/3/update');
                 }
             },
             async listAmenities(){
@@ -239,11 +252,13 @@
 
                 this.price = this.newUnit.price * 100;
                 this.dealPrice = this.newUnit.dealPrice * 100;
-                this.loaded = true;
                 this.selectedBuilding = buffer.buildingName;
                 this.selectedPrivacy = buffer.privacy;
                 this.selectedAmenities = buffer.amenities;
                 this.selectedViews = buffer.views;
+                console.log(buffer);
+                this.rentalPrice = buffer.rentalAssumptions * 100;
+                console.log(this.rentalPrice);
                     if(this.newUnit.marketingCollateral != null) {
                         Storage.get(this.newUnit.marketingCollateral).then(result => this.pdfLink = result);
                         //console.log(this.pdfLink);
@@ -257,6 +272,7 @@
                     })
                     this.imageLinks = imagesArray;
                 }
+                this.loaded = true;
                 console.log(this.newUnit);
                 if(this.newUnit.videos != null && this.newUnit.videos.length > 0) {
                     let videosArray = []

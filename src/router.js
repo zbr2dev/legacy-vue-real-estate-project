@@ -188,7 +188,7 @@ const router = new Router({
                     component: () => import('./views/Profile'),
                 },
                 {
-                    path: '/devtools/:index?',
+                    path: '/devtools/:index?/:action?',
                     name: 'devtools',
                     component: () => import('./views/DeveloperTools'),
                     meta: {

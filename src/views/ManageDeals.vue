@@ -43,8 +43,8 @@
 
 
           <vs-td :data="data[indextr].id">
-            <router-link class="ml-2 mr-2" :to="'../deal-details/' + data[indextr].id" target="_blank"><vs-icon color="#626262" size="small" icon="visibility"></vs-icon></router-link>
-            <router-link  class="ml-2 mr-2" :to="'../create-deal/' + data[indextr].id + '/edit'" target="_blank"><vs-icon color="#626262" size="small" icon="create"></vs-icon></router-link>
+            <router-link class="ml-2 mr-2" :to="'../../deal-details/' + data[indextr].id" target="_blank"><vs-icon color="#626262" size="small" icon="visibility"></vs-icon></router-link>
+            <router-link  class="ml-2 mr-2" :to="'../../create-deal/' + data[indextr].id + '/edit'" target="_blank"><vs-icon color="#626262" size="small" icon="create"></vs-icon></router-link>
             <vs-icon @click="deleteDeal(data[indextr].id, indextr)" color="#626262" size="small" class="ml-2 mr-2 cursor-pointer" icon="delete_forever"></vs-icon>
           </vs-td>
         </vs-tr>

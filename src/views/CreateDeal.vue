@@ -18,7 +18,7 @@
         </div>-->
         <div class="input-wrapper md:w-2/5 w-full">
         <vs-input v-if="overridePrice" v-money="money" name="Price" label-placeholder="Price" v-model.lazy="manualPrice" class="w-full"></vs-input>
-          <vs-input v-if="!overridePrice" v-money="money" :disabled="true" name="Price" label-placeholder="Price" v-model.lazy="price" class="w-full"></vs-input>
+          <vs-input :key="price" v-if="!overridePrice" v-money="money" :disabled="true" name="Price" label-placeholder="Price" v-model.lazy="price" class="w-full"></vs-input>
           <vs-checkbox v-model="overridePrice">Override Price</vs-checkbox>
         </div>
         <div class="input-wrapper md:w-2/5 w-full">
@@ -41,10 +41,17 @@
           <create-unit :building="selectedBuilding" @unitCreated="addUnit" :dealMode="true" class="create"></create-unit>
         </div>
         <div v-if="selectedBuilding && selectedUnits.length > 0" class="input-wrapper md:w-2/5 w-full">
-          <vs-input v-if="!overrideDiscount && this.$route.params.mode != 'edit'" v-money="money" name="Dollar Values" :disabled="true" label-placeholder="Dollar Values" v-model.lazy="discount" class="w-full"></vs-input>
-          <vs-input :key="loaded" v-else v-money="money" name="Dollar Values" label-placeholder="Dollar Values" v-model.lazy="manualDiscount" class="w-full"></vs-input>
+          <vs-input :key="discount" v-if="!overrideDiscount" v-money="money" name="Discount" :disabled="true" label-placeholder="Discount" v-model.lazy="discount" class="w-full"></vs-input>
+          <vs-input :key="loaded" v-else v-money="money" name="Discount" label-placeholder="Discount" v-model.lazy="manualDiscount" class="w-full"></vs-input>
           <vs-checkbox v-model="overrideDiscount">Override Discount</vs-checkbox>
         </div>
+            <div v-if="selectedBuilding && selectedUnits.length > 0" class="input-wrapper md:w-2/5 w-full">
+            <vs-input v-if="this.$route.params.mode != 'edit'" v-money="money" name="Rental Assumptions" :disabled="true" label-placeholder="Rental Per Month" v-model.lazy="rentalAssumptions" class="w-full"></vs-input>
+                <vs-input :key="finalAssumptions" v-if="this.$route.params.mode == 'edit'" v-money="money" name="Rental Assumptions" :disabled="true" label-placeholder="Rental Per Month" v-model.lazy="finalAssumptions" class="w-full"></vs-input>
+            </div>
+            <div v-if="selectedBuilding && selectedUnits.length > 0" class="input-wrapper md:w-2/5 w-full">
+                <vs-input :key="perUnitPrice" v-money="money" name="Price Per Unit" :disabled="true" label-placeholder="Price Per Unit" v-model.lazy="perUnitPrice" class="w-full"></vs-input>
+            </div>
         <div v-if="this.$route.params.mode == 'edit'" class="w-full flex justify-between flex-wrap">
           <div class="flex flex-col w-full lg:w-5/12">
             <div class="preview relative" v-if="this.newDeal.offeringMemorandum">
@@ -122,6 +129,11 @@
                 loaded: false,
                 pdfLink: "",
                 docLinks: [],
+                finalAssumptions: "",
+                doneFetching: false,
+                price: "",
+                discount: "",
+                perUnitPrice: "",
             }
         },
         components: {
@@ -147,14 +159,18 @@
                     this.newDeal.dealBuildingId = this.selectedBuilding.id;
                     this.newDeal.rentalApproval = this.rentalAllowed;
                     if(!this.overrideDiscount){
-                        this.newDeal.discount = this.discount;
+                        let newDiscount = this.discount.replace(/,/g, '');
+                        newDiscount = parseFloat(newDiscount);
+                        this.newDeal.discount = newDiscount;
                     } else {
                         let newDiscount = this.manualDiscount.replace(/,/g, '');
                         newDiscount = parseFloat(newDiscount)
                         this.newDeal.discount = newDiscount;
                     }
                     if(!this.overridePrice){
-                        this.newDeal.dollarValues = this.price;
+                        let newPrice = this.price.replace(/,/g, '');
+                        newPrice = parseFloat(newPrice);
+                        this.newDeal.dollarValues = newPrice;
                     } else {
                         let newPrice = this.manualPrice.replace(/,/g, '');
                         newPrice = parseFloat(newPrice)
@@ -167,7 +183,7 @@
                         unit.unitDealId = dealContext.data.createDeal.id;
                         await API.graphql(graphqlOperation(updateUnit, {input: unit}))
                     })
-                    this.$router.push('../../devtools/5');
+                    this.$router.push('../../devtools/5/create');
                 } else {
                     let updateInput = {};
                     updateInput.id = this.newDeal.id;
@@ -181,14 +197,18 @@
                     updateInput.offeringMemorandum = this.newDeal.offeringMemorandum;
                     if(document.getElementById('uploadOtherDocs') != null) {updateInput.otherDocs = this.newDeal.otherDocs;}
                     if(!this.overrideDiscount){
-                       updateInput.discount = this.discount;
+                       let newDiscount = this.discount.replace(/,/g, '');
+                        newDiscount = parseFloat(newDiscount);
+                       updateInput.discount = newDiscount;
                     } else {
                         let newDiscount = this.manualDiscount.replace(/,/g, '');
                         newDiscount = parseFloat(newDiscount)
                         updateInput.discount = newDiscount;
                     }
                     if(!this.overridePrice){
-                        updateInput.dollarValues = this.price;
+                        let newPrice = this.price.replace(/,/g, '');
+                        newPrice = parseFloat(newPrice);
+                        updateInput.dollarValues = newPrice;
                     } else {
                         let newPrice = this.manualPrice.replace(/,/g, '');
                         newPrice = parseFloat(newPrice)
@@ -207,7 +227,7 @@
                             await API.graphql(graphqlOperation(updateUnit, {input: unit}))
                         })
                     }
-                    this.$router.push('../../devtools/5');
+                    this.$router.push('../../devtools/5/update');
                 }
 
 
@@ -272,6 +292,7 @@
                         console.log("We're new links");
                         this.docLinks = newLinks;
                     }
+                    this.doneFetching = true;
                     //console.log(this.newDeal);
                     //console.log(this.selectedBuilding[0]);
                     //console.log("We're here!!!");
@@ -340,7 +361,7 @@
                             .catch(err => console.log(err));
                     })
                     // console.log(uuidBrochureName)
-
+                    if(this.newDeal.otherDocs == null) this.newDeal.otherDocs = []
                     this.newDeal.otherDocs = this.newDeal.otherDocs.concat(buildingOtherDocsArray);
                     //console.log(this.createNewDeal.buildingOtherDocsArray);
                     //console.log(this.createNewDeal);
@@ -376,7 +397,43 @@
           validateForm(){
               return !this.errors.any() && this.selectedBuilding && this.selectedUnits.length > 0 && this.newDeal.privacy;
           },
-            discount(){
+            rentalAssumptions(){
+                let newRental = 0;
+                this.selectedUnits.forEach(function(item){
+                    console.log(item);
+                    newRental = newRental + item.rentalAssumptions;
+                    console.log(newRental);
+                })
+                console.log(newRental);
+                return newRental
+            }
+        },
+        watch: {
+            selectedUnits: function(){
+                console.log("I'm watch")
+                let newSum = 0;
+                //let newPrice = this.manualPrice;
+                let checkFetch = this.doneFetching
+                this.selectedUnits.forEach(function(item){
+                    console.log(item.rentalAssumptions);
+                    if(item.rentalAssumptions != null){  newSum = newSum + item.rentalAssumptions;
+                    //if(checkFetch == true) newPrice = newPrice + item.price
+                    console.log(newSum);
+                    }
+                })
+                console.log(newSum);
+                this.finalAssumptions = newSum * 100;
+
+                let newPrice = 0;
+                this.selectedUnits.forEach(function(item){
+                    console.log(item);
+                    newPrice = newPrice + item.price;
+                    console.log(newPrice);
+                });
+                console.log(newPrice);
+                this.price = newPrice * 100;
+                //this.manualPrice = newPrice;
+
                 let newDiscount = 0;
                 this.selectedUnits.forEach(function(item){
                     if(item.dealPrice != null){
@@ -388,18 +445,52 @@
                     console.log(newDiscount);
                     }
                 });
-                console.log(newDiscount);
-                return newDiscount
-            },
-            price(){
-                let newPrice = 0;
+                console.log(this.discount);
+                this.discount = (newDiscount).toFixed(2);
+
+                if(this.selectedUnits != null && this.selectedUnits.length > 0){
+                let newPerUnitPrice = 0;
                 this.selectedUnits.forEach(function(item){
-                    console.log(item);
-                    newPrice = newPrice + item.price;
-                    console.log(newPrice);
-                });
-                console.log(newPrice);
-                return newPrice
+                    if(item.dealPrice != null){
+                        newPerUnitPrice  = newPerUnitPrice + item.dealPrice
+                    }
+                    console.log(newPerUnitPrice )
+                })
+                if(this.overridePrice == false) this.perUnitPrice = (newPerUnitPrice  / this.selectedUnits.length).toFixed(2);
+                if(this.overridePrice == true && typeof this.manualPrice == 'string') this.perUnitPrice = ((parseFloat(this.manualPrice.replace(/,/g, ''))).toFixed(2) / this.selectedUnits.length).toFixed(2);
+                if(this.overridePrice == true && typeof this.manualPrice != 'string') this.perUnitPrice = ((parseFloat(this.manualPrice) / 100).toFixed(2) / this.selectedUnits.length).toFixed(2);
+                console.log(parseFloat(this.manualPrice));
+                }
+            },
+            overridePrice: function(){
+                 if(this.selectedUnits != null && this.selectedUnits.length > 0){
+                let newPerUnitPrice = 0;
+                this.selectedUnits.forEach(function(item){
+                    if(item.dealPrice != null){
+                        newPerUnitPrice  = newPerUnitPrice + item.dealPrice
+                    }
+                    console.log(newPerUnitPrice )
+                })
+                if(this.overridePrice == false) this.perUnitPrice = (newPerUnitPrice  / this.selectedUnits.length).toFixed(2);
+                if(this.overridePrice == true && typeof this.manualPrice == 'string') this.perUnitPrice = ((parseFloat(this.manualPrice.replace(/,/g, ''))).toFixed(2) / this.selectedUnits.length).toFixed(2);
+                if(this.overridePrice == true && typeof this.manualPrice != 'string') this.perUnitPrice = ((parseFloat(this.manualPrice) / 100).toFixed(2) / this.selectedUnits.length).toFixed(2);
+                console.log(parseFloat(this.manualPrice));
+                }
+            },
+            manualPrice: function(){
+                 if(this.selectedUnits != null && this.selectedUnits.length > 0){
+                let newPerUnitPrice = 0;
+                this.selectedUnits.forEach(function(item){
+                    if(item.dealPrice != null){
+                        newPerUnitPrice  = newPerUnitPrice + item.dealPrice
+                    }
+                    console.log(newPerUnitPrice )
+                })
+                if(this.overridePrice == false) this.perUnitPrice = (newPerUnitPrice  / this.selectedUnits.length).toFixed(2);
+                if(this.overridePrice == true && typeof this.manualPrice == 'string') this.perUnitPrice = ((parseFloat(this.manualPrice.replace(/,/g, ''))).toFixed(2) / this.selectedUnits.length).toFixed(2);
+                if(this.overridePrice == true && typeof this.manualPrice != 'string') this.perUnitPrice = ((parseFloat(this.manualPrice) / 100).toFixed(2) / this.selectedUnits.length).toFixed(2);
+                console.log(parseFloat(this.manualPrice));
+                }
             }
         },
         created() {
@@ -407,6 +498,7 @@
           this.getEditDeal();
           this.uuidv4();
             this.price();
+            this.rentalAssumptions();
         }
     }
 </script>
@@ -418,6 +510,8 @@
     margin-bottom: 20px;
     display: flex;
     flex-direction: column;
+    justify-content: flex-start;
+    min-height: 120px;
   }
 
   .create-border{

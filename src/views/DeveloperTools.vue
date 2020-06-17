@@ -57,25 +57,46 @@ import CreateDeal from "./CreateDeal"
         checkRoute() {
               if(this.$route.params.index)  {
                   this.value = this.$route.params.index;
-                  if(this.$route.params.index == 3){
+                  if(this.$route.params.index == 3 && this.$route.params.action == 'create'){
                   this.$vs.notify({
                       color:'success',
                       title:'Success',
-                      text:'Unit saved successfully'
+                      text:'Success, unit added!'
                   })
                   }
-                  if(this.$route.params.index == 4){
+                  if(this.$route.params.index == 4 && this.$route.params.action == 'create'){
                       this.$vs.notify({
                           color:'success',
                           title:'Success',
-                          text:'Building saved successfully'
+                          text:'Success, building added!'
                       })
                   }
-                  if(this.$route.params.index == 5){
+                  if(this.$route.params.index == 5 && this.$route.params.action == 'create'){
                       this.$vs.notify({
                           color:'success',
                           title:'Success',
-                          text:'Deal saved successfully'
+                          text:'Success, deal added!'
+                      })
+                  }
+                  if(this.$route.params.index == 3 && this.$route.params.action == 'update'){
+                  this.$vs.notify({
+                      color:'success',
+                      title:'Success',
+                      text:'Success, unit updated!'
+                  })
+                  }
+                  if(this.$route.params.index == 4 && this.$route.params.action == 'update'){
+                      this.$vs.notify({
+                          color:'success',
+                          title:'Success',
+                          text:'Success, building updated!'
+                      })
+                  }
+                  if(this.$route.params.index == 5 && this.$route.params.action == 'update'){
+                      this.$vs.notify({
+                          color:'success',
+                          title:'Success',
+                          text:'Success, deal updated!'
                       })
                   }
               }

@@ -24,17 +24,17 @@
             <router-link to="../edit-developer" class="dropdown-link">Notifications</router-link>
           </li>
           <li class="flex py-2 px-4 cursor-pointer hover:bg-primary hover:text-white">
-            <router-link to="../access-requests" class="dropdown-link">Access Requests</router-link>
+            <router-link to="../../access-requests" class="dropdown-link">Access Requests</router-link>
           </li>
           <vs-divider class="m-1" />
           <li
               class="flex py-2 px-4 cursor-pointer hover:bg-primary hover:text-white"
               >
 
-            <router-link to="../edit-profile/1" class="dropdown-link">Edit Profile</router-link>
+            <router-link to="../../edit-profile/1" class="dropdown-link">Edit Profile</router-link>
           </li>
           <li class="flex py-2 px-4 cursor-pointer hover:bg-primary hover:text-white">
-            <router-link to="../devtools" class="dropdown-link">Developer Tools</router-link>
+            <router-link to="../../devtools" class="dropdown-link">Developer Tools</router-link>
           </li>
           <li
             class="flex py-2 px-4 cursor-pointer hover:bg-primary hover:text-white"
