@@ -59,9 +59,29 @@
           <v-select multiple placeholder="Select Amenities" :options="this.amenities" class="w-full" v-model="selectedAmenities"></v-select>
         </div>
         <vs-textarea label="Building Description" v-model="newBuilding.description" class="w-full sm:w-11/12"></vs-textarea>
-        <div v-if="this.$route.params.mode != 'edit'" class="w-full upload md:w-1/3 flex flex-col justify-end"><h4>Upload Building Images</h4><input type="file" multiple id="uploadBuildingImages"></div>
-        <div v-if="this.$route.params.mode != 'edit'" class="w-full upload md:w-1/3 flex flex-col justify-end"><h4>Upload Building Videos</h4><input type="file" multiple id="uploadBuildingVideos"></div>
-        <div v-if="this.$route.params.mode != 'edit'" class="w-full upload md:w-1/3 flex flex-col justify-end"><h4>Upload Building Floor Plans PDF</h4><input type="file" id="uploadBuildingBrochure"></div>
+        <div v-if="this.$route.params.mode == 'edit'" class="w-full flex justify-between flex-wrap">
+          <div class="flex flex-col w-full lg:w-3/12">
+            <div v-for="item,index in imageLinks" class="border-pdf pdf-wrapper m-2 relative">
+              <img :src="item" class="img-preview"></img>
+              <vs-button @click="deleteImage(index)" type="flat" class="absolute delete-btn">X</vs-button>
+            </div>
+          </div>
+          <div class="flex flex-col w-full lg:w-3/12">
+            <div v-for="item,index in videoLinks" class="border-pdf pdf-wrapper m-2 relative">
+              <iframe :src="item" class="img-preview"></iframe>
+              <vs-button type="flat" @click="deleteVideo(index)" class="absolute delete-btn">X</vs-button>
+            </div>
+          </div>
+          <div class="flex flex-col w-full lg:w-4/12">
+            <div class="preview relative" v-if="this.newBuilding.floorPlans">
+              <pdf :src="pdfLink" class="brochure"></pdf>
+              <vs-button @click="deleteFloorPlans" type="flat" class="absolute delete-btn">X</vs-button>
+            </div>
+          </div>
+        </div>
+        <div class="w-full upload md:w-1/3 flex flex-col justify-end"><h4>Upload Building Images</h4><input type="file" multiple id="uploadBuildingImages"></div>
+        <div class="w-full upload md:w-1/3 flex flex-col justify-end"><h4>Upload Building Videos</h4><input type="file" multiple id="uploadBuildingVideos"></div>
+        <div class="w-full upload md:w-1/3 flex flex-col justify-end"><h4>Upload Building Floor Plans PDF</h4><input type="file" id="uploadBuildingBrochure"></div>
         <div class="input-wrapper w-full flex items-center justify-center">
           <vs-checkbox v-model="rentalAllowed">Rental Approved?</vs-checkbox>
         </div>
@@ -78,7 +98,8 @@
     import {API, graphqlOperation, Storage} from "aws-amplify";
     import vSelect from 'vue-select'
     import moment from 'moment';
-    import {VMoney} from 'v-money'
+    import {VMoney} from 'v-money';
+    import pdf from 'vue-pdf';
     export default {
         data() {
             return {
@@ -108,10 +129,13 @@
                     masked: false
                 },
                 loaded: false,
+                imageLinks: [],
+                videoLinks: [],
+                pdfLink: "",
             }
         },
         components: {
-            vSelect,
+            vSelect, pdf
         },
         directives: {money: VMoney},
         props: {
@@ -145,17 +169,17 @@
                   this.$emit('buildingCreated', passToParent);
                  if(this.dealMode != true){this.$router.push('../../devtools/4');}
                 } else {
+                    this.storagePutBuildingBrochureAdd();
+                    this.storagePutBuildingVideoAdd();
+                    this.storagePutBuildingImageAdd();
                     let buildingInput = this.newBuilding;
                     delete buildingInput.accessRequets;
                     delete buildingInput.units;
                     delete buildingInput.createdDate;
                     delete buildingInput.deal;
-                    delete buildingInput.images;
                     delete buildingInput.owner;
-                    delete buildingInput.videos;
                     delete buildingInput.community;
                     delete buildingInput.developer;
-                    delete buildingInput.floorPlans;
                     console.log(buildingInput);
                     let transform = this.dues;
                     transform = transform.replace(/,/g, '');
@@ -183,6 +207,24 @@
                     this.selectedPrivacy = buffer.privacy;
                     this.selectedViews = buffer.views;
                     this.selectedAmenities = buffer.amenities;
+                    if(this.newBuilding.images != null && this.newBuilding.images.length > 0){
+                        let imagesArray = [];
+                        this.newBuilding.images.forEach(function(item){
+                            Storage.get(item).then(result => imagesArray.push(result));
+                        })
+                        this.imageLinks = imagesArray;
+                    }
+                    if(this.newBuilding.videos != null && this.newBuilding.videos.length > 0){
+                        let videosArray = [];
+                        this.newBuilding.videos.forEach(function(item){
+                            Storage.get(item).then(result => videosArray.push(result));
+                        })
+                        this.videoLinks = videosArray;
+                    }
+                    if(this.newBuilding.floorPlans != null){
+                        Storage.get(this.newBuilding.floorPlans).then(result => this.pdfLink = result);
+                        console.log(this.pdfLink);
+                    }
                     //this.selectedBuilding = buffer.buildingName;
                     //this.selectedPrivacy = buffer.privacy;
                     //this.selectedAmenities = buffer.amenities;
@@ -218,6 +260,22 @@
                 console.log(unitImagesArray);
                 this.createNewBuilding.images = unitImagesArray;
             },
+            storagePutBuildingImageAdd(){
+                const selectedFile = document.getElementById('uploadBuildingImages').files;
+                let uuidImageName = this.uuid;
+                let unitImagesArray = [];
+                selectedFile.forEach(function(item) {
+                    unitImagesArray.push(uuidImageName+item.name);
+                    Storage.put(uuidImageName + item.name, item, {
+                        contentType: item.type
+                    })
+                        .then (result => console.log(result))
+                        .catch(err => console.log(err));
+                })
+                console.log(unitImagesArray);
+                if(this.newBuilding.images == null) this.newBuilding.images = [];
+                this.newBuilding.images = this.newBuilding.images.concat(unitImagesArray);
+            },
             storagePutBuildingVideo(){
                 const selectedVideo = document.getElementById('uploadBuildingVideos').files;
                 let uuidVideoName = this.uuid;
@@ -232,6 +290,22 @@
                 })
                 console.log(unitVideosArray)
                 this.createNewBuilding.videos = unitVideosArray;
+            },
+            storagePutBuildingVideoAdd(){
+                const selectedVideo = document.getElementById('uploadBuildingVideos').files;
+                let uuidVideoName = this.uuid;
+                let unitVideosArray = [];
+                selectedVideo.forEach(function(item) {
+                    unitVideosArray.push(uuidVideoName + item.name);
+                    Storage.put(uuidVideoName + item.name, item, {
+                        contentType: item.type
+                    })
+                        .then (result => console.log(result))
+                        .catch(err => console.log(err));
+                })
+                console.log(unitVideosArray)
+                if(this.newBuilding.videos == null) this.newBuilding.videos = [];
+                this.newBuilding.videos = this.newBuilding.videos.concat(unitVideosArray);
             },
             storagePutBuildingBrochure(){
                 const selectedBrochure = document.getElementById('uploadBuildingBrochure').files;
@@ -248,6 +322,21 @@
                 })
                 this.createNewBuilding.floorPlans = buildingBrochureArray[0];
                 console.log(this.createNewUnit);
+            },
+            storagePutBuildingBrochureAdd(){
+                const selectedBrochure = document.getElementById('uploadBuildingBrochure').files;
+                //console.log(selectedBrochure);
+                let uuidBrochureName = this.uuid;
+                let buildingBrochureArray = [];
+                selectedBrochure.forEach(function(item) {
+                    buildingBrochureArray.push(uuidBrochureName + item.name);
+                    Storage.put(uuidBrochureName + item.name, item, {
+                        contentType: item.type
+                    })
+                        .then (result => console.log(result))
+                        .catch(err => console.log(err));
+                })
+                this.newBuilding.floorPlans = buildingBrochureArray[0];
             },
             uuidv4() {
                 this.uuid = ([1e7]+-1e3+-4e3+-8e3+-1e11).replace(/[018]/g, c =>
@@ -279,7 +368,21 @@
             async listBuildings(){
                 this.buildings = await API.graphql(graphqlOperation(listBuildings));
                 console.log(this.buildings);
-            }
+            },
+            deleteImage(index){
+                this.imageLinks.splice(index,1);
+                this.newBuilding.images.splice(index,1);
+            },
+            deleteVideo(index){
+                this.videoLinks.splice(index,1);
+                this.newBuilding.videos.splice(index,1);
+            },
+            deleteFloorPlans(){
+                this.pdfLink = "";
+                this.newBuilding.floorPlans = null;
+                console.log(this.newBuilding.floorPlans);
+                console.log("I'm deleted")
+            },
         },
         computed: {
             validateForm(){
@@ -314,5 +417,13 @@
   h4{
     margin-bottom: 12px;
     margin-top: 12px;
+  }
+  .img-preview{
+    max-width: 100%;
+    height: auto;
+  }
+  .delete-btn{
+    top: 0;
+    right: 0;
   }
 </style>
