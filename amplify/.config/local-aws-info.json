@@ -1,5 +1,10 @@
 {
-    "devfix": {
+    "testing": {
+        "configLevel": "project",
+        "useProfile": true,
+        "profileName": "default"
+    },
+    "newdev": {
         "configLevel": "project",
         "useProfile": true,
         "profileName": "default"

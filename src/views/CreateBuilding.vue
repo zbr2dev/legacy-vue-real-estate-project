@@ -85,8 +85,8 @@
         <div class="input-wrapper w-full flex items-center justify-center">
           <vs-checkbox v-model="rentalAllowed">Rental Approved?</vs-checkbox>
         </div>
-        <vs-button v-if="this.$route.params.mode != 'edit'" :disabled="!validateForm" @click="createBuilding()" class="sm:w-1/4 mt-8">Create</vs-button>
-        <vs-button v-else :disabled="!validateForm" @click="createBuilding()" class="sm:w-1/4 mt-8">Update</vs-button>
+        <vs-button v-if="this.$route.params.mode != 'edit'" :disabled="!validateForm" @click="createBuilding()" class="sm:w-1/4 mt-8">Create Building</vs-button>
+        <vs-button v-else :disabled="!validateForm" @click="createBuilding()" class="sm:w-1/4 mt-8">Update Building</vs-button>
       </div>
     </div>
   </div>
@@ -386,7 +386,7 @@
         },
         computed: {
             validateForm(){
-                return !this.errors.any() && this.newBuilding.name && this.newBuilding.city && this.newBuilding.addres && this.newBuilding.state && this.newBuilding.zip && this.newBuilding.yearBuilt && this.newBuilding.floors && this.newBuilding.totalUnits && this.selectedPrivacy && this.newBuilding.status;
+                return !this.errors.any() && this.newBuilding.name && this.newBuilding.city && this.newBuilding.addres && this.newBuilding.state && this.newBuilding.zip && this.newBuilding.yearBuilt && this.newBuilding.floors && this.newBuilding.totalUnits && this.selectedPrivacy && this.newBuilding.status && this.dues != "0.00";
             }
         },
         created() {

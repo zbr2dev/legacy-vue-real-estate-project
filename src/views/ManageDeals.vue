@@ -1,9 +1,9 @@
 <template>
   <div class="units-wrapper">
     <vs-table
-        stripe
+        :data="myDeals"
         search
-        :data="myDeals">
+        stripe>
       <template slot="header">
         <h3>
           My Deals
@@ -24,28 +24,35 @@
         </vs-th>
       </template>
       <template slot-scope="{data}">
-        <vs-tr v-if="data[indextr].building != null && data[indextr].unitNumbers != null && data[indextr].unitNumbers.items.length > 0" :data="tr" :key="indextr" v-for="(tr, indextr) in data" >
-          <vs-td v-if="data[indextr].title != null" :data="data[indextr]">
+        <vs-tr
+            :data="tr"
+            :key="indextr" v-for="(tr, indextr) in data" v-if="data[indextr].building != null && data[indextr].unitNumbers != null && data[indextr].unitNumbers.items.length > 0">
+          <vs-td :data="data[indextr]" v-if="data[indextr].title != null">
             {{data[indextr].title}}
           </vs-td>
           <vs-td v-else>
             Deal
           </vs-td>
-          <vs-td v-if="data[indextr].building != null" :data="data[indextr].building.name">
+          <vs-td :data="data[indextr].building.name" v-if="data[indextr].building != null">
             {{data[indextr].building.name}}
           </vs-td>
           <vs-td v-else>
             None
           </vs-td>
-          <vs-td v-if="data[indextr].unitNumbers != null" :data="data[indextr].unitNumbers">
+          <vs-td :data="data[indextr].unitNumbers" v-if="data[indextr].unitNumbers != null">
             {{data[indextr].unitNumbers.items.length}}
           </vs-td>
 
 
           <vs-td :data="data[indextr].id">
-            <router-link class="ml-2 mr-2" :to="'../../deal-details/' + data[indextr].id" target="_blank"><vs-icon color="#626262" size="small" icon="visibility"></vs-icon></router-link>
-            <router-link  class="ml-2 mr-2" :to="'../../create-deal/' + data[indextr].id + '/edit'" target="_blank"><vs-icon color="#626262" size="small" icon="create"></vs-icon></router-link>
-            <vs-icon @click="deleteDeal(data[indextr].id, indextr)" color="#626262" size="small" class="ml-2 mr-2 cursor-pointer" icon="delete_forever"></vs-icon>
+            <router-link :to="'../../deal-details/' + data[indextr].id" class="ml-2 mr-2" target="_blank">
+              <vs-icon color="#626262" icon="visibility" size="small"></vs-icon>
+            </router-link>
+            <router-link :to="'../../create-deal/' + data[indextr].id + '/edit'" class="ml-2 mr-2" target="_blank">
+              <vs-icon color="#626262" icon="create" size="small"></vs-icon>
+            </router-link>
+            <vs-icon @click="deleteDeal(data[indextr].id, indextr)" class="ml-2 mr-2 cursor-pointer" color="#626262"
+                     icon="delete_forever" size="small"></vs-icon>
           </vs-td>
         </vs-tr>
       </template>
@@ -55,32 +62,36 @@
 
 <script>
     import {API, graphqlOperation} from "aws-amplify";
-    import { deleteDeal } from "../graphql/mutations"
+    import {deleteDeal} from "../graphql/mutations";
     import {listDeals} from "../graphql/custom-queries";
+
     export default {
-        data(){
-            return{
+        data() {
+            return {
                 myDeals: [],
                 selected: [],
-            }
+            };
         },
         methods: {
-            async listMyDeals(){
-                this.myDeals = await API.graphql(graphqlOperation(listDeals, {limit: 1000, filter: {owner: {eq: this.$store.state.userObject.id}}}))
+            async listMyDeals() {
+                this.myDeals = await API.graphql(graphqlOperation(listDeals, {
+                    limit: 1000,
+                    filter: {owner: {eq: this.$store.state.userObject.id}}
+                }));
                 this.myDeals = this.myDeals.data.listDeals.items;
                 console.log(this.myDeals);
             },
-            async deleteDeal(id, index){
+            async deleteDeal(id, index) {
                 let deleteInput = {};
                 deleteInput.id = id;
-                await API.graphql(graphqlOperation(deleteDeal, { input:  deleteInput }))
+                await API.graphql(graphqlOperation(deleteDeal, {input: deleteInput}));
                 this.myDeals.splice(index, 1);
             }
         },
         mounted() {
             this.listMyDeals();
         }
-    }
+    };
 </script>
 
 <style>

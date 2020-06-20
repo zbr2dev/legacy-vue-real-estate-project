@@ -1,19 +1,19 @@
 <template>
   <div>
-  <div class="flex flex-wrap justify-between w-full">
-    <div class="flex tab-nav">
-      <router-link to="./dashboard">Units</router-link>
-      <router-link to="./dashboard">Buildings</router-link>
-      <router-link to="developers">Developers</router-link>
-      <router-link class="last" to="cities">Cities</router-link>
+    <div class="flex flex-wrap justify-between w-full">
+      <div class="flex tab-nav">
+        <router-link to="./dashboard">Units</router-link>
+        <router-link to="./dashboard">Buildings</router-link>
+        <router-link to="developers">Developers</router-link>
+        <router-link class="last" to="cities">Cities</router-link>
+      </div>
+      <div class="flex sort justify-end lg:justify-between mt-4 md:mt-0">
+        <span>Sort by</span>
+        <span @click="activeSort=2" class="font-bold cursor-pointer" v-show="activeSort==1">Most Savings</span>
+        <span @click="activeSort=3" class="font-bold cursor-pointer" v-show="activeSort==2">Most Recent</span>
+        <span @click="activeSort=1" class="font-bold cursor-pointer" v-show="activeSort==3">Rating</span>
+      </div>
     </div>
-    <div class="flex sort justify-end lg:justify-between mt-4 md:mt-0">
-      <span>Sort by</span>
-      <span v-show="activeSort==1" @click="activeSort=2" class="font-bold cursor-pointer">Most Savings</span>
-      <span v-show="activeSort==2" @click="activeSort=3" class="font-bold cursor-pointer">Most Recent</span>
-      <span v-show="activeSort==3" @click="activeSort=1" class="font-bold cursor-pointer">Rating</span>
-    </div>
-  </div>
     <div class="w-full flex flex-col items-center mt-20 desc">
       <span class="font-bold">New Construction</span>
       <h1 class="text-center">Downtown Brickell Condos</h1>
@@ -29,18 +29,20 @@
     </div>
     <div class="mt-10 media">
       <div class="categories">
-      <span @click="all=true, photos=false, videos=false" v-bind:class="{active: all}" class="cursor-pointer">ALL </span>
-      <span>|</span>
-      <span @click="all=false, photos=true, videos=false" v-bind:class="{active: photos}" class="cursor-pointer"> PHOTOS </span>
-      <span>|</span>
-      <span @click="all=false, photos=false, videos=true" v-bind:class="{active: videos}" class="cursor-pointer"> VIDEOS</span>
+        <span @click="all=true, photos=false, videos=false" class="cursor-pointer"
+              v-bind:class="{active: all}">ALL </span>
+        <span>|</span>
+        <span @click="all=false, photos=true, videos=false" class="cursor-pointer" v-bind:class="{active: photos}"> PHOTOS </span>
+        <span>|</span>
+        <span @click="all=false, photos=false, videos=true" class="cursor-pointer" v-bind:class="{active: videos}"> VIDEOS</span>
       </div>
     </div>
     <div class="date mt-10">
       <h1>Units Avaliable</h1>
     </div>
     <div class="mt-10 flex flex-wrap justify-between units-avaliable">
-      <condos-card сlass="" :buildingName="unit.name" v-for="unit in units" :key="unit.name" style="height: 262px;"></condos-card>
+      <condos-card :buildingName="unit.name" :key="unit.name" style="height: 262px;" v-for="unit in units"
+                   сlass=""></condos-card>
     </div>
     <div class="mt-20 actions">
       <div>
@@ -69,15 +71,16 @@
 </template>
 
 <script>
-    import CondosCard from '../layouts/components/CondosCard.vue';
-    import CondosCardBig from '../layouts/components/CondosCardBig.vue';
-    import { API, graphqlOperation } from 'aws-amplify'
-    import { getBuilding } from '../graphql/queries'
+    import CondosCard from "../layouts/components/CondosCard.vue";
+    import CondosCardBig from "../layouts/components/CondosCardBig.vue";
+    import {API, graphqlOperation} from "aws-amplify";
+    import {getBuilding} from "../graphql/queries";
+
     export default {
         data() {
             return {
                 activeSort: 1,
-                items: [{"name":"Downtown Brickell"},{ "name": "Downtown Brickell"}],
+                items: [{"name": "Downtown Brickell"}, {"name": "Downtown Brickell"}],
                 all: true,
                 photos: false,
                 videos: false,
@@ -85,66 +88,74 @@
                 getCurrentRoute: {
                     id: this.$route.params.id
                 },
-                units: [{"name":"Condo #1"},{"name":"Condo #2"},{"name":"Condo #3"},{"name":"Condo #4"},{"name":"Condo #5"},{"name":"Condo #5"},{"name":"Condo #7"},{"name":"Condo #8"}]
-            }
+                units: [{"name": "Condo #1"}, {"name": "Condo #2"}, {"name": "Condo #3"}, {"name": "Condo #4"}, {"name": "Condo #5"}, {"name": "Condo #5"}, {"name": "Condo #7"}, {"name": "Condo #8"}]
+            };
         },
         components: {
             CondosCard, CondosCardBig,
         },
         methods: {
             async getBuilding() {
-                console.log(this.getCurrentRoute)
-                this.building = await API.graphql(graphqlOperation(getBuilding,{id: this.getCurrentRoute.id}))
+                console.log(this.getCurrentRoute);
+                this.building = await API.graphql(graphqlOperation(getBuilding, {id: this.getCurrentRoute.id}));
                 console.log(this.building);
             }
         },
         watch: {
-        "$media"() {
-            this.all = this.all
-            this.photos = this.photos
-            this.videos = this.videos
-        }
+            "$media"() {
+                this.all = this.all;
+                this.photos = this.photos;
+                this.videos = this.videos;
+            }
         },
         mounted() {
             this.getBuilding();
         }
-    }
+    };
 </script>
 
 <style lang="scss">
-  .tab-nav a{
+  .tab-nav a {
     margin-right: 3.7rem;
     color: #707070;
   }
-  .tab-nav a:hover{
+
+  .tab-nav a:hover {
     color: #fbbf81;
   }
-  .sort span{
+
+  .sort span {
     margin-left: 1rem;
   }
-  .tab-nav .last{
+
+  .tab-nav .last {
     margin-right: 0;
   }
-  @media(max-width: 600px){
-    .tab-nav a{
+
+  @media(max-width: 600px) {
+    .tab-nav a {
       margin-right: 1.5rem;
     }
   }
-  @media(max-width:767px){
+
+  @media(max-width: 767px) {
     .sort {
       width: 100%;
     }
   }
-  .desc{
-    h1{
+
+  .desc {
+    h1 {
       font-size: 45px;
       width: 30%;
     }
-    span{
+
+    span {
       font-size: 17px;
     }
   }
-  .media{
+
+  .media {
     height: 70vh;
     background-color: #E6E6E6;
     font-size: 35px;
@@ -152,102 +163,116 @@
     border-radius: 15px;
     margin-right: 1.5%;
   }
-  .media .active{
-   color: #fbbf88;
+
+  .media .active {
+    color: #fbbf88;
   }
-  .actions{
+
+  .actions {
     display: flex;
     justify-content: center;
     align-items: center;
     flex-wrap: wrap;
   }
-  .actions div{
+
+  .actions div {
     font-size: 25px;
     margin: 2rem;
     color: #707070;
     text-align: center;
   }
-  .actions a{
+
+  .actions a {
     color: #707070;
   }
-  .actions .reserve a{
+
+  .actions .reserve a {
     color: #FFFFFF;
   }
-  .reserve{
+
+  .reserve {
     padding: 0.8rem;
     background-color: #fbbf88;
     border-radius: 12px;
   }
+
   .actions {
     margin-right: 5rem;
   }
-  .units-avaliable .vx-card{
+
+  .units-avaliable .vx-card {
     margin-top: 0;
     margin-bottom: 1.5%;
   }
-  @media(max-width: 1200px){
-    .actions div{
+
+  @media(max-width: 1200px) {
+    .actions div {
       font-size: 20px;
     }
-    .desc h1{
+    .desc h1 {
       width: 37%;
     }
   }
-  @media(max-width:1024px){
-    .desc{
-      h1{
-        width:45%;
+
+  @media(max-width: 1024px) {
+    .desc {
+      h1 {
+        width: 45%;
       }
     }
-    .actions div{
+    .actions div {
       margin: 1rem;
     }
     .actions {
       margin-right: 3rem;
     }
   }
-  @media(max-width:854px){
-    .desc{
-      h1{
+
+  @media(max-width: 854px) {
+    .desc {
+      h1 {
         width: 55%;
       }
     }
   }
-  @media(max-width: 768px){
-    .desc{
-      h1{
+
+  @media(max-width: 768px) {
+    .desc {
+      h1 {
         width: 60%;
       }
     }
-    .media{
+    .media {
       font-size: 30px;
     }
-    .actions{
+    .actions {
       flex-direction: column;
       margin: 0;
     }
-    .purchase{
+    .purchase {
 
     }
   }
-  @media(max-width: 680px){
-    .desc{
-      h1{
+
+  @media(max-width: 680px) {
+    .desc {
+      h1 {
         width: 70%;
       }
     }
-    .media{
+    .media {
       font-size: 25px;
     }
   }
-  @media(max-width: 500px){
-    .desc{
-      h1{
+
+  @media(max-width: 500px) {
+    .desc {
+      h1 {
         width: 100%;
         font-size: 35px;
       }
     }
-    .media{
+    .media {
       font-size: 20px;
     }
   }

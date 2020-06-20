@@ -7,8 +7,8 @@
           <span>{{this.deal.building.addres}}</span>
           <span>{{this.deal.building.city}}</span>
           <span
-            v-if="this.deal.privacy == 'Public' || this.deal.userAccess.includes(this.$store.state.userObject.id) || this.deal.owner == this.$store.state.userObject.id"
-            class="access-list-container flex flex-col"
+              class="access-list-container flex flex-col"
+              v-if="this.deal.privacy == 'Public' || this.deal.userAccess.includes(this.$store.state.userObject.id) || this.deal.owner == this.$store.state.userObject.id"
           >
             <span>
               <span class="font-bold">Total units in this deal:</span>
@@ -19,7 +19,7 @@
               {{totalSF}} m2
             </span>
             <span
-              class="font-bold"
+                class="font-bold"
             >{{(deal.dollarValues / totalSF).toLocaleString("en-US", {style: "currency", currency: "USD"})}}/sf</span>
             <span v-if="discount">
               <span class="font-bold">Your personal discount: </span>5000$
@@ -29,29 +29,29 @@
           </span>
         </div>
         <VueSlickCarousel
-          class="page-carousel carousel-main w-full"
-          v-if="this.images.length > 0"
-          v-bind="configCarousel.main"
-          ref="main"
-          :asNavFor="$refs.thumbs"
+            :asNavFor="$refs.thumbs"
+            class="page-carousel carousel-main w-full"
+            ref="main"
+            v-bind="configCarousel.main"
+            v-if="this.images.length > 0"
         >
           <div :key="index" class="slide" v-for="(image, index) in this.images">
-            <img :src="image" />
+            <img :src="image"/>
           </div>
         </VueSlickCarousel>
 
         <VueSlickCarousel
+            :asNavFor="$refs.main"
+            class="page-carousel carousel-thumbnails w-full"
+            ref="thumbs"
+            v-bind="configCarousel.thumbnail"
             v-if="this.images.length > 0"
-          class="page-carousel carousel-thumbnails w-full"
-          v-bind="configCarousel.thumbnail"
-          :asNavFor="$refs.main"
-          ref="thumbs"
         >
           <div
-            :key="index"
-            class="slide"
-            v-for="(image, index) in this.images"
-            @click="clickOnSlide(index)"
+              :key="index"
+              @click="clickOnSlide(index)"
+              class="slide"
+              v-for="(image, index) in this.images"
           >
             <img :src="image" class="cursor-pointer"/>
           </div>
@@ -59,29 +59,33 @@
       </div>
       <div class="money-info lg:w-1/2 w-full flex flex-col items-center col-wrapper">
         <div
-          class="flex flex-col align-center text-center lg:text-left w-full mb-8 lg:mb-0"
-          v-if="(!this.deal.userAccess.includes(this.$store.state.userObject.id) && !(this.deal.owner === this.$store.state.userObject.id)) && !(this.deal.privacy === 'Public')"
+            class="flex flex-col align-center text-center lg:text-left w-full mb-8 lg:mb-0"
+            v-if="(!this.deal.userAccess.includes(this.$store.state.userObject.id) && !(this.deal.owner === this.$store.state.userObject.id)) && !(this.deal.privacy === 'Public')"
         >
           <p
-            class="mb-5 text-lg self-center"
-            v-if="!this.$store.state.userObject.accessRequests.includes(this.$route.params.id)"
+              class="mb-5 text-lg self-center"
+              v-if="!this.$store.state.userObject.accessRequests.includes(this.$route.params.id)"
           >To view full information on this deal please send an access request to owner of this deal</p>
           <vs-button
-            class="self-center w-full text-lg lg:w-1/2"
-            :disabled="this.$store.state.userObject.accessRequests != null && this.$store.state.userObject.accessRequests.includes(this.$route.params.id)"
-            @click="requestAccess()"
-          >Request Access</vs-button>
-          <span v-if="this.$store.state.userObject.accessRequests.includes(this.$route.params.id)" class="self-center mt-2 text-lg">You have requested access</span>
+              :disabled="this.$store.state.userObject.accessRequests != null && this.$store.state.userObject.accessRequests.includes(this.$route.params.id)"
+              @click="requestAccess()"
+              class="self-center w-full text-lg lg:w-1/2"
+          >Request Access
+          </vs-button>
+          <span class="self-center mt-2 text-lg"
+                v-if="this.$store.state.userObject.accessRequests.includes(this.$route.params.id)">You have requested access</span>
         </div>
 
-        <div v-if="hasAccess()" class="money-wrapper">
+        <div class="money-wrapper" v-if="hasAccess()">
           <div class="investment-type w-full flex">
-            <button @click="investmentType = 1" v-bind:class="investmentType == 1 ? 'btn-active' : 'btn-na'" class="invest-type-btn type-selected w-1/2 flex justify-center">
+            <button @click="investmentType = 1" class="invest-type-btn type-selected w-1/2 flex justify-center"
+                    v-bind:class="investmentType == 1 ? 'btn-active' : 'btn-na'">
               <p>
                 <span class="font-bold">Investment Type:</span> RENTAL
               </p>
             </button>
-            <button @click="investmentType = 2" v-bind:class="investmentType == 2 ? 'btn-active' : 'btn-na'" class="invest-type-btn w-1/2 flex justify-center">
+            <button @click="investmentType = 2" class="invest-type-btn w-1/2 flex justify-center"
+                    v-bind:class="investmentType == 2 ? 'btn-active' : 'btn-na'">
               <p>
                 <span class="font-bold">Investment Type:</span> $ per SF
               </p>
@@ -105,23 +109,27 @@
                     <label>Purchase Price</label>
                     <label>{{deal.dollarValues.toLocaleString("en-US", {style: "currency", currency: "USD"})}}</label>
                   </div>
-                  <vs-slider :min="dollarValuesInitial * 0.5" :max="dollarValuesInitial * 1.5" v-model="localDollarValues"></vs-slider>
+                  <vs-slider :max="dollarValuesInitial * 1.5" :min="dollarValuesInitial * 0.5"
+                             v-model="localDollarValues"></vs-slider>
                 </div>
                 <div class="mt-12">
                   <div class="flex w-full justify-between">
                     <label>Down Payment</label>
                     <label>{{downPayment}}%</label>
                   </div>
-                  <vs-slider :min="20" :max="100" v-model="downPayment"></vs-slider>
+                  <vs-slider :max="100" :min="20" v-model="downPayment"></vs-slider>
                 </div>
                 <div class="flex justify-between mt-12 mb-4">
                   <span class="font-bold">Rent</span>
                   <span>$900</span>
                 </div>
                 <div class="btn-group flex justify-center">
-                  <vs-button :color="rent==1 ? '#FBBF81' : '#FDDFC0'" @click="rent = 1" class="left-btn">Current</vs-button>
-                  <vs-button :color="rent==2 ? '#FBBF81' : '#FDDFC0'" @click="rent = 2" class="mid-btn">Est. Market</vs-button>
-                  <vs-button :color="rent==3 ? '#FBBF81' : '#FDDFC0'" @click="rent = 3" class="right-btn">Custom</vs-button>
+                  <vs-button :color="rent==1 ? '#FBBF81' : '#FDDFC0'" @click="rent = 1" class="left-btn">Current
+                  </vs-button>
+                  <vs-button :color="rent==2 ? '#FBBF81' : '#FDDFC0'" @click="rent = 2" class="mid-btn">Est. Market
+                  </vs-button>
+                  <vs-button :color="rent==3 ? '#FBBF81' : '#FDDFC0'" @click="rent = 3" class="right-btn">Custom
+                  </vs-button>
                 </div>
                 <vx-input-group class="mb-8 mt-8">
                   <template slot="prepend">
@@ -130,7 +138,7 @@
                     </div>
                   </template>
 
-                  <vs-input v-model="bidAmount" />
+                  <vs-input v-model="bidAmount"/>
                 </vx-input-group>
                 <div>
                   <vs-button @click="printLinks()" class="w-full">Review Bid</vs-button>
@@ -141,15 +149,15 @@
               <div class="actions flex w-full justify-between mb-10">
                 <button class="action-button">
                   <span>Share</span>
-                  <feather-icon icon="Share2Icon" svgClasses="w-4 h-4" />
+                  <feather-icon icon="Share2Icon" svgClasses="w-4 h-4"/>
                 </button>
                 <button class="action-button">
                   <span>Add to cart</span>
-                  <feather-icon icon="ShoppingCartIcon" svgClasses="w-4 h-4" />
+                  <feather-icon icon="ShoppingCartIcon" svgClasses="w-4 h-4"/>
                 </button>
                 <button class="action-button">
                   <span>Save</span>
-                  <feather-icon icon="HeartIcon" svgClasses="w-4 h-4" />
+                  <feather-icon icon="HeartIcon" svgClasses="w-4 h-4"/>
                 </button>
               </div>
               <div class="flex justify-between mb-5">
@@ -157,10 +165,17 @@
                 <span>$26,829</span>
               </div>
               <div class="btn-group flex justify-center mb-4 years">
-                <vs-button :color="holdPeriod==5 ? '#FBBF81' : '#FDDFC0'"  @click="holdPeriod=5" class="left-btn">5 Yrs</vs-button>
-                <vs-button :color="holdPeriod==10 ? '#FBBF81' : '#FDDFC0'" @click="holdPeriod=10" class="mid-btn">10 Yrs</vs-button>
-                <vs-button :color="holdPeriod==20 ? '#FBBF81' : '#FDDFC0'" @click="holdPeriod=20" class="mid-btn">20 Yrs</vs-button>
-                <vs-button :color="holdPeriod==30 ? '#FBBF81' : '#FDDFC0'" @click="holdPeriod=30" class="right-btn">30 Yrs</vs-button>
+                <vs-button :color="holdPeriod==5 ? '#FBBF81' : '#FDDFC0'" @click="holdPeriod=5" class="left-btn">5 Yrs
+                </vs-button>
+                <vs-button :color="holdPeriod==10 ? '#FBBF81' : '#FDDFC0'" @click="holdPeriod=10" class="mid-btn">10
+                  Yrs
+                </vs-button>
+                <vs-button :color="holdPeriod==20 ? '#FBBF81' : '#FDDFC0'" @click="holdPeriod=20" class="mid-btn">20
+                  Yrs
+                </vs-button>
+                <vs-button :color="holdPeriod==30 ? '#FBBF81' : '#FDDFC0'" @click="holdPeriod=30" class="right-btn">30
+                  Yrs
+                </vs-button>
               </div>
               <div class="flex justify-between calculated">
                 <span class="font-medium">Annualized Return</span>
@@ -195,13 +210,14 @@
         </div>
       </div>
     </div>
-    <div v-if="memorandumLink != '' || docLinks.length > 0" class="w-full flex flex-wrap  justify-around" :key="docLinks">
+    <div :key="docLinks" class="w-full flex flex-wrap  justify-around"
+         v-if="memorandumLink != '' || docLinks.length > 0">
       <h1 class="w-full text-center mb-4">Documents</h1>
       <div @click="viewBrochure(memorandumLink)" class="w-5/12 border-pdf pdf-wrapper m-2">
-      <pdf :src="memorandumLink" class=""></pdf>
+        <pdf :src="memorandumLink" class=""></pdf>
       </div>
-      <div v-for="item in docLinks" @click="viewBrochure(item)" class="w-5/12 h-auto border-pdf pdf-wrapper m-2">
-      <pdf :src="item" class=""></pdf>
+      <div @click="viewBrochure(item)" class="w-5/12 h-auto border-pdf pdf-wrapper m-2" v-for="item in docLinks">
+        <pdf :src="item" class=""></pdf>
       </div>
     </div>
     <div class="flex flex-wrap w-full cards-info" v-if="hasAccess()">
@@ -219,122 +235,123 @@
 
           <span class="value">$00.00</span>
           <vs-button
-            color="#fbbf81"
-            class="w-full rounded-full"
-            @click="activePrompt = true"
-          >DETAILS</vs-button>
+              @click="activePrompt = true"
+              class="w-full rounded-full"
+              color="#fbbf81"
+          >DETAILS
+          </vs-button>
           <vs-prompt
-              @cancel=""
-              @accept=""
-              @close=""
               :active.sync="activePrompt"
+              @accept=""
+              @cancel=""
+              @close=""
               title="Edit Assumptions">
-          <div class="w-full">
-            <p>Income</p>
-            <div class="assumption-input w-full">
-              <span>Rent</span>
-              <vx-input-group class="">
-                <template slot="prepend">
-                  <div class="prepend-text bg-primary">
-                    <span>$</span>
-                  </div>
-                </template>
+            <div class="w-full">
+              <p>Income</p>
+              <div class="assumption-input w-full">
+                <span>Rent</span>
+                <vx-input-group class="">
+                  <template slot="prepend">
+                    <div class="prepend-text bg-primary">
+                      <span>$</span>
+                    </div>
+                  </template>
 
-                <vs-input v-model="title1" />
-              </vx-input-group>
-            </div>
-            <div class="assumption-input w-full">
-              <span>Estimated Vacancy</span>
-              <vx-input-group class="">
-                <template slot="prepend">
-                  <div class="prepend-text bg-primary">
-                    <span>$</span>
-                  </div>
-                </template>
+                  <vs-input v-model="title1"/>
+                </vx-input-group>
+              </div>
+              <div class="assumption-input w-full">
+                <span>Estimated Vacancy</span>
+                <vx-input-group class="">
+                  <template slot="prepend">
+                    <div class="prepend-text bg-primary">
+                      <span>$</span>
+                    </div>
+                  </template>
 
-                <vs-input v-model="title1" />
-              </vx-input-group>
-            </div>
-            <vs-divider></vs-divider>
-            <div class="w-full flex justify-between items-center">
-              <span>Expected Rent</span>
-              <span class="value">$10,260</span>
-            </div>
+                  <vs-input v-model="title1"/>
+                </vx-input-group>
+              </div>
+              <vs-divider></vs-divider>
+              <div class="w-full flex justify-between items-center">
+                <span>Expected Rent</span>
+                <span class="value">$10,260</span>
+              </div>
 
-            <p class="mt-1">Expenses</p>
-            <div class="assumption-input w-full">
-              <span>Property Tax</span>
-              <vx-input-group class="">
-                <template slot="prepend">
-                  <div class="prepend-text bg-primary">
-                    <span>$</span>
-                  </div>
-                </template>
+              <p class="mt-1">Expenses</p>
+              <div class="assumption-input w-full">
+                <span>Property Tax</span>
+                <vx-input-group class="">
+                  <template slot="prepend">
+                    <div class="prepend-text bg-primary">
+                      <span>$</span>
+                    </div>
+                  </template>
 
-                <vs-input v-model="title1" />
-              </vx-input-group>
-            </div>
-            <div class="assumption-input w-full">
-              <span>Property <br>Management</span>
-              <vx-input-group class="">
-                <template slot="prepend">
-                  <div class="prepend-text bg-primary">
-                    <span>$</span>
-                  </div>
-                </template>
+                  <vs-input v-model="title1"/>
+                </vx-input-group>
+              </div>
+              <div class="assumption-input w-full">
+                <span>Property <br>Management</span>
+                <vx-input-group class="">
+                  <template slot="prepend">
+                    <div class="prepend-text bg-primary">
+                      <span>$</span>
+                    </div>
+                  </template>
 
-                <vs-input v-model="title1" />
-              </vx-input-group>
-            </div>
-            <div class="assumption-input w-full">
-              <span>Leasing Fees</span>
-              <vx-input-group class="">
-                <template slot="prepend">
-                  <div class="prepend-text bg-primary">
-                    <span>$</span>
-                  </div>
-                </template>
+                  <vs-input v-model="title1"/>
+                </vx-input-group>
+              </div>
+              <div class="assumption-input w-full">
+                <span>Leasing Fees</span>
+                <vx-input-group class="">
+                  <template slot="prepend">
+                    <div class="prepend-text bg-primary">
+                      <span>$</span>
+                    </div>
+                  </template>
 
-                <vs-input v-model="title1" />
-              </vx-input-group>
-            </div>
-            <div class="assumption-input w-full">
-              <span>HOA Fees</span>
-              <vx-input-group class="">
-                <template slot="prepend">
-                  <div class="prepend-text bg-primary">
-                    <span>$</span>
-                  </div>
-                </template>
+                  <vs-input v-model="title1"/>
+                </vx-input-group>
+              </div>
+              <div class="assumption-input w-full">
+                <span>HOA Fees</span>
+                <vx-input-group class="">
+                  <template slot="prepend">
+                    <div class="prepend-text bg-primary">
+                      <span>$</span>
+                    </div>
+                  </template>
 
-                <vs-input v-model="title1" />
-              </vx-input-group>
-            </div>
-            <div class="assumption-input w-full">
-              <span>Insurance</span>
-              <vx-input-group class="">
-                <template slot="prepend">
-                  <div class="prepend-text bg-primary">
-                    <span>$</span>
-                  </div>
-                </template>
+                  <vs-input v-model="title1"/>
+                </vx-input-group>
+              </div>
+              <div class="assumption-input w-full">
+                <span>Insurance</span>
+                <vx-input-group class="">
+                  <template slot="prepend">
+                    <div class="prepend-text bg-primary">
+                      <span>$</span>
+                    </div>
+                  </template>
 
-                <vs-input v-model="title1" />
-              </vx-input-group>
-            </div>
-            <div class="assumption-input w-full">
-              <span>Repairs & Maintainance</span>
-              <vx-input-group class="">
-                <template slot="prepend">
-                  <div class="prepend-text bg-primary">
-                    <span>$</span>
-                  </div>
-                </template>
+                  <vs-input v-model="title1"/>
+                </vx-input-group>
+              </div>
+              <div class="assumption-input w-full">
+                <span>Repairs & Maintainance</span>
+                <vx-input-group class="">
+                  <template slot="prepend">
+                    <div class="prepend-text bg-primary">
+                      <span>$</span>
+                    </div>
+                  </template>
 
-                <vs-input v-model="title1" />
-              </vx-input-group>
+                  <vs-input v-model="title1"/>
+                </vx-input-group>
+              </div>
             </div>
-          </div>
           </vs-prompt>
         </div>
       </div>
@@ -359,15 +376,16 @@
           <span class="value">$00.00 /sf</span>
           <span class="value">$00.00 total for the unit</span>
           <vs-button
-            color="#fbbf81"
-            class="w-full rounded-full"
-            @click="activePrompt2 = true"
-          >DETAILS</vs-button>
+              @click="activePrompt2 = true"
+              class="w-full rounded-full"
+              color="#fbbf81"
+          >DETAILS
+          </vs-button>
           <vs-prompt
-              @cancel=""
-              @accept=""
-              @close=""
               :active.sync="activePrompt2"
+              @accept=""
+              @cancel=""
+              @close=""
               title="Edit Assumptions">
             <div class="w-full">
               <div class="assumption-input w-full">
@@ -379,7 +397,7 @@
                     </div>
                   </template>
 
-                  <vs-input v-model="title1" />
+                  <vs-input v-model="title1"/>
                 </vx-input-group>
               </div>
               <div class="assumption-input w-full">
@@ -391,7 +409,7 @@
                     </div>
                   </template>
 
-                  <vs-input v-model="title1" />
+                  <vs-input v-model="title1"/>
                 </vx-input-group>
               </div>
               <div class="assumption-input w-full">
@@ -403,7 +421,7 @@
                     </div>
                   </template>
 
-                  <vs-input v-model="title1" />
+                  <vs-input v-model="title1"/>
                 </vx-input-group>
               </div>
               <div class="assumption-input w-full">
@@ -415,7 +433,7 @@
                     </div>
                   </template>
 
-                  <vs-input v-model="title1" />
+                  <vs-input v-model="title1"/>
                 </vx-input-group>
               </div>
             </div>
@@ -515,7 +533,7 @@
         <div class="card-wrapper">
           <span>Final Sale Price</span>
           <span
-            class="value"
+              class="value"
           >{{deal.dollarValues.toLocaleString("en-US", {style: "currency", currency: "USD"})}}</span>
         </div>
       </div>
@@ -538,13 +556,13 @@
       <p>Condos.com Incentive</p>
       <p>CONTACT US TO LEARN MORE</p>
     </div>
-    <div v-if="hasAccess()" class="w-full">
+    <div class="w-full" v-if="hasAccess()">
       <h1 class="w-full text-center mb-4">Units In This Deal</h1>
       <div class="deal-units w-full flex justify-around">
-        <div  class="unit-card" v-for="unit,index in this.deal.unitNumbers.items">
+        <div class="unit-card" v-for="unit,index in this.deal.unitNumbers.items">
           <div class="unit-info">
-            <img v-if="unit.images.length > 0" :key="image_count" :src="unit.images[0]" class="unit-picture" />
-            <div v-else class="fill-unit">No image</div>
+            <img :key="image_count" :src="unit.images[0]" class="unit-picture" v-if="unit.images.length > 0"/>
+            <div class="fill-unit" v-else>No image</div>
           </div>
           <div class="unit-stats flex flex-wrap">
             <div class="w-1/2 stat flex flex-col">
@@ -565,10 +583,10 @@
             <div class="w-1/2 stat flex flex-col">
               <span>Neigbourhood</span>
               <star-rating
-                :rating="rating"
-                :star-style="starStyle"
-                :is-indicator-active="false"
-                class="star-rating"
+                  :is-indicator-active="false"
+                  :rating="rating"
+                  :star-style="starStyle"
+                  class="star-rating"
               ></star-rating>
             </div>
             <div class="w-full stat address">
@@ -590,24 +608,27 @@
             </div>
             <div class="flex flex-col sm:flex-row">
               <div class="buttons flex flex-col w-full sm:w-5/12 lg:w-1/3 pr-5">
-                <vs-button color="#fbbf81" class="float-right options-btn w-full">Open House</vs-button>
+                <vs-button class="float-right options-btn w-full" color="#fbbf81">Open House</vs-button>
                 <vs-button
-                  color="#fbbf81"
-                  class="float-right options-btn w-full"
-                >Inspection Contingency</vs-button>
+                    class="float-right options-btn w-full"
+                    color="#fbbf81"
+                >Inspection Contingency
+                </vs-button>
                 <vs-button
-                  color="#fbbf81"
-                  class="float-right options-btn w-full"
-                >Roofstock Exclusive</vs-button>
+                    class="float-right options-btn w-full"
+                    color="#fbbf81"
+                >Roofstock Exclusive
+                </vs-button>
                 <vs-button
-                  color="#fbbf81"
-                  class="float-right options-btn w-full"
-                >Roofstock Guarantee</vs-button>
+                    class="float-right options-btn w-full"
+                    color="#fbbf81"
+                >Roofstock Guarantee
+                </vs-button>
               </div>
               <div class="desc w-full sm:w-1/2 lg:w-2/3">
                 <p class="pl-3 text-2xl">Open House</p>
                 <span
-                  class="inline-block pl-3"
+                    class="inline-block pl-3"
                 >Lorem ipsum dolor sit amet, consectetur adipisicing elit. At corporis impedit laudantium libero minima quis quo. Animi deserunt, dolor dolorem facilis maxime minima minus, nihil omnis quibusdam quisquam, sed temporibus!</span>
                 <ul>
                   <li>
@@ -635,10 +656,11 @@
               </div>
             </div>
             <vs-button
-              type="border"
-              color="#fbbf81"
-              class="float-right options-btn w-1/2"
-            >View Options</vs-button>
+                class="float-right options-btn w-1/2"
+                color="#fbbf81"
+                type="border"
+            >View Options
+            </vs-button>
           </div>
         </div>
       </div>
@@ -647,552 +669,618 @@
 </template>
 
 <script>
-import StarRating from "vue-dynamic-star-rating";
-import { getDeal, getUnit, getUser } from "../graphql/queries";
-import { API, graphqlOperation, Storage } from "aws-amplify";
-import {createAccessRequest, createBuilding, updateUser} from "../graphql/mutations";
-import VueSlickCarousel from "vue-slick-carousel";
-import "vue-slick-carousel/dist/vue-slick-carousel.css";
-import "vue-slick-carousel/dist/vue-slick-carousel-theme.css";
-import vSelect from "vue-select";
-import moment from 'moment';
-import pdf from "vue-pdf";
-export default {
-  data() {
-    return {
-      deal: {},
-      totalSF: 0,
-      from_now: 0,
-      activePrompt: false,
-      activePrompt2: false,
-      rating: 4.7,
-      count: 0,
-        displayPDF: false,
-      image_count: 0,
-      images: [],
-        title1: 0,
-      favorites: [],
-        rent: 1,
-        investmentType: 1,
-        bidAmount: "",
-      discount: "5000$",
-        dollarValuesInitial: 0,
-        localDollarValues: 0,
-        downPayment: 20,
-        holdPeriod: 5,
-      starStyle: {
-        fullStarColor: "#ed8a19",
-        emptyStarColor: "#737373",
-        starWidth: 15,
-        starHeight: 15
-      },
-      configCarousel: {
-        main: {
-          slidesToShow: 1,
-          arrows: false,
-          fade: true,
-          lazyLoad: 'progressive',
+    import StarRating from "vue-dynamic-star-rating";
+    import {getDeal} from "../graphql/queries";
+    import {API, graphqlOperation, Storage} from "aws-amplify";
+    import {createAccessRequest, updateUser} from "../graphql/mutations";
+    import VueSlickCarousel from "vue-slick-carousel";
+    import "vue-slick-carousel/dist/vue-slick-carousel.css";
+    import "vue-slick-carousel/dist/vue-slick-carousel-theme.css";
+    import moment from "moment";
+    import pdf from "vue-pdf";
+
+    export default {
+        data() {
+            return {
+                deal: {},
+                totalSF: 0,
+                from_now: 0,
+                activePrompt: false,
+                activePrompt2: false,
+                rating: 4.7,
+                count: 0,
+                displayPDF: false,
+                image_count: 0,
+                images: [],
+                title1: 0,
+                favorites: [],
+                rent: 1,
+                investmentType: 1,
+                bidAmount: "",
+                discount: "5000$",
+                dollarValuesInitial: 0,
+                localDollarValues: 0,
+                downPayment: 20,
+                holdPeriod: 5,
+                starStyle: {
+                    fullStarColor: "#ed8a19",
+                    emptyStarColor: "#737373",
+                    starWidth: 15,
+                    starHeight: 15
+                },
+                configCarousel: {
+                    main: {
+                        slidesToShow: 1,
+                        arrows: false,
+                        fade: true,
+                        lazyLoad: "progressive",
+                    },
+                    thumbnail: {
+                        slidesToShow: 5,
+                    }
+                },
+                memorandumLink: "",
+                docLinks: [],
+            };
         },
-        thumbnail: {
-          slidesToShow: 5,
+        components: {
+            StarRating,
+            VueSlickCarousel,
+            pdf,
+        },
+        methods: {
+            clickOnSlide(index) {
+                this.$refs.thumbs.goTo(index);
+            },
+            hasAccess() {
+                return (
+                    this.deal.privacy === "Public" ||
+                    this.deal.userAccess.includes(this.$store.state.userObject.id) ||
+                    this.deal.owner === this.$store.state.userObject.id
+                );
+            },
+            async getDeal() {
+                this.$vs.loading({background: "white"});
+                this.deal = await API.graphql(
+                    graphqlOperation(getDeal, {id: this.$route.params.id})
+                );
+                console.log(this.deal);
+                this.deal = this.deal.data.getDeal;
+                if (this.deal.userAccess === null) {
+                    this.deal.userAccess = [];
+                }
+                let sf = 0;
+                let imageLinks = [];
+                this.deal.unitNumbers.items.forEach((item, index) => {
+                    sf = sf + item.squareFootage;
+                    if (item.images.length > 0) {
+                        item.images.forEach(function (item) {
+
+                            Storage.get(item).then(result => {
+                                imageLinks.push(result);
+                            });
+                        });
+                        Storage.get(item.images[0]).then(result => {
+                            this.deal.unitNumbers.items[index].images[0] = result;
+                            this.image_count++;
+                        });
+                    }
+
+                });
+                if (this.deal.offeringMemorandum != null) {
+                    let getLink = this.deal.offeringMemorandum;
+                    //console.log(getLink);
+                    var resultLink = "";
+                    Storage.get(getLink).then(result => {
+                        resultLink = result;
+                        this.memorandumLink = resultLink;
+                    });
+                    console.log(resultLink);
+                    console.log(this.memorandumLink);
+                    console.log("lol");
+                }
+                if (this.deal.otherDocs != null && this.deal.otherDocs.length > 0) {
+                    let getLinks = this.deal.otherDocs;
+                    let readyLinks = [];
+                    getLinks.forEach(function (item) {
+                        Storage.get(item).then(result => readyLinks.push(result));
+
+                    });
+                    //console.log(readyLinks);
+                    this.docLinks = readyLinks;
+                    //console.log(this.docLinks);
+                }
+                this.images = imageLinks;
+                this.dollarValuesInitial = this.deal.dollarValues;
+                this.localDollarValues = this.deal.dollarValues;
+                this.$vs.loading.close();
+                this.totalSF = sf;
+                if (this.deal.createdDate != null) {
+                    this.deal.createdDate = this.deal.createdDate.split(".").map(Number);
+                }
+                this.from_now = moment(this.deal.createdDate).diff(moment(this.moment));
+                this.from_now = Math.round(-this.from_now / 86400000);
+            },
+            async addToFavorites(id) {
+                let currentFavorites = this.$store.state.userObject;
+                if (currentFavorites.favorites == null) currentFavorites.favorites = [];
+                let updateFavorites = {
+                    id: this.$store.state.currentUserID,
+                    favorites: [...currentFavorites.favorites]
+                };
+                if (updateFavorites.favorites.includes(id) === false) {
+                    updateFavorites.favorites.push(id);
+                    this.$store.commit("updateUserFav", id);
+                    await API.graphql(
+                        graphqlOperation(updateUser, {input: updateFavorites})
+                    );
+                } else {
+                    updateFavorites.favorites = updateFavorites.favorites.filter(item => item !== id);
+                    this.$store.commit("deleteUserFav", id);
+                    await API.graphql(
+                        graphqlOperation(updateUser, {input: updateFavorites})
+                    );
+                }
+            },
+            async requestAccess() {
+                let request = {
+                    user: this.$store.state.userObject.id,
+                    accessRequestDealId: this.$route.params.id,
+                };
+                let check = await API.graphql(
+                    graphqlOperation(createAccessRequest, {input: request})
+                );
+                let updatedUser = {};
+                updatedUser.id = this.$store.state.userObject.id;
+                updatedUser.accessRequests = this.$store.state.userObject.accessRequests;
+                this.$store.commit("updateUserAccessRequests", this.$route.params.id);
+                if (updatedUser.accessRequests == null) updatedUser.accessRequests = [];
+                updatedUser.accessRequests.push(this.$route.params.id);
+                console.log(this.$store.state.userObject.accessRequests);
+                console.log(updatedUser);
+
+                await API.graphql(graphqlOperation(updateUser, {input: updatedUser}));
+                console.log(check);
+            },
+            printLinks() {
+                console.log(this.memorandumLink);
+                console.log(this.docLinks);
+                this.displayPDF = true;
+            },
+            viewBrochure(link) {
+                window.open(link);
+            }
+        },
+        watch: {
+            downPayment: function () {
+                this.bidAmount = (this.localDollarValues * this.downPayment / 100);
+            },
+            localDollarValues: function () {
+                this.bidAmount = (this.localDollarValues * this.downPayment / 100);
+            }
+        },
+        created() {
+            this.getDeal();
         }
-      },
-        memorandumLink: "",
-        docLinks: [],
     };
-  },
-  components: {
-    StarRating,
-    VueSlickCarousel,
-      pdf,
-  },
-  methods: {
-    clickOnSlide(index) {
-      this.$refs.thumbs.goTo(index);
-    },
-    hasAccess() {
-      return (
-        this.deal.privacy === "Public" ||
-        this.deal.userAccess.includes(this.$store.state.userObject.id) ||
-        this.deal.owner === this.$store.state.userObject.id
-      );
-    },
-    async getDeal() {
-      this.$vs.loading({background: 'white'});
-      this.deal = await API.graphql(
-        graphqlOperation(getDeal, { id: this.$route.params.id })
-      );
-        console.log(this.deal);
-      this.deal = this.deal.data.getDeal;
-      if (this.deal.userAccess === null) {
-        this.deal.userAccess = [];
-      }
-      let sf = 0;
-      let imageLinks = [];
-      this.deal.unitNumbers.items.forEach((item, index) => {
-        sf = sf + item.squareFootage;
-        if(item.images.length > 0){
-         item.images.forEach(function(item) {
-
-           Storage.get(item).then(result => {
-             imageLinks.push(result);
-            });
-          });
-        Storage.get(item.images[0]).then(result => {
-          this.deal.unitNumbers.items[index].images[0] = result;
-          this.image_count++;
-          })};
-      });
-      if(this.deal.offeringMemorandum != null){
-          let getLink = this.deal.offeringMemorandum;
-          //console.log(getLink);
-          var resultLink = "";
-          Storage.get(getLink).then(result => {resultLink=result;this.memorandumLink=resultLink;})
-          console.log(resultLink);
-          console.log(this.memorandumLink);
-          console.log("lol");
-      }
-      if(this.deal.otherDocs != null && this.deal.otherDocs.length > 0){
-          let getLinks = this.deal.otherDocs;
-          let readyLinks = [];
-          getLinks.forEach(function(item) {
-              Storage.get(item).then(result => readyLinks.push(result));
-
-          })
-          //console.log(readyLinks);
-          this.docLinks = readyLinks;
-          //console.log(this.docLinks);
-      }
-        this.images = imageLinks;
-        this.dollarValuesInitial = this.deal.dollarValues;
-        this.localDollarValues = this.deal.dollarValues;
-      this.$vs.loading.close();
-      this.totalSF = sf;
-      if (this.deal.createdDate != null) {
-        this.deal.createdDate = this.deal.createdDate.split(".").map(Number);
-      }
-      this.from_now = moment(this.deal.createdDate).diff(moment(this.moment));
-      this.from_now = Math.round(-this.from_now / 86400000);
-    },
-    async addToFavorites(id) {
-      let currentFavorites = this.$store.state.userObject;
-      if (currentFavorites.favorites == null) currentFavorites.favorites = [];
-      let updateFavorites = {
-        id: this.$store.state.currentUserID,
-        favorites: [...currentFavorites.favorites]
-      };
-      if (updateFavorites.favorites.includes(id) === false) {
-        updateFavorites.favorites.push(id);
-        this.$store.commit("updateUserFav", id);
-        await API.graphql(
-          graphqlOperation(updateUser, { input: updateFavorites })
-        );
-      }else {
-         updateFavorites.favorites = updateFavorites.favorites.filter(item => item !== id);
-         this.$store.commit("deleteUserFav", id);
-         await API.graphql(
-          graphqlOperation(updateUser, { input: updateFavorites })
-        );
-      }
-    },
-      async requestAccess() {
-          let request = {
-              user: this.$store.state.userObject.id,
-              accessRequestDealId: this.$route.params.id,
-          };
-          let check = await API.graphql(
-              graphqlOperation(createAccessRequest, { input: request })
-          );
-          let updatedUser = {}
-          updatedUser.id = this.$store.state.userObject.id;
-          updatedUser.accessRequests = this.$store.state.userObject.accessRequests;
-          this.$store.commit('updateUserAccessRequests', this.$route.params.id);
-          if(updatedUser.accessRequests == null) updatedUser.accessRequests = [];
-          updatedUser.accessRequests.push(this.$route.params.id)
-          console.log(this.$store.state.userObject.accessRequests);
-          console.log(updatedUser);
-
-          await API.graphql(graphqlOperation(updateUser, { input: updatedUser }));
-          console.log(check);
-      },
-      printLinks(){
-        console.log(this.memorandumLink);
-        console.log(this.docLinks);
-          this.displayPDF = true;
-      },
-      viewBrochure(link){
-          window.open(link);
-      }
-  },
-    watch: {
-      downPayment: function(){
-    this.bidAmount = (this.localDollarValues * this.downPayment / 100)
-},
-localDollarValues: function(){
-    this.bidAmount = (this.localDollarValues * this.downPayment / 100)
-}
-    },
-  created() {
-    this.getDeal();
-  }
-};
 </script>
 
 <style lang="scss">
-.card {
-  margin: 2%;
-  margin-left: 3%;
-  display: flex;
-  align-items: center;
-  text-align: center;
-  justify-content: center;
-  background: #ffead2;
-  border-radius: 20px;
-  height: 150px;
-}
-.col-wrapper{
-  max-width: 100%;
-  @media screen and (max-width: 991px){
-    width: 100%;
+  .card {
+    margin: 2%;
+    margin-left: 3%;
+    display: flex;
+    align-items: center;
+    text-align: center;
+    justify-content: center;
+    background: #ffead2;
+    border-radius: 20px;
+    height: 150px;
   }
-}
-.carousel-main {
-  .slide {
-    height: 400px;
-    //min-width: 700px;
-    > img,
-    > iframe {
-      border-radius: 5px;
-      max-width: 100%;
-      height: 100%;
-      object-fit: cover;
+
+  .col-wrapper {
+    max-width: 100%;
+    @media screen and (max-width: 991px) {
       width: 100%;
     }
   }
-  margin-bottom: 15px;
-  @media screen and (max-width: 767px) {
-    height: 300px;
+
+  .carousel-main {
     .slide {
-      height: 300px;
-    }
-  }
-}
-.carousel-thumbnails {
-  overflow: hidden;
-  .slick-slide {
-    margin: 0 7px;
-  }
-  .slick-list {
-    margin: 0 -7px;
-  }
-  .slick-track {
-    display: flex;
-  }
-  .slide {
-    overflow: hidden;
-    border-radius: 3px;
-    > img,
-    > video {
-      min-width: 150px;
-      border-radius: inherit;
-      max-width: 100%;
-      max-height: 86px;
-      object-fit: cover;
-      object-position: center;
-      height: 100%;
-      cursor: pointer;
-    }
-    @media screen and (max-width: 576px) {
+      height: 400px;
+      //min-width: 700px;
       > img,
-      > video {
-        min-width: initial;
+      > iframe {
+        border-radius: 5px;
+        max-width: 100%;
+        height: 100%;
+        object-fit: cover;
+        width: 100%;
+      }
+    }
+
+    margin-bottom: 15px;
+    @media screen and (max-width: 767px) {
+      height: 300px;
+      .slide {
+        height: 300px;
       }
     }
   }
-}
-.invest-type-btn {
-  border: 1px solid #fbbf81;
-  color: #fbbf81;
-  background-color: white;
-  height: fit-content;
-  p {
-    padding: 25px;
-    font-size: 15px;
+
+  .carousel-thumbnails {
+    overflow: hidden;
+
+    .slick-slide {
+      margin: 0 7px;
+    }
+
+    .slick-list {
+      margin: 0 -7px;
+    }
+
+    .slick-track {
+      display: flex;
+    }
+
+    .slide {
+      overflow: hidden;
+      border-radius: 3px;
+
+      > img,
+      > video {
+        min-width: 150px;
+        border-radius: inherit;
+        max-width: 100%;
+        max-height: 86px;
+        object-fit: cover;
+        object-position: center;
+        height: 100%;
+        cursor: pointer;
+      }
+
+      @media screen and (max-width: 576px) {
+        > img,
+        > video {
+          min-width: initial;
+        }
+      }
+    }
   }
-  &:hover,
-  &:focus {
-    background: lighten($color: #fbbf81, $amount: 10%);
+
+  .invest-type-btn {
+    border: 1px solid #fbbf81;
+    color: #fbbf81;
+    background-color: white;
+    height: fit-content;
+
+    p {
+      padding: 25px;
+      font-size: 15px;
+    }
+
+    &:hover,
+    &:focus {
+      background: lighten($color: #fbbf81, $amount: 10%);
+      color: white;
+      border-color: lighten($color: #fbbf81, $amount: 10%);
+    }
+  }
+
+  .invest-type-btn.type-selected {
     color: white;
-    border-color: lighten($color: #fbbf81, $amount: 10%);
-  }
-}
-.invest-type-btn.type-selected {
-  color: white;
-  background-color: #fbbf81;
-
-}
-
-.con-vs-slider{
-  min-width: unset;
-}
-.actions {
-  display: flex;
-  margin: 0 -7px;
-  .action-button {
-    display: inline-flex;
     background-color: #fbbf81;
-    color: white;
-    border: 0;
-    align-items: center;
-    padding: 8px 12px;
-    border-radius: 25px;
-    margin: 7px;
-    span {
-      font-weight: 500;
-      font-size: 0.8rem;
-    }
-    svg {
-      margin-left: 5px;
-    }
-    &:hover, &:focus{
-      background-color: darken($color: #fbbf81, $amount: 10%);
+
+  }
+
+  .con-vs-slider {
+    min-width: unset;
+  }
+
+  .actions {
+    display: flex;
+    margin: 0 -7px;
+
+    .action-button {
+      display: inline-flex;
+      background-color: #fbbf81;
+      color: white;
+      border: 0;
+      align-items: center;
+      padding: 8px 12px;
+      border-radius: 25px;
+      margin: 7px;
+
+      span {
+        font-weight: 500;
+        font-size: 0.8rem;
+      }
+
+      svg {
+        margin-left: 5px;
+      }
+
+      &:hover, &:focus {
+        background-color: darken($color: #fbbf81, $amount: 10%);
+      }
     }
   }
-}
-.adjust {
-  padding: 1rem;
-}
-.bid-subtotal {
-  padding: 1rem;
-}
-.bid-subtotal .calculated {
-  margin: 20px 0;
-}
-.left-btn {
-  border-radius: 9999px;
-}
-.years .vs-button{
-  font-size: 12px;
-}
-.btn-group .vs-button{
-  font-size: 12px;
-}
-.right-btn {
-  border-radius: 9999px;
-}
-.unit-info {
-  position: relative;
-}
-.unit-picture {
-  width: 300px;
-  height: 200px;
-  overflow: hidden;
-  border-top-left-radius: 5px;
-  border-top-right-radius: 5px;
-}
-.unit-stats {
-  width: 300px;
-  margin-top: -7px;
-}
-.save {
-  position: absolute;
-  right: 2%;
-  top: 2%;
-}
-.stat {
-  height: 50px;
-  justify-content: space-evenly;
-  border: 0.5px solid lightgray;
-}
 
-.stat span {
-  margin-left: 5px;
-}
+  .adjust {
+    padding: 1rem;
+  }
 
-.stat star-rating {
-  margin-left: 5px;
-}
-.card-wrapper {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-.card-wrapper .value {
-  font-weight: 700;
-}
-.address {
-  display: flex;
-  flex-direction: column;
-  justify-conent: space-evenly;
-  text-align: center;
-  border-bottom-left-radius: 5px;
-  border-bottom-right-radius: 5px;
-}
-.about {
-  @media screen and (max-width: 992px) {
+  .bid-subtotal {
+    padding: 1rem;
+  }
+
+  .bid-subtotal .calculated {
+    margin: 20px 0;
+  }
+
+  .left-btn {
+    border-radius: 9999px;
+  }
+
+  .years .vs-button {
+    font-size: 12px;
+  }
+
+  .btn-group .vs-button {
+    font-size: 12px;
+  }
+
+  .right-btn {
+    border-radius: 9999px;
+  }
+
+  .unit-info {
+    position: relative;
+  }
+
+  .unit-picture {
+    width: 300px;
+    height: 200px;
+    overflow: hidden;
+    border-top-left-radius: 5px;
+    border-top-right-radius: 5px;
+  }
+
+  .unit-stats {
+    width: 300px;
+    margin-top: -7px;
+  }
+
+  .save {
+    position: absolute;
+    right: 2%;
+    top: 2%;
+  }
+
+  .stat {
+    height: 50px;
+    justify-content: space-evenly;
+    border: 0.5px solid lightgray;
+  }
+
+  .stat span {
+    margin-left: 5px;
+  }
+
+  .stat star-rating {
+    margin-left: 5px;
+  }
+
+  .card-wrapper {
+    display: flex;
     flex-direction: column;
-    .management {
-      border-left: 0;
+    align-items: center;
+  }
+
+  .card-wrapper .value {
+    font-weight: 700;
+  }
+
+  .address {
+    display: flex;
+    flex-direction: column;
+    justify-conent: space-evenly;
+    text-align: center;
+    border-bottom-left-radius: 5px;
+    border-bottom-right-radius: 5px;
+  }
+
+  .about {
+    @media screen and (max-width: 992px) {
+      flex-direction: column;
+      .management {
+        border-left: 0;
+      }
     }
   }
-}
-.about-section {
-  margin-top: 30px;
-  margin-bottom: 50px;
-}
 
-.section-header {
-  font-size: 35px;
-}
+  .about-section {
+    margin-top: 30px;
+    margin-bottom: 50px;
+  }
 
-.header {
-  font-size: 20px;
-}
-.characteristics {
-  margin-top: 20px;
-}
-.border-pdf{
-  border: 1px solid black;
-}
-.characteristics .view {
-  font-size: 12px;
-  margin-bottom: 3px;
-  margin-left: 15px;
-  color: #9d97e0;
-  cursor: pointer;
-}
+  .section-header {
+    font-size: 35px;
+  }
 
-.view:hover {
-  color: #fbbf81 !important;
-}
+  .header {
+    font-size: 20px;
+  }
 
-.management {
-  margin-top: 20px;
-  border-left: 1px solid #e6e6e6;
-}
-.management .header {
-  margin-left: 20px;
-  align-self: baseline;
-}
-.explain-card-wrapper {
-  margin-left: 20px;
-  margin-top: 15px;
-  background: #f1f1fe;
-  border-radius: 7px;
-}
-.explain-card {
-  display: flex;
-  flex-direction: column;
-  margin: 15px;
-}
-.explain-card p {
-  margin-bottom: 5px;
-}
-.explain-card span {
-  margin-bottom: 2px;
-}
-.options-btn {
-  color: #837cd0;
-  margin-top: 15px;
-}
-.desc ul li {
-  margin-bottom: 10px;
-  margin-top: 10px;
-  margin-left: 14px;
-  margin-right: 8px;
-}
-.desc ul li::before {
-  content: "\2022";
-  color: #f5bf81;
-  font-weight: 1000;
-  display: inline-block;
-  width: 1em;
-  margin-left: -1em;
-}
-.li-desc {
-  font-weight: 700;
-}
-.buttons .vs-button {
-  margin: 20px 0;
-  color: white;
-}
-.desc p {
-  margin-top: 15px;
-  margin-bottom: 10px;
-  font-weight: 500;
-  font-size: 16px;
-}
-.management .options-btn {
-  margin-left: 20px;
-}
-.star-rating {
-  margin-left: 5px;
-}
-.agile {
-  width: 400px;
-}
-.agile .unit-picture {
-  width: 400px;
-  height: 300px;
-}
-.agile__dots {
-  bottom: 10px;
-  flex-direction: column;
-  right: 10px;
-  position: absolute;
-}
+  .characteristics {
+    margin-top: 20px;
+  }
 
-.agile__dot {
-  margin: 5px 0;
-}
-.agile .unit-picture {
-  border-radius: 5px;
-}
+  .border-pdf {
+    border: 1px solid black;
+  }
 
-.agile__dot button {
-  background-color: transparent;
-  border: 1px solid #000;
-  cursor: pointer;
-  display: block;
-  height: 10px;
-  font-size: 0;
-  line-height: 0;
-  margin: 0;
-  padding: 0;
-  transition-duration: 0.3s;
-  width: 10px;
-}
+  .characteristics .view {
+    font-size: 12px;
+    margin-bottom: 3px;
+    margin-left: 15px;
+    color: #9d97e0;
+    cursor: pointer;
+  }
 
-.agile__dot--current button,
-.agile__dot:hover button {
-  background-color: #fff;
-}
+  .view:hover {
+    color: #fbbf81 !important;
+  }
 
-.assumption-input {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-top: 15px;
-}
-.fill-unit{
-  display: flex;
-  width: 100%;
-  height: 200px;
-  justify-content: center;
-  align-items: center;
-  background-color: lightgray;
-}
-  .money-wrapper{
+  .management {
+    margin-top: 20px;
+    border-left: 1px solid #e6e6e6;
+  }
+
+  .management .header {
+    margin-left: 20px;
+    align-self: baseline;
+  }
+
+  .explain-card-wrapper {
+    margin-left: 20px;
+    margin-top: 15px;
+    background: #f1f1fe;
+    border-radius: 7px;
+  }
+
+  .explain-card {
+    display: flex;
+    flex-direction: column;
+    margin: 15px;
+  }
+
+  .explain-card p {
+    margin-bottom: 5px;
+  }
+
+  .explain-card span {
+    margin-bottom: 2px;
+  }
+
+  .options-btn {
+    color: #837cd0;
+    margin-top: 15px;
+  }
+
+  .desc ul li {
+    margin-bottom: 10px;
+    margin-top: 10px;
+    margin-left: 14px;
+    margin-right: 8px;
+  }
+
+  .desc ul li::before {
+    content: "\2022";
+    color: #f5bf81;
+    font-weight: 1000;
+    display: inline-block;
+    width: 1em;
+    margin-left: -1em;
+  }
+
+  .li-desc {
+    font-weight: 700;
+  }
+
+  .buttons .vs-button {
+    margin: 20px 0;
+    color: white;
+  }
+
+  .desc p {
+    margin-top: 15px;
+    margin-bottom: 10px;
+    font-weight: 500;
+    font-size: 16px;
+  }
+
+  .management .options-btn {
+    margin-left: 20px;
+  }
+
+  .star-rating {
+    margin-left: 5px;
+  }
+
+  .agile {
+    width: 400px;
+  }
+
+  .agile .unit-picture {
+    width: 400px;
+    height: 300px;
+  }
+
+  .agile__dots {
+    bottom: 10px;
+    flex-direction: column;
+    right: 10px;
+    position: absolute;
+  }
+
+  .agile__dot {
+    margin: 5px 0;
+  }
+
+  .agile .unit-picture {
+    border-radius: 5px;
+  }
+
+  .agile__dot button {
+    background-color: transparent;
+    border: 1px solid #000;
+    cursor: pointer;
+    display: block;
+    height: 10px;
+    font-size: 0;
+    line-height: 0;
+    margin: 0;
+    padding: 0;
+    transition-duration: 0.3s;
+    width: 10px;
+  }
+
+  .agile__dot--current button,
+  .agile__dot:hover button {
+    background-color: #fff;
+  }
+
+  .assumption-input {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 15px;
+  }
+
+  .fill-unit {
+    display: flex;
+    width: 100%;
+    height: 200px;
+    justify-content: center;
+    align-items: center;
+    background-color: lightgray;
+  }
+
+  .money-wrapper {
     min-width: 70%;
   }
-  .btn-active{
+
+  .btn-active {
     background-color: #FBBF81 !important;
   }
-  .btn-na{
+
+  .btn-na {
     background-color: #FFFFFF !important;
     color: #FBBF81 !important;
   }
-  .pdf-wrapper{
+
+  .pdf-wrapper {
     cursor: pointer;
   }
 </style>
