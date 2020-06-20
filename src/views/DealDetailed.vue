@@ -8,7 +8,7 @@
           <span>{{this.deal.building.city}}</span>
           <span
               class="access-list-container flex flex-col"
-              v-if="this.deal.privacy == 'Public' || this.deal.userAccess.includes(this.$store.state.userObject.id) || this.deal.owner == this.$store.state.userObject.id"
+              v-if="this.deal.privacy === 'Public' || this.deal.userAccess.includes(this.$store.state.userObject.id) || this.deal.owner === this.$store.state.userObject.id"
           >
             <span>
               <span class="font-bold">Total units in this deal:</span>
@@ -22,7 +22,7 @@
                 class="font-bold"
             >{{(deal.dollarValues / totalSF).toLocaleString("en-US", {style: "currency", currency: "USD"})}}/sf</span>
             <span v-if="discount">
-              <span class="font-bold">Your personal discount: </span>5000$
+              <span class="font-bold">Your personal discount: </span>{{deal.discount.toLocaleString("en-US", {style: "currency", currency: "USD"})}}
             </span>
             <span v-if="deal.rentalApproval"><span class="font-bold">Rental Allowed:</span> Yes</span>
             <span v-else><span class="font-bold">Rental Allowed:</span> No</span>
@@ -79,13 +79,13 @@
         <div class="money-wrapper" v-if="hasAccess()">
           <div class="investment-type w-full flex">
             <button @click="investmentType = 1" class="invest-type-btn type-selected w-1/2 flex justify-center"
-                    v-bind:class="investmentType == 1 ? 'btn-active' : 'btn-na'">
+                    v-bind:class="investmentType === 1 ? 'btn-active' : 'btn-na'">
               <p>
                 <span class="font-bold">Investment Type:</span> RENTAL
               </p>
             </button>
             <button @click="investmentType = 2" class="invest-type-btn w-1/2 flex justify-center"
-                    v-bind:class="investmentType == 2 ? 'btn-active' : 'btn-na'">
+                    v-bind:class="investmentType === 2 ? 'btn-active' : 'btn-na'">
               <p>
                 <span class="font-bold">Investment Type:</span> $ per SF
               </p>
@@ -109,7 +109,7 @@
                     <label>Purchase Price</label>
                     <label>{{deal.dollarValues.toLocaleString("en-US", {style: "currency", currency: "USD"})}}</label>
                   </div>
-                  <vs-slider :max="dollarValuesInitial * 1.5" :min="dollarValuesInitial * 0.5"
+                  <vs-slider :min="dollarValuesInitial * 0.5" :max="dollarValuesInitial * 1.5"
                              v-model="localDollarValues"></vs-slider>
                 </div>
                 <div class="mt-12">
@@ -124,11 +124,11 @@
                   <span>$900</span>
                 </div>
                 <div class="btn-group flex justify-center">
-                  <vs-button :color="rent==1 ? '#FBBF81' : '#FDDFC0'" @click="rent = 1" class="left-btn">Current
+                  <vs-button :color="rent===1 ? '#FBBF81' : '#FDDFC0'" @click="rent = 1" class="left-btn">Current
                   </vs-button>
-                  <vs-button :color="rent==2 ? '#FBBF81' : '#FDDFC0'" @click="rent = 2" class="mid-btn">Est. Market
+                  <vs-button :color="rent===2 ? '#FBBF81' : '#FDDFC0'" @click="rent = 2" class="mid-btn">Est. Market
                   </vs-button>
-                  <vs-button :color="rent==3 ? '#FBBF81' : '#FDDFC0'" @click="rent = 3" class="right-btn">Custom
+                  <vs-button :color="rent===3 ? '#FBBF81' : '#FDDFC0'" @click="rent = 3" class="right-btn">Custom
                   </vs-button>
                 </div>
                 <vx-input-group class="mb-8 mt-8">
@@ -147,7 +147,7 @@
             </div>
             <div class="bid-subtotal w-1/2">
               <div class="actions flex w-full justify-between mb-10">
-                <button class="action-button">
+                <button @click="copyLink()" class="action-button">
                   <span>Share</span>
                   <feather-icon icon="Share2Icon" svgClasses="w-4 h-4"/>
                 </button>
@@ -155,25 +155,26 @@
                   <span>Add to cart</span>
                   <feather-icon icon="ShoppingCartIcon" svgClasses="w-4 h-4"/>
                 </button>
-                <button class="action-button">
-                  <span>Save</span>
+                <button @click="addToFavorites(deal.id)" class="action-button">
+                  <span v-if="!this.$store.state.userObject.favorites.includes(deal.id)">Save</span>
+                  <span v-else>Unsave</span>
                   <feather-icon icon="HeartIcon" svgClasses="w-4 h-4"/>
                 </button>
               </div>
               <div class="flex justify-between mb-5">
                 <span class="font-bold">Total Return</span>
-                <span>$26,829</span>
+                <span>{{totalReturn}}</span>
               </div>
               <div class="btn-group flex justify-center mb-4 years">
-                <vs-button :color="holdPeriod==5 ? '#FBBF81' : '#FDDFC0'" @click="holdPeriod=5" class="left-btn">5 Yrs
+                <vs-button :color="holdPeriod===5 ? '#FBBF81' : '#FDDFC0'" @click="holdPeriod=5" class="left-btn">5 Yrs
                 </vs-button>
-                <vs-button :color="holdPeriod==10 ? '#FBBF81' : '#FDDFC0'" @click="holdPeriod=10" class="mid-btn">10
+                <vs-button :color="holdPeriod===10 ? '#FBBF81' : '#FDDFC0'" @click="holdPeriod=10" class="mid-btn">10
                   Yrs
                 </vs-button>
-                <vs-button :color="holdPeriod==20 ? '#FBBF81' : '#FDDFC0'" @click="holdPeriod=20" class="mid-btn">20
+                <vs-button :color="holdPeriod===20 ? '#FBBF81' : '#FDDFC0'" @click="holdPeriod=20" class="mid-btn">20
                   Yrs
                 </vs-button>
-                <vs-button :color="holdPeriod==30 ? '#FBBF81' : '#FDDFC0'" @click="holdPeriod=30" class="right-btn">30
+                <vs-button :color="holdPeriod===30 ? '#FBBF81' : '#FDDFC0'" @click="holdPeriod=30" class="right-btn">30
                   Yrs
                 </vs-button>
               </div>
@@ -187,19 +188,22 @@
               </div>
               <div class="flex justify-between calculated">
                 <span class="font-medium">Appreciation</span>
-                <span>1.4%</span>
+                <span>{{projectedAppreciation}}%</span>
               </div>
               <div class="flex justify-between calculated">
                 <span class="font-medium">Cap Rate</span>
-                <span>9.0%</span>
+                <span>{{capRate}}%</span>
               </div>
               <div class="flex justify-between calculated">
                 <span class="font-medium">Cash Flow</span>
                 <span>$4,756</span>
               </div>
               <div class="w-full">
-                <p>
+                <p v-if="deal.rentalApproval">
                   <span class="font-bold">Short term rentals allowed:</span> Yes
+                </p>
+                <p v-else>
+                  <span class="font-bold">Short term rentals allowed:</span> No
                 </p>
                 <p>
                   <span class="font-bold">Fee Simple:</span> Yes
@@ -210,7 +214,7 @@
         </div>
       </div>
     </div>
-    <div :key="docLinks" class="w-full flex flex-wrap  justify-around"
+    <div :key="docLinks.length" class="w-full flex flex-wrap  justify-around"
          v-if="memorandumLink != '' || docLinks.length > 0">
       <h1 class="w-full text-center mb-4">Documents</h1>
       <div @click="viewBrochure(memorandumLink)" class="w-5/12 border-pdf pdf-wrapper m-2">
@@ -224,8 +228,8 @@
       <div class="card w-10/12 sm:w-1/2 md:w-1/3 xl:w-1/5">
         <div class="card-wrapper">
           <span>Estimated rental income in this building</span>
-          <span class="value">$2.20 per sf Condos.com</span>
-          <span class="value">$2.25 seller estimate</span>
+          <span class="value">{{(deal.rentalAssumptions / totalSF).toLocaleString("en-US", {style: "currency", currency: "USD"})}} per sf Condos.com</span>
+         <!-- <span class="value">$2.25 seller estimate</span> -->
         </div>
       </div>
 
@@ -233,7 +237,7 @@
         <div class="card-wrapper">
           <span>Estimated NOI</span>
 
-          <span class="value">$00.00</span>
+          <span class="value">{{noi.toLocaleString("en-US", {style: "currency", currency: "USD"})}}</span>
           <vs-button
               @click="activePrompt = true"
               class="w-full rounded-full"
@@ -359,7 +363,7 @@
       <div class="card w-10/12 sm:w-1/2 md:w-1/3 xl:w-1/5">
         <div class="card-wrapper">
           <span>Current Cap Rate</span>
-          <span class="value">5.7%</span>
+          <span class="value">{{capRate}}%</span>
         </div>
       </div>
 
@@ -373,8 +377,8 @@
       <div class="card w-10/12 sm:w-1/2 md:w-1/3 xl:w-1/5">
         <div class="card-wrapper">
           <span>Carrying Cost</span>
-          <span class="value">$00.00 /sf</span>
-          <span class="value">$00.00 total for the unit</span>
+          <span class="value">{{(totalOperatingExpenses / totalSF).toLocaleString("en-US", {style: "currency", currency: "USD"}) }}/sf</span>
+          <span class="value">{{totalOperatingExpenses.toLocaleString("en-US", {style: "currency", currency: "USD"})}} total for the unit</span>
           <vs-button
               @click="activePrompt2 = true"
               class="w-full rounded-full"
@@ -444,7 +448,7 @@
       <div class="card w-10/12 sm:w-1/2 md:w-1/3 xl:w-1/5">
         <div class="card-wrapper">
           <span>Retail Price /sf</span>
-          <span class="value">$00.00</span>
+          <span class="value">{{(marketPrice / totalSF).toLocaleString("en-US", {style: "currency", currency: "USD"})}}</span>
         </div>
       </div>
 
@@ -458,7 +462,7 @@
       <div class="card w-10/12 sm:w-1/2 md:w-1/3 xl:w-1/5">
         <div class="card-wrapper">
           <span>Purchase Discount</span>
-          <span class="value">5.7%</span>
+          <span class="value">{{purchaseDiscount.toFixed(2) * 100}}%</span>
         </div>
       </div>
 
@@ -482,9 +486,9 @@
       <div class="card w-10/12 sm:w-1/2 md:w-1/3 xl:w-1/5">
         <div class="card-wrapper">
           <span>Total sf in building</span>
-          <span class="value">200,000</span>
+          <span class="value">{{deal.building.totalSF}}</span>
           <span>Total SF Available for sale</span>
-          <span class="value">30,000 sf = X% of total building</span>
+          <span class="value">{{totalSF}} sf = {{(totalSF / deal.building.totalSF) * 100}}% of total building</span>
         </div>
       </div>
 
@@ -512,20 +516,20 @@
       <div class="card w-10/12 sm:w-1/2 md:w-1/3 xl:w-1/5">
         <div class="card-wrapper">
           <span>Market Price</span>
-          <span class="value">$00.00</span>
+          <span class="value">{{marketPrice.toLocaleString("en-US", {style: "currency", currency: "USD"})}}</span>
         </div>
       </div>
 
       <div class="card w-10/12 sm:w-1/2 md:w-1/3 xl:w-1/5">
         <div class="card-wrapper">
           <span>Projected Annual Appreciation</span>
-          <span class="value">20%</span>
+          <span class="value">{{projectedAppreciation}}%</span>
         </div>
       </div>
       <div class="card w-10/12 sm:w-1/2 md:w-1/3 xl:w-1/5">
         <div class="card-wrapper">
           <span>Holding Period</span>
-          <span class="value">5 years</span>
+          <span class="value">{{holdPeriod}} years</span>
         </div>
       </div>
 
@@ -721,6 +725,40 @@
                 },
                 memorandumLink: "",
                 docLinks: [],
+                interestRate: 0.325,
+                term: 30,
+                loanAmount: 0,
+                loanTerm: 360,
+                months: 60,
+                moInterestRate: 0.0027,
+                totalDebtService: 0,
+                moPayment: 0,
+                balanceAfter: 0,
+                mortgage: 25000,
+                repairs: 10000,
+                management: 10000,
+                operatingExpenses: 0,
+                noi: 0,
+                capRate: 0,
+                perMonthRentUnits: 0,
+                rentSF: 0,
+                purchaseSF: 0,
+                sellingSF: 0,
+                projectedAppreciation: 5,
+                salePrice: 0,
+                futureCapRate: 0,
+                annualCashFlow: 0,
+                annualAppreciation: 0,
+                totalReturnOnInvestment: 0,
+                yearCashFlow: 0,
+                yearAppreciation: 0,
+                cashInvested: 0,
+                gainOnSale: 0,
+                yield: 0,
+                marketPrice: 0,
+                rentalIncome: 0,
+                totalOperatingExpenses: 10000,
+                purchaseDiscount: 0,
             };
         },
         components: {
@@ -750,9 +788,11 @@
                     this.deal.userAccess = [];
                 }
                 let sf = 0;
+                let mp = 0;
                 let imageLinks = [];
                 this.deal.unitNumbers.items.forEach((item, index) => {
                     sf = sf + item.squareFootage;
+                    mp = mp + item.price;
                     if (item.images.length > 0) {
                         item.images.forEach(function (item) {
 
@@ -791,36 +831,19 @@
                     //console.log(this.docLinks);
                 }
                 this.images = imageLinks;
-                this.dollarValuesInitial = this.deal.dollarValues;
+                let dv = this.deal.dollarValues;
+                this.dollarValuesInitial = dv;
+                console.log(typeof(this.dollarValuesInitial))
                 this.localDollarValues = this.deal.dollarValues;
                 this.$vs.loading.close();
                 this.totalSF = sf;
+                this.marketPrice = mp;
                 if (this.deal.createdDate != null) {
                     this.deal.createdDate = this.deal.createdDate.split(".").map(Number);
                 }
                 this.from_now = moment(this.deal.createdDate).diff(moment(this.moment));
                 this.from_now = Math.round(-this.from_now / 86400000);
-            },
-            async addToFavorites(id) {
-                let currentFavorites = this.$store.state.userObject;
-                if (currentFavorites.favorites == null) currentFavorites.favorites = [];
-                let updateFavorites = {
-                    id: this.$store.state.currentUserID,
-                    favorites: [...currentFavorites.favorites]
-                };
-                if (updateFavorites.favorites.includes(id) === false) {
-                    updateFavorites.favorites.push(id);
-                    this.$store.commit("updateUserFav", id);
-                    await API.graphql(
-                        graphqlOperation(updateUser, {input: updateFavorites})
-                    );
-                } else {
-                    updateFavorites.favorites = updateFavorites.favorites.filter(item => item !== id);
-                    this.$store.commit("deleteUserFav", id);
-                    await API.graphql(
-                        graphqlOperation(updateUser, {input: updateFavorites})
-                    );
-                }
+                this.calculateIncome();
             },
             async requestAccess() {
                 let request = {
@@ -834,13 +857,30 @@
                 updatedUser.id = this.$store.state.userObject.id;
                 updatedUser.accessRequests = this.$store.state.userObject.accessRequests;
                 this.$store.commit("updateUserAccessRequests", this.$route.params.id);
-                if (updatedUser.accessRequests == null) updatedUser.accessRequests = [];
+                if (updatedUser.accessRequests === null) updatedUser.accessRequests = [];
                 updatedUser.accessRequests.push(this.$route.params.id);
                 console.log(this.$store.state.userObject.accessRequests);
                 console.log(updatedUser);
 
                 await API.graphql(graphqlOperation(updateUser, {input: updatedUser}));
                 console.log(check);
+            },
+            calculateIncome(){
+                let capRate = 0;
+                let noi = 0;
+                let rentalIncome = 0;
+                rentalIncome = this.deal.rentalAssumptions * 12;
+                noi = rentalIncome - this.totalOperatingExpenses;
+                capRate = (noi + this.mortgage) / this.deal.rentalAssumptions;
+                console.log(this.deal.rentalAssumptions);
+                console.log(this.totalOperatingExpenses);
+                console.log(this.mortgage);
+                this.rentalIncome = rentalIncome;
+                this.noi = noi;
+                this.annualCashFlow = noi;
+                this.capRate = capRate;
+                console.log(this.capRate);
+                this.purchaseDiscount = this.deal.discount / this.marketPrice;
             },
             printLinks() {
                 console.log(this.memorandumLink);
@@ -849,7 +889,54 @@
             },
             viewBrochure(link) {
                 window.open(link);
-            }
+            },
+            copyLink() {
+                var dummy = document.createElement('input'),
+                    text = window.location.href;
+
+                document.body.appendChild(dummy);
+                dummy.value = text;
+                dummy.select();
+                document.execCommand('copy');
+                document.body.removeChild(dummy);
+                this.$vs.notify({
+                    color: "success",
+                    title: "Copied",
+                    text: "Link was copied to clipboard"
+                });
+            },
+            async addToFavorites(id) {
+                let currentFavorites = this.$store.state.userObject;
+                if (currentFavorites.favorites == null) currentFavorites.favorites = [];
+                let updateFavorites = {
+                    id: this.$store.state.currentUserID,
+                    favorites: [...currentFavorites.favorites]
+                };
+                if (updateFavorites.favorites.includes(id) === false) {
+                    updateFavorites.favorites.push(id);
+                    this.$store.commit("updateUserFav", id);
+                    await API.graphql(
+                        graphqlOperation(updateUser, { input: updateFavorites })
+                    );
+                    this.$vs.notify({
+                        color: "success",
+                        title: "Saved",
+                        text: "Added to favorites successfully"
+                    });
+                }else {
+                    updateFavorites.favorites = updateFavorites.favorites.filter(item => item !== id);
+                    this.$store.commit("deleteUserFav", id);
+                    this.$emit('unFav');
+                    await API.graphql(
+                        graphqlOperation(updateUser, { input: updateFavorites })
+                    );
+                    this.$vs.notify({
+                        color: "danger",
+                        title: "Unsaved",
+                        text: "Deleted from favorites successfully"
+                    });
+                }
+            },
         },
         watch: {
             downPayment: function () {
@@ -858,6 +945,12 @@
             localDollarValues: function () {
                 this.bidAmount = (this.localDollarValues * this.downPayment / 100);
             }
+
+        },
+        computed: {
+          totalReturn() {
+              return (this.deal.dollarValues * (Math.pow((1 + (this.projectedAppreciation / 100)), this.holdPeriod)).toFixed(2)).toLocaleString("en-US", {style: "currency", currency: "USD"});
+          },
         },
         created() {
             this.getDeal();
@@ -990,6 +1083,7 @@
       padding: 8px 12px;
       border-radius: 25px;
       margin: 7px;
+      cursor: pointer;
 
       span {
         font-weight: 500;

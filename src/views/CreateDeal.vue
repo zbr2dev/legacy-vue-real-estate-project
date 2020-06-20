@@ -186,6 +186,13 @@
                     this.newDeal.owner = this.$store.state.userObject.id;
                     this.newDeal.dealBuildingId = this.selectedBuilding.id;
                     this.newDeal.rentalApproval = this.rentalAllowed;
+                    let ra = this.rentalAssumptions;
+                    if(typeof(ra) != 'number') {
+                    console.log(this.rentalAssumptions);
+                    ra = ra.replace(/,/g, "");
+                    ra = parseFloat(ra);
+                    }
+                    this.newDeal.rentalAssumptions = ra;
                     if (!this.overrideDiscount) {
                         let newDiscount = this.discount.replace(/,/g, "");
                         newDiscount = parseFloat(newDiscount);
@@ -455,7 +462,7 @@
                 let newPrice = 0;
                 this.selectedUnits.forEach(function (item) {
                     console.log(item);
-                    newPrice = newPrice + item.price;
+                    newPrice = newPrice + item.dealPrice;
                     console.log(newPrice);
                 });
                 console.log(newPrice);
