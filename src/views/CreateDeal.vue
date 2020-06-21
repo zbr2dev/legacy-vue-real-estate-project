@@ -50,7 +50,7 @@
               v-model="selectedUnits" v-validate="'required'"></v-select>
           <span class="text-danger text-sm" v-show="errors.has('Units')">{{ errors.first("Units") }}</span>
           <vs-button :disabled="unitCreation" @click="unitCreation = true" type="border"
-                     v-if="this.$route.params.mode != 'edit'">+ Add another unit
+                     >+ Add another unit
           </vs-button>
         </div>
         <div class="w-full create-border" v-if="newBuildingDeal || unitCreation">
@@ -227,6 +227,13 @@
                     updateInput.devIncentive = this.newDeal.devIncentive;
                     updateInput.dollarValues = this.newDeal.dollarValues;
                     updateInput.privacy = this.newDeal.privacy;
+                    let ra = this.rentalAssumptions;
+                    if(typeof(ra) != 'number') {
+                        console.log(this.rentalAssumptions);
+                        ra = ra.replace(/,/g, "");
+                        ra = parseFloat(ra);
+                    }
+                    updateInput.rentalAssumptions = ra;
                     this.storagePutOtherDocsAdd();
                     this.storagePutOfferingMemorandum();
                     updateInput.offeringMemorandum = this.newDeal.offeringMemorandum;
