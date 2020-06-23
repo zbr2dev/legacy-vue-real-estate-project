@@ -1,5 +1,5 @@
 <template>
-  <div class="flex flex-wrap">
+  <div v-if="this.deal.building" class="flex flex-wrap">
     <div class="flex w-full flex-wrap lg:flex-no-wrap">
       <div class="col-wrapper building-info lg:w-1/2 w-full flex flex-wrap mb-10 lg:mb-0 lg:mr-8">
         <div class="location-info w-full flex flex-col justify-center items-start mb-8">
@@ -149,11 +149,11 @@
                   </div>
                   <vs-slider :disabled="overrideBid" :max="100" :min="20" v-model="downPayment"></vs-slider>
                 </div>
-                <div class="flex justify-between mt-12 mb-4" v-if="investmentType === 1">
+                <div class="flex justify-between items-center mt-12 mb-4" v-if="investmentType === 1">
                   <span class="font-bold">Rent</span>
                   <span v-if="rent===1">{{(this.deal.rentalAssumptions * 12).toLocaleString("en-US", {style: "currency", currency: "USD"})}}</span>
                   <span v-if="rent===2">{{(this.deal.rentalAssumptions * 12).toLocaleString("en-US", {style: "currency", currency: "USD"})}}</span>
-                  <span v-if="rent===3">{{(this.deal.rentalAssumptions * 12).toLocaleString("en-US", {style: "currency", currency: "USD"})}}</span>
+                  <vs-input v-if="rent===3" v-money="money" v-model="customRent"/>
                 </div>
                 <div class="btn-group flex justify-center" v-if="investmentType === 1">
                   <vs-button :color="rent===1 ? '#FBBF81' : '#FDDFC0'" @click="rent = 1" class="left-btn">Current
@@ -414,7 +414,7 @@
           <span class="value">{{(totalOperatingExpenses / totalSF).toLocaleString("en-US", {style: "currency", currency: "USD"}) }}/sf</span>
           <span class="value">{{totalOperatingExpenses.toLocaleString("en-US", {style: "currency", currency: "USD"})}} total for the unit</span>
           <vs-button
-              @click="activePrompt2 = true"
+              @click="purchaseAssumptions"
               class="w-full rounded-full"
               color="#fbbf81"
           >DETAILS
@@ -422,8 +422,8 @@
           <vs-prompt
               :active.sync="activePrompt2"
               @accept=""
-              @cancel=""
-              @close=""
+              @cancel="discardAssumptions"
+              @close="discardAssumptions"
               title="Edit Assumptions">
             <div class="w-full">
               <div class="assumption-input w-full">
@@ -443,7 +443,7 @@
                 <vx-input-group class="">
                   <template slot="prepend">
                     <div class="prepend-text bg-primary">
-                      <span>%</span>
+                      <span>$</span>
                     </div>
                   </template>
 
@@ -451,7 +451,7 @@
                 </vx-input-group>
               </div>
               <div class="assumption-input w-full">
-                <span>HOA Fees</span>
+                <span>Repairs</span>
                 <vx-input-group class="">
                   <template slot="prepend">
                     <div class="prepend-text bg-primary">
@@ -459,7 +459,7 @@
                     </div>
                   </template>
 
-                  <vs-input v-model="title1"/>
+                  <vs-input v-model="repairs"/>
                 </vx-input-group>
               </div>
               <div class="assumption-input w-full">
@@ -471,7 +471,7 @@
                     </div>
                   </template>
 
-                  <vs-input v-model="title1"/>
+                  <vs-input v-model="insurance"/>
                 </vx-input-group>
               </div>
             </div>
@@ -511,33 +511,33 @@
       <div class="card w-10/12 sm:w-1/2 md:w-1/3 xl:w-1/5">
         <div class="card-wrapper">
           <span>Last Sale Amount</span>
-          <span class="value">per sf $00.00</span>
-          <span class="value">Total $00.00</span>
+          <vs-input v-money="money" label-placeholder="Per SF" v-model="saleSF" class="mb-1"/>
+          <vs-input v-money="money" label-placeholder="Total" v-model="saleTotal"/>
           <span>Date of sale:</span>
-          <span class="value">04/20/2020</span>
+          <datepicker placeholder="Select Date" v-model="lastSale" class="w-full datepicker"></datepicker>
         </div>
       </div>
 
       <div class="card w-10/12 sm:w-1/2 md:w-1/3 xl:w-1/5">
         <div class="card-wrapper">
           <span>Total sf in building</span>
-          <span class="value">{{deal.building.totalSF}}</span>
+          <vs-input v-model="buildingSF" placeholder="0"/>
           <span>Total SF Available for sale</span>
-          <span class="value">{{totalSF}} sf = {{(totalSF / deal.building.totalSF) * 100}}% of total building</span>
+          <span class="value">{{totalSF}} sf = {{(totalSF / buildingSF) * 100}}% of total building</span>
         </div>
       </div>
 
       <div class="card w-10/12 sm:w-1/2 md:w-1/3 xl:w-1/5">
         <div class="card-wrapper">
           <span>Total Value of SF Available for Sale</span>
-          <span class="value">$30,000,000</span>
+          <vs-input v-money="money" v-model="totalValueSF"/>
         </div>
       </div>
 
       <div class="card w-10/12 sm:w-1/2 md:w-1/3 xl:w-1/5">
         <div class="card-wrapper">
           <span>Investment Target /sf</span>
-          <span class="value">$500</span>
+          <vs-input v-money="money" v-model="personalInvestmentTarget"/>
         </div>
       </div>
 
@@ -573,7 +573,7 @@
           <span>Final Sale Price</span>
           <span
               class="value"
-          >{{deal.dollarValues.toLocaleString("en-US", {style: "currency", currency: "USD"})}}</span>
+          >{{salePrice.toLocaleString("en-US", {style: "currency", currency: "USD"})}}</span>
         </div>
       </div>
 
@@ -718,7 +718,8 @@
     import "vue-slick-carousel/dist/vue-slick-carousel-theme.css";
     import moment from "moment";
     import pdf from "vue-pdf";
-
+    import {VMoney} from "v-money";
+    import Datepicker from 'vuejs-datepicker';
     export default {
         data() {
             return {
@@ -779,13 +780,34 @@
                 marketPrice: 0,
                 overrideBid: false,
                 manualBid: 0,
+                bufferInsurance: 0,
+                bufferTax: 0,
+                bufferManagement: 0,
+                bufferRepairs: 0,
+                buildingSF: "",
+                totalValueSF: 0,
+                personalInvestmentTarget: 0,
+                customRent: 0,
+                customRentFormatted: 0,
+                saleSF: "",
+                saleTotal: "",
+                lastSale: "",
+                money: {
+                    decimal: ".",
+                    thousands: ",",
+                    precision: 2,
+                    masked: false,
+                    prefix: '$'
+                },
             };
         },
         components: {
             StarRating,
             VueSlickCarousel,
             pdf,
+            Datepicker,
         },
+        directives: {money: VMoney},
         methods: {
             clickOnSlide(index) {
                 this.$refs.thumbs.goTo(index);
@@ -937,8 +959,30 @@
                     });
                 }
             },
+            purchaseAssumptions() {
+                this.activePrompt2 = true;
+                this.bufferInsurance = this.insurance;
+                this.bufferTax = this.propertyTax;
+                this.bufferManagement = this.management;
+                this.bufferRepairs = this.repairs;
+            },
+            discardAssumptions() {
+                this.insurance = this.bufferInsurance;
+                this.propertyTax = this.bufferTax;
+                this.management = this.bufferManagement;
+                this.repairs = this.bufferRepairs;
+            }
         },
         watch: {
+            customRent: function() {
+                console.log(this.customRent);
+                let buffer = this.customRent;
+                buffer = buffer.replace(/,/g, "");
+                buffer = buffer.replace(/\$/g, '');
+                buffer = parseFloat(buffer);
+                this.customRentFormatted = buffer;
+                console.log(buffer);
+            },
             downPayment: function () {
                 this.deal.dollarValues = this.localDollarValues * 100000;
                 this.bidAmount = (this.deal.dollarValues * this.downPayment / 100);
@@ -986,7 +1030,12 @@
                 //  }
                 // this.bidAmount = this.manualBid;
             },
-
+            totalSF: function() {
+                this.buildingSF = this.totalSF;
+            },
+            investmentType: function() {
+                if(this.investmentType === 2) this.rent = 1;
+            },
             bidAmount: function () {
                 this.loanAmount;
                 this.loanTerm;
@@ -1036,11 +1085,17 @@
                 return (this.monthlyPayment * 12);
             },
             totalOperatingExpenses() {
-                return (this.mortgage + this.repairs + this.management + this.propertyTax + this.insurance);
+                if (this.investmentType === 1) return (this.mortgage + this.repairs + this.management + this.propertyTax + this.insurance);
+                else return (this.mortgage + this.repairs + this.management + this.propertyTax + this.insurance);
             },
             rentalIncome() {
+                if( this.rent != 3){
                 if (this.investmentType === 1) return this.deal.rentalAssumptions * 12;
                 else return 0;
+                } else {
+                    if(this.investmentType === 1) return this.customRentFormatted;
+                    else return 0;
+                }
             },
             noi() {
                 return this.rentalIncome - this.totalOperatingExpenses;
@@ -1119,7 +1174,7 @@
     justify-content: center;
     background: #ffead2;
     border-radius: 20px;
-    height: 150px;
+    height: 220px;
   }
 
   .col-wrapper {
@@ -1194,7 +1249,7 @@
 
   .invest-type-btn {
     border: 1px solid #fbbf81;
-    color: #fbbf81;
+    color: white;
     background-color: white;
     height: fit-content;
 

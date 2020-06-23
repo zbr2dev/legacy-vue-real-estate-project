@@ -279,15 +279,20 @@
                     //console.log(buffer);
                     buffer = buffer.data.getUnit;
                     this.newUnit = buffer;
-
+                    if(this.newUnit.price % 1 == 0)
                     this.price = this.newUnit.price * 100;
+                    else this.price = this.newUnit.price;
+                    if(this.newUnit.dealPrice % 1 == 0)
                     this.dealPrice = this.newUnit.dealPrice * 100;
+                    else this.dealPrice = this.newUnit.dealPrice;
                     this.selectedBuilding = buffer.buildingName;
                     this.selectedPrivacy = buffer.privacy;
                     this.selectedAmenities = buffer.amenities;
                     this.selectedViews = buffer.views;
                     //console.log(buffer);
+                    if(buffer.rentalAssumptions % 1 == 0)
                     this.rentalPrice = buffer.rentalAssumptions * 100;
+                    else this.rentalPrice = buffer.rentalAssumptions;
                     //console.log(this.rentalPrice);
                     if (this.newUnit.marketingCollateral != null) {
                         Storage.get(this.newUnit.marketingCollateral).then(result => this.pdfLink = result);
