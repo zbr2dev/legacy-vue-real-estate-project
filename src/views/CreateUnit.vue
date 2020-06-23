@@ -55,7 +55,8 @@
                     v-model.lazy="rentalPrice" v-money="money"></vs-input>
         </div>
         <vs-textarea class="w-full sm:w-11/12" label="Unit Description" v-model="newUnit.description"></vs-textarea>
-        <v-select :disabled="this.$route.params.mode == 'edit' || this.dealMode == true" :options="buildings.data.listBuildings.items"
+        <v-select :disabled="this.$route.params.mode == 'edit' || this.dealMode == true"
+                  :options="buildings.data.listBuildings.items"
                   class="w-full md:w-5/12" label="name" placeholder="Select Building"
                   v-model="selectedBuilding"></v-select>
         <v-select :options="['Private', 'Public', 'Hidden']" class="w-full md:w-5/12" placeholder="Select Privacy"
@@ -84,12 +85,15 @@
             </div>
           </div>
         </div>
-        <div class="w-full upload md:w-1/3 flex flex-col"><h4>Upload Unit Images</h4><input id="uploadUnitImages" multiple
+        <div class="w-full upload md:w-1/3 flex flex-col"><h4>Upload Unit Images</h4><input id="uploadUnitImages"
+                                                                                            multiple
                                                                                             type="file"></div>
-        <div class="w-full upload md:w-1/3 flex flex-col"><h4>Upload Unit Videos</h4><input id="uploadUnitVideos" multiple
+        <div class="w-full upload md:w-1/3 flex flex-col"><h4>Upload Unit Videos</h4><input id="uploadUnitVideos"
+                                                                                            multiple
                                                                                             type="file"></div>
-        <div class="w-full upload md:w-1/3 flex flex-col justify-center"><h4>Upload Unit Brochure</h4><input id="uploadUnitBrochure"
-                                                                                                             type="file">
+        <div class="w-full upload md:w-1/3 flex flex-col justify-center"><h4>Upload Unit Brochure</h4><input
+            id="uploadUnitBrochure"
+            type="file">
         </div>
         <div class="input-wrapper w-full flex items-center justify-center">
           <vs-checkbox v-model="rentalAllowed">Rental Approved?</vs-checkbox>
@@ -220,8 +224,8 @@
                     delete unitInput.owner;
                     delete unitInput.community;
                     this.storagePutUnitBrochure();
-                    console.log(this.newUnit.marketingCollateral);
-                    console.log("ama collateral");
+                    //console.log(this.newUnit.marketingCollateral);
+                    //console.log("ama collateral");
                     unitInput.marketingCollateral = this.newUnit.marketingCollateral;
                     //console.log(unitInput.marketingCollateral);
                     //console.log("I'm collateral");
@@ -242,8 +246,8 @@
                     unitInput.rentalAssumptions = this.rentalPrice.replace(/,/g, "");
                     let transformRental = parseFloat(unitInput.rentalAssumptions);
                     unitInput.rentalAssumptions = transformRental;
-                    console.log(unitInput);
-                    console.log("ama input");
+                    //console.log(unitInput);
+                    //console.log("ama input");
                     this.createdUnit = await API.graphql(graphqlOperation(updateUnit, {input: unitInput}));
                     this.$router.push("../../devtools/3/update");
                 }
@@ -251,8 +255,8 @@
             deleteCollateral() {
                 this.pdfLink = "";
                 this.newUnit.marketingCollateral = null;
-                console.log(this.newUnit.marketingCollateral);
-                console.log("I'm deleted");
+                //console.log(this.newUnit.marketingCollateral);
+                //console.log("I'm deleted");
             },
             deleteImage(index) {
                 this.imageLinks.splice(index, 1);
@@ -282,9 +286,9 @@
                     this.selectedPrivacy = buffer.privacy;
                     this.selectedAmenities = buffer.amenities;
                     this.selectedViews = buffer.views;
-                    console.log(buffer);
+                    //console.log(buffer);
                     this.rentalPrice = buffer.rentalAssumptions * 100;
-                    console.log(this.rentalPrice);
+                    //console.log(this.rentalPrice);
                     if (this.newUnit.marketingCollateral != null) {
                         Storage.get(this.newUnit.marketingCollateral).then(result => this.pdfLink = result);
                         //console.log(this.pdfLink);
@@ -299,7 +303,7 @@
                     this.imageLinks = imagesArray;
                 }
                 this.loaded = true;
-                console.log(this.newUnit);
+                //console.log(this.newUnit);
                 if (this.newUnit.videos != null && this.newUnit.videos.length > 0) {
                     let videosArray = [];
                     this.newUnit.videos.forEach(function (item) {
@@ -347,14 +351,13 @@
                         Storage.put(uuidBrochureName + item.name, item, {
                             contentType: item.type
                         })
-                            .then(result => console.log(result))
                             .catch(err => console.log(err));
                     });
                     // //console.log(uuidBrochureName)
                     //console.log(this.newUnit.marketingCollateral);
                     this.newUnit.marketingCollateral = unitBrochureArray[0];
-                    console.log(this.newUnit.marketingCollateral);
-                    console.log("WEAREHERE");
+                    //console.log(this.newUnit.marketingCollateral);
+                    //console.log("WEAREHERE");
                 }
             },
             storagePutUnitImage() {
@@ -368,7 +371,6 @@
                     Storage.put(uuidImageName + item.name, item, {
                         contentType: item.type
                     })
-                        .then(result => console.log(result))
                         .catch(err => console.log(err));
 
                 });
@@ -386,15 +388,14 @@
                         Storage.put(uuidImageName + item.name, item, {
                             contentType: item.type
                         })
-                            .then(result => console.log(result))
                             .catch(err => console.log(err));
 
                     });
-                    console.log(this.newUnit.images);
+                    //console.log(this.newUnit.images);
 
                     if (this.newUnit.images == null) this.newUnit.images = [];
                     this.newUnit.images = this.newUnit.images.concat(unitImagesArray);
-                    console.log(this.newUnit.images);
+                    //console.log(this.newUnit.images);
                 }
             },
             storagePutUnitVideo() {
@@ -406,12 +407,11 @@
                     Storage.put(uuidVideoName + item.name, item, {
                         contentType: item.type
                     })
-                        .then(result => console.log(result))
                         .catch(err => console.log(err));
                 });
-                console.log(this.createNewUnit.videos);
+                //console.log(this.createNewUnit.videos);
                 this.createNewUnit.videos = unitVideosArray;
-                console.log(this.createNewUnit.videos);
+                //console.log(this.createNewUnit.videos);
 
             },
             storagePutUnitVideoAdd() {
@@ -424,7 +424,6 @@
                         Storage.put(uuidVideoName + item.name, item, {
                             contentType: item.type
                         })
-                            .then(result => console.log(result))
                             .catch(err => console.log(err));
                     });
                     //console.log(unitVideosArray)

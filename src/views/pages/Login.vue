@@ -3,194 +3,226 @@
     <login-nav :activeItem="activeItem"></login-nav>
     <div class="vx-col w-full h-full sm:m-0 m-4">
 
-        <div slot="no-body" class="full-page-bg-color h-screen w-full">
+      <div class="full-page-bg-color h-screen w-full" slot="no-body">
 
-          <div class="vx-row no-gutter justify-center items-center h-screen w-full">
+        <div class="vx-row no-gutter justify-center items-center h-screen w-full">
 
-            <div class="vx-col hidden xl:block xl:w-1/2 h-screen relative login-left">
-              <div class="overlay"></div>
-              <p class="slogan">Opportunity is everywhere, if you know where to look.</p>
-            </div>
+          <div class="vx-col hidden xl:block xl:w-1/2 h-screen relative login-left">
+            <div class="overlay"></div>
+            <p class="slogan">Opportunity is everywhere, if you know where to look.</p>
+          </div>
 
-            <div class="vx-col sm:w-full md:w-full xl:w-1/2 flex d-theme-dark-bg h-screen login-right">
-              <div class="login-tabs-container">
+          <div class="vx-col sm:w-full md:w-full xl:w-1/2 flex d-theme-dark-bg h-screen login-right">
+            <div class="login-tabs-container">
 
-                <div class="title mb-4">
-                  <h2 class="mb-4">Login in to your account</h2>
-                </div>
-
-                <div>
-                    <vs-input
-                        name="username"
-                        label="Username *"
-                        v-model="username"
-                        placeholder="Enter your username"
-                        color="#707070"
-                        class="w-full"/>
-                  <span class="text-danger text-sm">{{ errmsg }}</span>
-                    <vs-input
-                        data-vv-validate-on="blur"
-                        v-validate="'required|min:8'"
-                        type="password"
-                        name="password"
-                        label="Password *"
-                        v-model="password"
-                        placeholder="Enter your password"
-                        color="#707070"
-                        class="w-full mt-6" />
-                  <span class="text-danger text-sm">{{ errors.first('password') }}</span>
-                  <div class="flex flex-wrap justify-between my-5 mb-12 pb-2">
-                    <span>Forgot your password? <router-link class="font-bold login-link" to="./reset">Reset password</router-link></span>
-                  </div>
-                  <div class="flex items-center justify-between pb-2">
-                    <span>No account? <router-link color="#707070" class="font-bold login-link" to="./register">Create account</router-link></span>
-                    <vs-button :disabled="!validateForm" color="#fbbf81" class="float-right rounded-full sign-in-button" @click="loginUser">{{ login_btn }}</vs-button>
-                  </div>
-                </div>
-
+              <div class="title mb-4">
+                <h2 class="mb-4">Login in to your account</h2>
               </div>
+
+              <div>
+                <vs-input
+                    class="w-full"
+                    color="#707070"
+                    label="Username *"
+                    name="username"
+                    placeholder="Enter your username"
+                    v-model="username"/>
+                <span class="text-danger text-sm">{{ errmsg }}</span>
+                <vs-input
+                    class="w-full mt-6"
+                    color="#707070"
+                    data-vv-validate-on="blur"
+                    label="Password *"
+                    name="password"
+                    placeholder="Enter your password"
+                    type="password"
+                    v-model="password"
+                    v-validate="'required|min:8'"/>
+                <span class="text-danger text-sm">{{ errors.first("password") }}</span>
+                <div class="flex flex-wrap justify-between my-5 mb-12 pb-2">
+                  <span>Forgot your password? <router-link class="font-bold login-link"
+                                                           to="./reset">Reset password</router-link></span>
+                </div>
+                <div class="flex items-center justify-between pb-2">
+                  <span>No account? <router-link class="font-bold login-link" color="#707070" to="./register">Create account</router-link></span>
+                  <vs-button :disabled="!validateForm" @click="loginUser"
+                             class="float-right rounded-full sign-in-button"
+                             color="#fbbf81">{{ login_btn }}
+                  </vs-button>
+                </div>
+              </div>
+
             </div>
           </div>
         </div>
+      </div>
     </div>
   </div>
 </template>
 
 <script>
-import LoginNav from "../../layouts/condos-navbars/LoginNav"
-import { ValidationProvider } from 'vee-validate';
-import { API, Auth, graphqlOperation } from "aws-amplify"
-import { AmplifyEventBus } from "aws-amplify-vue"
-import { createUser } from "../../graphql/mutations"
-export default{
-  data() {
-    return {
-      username: "",
-      password: "",
-      checkbox_remember_me: false,
-        activeItem: 4,
-        errmsg: "",
-        login_btn: "Login",
-        newUser: {},
-    }
-  },
-    components: {
-      LoginNav,
-    },
-    methods: {
-        async loginUser(){
-            this.login_btn="Loading..."
-            Auth.signIn(this.username, this.password)
-             .then(data=>{
-                 this.newUser.id = data.attributes.sub;
-                 this.$store.commit('setCurrentUserID', data.attributes.sub);
-                 this.newUser.email = data.attributes.email;
-                 this.newUser.tel = data.attributes.phone_number;
-                 this.newUser.mobile = data.attributes.phone_number;
-                 API.graphql(graphqlOperation(createUser, {input: this.newUser}))
-                 this.$store.commit('log')
-                 this.$store.commit('setCurrentUser',data.username)
-                 this.$router.push('/dashboard').catch(() => {})
-             })
-             .catch(err=>{this.errmsg="Invalid credentials"; this.login_btn="Login"})
-            //Auth.currentUserInfo()
-            //.then(date=>console.log(data))
-           // .catch(err=>console.log(err))
+    import LoginNav from "../../layouts/condos-navbars/LoginNav";
+    import {API, Auth, graphqlOperation} from "aws-amplify";
+    import {createUser} from "../../graphql/mutations";
+
+    export default {
+        data() {
+            return {
+                username: "",
+                password: "",
+                checkbox_remember_me: false,
+                activeItem: 4,
+                errmsg: "",
+                login_btn: "Login",
+                newUser: {},
+            };
         },
-        checkIfLogged(){
-            if(this.$store.state.isLoggedIn) this.$router.push('/dashboard');
+        components: {
+            LoginNav,
+        },
+        methods: {
+            async loginUser() {
+                this.login_btn = "Loading...";
+                Auth.signIn(this.username, this.password)
+                    .then(data => {
+                        this.newUser.id = data.attributes.sub;
+                        this.$store.commit("setCurrentUserID", data.attributes.sub);
+                        this.newUser.email = data.attributes.email;
+                        this.newUser.tel = data.attributes.phone_number;
+                        this.newUser.mobile = data.attributes.phone_number;
+                        API.graphql(graphqlOperation(createUser, {input: this.newUser}));
+                        this.$store.commit("log");
+                        this.$store.commit("setCurrentUser", data.username);
+                        this.$router.push("/dashboard").catch(() => {
+                        });
+                    })
+                    .catch(err => {
+                        this.errmsg = "Invalid credentials";
+                        this.login_btn = "Login";
+                    });
+                //Auth.currentUserInfo()
+                //.then(date=>console.log(data))
+                // .catch(err=>console.log(err))
+            },
+            checkIfLogged() {
+                if (this.$store.state.isLoggedIn) this.$router.push("/dashboard");
+            }
+        },
+        computed: {
+            validateForm() {
+                return !this.errors.any() && this.username !== "" && this.password !== "";
+            },
+        },
+        created() {
+            this.checkIfLogged();
+            //console.log(this.$store.state.currentUser)
         }
-    },
-    computed: {
-        validateForm () {
-            return !this.errors.any() && this.username !== '' && this.password !== ''
-        },
-    },
-    created() {
-      this.checkIfLogged();
-      console.log(this.$store.state.currentUser)
-    }
-}
+    };
 </script>
 
 <style lang="scss">
-  body{
+  body {
     background: #f8f8f8 !important;
   }
-#page-login {
-  .social-login-buttons {
-    .bg-facebook { background-color: #1551b1 }
-    .bg-twitter { background-color: #00aaff }
-    .bg-google { background-color: #4285F4 }
-    .bg-github { background-color: #333 }
-  }
-  .text-danger{
-    margin-left: 5px;
-  }
-  input{
-    background-color: #f0f0f0;
-    border: none !important;
-  }
-  .login-tabs-container{
-    padding: 8rem;
-    width: 100%;
-    margin-top: 11%;
-  }
-  .vs-input--label{
-    padding-left: 0;
-    font-size: 15px;
-    font-weight: 700;
-  }
-  .vs-con-input{
-    margin-top:10px;
-  }
-  .title{
-    padding-bottom: 2rem;
-  }
-  .login-background{
-    width: 100%;
-    height: 100%;
-    opacity: 0.12;
-  }
-  .slogan{
-    position: absolute;
-    top: 72%;
-    font-size: 30px;
-    width: 70%;
-    text-align: center;
-    left: 13%;
-  }
-  .login-right{
-  background-color: #f7f7f7;
-  }
-  .login-left{
-    background-image: url('https://i.pinimg.com/474x/70/d3/55/70d3551d3a4270163e985f7cd5d15ce6.jpg');
-    color: #FBBF81;
-    background-repeat: no-repeat;
-    background-size: cover;
-  }
-  .login-left .overlay{
-    width: 100%;
-    height: 100%;
-    background: black;
-    opacity: 0.4;
-  }
-  .login-link{
-    color: #fbbf81;
-  }
-  @media(max-width: 767px){
-    .login-right{
-     width: 100vw;
+
+  #page-login {
+    .social-login-buttons {
+      .bg-facebook {
+        background-color: #1551b1
+      }
+
+      .bg-twitter {
+        background-color: #00aaff
+      }
+
+      .bg-google {
+        background-color: #4285F4
+      }
+
+      .bg-github {
+        background-color: #333
+      }
     }
-    .login-tabs-container{
-      padding: 0;
-      padding-left: 0.5rem;
-      padding-right: 0.5rem;
-      margin-top: 10rem;
+
+    .text-danger {
+      margin-left: 5px;
     }
-    .sign-in-button{
-      width: 40%;
+
+    input {
+      background-color: #f0f0f0;
+      border: none !important;
+    }
+
+    .login-tabs-container {
+      padding: 8rem;
+      width: 100%;
+      margin-top: 11%;
+    }
+
+    .vs-input--label {
+      padding-left: 0;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .vs-con-input {
+      margin-top: 10px;
+    }
+
+    .title {
+      padding-bottom: 2rem;
+    }
+
+    .login-background {
+      width: 100%;
+      height: 100%;
+      opacity: 0.12;
+    }
+
+    .slogan {
+      position: absolute;
+      top: 72%;
+      font-size: 30px;
+      width: 70%;
+      text-align: center;
+      left: 13%;
+    }
+
+    .login-right {
+      background-color: #f7f7f7;
+    }
+
+    .login-left {
+      background-image: url('https://i.pinimg.com/474x/70/d3/55/70d3551d3a4270163e985f7cd5d15ce6.jpg');
+      color: #FBBF81;
+      background-repeat: no-repeat;
+      background-size: cover;
+    }
+
+    .login-left .overlay {
+      width: 100%;
+      height: 100%;
+      background: black;
+      opacity: 0.4;
+    }
+
+    .login-link {
+      color: #fbbf81;
+    }
+
+    @media(max-width: 767px) {
+      .login-right {
+        width: 100vw;
+      }
+      .login-tabs-container {
+        padding: 0;
+        padding-left: 0.5rem;
+        padding-right: 0.5rem;
+        margin-top: 10rem;
+      }
+      .sign-in-button {
+        width: 40%;
+      }
     }
   }
-}
 </style>

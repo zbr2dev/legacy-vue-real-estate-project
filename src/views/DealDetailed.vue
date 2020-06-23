@@ -17,11 +17,12 @@
           <span><span class="font-bold">Total SF:</span> {{totalSF}} sf</span>
           <span><span class="font-bold">Avg Unit SF:</span> {{totalSF / this.deal.unitNumbers.items.length}} sf</span>
           <span><span class="font-bold">Rent Per Unit Per Month:</span> {{moRentUnit.toLocaleString("en-US", {style: "currency", currency: "USD"})}}</span>
-            <span><span class="font-bold">Total Operating Expenses:</span> {{totalOperatingExpenses.toLocaleString("en-US", {style: "currency", currency: "USD"})}}</span>
+          <span><span class="font-bold">Total Operating Expenses:</span> {{totalOperatingExpenses.toLocaleString("en-US", {style: "currency", currency: "USD"})}}</span>
           <span><span class="font-bold">Rental Income / Year:</span> {{rentalIncome.toLocaleString("en-US", {style: "currency", currency: "USD"})}}</span>
           <span><span class="font-bold">Net Operating Income:</span> {{noi.toLocaleString("en-US", {style: "currency", currency: "USD"})}}</span>
           <span><span class="font-bold">Sale Price In {{holdPeriod}} years:</span> {{salePrice.toLocaleString("en-US", {style: "currency", currency: "USD"})}}</span>
-          <span><span class="font-bold">Cap Rate In {{holdPeriod}} years:</span> {{(futureCapRate * 100).toFixed(2)}}%</span>
+          <span><span
+              class="font-bold">Cap Rate In {{holdPeriod}} years:</span> {{(futureCapRate * 100).toFixed(2)}}%</span>
           <span><span class="font-bold">Cash Flow Per Year: </span> {{yearCashFlow.toLocaleString("en-US", {style: "currency", currency: "USD"})}}</span>
           <span><span class="font-bold">Appreciation Per Year: </span> {{yearAppreciation.toLocaleString("en-US", {style: "currency", currency: "USD"})}}</span>
           <span><span class="font-bold">Cash Flow In {{holdPeriod}} years:</span> {{allCashFlow.toLocaleString("en-US", {style: "currency", currency: "USD"})}}</span>
@@ -135,10 +136,10 @@
                     <label>Purchase Price</label>
                     <label>{{deal.dollarValues.toLocaleString("en-US", {style: "currency", currency: "USD"})}}</label>
                   </div>
-                  <vs-slider  :disabled="overrideBid"
-                      :min="dollarValuesInitial / 100000"
-                              :max="(dollarValuesInitial * 2) / 100000"
-                              text-fixed=KK
+                  <vs-slider :disabled="overrideBid"
+                             :max="(dollarValuesInitial * 2) / 100000"
+                             :min="dollarValuesInitial / 100000"
+                             text-fixed=KK
                              v-model="localDollarValues"></vs-slider>
                 </div>
                 <div class="mt-12">
@@ -150,7 +151,9 @@
                 </div>
                 <div class="flex justify-between mt-12 mb-4" v-if="investmentType === 1">
                   <span class="font-bold">Rent</span>
-                  <span>$900</span>
+                  <span v-if="rent===1">{{(this.deal.rentalAssumptions * 12).toLocaleString("en-US", {style: "currency", currency: "USD"})}}</span>
+                  <span v-if="rent===2">{{(this.deal.rentalAssumptions * 12).toLocaleString("en-US", {style: "currency", currency: "USD"})}}</span>
+                  <span v-if="rent===3">{{(this.deal.rentalAssumptions * 12).toLocaleString("en-US", {style: "currency", currency: "USD"})}}</span>
                 </div>
                 <div class="btn-group flex justify-center" v-if="investmentType === 1">
                   <vs-button :color="rent===1 ? '#FBBF81' : '#FDDFC0'" @click="rent = 1" class="left-btn">Current
@@ -167,10 +170,10 @@
                     </div>
                   </template>
 
-                  <vs-input v-if="!overrideBid" :disabled="true" v-model="bidAmount"/>
-                  <vs-input v-else :value="manualBid" @change.native="manualBid = $event.target.value"></vs-input>
+                  <vs-input :disabled="true" v-if="!overrideBid" v-model="bidAmount"/>
+                  <vs-input :value="manualBid" @change.native="manualBid = $event.target.value" v-else></vs-input>
                 </vx-input-group>
-                <vs-checkbox v-model="overrideBid" class="mb-4">Manual Bid</vs-checkbox>
+                <vs-checkbox class="mb-4" v-model="overrideBid">Manual Bid</vs-checkbox>
                 <div>
                   <vs-button @click="printLinks()" class="w-full">Review Bid</vs-button>
                 </div>
@@ -211,7 +214,7 @@
               </div>
               <div class="flex justify-between calculated">
                 <span class="font-medium">Annualized Return</span>
-                <span>8.7%</span>
+                <span>{{(totalAnnualizedIncome * 100).toFixed(2)}}%</span>
               </div>
               <div class="flex justify-between calculated">
                 <span class="font-medium">Gross Yield</span>
@@ -260,7 +263,7 @@
         <div class="card-wrapper">
           <span>Estimated rental income in this building</span>
           <span class="value">{{(deal.rentalAssumptions / totalSF).toLocaleString("en-US", {style: "currency", currency: "USD"})}} per sf Condos.com</span>
-         <!-- <span class="value">$2.25 seller estimate</span> -->
+          <!-- <span class="value">$2.25 seller estimate</span> -->
         </div>
       </div>
 
@@ -432,7 +435,7 @@
                     </div>
                   </template>
 
-                  <vs-input v-model="title1"/>
+                  <vs-input v-model="propertyTax"/>
                 </vx-input-group>
               </div>
               <div class="assumption-input w-full">
@@ -444,7 +447,7 @@
                     </div>
                   </template>
 
-                  <vs-input v-model="title1"/>
+                  <vs-input v-model="management"/>
                 </vx-input-group>
               </div>
               <div class="assumption-input w-full">
@@ -479,7 +482,8 @@
       <div class="card w-10/12 sm:w-1/2 md:w-1/3 xl:w-1/5">
         <div class="card-wrapper">
           <span>Retail Price /sf</span>
-          <span class="value">{{(marketPrice / totalSF).toLocaleString("en-US", {style: "currency", currency: "USD"})}}</span>
+          <span
+              class="value">{{(marketPrice / totalSF).toLocaleString("en-US", {style: "currency", currency: "USD"})}}</span>
         </div>
       </div>
 
@@ -576,7 +580,8 @@
       <div class="card w-10/12 sm:w-1/2 md:w-1/3 xl:w-1/5" v-if="investmentType === 1">
         <div class="card-wrapper">
           <span>Total Return on Asset (with rental income)</span>
-          <span class="value">{{totalReturnOnInvestment.toLocaleString("en-US", {style: "currency", currency: "USD"})}}</span>
+          <span
+              class="value">{{totalReturnOnInvestment.toLocaleString("en-US", {style: "currency", currency: "USD"})}}</span>
         </div>
       </div>
 
@@ -765,14 +770,13 @@
                 balanceAfter: 0,
                 repairs: 10000,
                 management: 10000,
+                propertyTax: 10000,
+                insurance: 8000,
                 operatingExpenses: 0,
                 perMonthRentUnits: 0,
                 projectedAppreciation: 5,
                 annualAppreciation: 0,
                 marketPrice: 0,
-                term: 30,
-                repairs: 10000,
-                management: 10000,
                 overrideBid: false,
                 manualBid: 0,
             };
@@ -798,7 +802,7 @@
                 this.deal = await API.graphql(
                     graphqlOperation(getDeal, {id: this.$route.params.id})
                 );
-                console.log(this.deal);
+                //console.log(this.deal);
                 this.deal = this.deal.data.getDeal;
                 if (this.deal.userAccess === null) {
                     this.deal.userAccess = [];
@@ -831,9 +835,9 @@
                         resultLink = result;
                         this.memorandumLink = resultLink;
                     });
-                    console.log(resultLink);
-                    console.log(this.memorandumLink);
-                    console.log("lol");
+                    //console.log(resultLink);
+                    //console.log(this.memorandumLink);
+                    //console.log("lol");
                 }
                 if (this.deal.otherDocs != null && this.deal.otherDocs.length > 0) {
                     let getLinks = this.deal.otherDocs;
@@ -849,18 +853,14 @@
                 this.images = imageLinks;
                 let dv = this.deal.dollarValues;
                 this.dollarValuesInitial = dv;
-                console.log(typeof(this.dollarValuesInitial))
+                //console.log(typeof(this.dollarValuesInitial))
                 this.localDollarValues = this.deal.dollarValues / 100000;
                 this.$vs.loading.close();
                 this.totalSF = sf;
                 this.marketPrice = mp;
-                if (this.deal.createdDate != null) {
-                    this.deal.createdDate = this.deal.createdDate.split(".").map(Number);
-                }
-                this.deal.createdDate = this.deal.createdDate.split('.').map(Number);
+                this.deal.createdDate = this.deal.createdDate.split(".").map(Number);
                 this.from_now = moment(this.deal.createdDate).diff(moment(this.moment));
                 this.from_now = Math.round(-this.from_now / 86400000);
-                this.calculateIncome();
             },
             async requestAccess() {
                 let request = {
@@ -876,28 +876,28 @@
                 this.$store.commit("updateUserAccessRequests", this.$route.params.id);
                 if (updatedUser.accessRequests === null) updatedUser.accessRequests = [];
                 updatedUser.accessRequests.push(this.$route.params.id);
-                console.log(this.$store.state.userObject.accessRequests);
-                console.log(updatedUser);
+                //console.log(this.$store.state.userObject.accessRequests);
+                //console.log(updatedUser);
 
                 await API.graphql(graphqlOperation(updateUser, {input: updatedUser}));
-                console.log(check);
+                //console.log(check);
             },
             printLinks() {
-                console.log(this.memorandumLink);
-                console.log(this.docLinks);
+                //console.log(this.memorandumLink);
+                //console.log(this.docLinks);
                 this.displayPDF = true;
             },
             viewBrochure(link) {
                 window.open(link);
             },
             copyLink() {
-                var dummy = document.createElement('input'),
+                var dummy = document.createElement("input"),
                     text = window.location.href;
 
                 document.body.appendChild(dummy);
                 dummy.value = text;
                 dummy.select();
-                document.execCommand('copy');
+                document.execCommand("copy");
                 document.body.removeChild(dummy);
                 this.$vs.notify({
                     color: "success",
@@ -916,19 +916,19 @@
                     updateFavorites.favorites.push(id);
                     this.$store.commit("updateUserFav", id);
                     await API.graphql(
-                        graphqlOperation(updateUser, { input: updateFavorites })
+                        graphqlOperation(updateUser, {input: updateFavorites})
                     );
                     this.$vs.notify({
                         color: "success",
                         title: "Saved",
                         text: "Added to favorites successfully"
                     });
-                }else {
+                } else {
                     updateFavorites.favorites = updateFavorites.favorites.filter(item => item !== id);
                     this.$store.commit("deleteUserFav", id);
-                    this.$emit('unFav');
+                    this.$emit("unFav");
                     await API.graphql(
-                        graphqlOperation(updateUser, { input: updateFavorites })
+                        graphqlOperation(updateUser, {input: updateFavorites})
                     );
                     this.$vs.notify({
                         color: "danger",
@@ -942,11 +942,11 @@
             downPayment: function () {
                 this.deal.dollarValues = this.localDollarValues * 100000;
                 this.bidAmount = (this.deal.dollarValues * this.downPayment / 100);
-                if(this.downPayment < 20){
+                if (this.downPayment < 20) {
                     this.downPayment = 20;
                     //this.manualBid = this.deal.dollarValues * (this.downPayment / 100);
                 }
-                if(this.downPayment > 100){
+                if (this.downPayment > 100) {
                     this.downPayment = 100;
                 }
             },
@@ -954,40 +954,40 @@
                 this.deal.dollarValues = this.localDollarValues * 100000;
                 this.bidAmount = (this.deal.dollarValues * this.downPayment / 100);
             },
-            overrideBid: function() {
-                if(this.overrideBid === true) this.manualBid = (this.deal.dollarValues * this.downPayment / 100);
+            overrideBid: function () {
+                if (this.overrideBid === true) this.manualBid = (this.deal.dollarValues * this.downPayment / 100);
             },
-            manualBid: function() {
-               this.deal.dollarValues = this.dollarValuesInitial;
+            manualBid: function () {
+                this.deal.dollarValues = this.dollarValuesInitial;
                 this.downPayment = (this.manualBid / this.deal.dollarValues) * 100;
                 this.bidAmount = this.manualBid;
-                if(this.manualBid < (this.dollarValuesInitial * 0.2)){
+                if (this.manualBid < (this.dollarValuesInitial * 0.2)) {
                     this.manualBid = this.dollarValuesInitial * 0.2;
                 }
-                if((this.manualBid > this.dollarValuesInitial) && (this.manualBid < this.dollarValuesInitial * 2)){
-                    this.localDollarValues = (this.manualBid) / 100000
+                if ((this.manualBid > this.dollarValuesInitial) && (this.manualBid < this.dollarValuesInitial * 2)) {
+                    this.localDollarValues = (this.manualBid) / 100000;
                     this.downPayment = 100;
                 }
-                if(this.manualBid >= this.dollarValuesInitial * 2){
+                if (this.manualBid >= this.dollarValuesInitial * 2) {
                     this.manualBid = this.dollarValuesInitial * 2;
                     this.localDollarValues = (this.dollarValuesInitial * 2) / 100000;
                     this.deal.dollarValues = this.dollarValuesInitial * 2;
                     this.downPayment = 100;
                 }
                 this.bidAmount = this.manualBid;
-               // if(this.manualBid >= this.dollarValuesInitial * 2) {
+                // if(this.manualBid >= this.dollarValuesInitial * 2) {
                 //    this.localDollarValues = (this.deal.dollarValues * 2) / 100000;
                 //    this.manualBid = this.deal.dollarValues * 2;
-             //       this.downPayment = 100;
-               // }
-              //  if(this.manualBid != (this.deal.dollarValues * (this.downPayment / 100))){
-              //      this.localDollarValues = this.dollarValuesInitial / 100000;
-              //      this.downPayment = this.downPayment;
-              //  }
-               // this.bidAmount = this.manualBid;
+                //       this.downPayment = 100;
+                // }
+                //  if(this.manualBid != (this.deal.dollarValues * (this.downPayment / 100))){
+                //      this.localDollarValues = this.dollarValuesInitial / 100000;
+                //      this.downPayment = this.downPayment;
+                //  }
+                // this.bidAmount = this.manualBid;
             },
 
-            bidAmount: function() {
+            bidAmount: function () {
                 this.loanAmount;
                 this.loanTerm;
                 this.pMonths;
@@ -998,110 +998,118 @@
             }
         },
         computed: {
-          totalReturn() {
-              return (this.deal.dollarValues * (Math.pow((1 + (this.projectedAppreciation / 100)), this.holdPeriod)).toFixed(2)).toLocaleString("en-US", {style: "currency", currency: "USD"});
-          },
+            totalReturn() {
+                return (this.deal.dollarValues * (Math.pow((1 + (this.projectedAppreciation / 100)), this.holdPeriod)).toFixed(2)).toLocaleString("en-US", {
+                    style: "currency",
+                    currency: "USD"
+                });
+            },
             loanAmount() {
-              console.log((this.deal.dollarValues - this.bidAmount).toLocaleString("en-US", {style: "currency", currency: "USD"}));
-              return (this.deal.dollarValues - this.bidAmount).toFixed(2)
+                //console.log((this.deal.dollarValues - this.bidAmount).toLocaleString("en-US", {style: "currency", currency: "USD"}));
+                return (this.deal.dollarValues - this.bidAmount).toFixed(2);
             },
             loanTerm() {
-              console.log(this.term * 12);
-              return (this.term * 12)
+                //console.log(this.term * 12);
+                return (this.term * 12);
             },
             pMonths() {
-              console.log(this.holdPeriod * 12);
-              return (this.holdPeriod * 12)
+                //console.log(this.holdPeriod * 12);
+                return (this.holdPeriod * 12);
             },
             monthlyRate() {
-              console.log(this.interestRate / 12);
-              return (this.interestRate / 12)
+                //console.log(this.interestRate / 12);
+                return (this.interestRate / 12);
             },
             debtService() {
-              console.log(this.loanAmount * ((this.monthlyRate * Math.pow((1 + this.monthlyRate), this.loanTerm)) / ((Math.pow((1 + this.monthlyRate), this.loanTerm) - 1) * this.pMonths)))
-              return this.loanAmount * ((this.monthlyRate * Math.pow((1 + this.monthlyRate), this.loanTerm)) / ((Math.pow((1 + this.monthlyRate), this.loanTerm) - 1))) * this.pMonths;
+                //console.log(this.loanAmount * ((this.monthlyRate * Math.pow((1 + this.monthlyRate), this.loanTerm)) / ((Math.pow((1 + this.monthlyRate), this.loanTerm) - 1) * this.pMonths)))
+                return this.loanAmount * ((this.monthlyRate * Math.pow((1 + this.monthlyRate), this.loanTerm)) / ((Math.pow((1 + this.monthlyRate), this.loanTerm) - 1))) * this.pMonths;
             },
             monthlyPayment() {
-              console.log(this.loanAmount * ((this.monthlyRate * (1 + this.monthlyRate) * this.pMonths) / (((1 + this.monthlyRate) * this.pMonths) - 1)));
-              return (this.loanAmount * ((this.monthlyRate * (1 + this.monthlyRate) * this.pMonths) / (((1 + this.monthlyRate) * this.pMonths) - 1)))
+                //console.log(this.loanAmount * ((this.monthlyRate * (1 + this.monthlyRate) * this.pMonths) / (((1 + this.monthlyRate) * this.pMonths) - 1)));
+                return (this.loanAmount * ((this.monthlyRate * (1 + this.monthlyRate) * this.pMonths) / (((1 + this.monthlyRate) * this.pMonths) - 1)));
             },
             balanceAfterN() {
-              console.log(this.loanAmount * (Math.pow((1 + this.loanAmount), this.loanTerm) - ((Math.pow((1 + this.monthlyRate), this.pMonths)) / ((Math.pow((1 + this.monthlyRate), this.loanTerm)) - 1))))
-              return  (this.loanAmount * ((Math.pow((1 + this.monthlyRate), this.loanTerm)) - (Math.pow((1 + this.monthlyRate), this.pMonths))) / ((Math.pow((1 + this.monthlyRate), this.loanTerm)) - 1))
+                //console.log(this.loanAmount * (Math.pow((1 + this.loanAmount), this.loanTerm) - ((Math.pow((1 + this.monthlyRate), this.pMonths)) / ((Math.pow((1 + this.monthlyRate), this.loanTerm)) - 1))))
+                return (this.loanAmount * ((Math.pow((1 + this.monthlyRate), this.loanTerm)) - (Math.pow((1 + this.monthlyRate), this.pMonths))) / ((Math.pow((1 + this.monthlyRate), this.loanTerm)) - 1));
             },
             mortgage() {
-              return (this.monthlyPayment * 12);
+                return (this.monthlyPayment * 12);
             },
             totalOperatingExpenses() {
-              return (this.mortgage + this.repairs + this.management)
+                return (this.mortgage + this.repairs + this.management + this.propertyTax + this.insurance);
             },
-            rentalIncome(){
-              return this.deal.rentalAssumptions * 12;
+            rentalIncome() {
+                if (this.investmentType === 1) return this.deal.rentalAssumptions * 12;
+                else return 0;
             },
             noi() {
-              return this.rentalIncome - this.totalOperatingExpenses
+                return this.rentalIncome - this.totalOperatingExpenses;
             },
-            capRate(){
-              return ((this.noi + this.mortgage) / this.deal.dollarValues)
+            capRate() {
+                return ((this.noi + this.mortgage) / this.deal.dollarValues);
             },
-            purchaseDiscount(){
-             return this.deal.discount / this.marketPrice
+            purchaseDiscount() {
+                return this.deal.discount / this.marketPrice;
             },
             moRentUnit() {
-              return (this.rentalIncome / this.deal.unitNumbers.items.length) / 12
+                return (this.rentalIncome / this.deal.unitNumbers.items.length) / 12;
             },
             rentPerSF() {
-              console.log(this.moRentUnit);
-              console.log(this.totalSF / this.deal.unitNumbers.items.length)
-              return ((this.moRentUnit) / (this.totalSF / this.deal.unitNumbers.items.length))
+                //console.log(this.moRentUnit);
+                //console.log(this.totalSF / this.deal.unitNumbers.items.length)
+                return ((this.moRentUnit) / (this.totalSF / this.deal.unitNumbers.items.length));
             },
             salePerSF() {
-              return ((this.salePrice) / this.totalSF)
+                return ((this.salePrice) / this.totalSF);
             },
             purchaseSF() {
-              return (this.deal.dollarValues  / this.totalSF)
+                return (this.deal.dollarValues / this.totalSF);
             },
             salePrice() {
-              return (this.deal.dollarValues * (Math.pow((1 + (this.projectedAppreciation / 100)), this.holdPeriod)))
+                return (this.marketPrice * (Math.pow((1 + (this.projectedAppreciation / 100)), this.holdPeriod)));
             },
             futureCapRate() {
-              return (this.noi + this.mortgage) / this.salePrice
+                return (this.noi + this.mortgage) / this.salePrice;
             },
             yearCashFlow() {
-              return this.noi
+                return this.noi;
             },
             allCashFlow() {
-              return this.noi * this.holdPeriod
+                return this.noi * this.holdPeriod;
             },
             allAppreciation() {
-              return this.salePrice - this.deal.dollarValues
+                return this.salePrice - this.deal.dollarValues;
             },
             yearAppreciation() {
-              return this.allAppreciation / this.holdPeriod
+                return this.allAppreciation / this.holdPeriod;
             },
             totalReturnOnInvestment() {
-              return this.allAppreciation + this.allCashFlow
+                return this.allAppreciation + this.allCashFlow;
             },
             cashInvested() {
-              return this.bidAmount
+                return this.bidAmount;
             },
             gainOnSale() {
-              return this.totalReturnOnInvestment
+                return this.totalReturnOnInvestment;
             },
             yield() {
-              return this.gainOnSale / this.cashInvested
-            }
+                return this.gainOnSale / this.cashInvested;
+            },
+            totalAnnualizedIncome() {
+                return (Math.pow((this.totalReturnOnInvestment / this.bidAmount), (1 / (this.pMonths / 12))) - 1);
+            },
         },
-        created() {
+        beforeMount() {
             this.getDeal();
         }
     };
 </script>
 
 <style lang="scss">
-  .unit-card{
+  .unit-card {
     margin: 2%;
   }
+
   .card {
     margin: 2%;
     margin-left: 3%;

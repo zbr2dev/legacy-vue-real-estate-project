@@ -96,9 +96,9 @@
         },
         methods: {
             async getBuilding() {
-                console.log(this.getCurrentRoute);
+                //console.log(this.getCurrentRoute);
                 this.building = await API.graphql(graphqlOperation(getBuilding, {id: this.getCurrentRoute.id}));
-                console.log(this.building);
+                //console.log(this.building);
             }
         },
         watch: {

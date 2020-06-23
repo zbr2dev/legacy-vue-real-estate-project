@@ -10,12 +10,13 @@
       </div>
       <div class="flex sort w-2/12 justify-end lg:justify-between items-center mt-4 md:mt-0">
         <span>Sort by</span>
-        <v-select :options="['Alphabetical','Price','Most Recent']" class="border-0 sort-select ml-2 w-9/12" placeholder="Alphabetical"
+        <v-select :options="['Alphabetical','Price','Most Recent']" class="border-0 sort-select ml-2 w-9/12"
+                  placeholder="Alphabetical"
                   v-model="sort"></v-select>
       </div>
     </div>
     <div class="flex flex-wrap justify-between">
-      <condos-card :unit="item" class="" v-for="item in this.units"></condos-card>
+      <condos-card :key="index" :unit="item" class="" v-for="item,index in this.units"></condos-card>
     </div>
     <div class="w-full flex justify-between favorites mt-4 items-center">
       <span class="section-header">My Favorites</span>
@@ -25,7 +26,7 @@
             v-show="!collapseFav">Collapse</span>
     </div>
     <div class="flex flex-wrap justify-between">
-      <condos-card :unit="item" class="" v-for="item in this.favorites"></condos-card>
+      <condos-card :key="index" :unit="item" class="" v-for="item,index in this.favorites"></condos-card>
     </div>
     <div class="w-full flex justify-between my-deals mt-4 items-center">
       <span class="section-header">My Deals</span>

@@ -33,57 +33,62 @@
 </template>
 
 <script>
-    import LoginNav from "../../layouts/condos-navbars/LoginNav"
-    export default{
+    import LoginNav from "../../layouts/condos-navbars/LoginNav";
+
+    export default {
         data() {
             return {
                 activeItem: 2,
-            }
+            };
         },
-        components:{
+        components: {
             LoginNav,
         }
-    }
+    };
 </script>
 
 <style lang="scss" scoped>
-  #page-support{
+  #page-support {
     background-color: #FFFFFF;
 
-    .vs-navbar{
+    .vs-navbar {
       position: static;
     }
-    .content{
+
+    .content {
       width: 75%;
       margin: auto;
       padding-top: 12rem;
       padding-bottom: 12rem;
       background-color: #FFFFFF
     }
-    h1{
+
+    h1 {
       font-size: 48px;
       margin-bottom: 0.5rem;
       text-transform: uppercase;
     }
-    h2{
+
+    h2 {
       font-size: 30px;
       font-weight: 300;
     }
-    @media(max-width: 1024px){
-      .content{
-        width:85%;
+
+    @media(max-width: 1024px) {
+      .content {
+        width: 85%;
         padding: 1rem;
       }
-      h1{
+      h1 {
         font-size: 38px;
       }
-      h2{
+      h2 {
         font-size: 25px;
       }
     }
-    @media(max-width: 768px){
-      h1{
-        font-size:30px;
+    @media(max-width: 768px) {
+      h1 {
+        font-size: 30px;
       }
       h2 {
         font-size: 20px;

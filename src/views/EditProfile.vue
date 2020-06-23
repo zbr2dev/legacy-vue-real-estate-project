@@ -91,7 +91,7 @@
                     .then(result => {
                         this.userImage = result;
                     });
-                console.log(this.user);
+                //console.log(this.user);
             },
             async updateUser() {
                 this.$vs.loading({background: "white"});
@@ -102,21 +102,21 @@
                 updatedUser.email = this.user.email;
                 updatedUser.mobile = this.user.mobile;
                 updatedUser.newsletter = this.user.newsletter;
-                console.log(updatedUser.newsletter);
+                //console.log(updatedUser.newsletter);
                 let selectedFile = document.getElementById("uploadAvatar").files;
-                console.log(selectedFile[0]);
+                //console.log(selectedFile[0]);
                 if (selectedFile[0]) {
                     updatedUser.avatar = updatedUser.id + selectedFile[0].name;
-                    console.log(updatedUser.avatar);
+                    //console.log(updatedUser.avatar);
                     Storage.put(updatedUser.avatar, selectedFile[0], {
                         contentType: selectedFile[0].type
                     });
                 }
-                console.log(updatedUser);
+                //console.log(updatedUser);
                 this.user = await API.graphql(graphqlOperation(updateUser, {input: updatedUser}));
                 this.user = this.user.data.updateUser;
                 let mergeUser = {...this.$store.state.userObject, ...this.user};
-                console.log(mergeUser);
+                //console.log(mergeUser);
                 this.$store.commit("setUserObject", mergeUser);
                 if (selectedFile[0]) {
                     setTimeout(this.waitUpload, 10000);
@@ -127,7 +127,7 @@
             }
         },
         mounted() {
-            setTimeout((console.log(this.birthdate)), 3000);
+            //setTimeout((console.log(this.birthdate)), 3000);
             this.getCurrentUser();
             this.$vs.loading.close();
         },

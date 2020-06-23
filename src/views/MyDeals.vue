@@ -1,7 +1,7 @@
 <template>
   <div>
     <div class="flex flex-wrap justify-between">
-      <condos-card :unit="item" v-for="item in deals"></condos-card>
+      <condos-card :key="index" :unit="item" v-for="item,index in deals"></condos-card>
     </div>
   </div>
 </template>
@@ -84,7 +84,7 @@
             async getMyDeals() {
                 this.deals = await API.graphql(graphqlOperation(listDeals, {filter: {owner: {eq: this.$store.state.userObject.id}}}));
                 this.deals = this.deals.data.listDeals.items;
-                console.log(this.deals);
+                //console.log(this.deals);
             }
         },
         created() {

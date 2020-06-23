@@ -1,7 +1,7 @@
 <template>
   <div>
     <div class="flex flex-wrap justify-between">
-      <condos-deal-card :deal="item" @unFav="remove(index)" class="xl:flex-grow"
+      <condos-deal-card :deal="item" :key="index" @unFav="remove(index)" class="xl:flex-grow"
                         v-for="item,index in deals"></condos-deal-card>
     </div>
   </div>
@@ -75,12 +75,12 @@
             getFavorites() {
                 let dealIDS = [];
                 this.$store.state.userObject.favorites.forEach(async function (item, index) {
-                    console.log("LOLOLO");
+                    //console.log("LOLOLO");
                     let dealObject = await API.graphql(graphqlOperation(getDeal, {id: item}));
                     dealIDS.push(dealObject.data.getDeal);
                 });
                 this.deals = dealIDS;
-                console.log(this.deals);
+                //console.log(this.deals);
             },
             remove(index) {
                 this.deals.splice(index, 1);

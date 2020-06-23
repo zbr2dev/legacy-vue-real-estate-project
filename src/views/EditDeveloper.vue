@@ -43,18 +43,18 @@
         methods: {
             setUser() {
                 this.user = this.$store.state.userObject;
-                console.log(this.user);
-                console.log("i'm user");
+                //console.log(this.user);
+                //console.log("i'm user");
             },
             async getDeveloper() {
                 if (this.user.developer != null) {
                     this.developer = await API.graphql(graphqlOperation(getDeveloper, {id: this.$store.state.userObject.developer.id}));
                     this.developer = this.developer.data.getDeveloper;
-                    console.log("i'm developer");
+                    //console.log("i'm developer");
                 }
             },
             async createDeveloper() {
-                console.log(this.developer);
+                //console.log(this.developer);
                 let createdDev = await API.graphql(graphqlOperation(createDeveloper, {input: this.developer}));
                 createdDev = createdDev.data.createDeveloper.id;
                 this.user.userDeveloperId = createdDev;

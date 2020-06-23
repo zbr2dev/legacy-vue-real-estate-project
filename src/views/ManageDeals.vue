@@ -26,7 +26,8 @@
       <template slot-scope="{data}">
         <vs-tr
             :data="tr"
-            :key="indextr" v-for="(tr, indextr) in data" v-if="data[indextr].building != null && data[indextr].unitNumbers != null && data[indextr].unitNumbers.items.length > 0">
+            :key="indextr" v-for="(tr, indextr) in data"
+            v-if="data[indextr].building != null && data[indextr].unitNumbers != null && data[indextr].unitNumbers.items.length > 0">
           <vs-td :data="data[indextr]" v-if="data[indextr].title != null">
             {{data[indextr].title}}
           </vs-td>
@@ -79,7 +80,7 @@
                     filter: {owner: {eq: this.$store.state.userObject.id}}
                 }));
                 this.myDeals = this.myDeals.data.listDeals.items;
-                console.log(this.myDeals);
+                //console.log(this.myDeals);
             },
             async deleteDeal(id, index) {
                 let deleteInput = {};

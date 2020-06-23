@@ -1,17 +1,28 @@
 <template>
   <vx-card class="overlay-card card-alignment overflow-hidden flex-grow">
     <template slot="no-body">
-      <img v-if="titleImage == ''" src="https://sydneyexpert.com/wp-content/uploads/2019/11/Sydney-street-in-the-Rocks-at-night.jpg" alt="user-profile-cover" class="responsive overlay-img">
-      <img v-else :src="titleImage" alt="user-profile-cover" class="responsive overlay-img">
-      <vs-icon size="medium" color="#fbbf81" @click.stop="addToFavorites(deal.id)" class="save cursor-pointer" :icon="(this.$store.state.userObject.favorites.includes(deal.id)) ? 'favorite' : 'favorite_border'"></vs-icon>
+      <img alt="user-profile-cover"
+           class="responsive overlay-img"
+           src="https://sydneyexpert.com/wp-content/uploads/2019/11/Sydney-street-in-the-Rocks-at-night.jpg" v-if="titleImage == ''">
+      <img :src="titleImage" alt="user-profile-cover" class="responsive overlay-img" v-else>
+      <vs-icon :icon="(this.$store.state.userObject.favorites.includes(deal.id)) ? 'favorite' : 'favorite_border'" @click.stop="addToFavorites(deal.id)" class="save cursor-pointer" color="#fbbf81"
+               size="medium"></vs-icon>
       <div class="card-overlay text-white h-full flex flex-col justify-center">
-        <p v-if="deal.building!=null" class="building-status text-center mb-2">{{deal.building.status}}</p>
+        <p class="building-status text-center mb-2" v-if="deal.building!=null">{{deal.building.status}}</p>
         <h4 class="text-white text-center mb-4 deal-title">{{deal.title}}</h4>
-        <h5 v-if="deal.unitNumbers != null" class="text-white text-center mb-2 unit-count">{{deal.unitNumbers.items.length}} Units</h5>
-        <h4 class="text-white text-center mb-2 unit-count">{{deal.dollarValues.toLocaleString("en-US", {style: "currency", currency: "USD"})}}</h4>
+        <h5 class="text-white text-center mb-2 unit-count" v-if="deal.unitNumbers != null">
+          {{deal.unitNumbers.items.length}} Units</h5>
+        <h4 class="text-white text-center mb-2 unit-count">{{deal.dollarValues.toLocaleString("en-US", {style:
+          "currency", currency: "USD"})}}</h4>
         <h6 class="text-white text-center mb-4 unit-count">20% Discount / $4mm Savings</h6>
-        <vs-button @click="viewDetails(deal.id)" class="view-btn text-black self-center mb-2" color="#FFFFFF">View Details</vs-button>
-        <vs-button v-if="deal.privacy != 'Public' && !deal.userAccess.includes(this.$store.state.userObject.id) && deal.owner != this.$store.state.userObject.id && this.$store.state.userObject.accessRequests != null && !this.$store.state.userObject.accessRequests.includes(deal.id)" @click="requestAccess(deal.id)" type="flat" class="request-btn text-white self-center" color="#FFFFFF">Request Access</vs-button>
+        <vs-button @click="viewDetails(deal.id)" class="view-btn text-black self-center mb-2" color="#FFFFFF">View
+          Details
+        </vs-button>
+        <vs-button
+            @click="requestAccess(deal.id)"
+            class="request-btn text-white self-center" color="#FFFFFF" type="flat" v-if="deal.privacy != 'Public' && !deal.userAccess.includes(this.$store.state.userObject.id) && deal.owner != this.$store.state.userObject.id && this.$store.state.userObject.accessRequests != null && !this.$store.state.userObject.accessRequests.includes(deal.id)">
+          Request Access
+        </vs-button>
       </div>
     </template>
     <template slot="footer">
@@ -34,6 +45,7 @@
 <script>
     import {API, graphqlOperation, Storage} from "aws-amplify";
     import {createAccessRequest, updateUser} from "../../graphql/mutations";
+
     export default {
         data() {
             return {
@@ -41,7 +53,7 @@
                 moment: {},
                 link: "",
                 titleImage: "",
-            }
+            };
         },
         name: "dealCard",
         props: {
@@ -50,36 +62,36 @@
             },
         },
         methods: {
-            viewDetails(id){
-                this.$router.push('../deal-details/' + id);
+            viewDetails(id) {
+                this.$router.push("../deal-details/" + id);
             },
-            async requestAccess(id){
+            async requestAccess(id) {
                 let request = {
                     user: this.$store.state.userObject.id,
                     accessRequestDealId: id
                 };
                 let check = await API.graphql(
-                    graphqlOperation(createAccessRequest, { input: request })
+                    graphqlOperation(createAccessRequest, {input: request})
                 );
-                let updatedUser = {}
+                let updatedUser = {};
                 updatedUser.id = this.$store.state.userObject.id;
                 updatedUser.accessRequests = this.$store.state.userObject.accessRequests;
-                this.$store.commit('updateUserAccessRequests', id);
-                if(updatedUser.accessRequests == null) updatedUser.accessRequests = [];
-                updatedUser.accessRequests.push(id)
-                await API.graphql(graphqlOperation(updateUser, { input: updatedUser }));
+                this.$store.commit("updateUserAccessRequests", id);
+                if (updatedUser.accessRequests == null) updatedUser.accessRequests = [];
+                updatedUser.accessRequests.push(id);
+                await API.graphql(graphqlOperation(updateUser, {input: updatedUser}));
                 this.$vs.notify({
-                    color:'success',
-                    title:'Access Requested',
-                    text:'You have succesfully requested access'
-                })
+                    color: "success",
+                    title: "Access Requested",
+                    text: "You have succesfully requested access"
+                });
             },
-            cl(){
-                if(this.deal.userAccess == null) {
-                    this.deal.userAccess = [1]
+            cl() {
+                if (this.deal.userAccess == null) {
+                    this.deal.userAccess = [1];
                 }
-                console.log(this.deal);
-                console.log("I'm deal");
+                //console.log(this.deal);
+                //console.log("I'm deal");
             },
             async addToFavorites(id) {
                 let currentFavorites = this.$store.state.userObject;
@@ -92,107 +104,123 @@
                     updateFavorites.favorites.push(id);
                     this.$store.commit("updateUserFav", id);
                     await API.graphql(
-                        graphqlOperation(updateUser, { input: updateFavorites })
+                        graphqlOperation(updateUser, {input: updateFavorites})
                     );
-                }else {
+                } else {
                     updateFavorites.favorites = updateFavorites.favorites.filter(item => item !== id);
                     this.$store.commit("deleteUserFav", id);
-                    this.$emit('unFav');
+                    this.$emit("unFav");
                     await API.graphql(
-                        graphqlOperation(updateUser, { input: updateFavorites })
+                        graphqlOperation(updateUser, {input: updateFavorites})
                     );
                 }
             },
-            findImage(){
-                if(this.deal.unitNumbers != null && this.deal.unitNumbers.items.length > 0){
+            findImage() {
+                if (this.deal.unitNumbers != null && this.deal.unitNumbers.items.length > 0) {
                     let dealImages = this.deal.unitNumbers.items;
-                    console.log(dealImages);
-                    for(let i=0; i < dealImages.length; i++){
-                        if(dealImages[i].images.length > 0){
+                    //console.log(dealImages);
+                    for (let i = 0; i < dealImages.length; i++) {
+                        if (dealImages[i].images.length > 0) {
                             Storage.get(dealImages[i].images[0]).then(result => {
                                 this.titleImage = result;
-                                console.log(this.titleImage);
+                                //console.log(this.titleImage);
                             });
                         }
                     }
                 }
             }
         },
-created(){
+        beforeMount() {
             this.cl();
             this.findImage();
-}
-    }
+        }
+    };
 </script>
 
 <style>
-  .vx-card{
+  .vx-card {
     border-radius: 15px;
     height: 430px !important;
-    width:330px !important;
+    width: 330px !important;
     background-color: #e6e6e6;
     margin-top: 20px;
     max-width: 330px;
   }
-  .overlay-img{
+
+  .overlay-img {
     width: auto;
     height: 386px;
   }
-  .deal-title{
+
+  .deal-title {
     text-transform: uppercase;
     width: 55%;
     align-self: center;
   }
-  .building-status{
+
+  .building-status {
     font-size: 12px;
   }
-  .view-btn{
+
+  .view-btn {
     width: 166px;
   }
-  .request-btn{
+
+  .request-btn {
     width: 166px;
   }
-  .card-overlay{
+
+  .card-overlay {
     height: 386px !important;
   }
-  .fields{
+
+  .fields {
     font-size: 10px;
   }
-  .vx-card__footer{
+
+  .vx-card__footer {
     background: white;
   }
-  .fields{
+
+  .fields {
     background: #F5F5F5;
     width: 330px !important;
     margin-left: -21px;
   }
-  .values{
+
+  .values {
     width: 330px !important;
     margin-left: -21px;
   }
-  .first-margin{
+
+  .first-margin {
     margin-left: 20px;
   }
+
   .card-alignment {
     margin-right: 1.5%;
     margin-top: 1.5%;
   }
-  @media(max-width:1200px){
-    .vx-card{
+
+  @media (max-width: 1200px) {
+    .vx-card {
       width: 30%;
     }
   }
-  @media(max-width: 1000px){
+
+  @media (max-width: 1000px) {
     .vx-card {
       width: 48%;
     }
   }
-  @media(max-width: 602px){
-    .vx-card{
+
+  @media (max-width: 602px) {
+    .vx-card {
       width: 100%;
       max-width: unset;
     }
   }
+
   .save {
     position: absolute;
     right: 2%;

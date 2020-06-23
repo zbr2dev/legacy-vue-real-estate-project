@@ -1,9 +1,10 @@
 <template>
-  <div v-bind:class="{ 'h-screen': confirm }" class="h-full screen flex w-full bg-img vx-row no-gutter items-center justify-center" id="page-register">
-   <login-nav :activeItem="activeItem"></login-nav>
+  <div class="h-full screen flex w-full bg-img vx-row no-gutter items-center justify-center"
+       id="page-register" v-bind:class="{ 'h-screen': confirm }">
+    <login-nav :activeItem="activeItem"></login-nav>
     <div class="vx-col w-full h-full sm:m-0 m-4">
 
-      <div slot="no-body" class="full-page-bg-color h-full w-full">
+      <div class="full-page-bg-color h-full w-full" slot="no-body">
 
         <div class="vx-row no-gutter justify-center items-center h-full w-full">
 
@@ -16,76 +17,83 @@
             <div class="login-tabs-container">
 
               <div class="title mb-4">
-                <h2 v-if="!confirm" class="mb-4">Create a new account</h2>
-                <h2 v-if="confirm" class="mb-4">Confirm Signup</h2>
+                <h2 class="mb-4" v-if="!confirm">Create a new account</h2>
+                <h2 class="mb-4" v-if="confirm">Confirm Signup</h2>
               </div>
 
               <form v-if="!confirm">
                 <vs-input
-                    name="username"
-                    label="Username *"
-                    v-model="username"
-                    placeholder="Enter your username"
+                    class="w-full"
                     color="#707070"
-                    class="w-full"/>
+                    label="Username *"
+                    name="username"
+                    placeholder="Enter your username"
+                    v-model="username"/>
                 <span class="text-danger text-sm">{{ errmsg }}</span>
 
                 <vs-input
+                    class="w-full mt-6"
+                    color="#707070"
                     data-vv-validate-on="blur"
-                    v-validate="'required|min:8'"
-                    type="password"
-                    name="password"
                     label="Password *"
-                    v-model="password"
+                    name="password"
                     placeholder="Enter your password"
-                    color="#707070"
-                    class="w-full mt-6" />
-                <span class="text-danger text-sm">{{ errors.first('password') }}</span>
+                    type="password"
+                    v-model="password"
+                    v-validate="'required|min:8'"/>
+                <span class="text-danger text-sm">{{ errors.first("password") }}</span>
                 <vs-input
-                    v-validate="'required|email|min:3'"
-                    data-vv-validate-on="blur"
-                    name="email"
-                    label="Email *"
-                    v-model="email"
-                    placeholder="Enter your email"
+                    class="w-full mt-6"
                     color="#707070"
-                    class="w-full mt-6"/>
-                <span class="text-danger text-sm">{{ errors.first('email') }}</span>
+                    data-vv-validate-on="blur"
+                    label="Email *"
+                    name="email"
+                    placeholder="Enter your email"
+                    v-model="email"
+                    v-validate="'required|email|min:3'"/>
+                <span class="text-danger text-sm">{{ errors.first("email") }}</span>
 
                 <div class="mt-6">
-                <label class="">Phone Number (optional)</label>
-                <VuePhoneNumberInput error-color="#FF0000" class="w-full" v-model="phone_number" @update="formatNumber"/>
-                <span v-if="!phone_number || isValid" class="text-danger text-sm"> </span>
-                <span v-if="!isValid && phone_number" class="text-danger text-sm">Invalid, it won't be added to your account</span>
+                  <label class="">Phone Number (optional)</label>
+                  <VuePhoneNumberInput @update="formatNumber" class="w-full" error-color="#FF0000"
+                                       v-model="phone_number"/>
+                  <span class="text-danger text-sm" v-if="!phone_number || isValid"> </span>
+                  <span class="text-danger text-sm" v-if="!isValid && phone_number">Invalid, it won't be added to your account</span>
                 </div>
 
 
                 <div class="flex items-center justify-between py-12">
                   <span>Have an account? <br class="sm:hidden"><router-link class="font-bold login-link" to="./login">Login</router-link></span>
-                 <vs-button :disabled="!validateForm" color="#fbbf81" class="float-right sign-in-button rounded-full" @click="registerUser">{{register_btn}}</vs-button>
+                  <vs-button :disabled="!validateForm" @click="registerUser" class="float-right sign-in-button rounded-full"
+                             color="#fbbf81">{{register_btn}}
+                  </vs-button>
                 </div>
               </form>
               <form v-show="confirm">
                 <vs-input
+                    class="w-full mt-6"
+                    color="#707070"
                     disabled
-                    name="email"
                     label="Username *"
-                    v-model="username"
+                    name="email"
                     placeholder="Enter your email"
-                    color="#707070"
-                    class="w-full mt-6"/>
+                    v-model="username"/>
                 <vs-input
-                    name="code"
-                    label="Confirmation Code"
-                    v-model="confirmation_code"
-                    placeholder="Enter recieved code here"
+                    class="w-full mt-6"
                     color="#707070"
-                    class="w-full mt-6"/>
+                    label="Confirmation Code"
+                    name="code"
+                    placeholder="Enter recieved code here"
+                    v-model="confirmation_code"/>
                 <span class="text-danger text-sm">{{ errmsg_confirm }}</span>
-                <div class="mt-2"><span>Lost your code? <router-link class="font-bold login-link" v-on:click.native="resendSignUp" to="">Resend code</router-link></span></div>
+                <div class="mt-2"><span>Lost your code? <router-link class="font-bold login-link"
+                                                                     to=""
+                                                                     v-on:click.native="resendSignUp">Resend code</router-link></span></div>
                 <div class="flex items-center justify-between py-12">
-                  <router-link  color="#707070" class="font-bold login-link" to="./login">Back to Sign In</router-link>
-                  <vs-button :disabled="!validateConfirm" color="#fbbf81" class="float-right sign-in-button rounded-full" @click="confirmSignUp">{{confirm_btn}}</vs-button>
+                  <router-link class="font-bold login-link" color="#707070" to="./login">Back to Sign In</router-link>
+                  <vs-button :disabled="!validateConfirm" @click="confirmSignUp"
+                             class="float-right sign-in-button rounded-full" color="#fbbf81">{{confirm_btn}}
+                  </vs-button>
                 </div>
               </form>
 
@@ -98,14 +106,11 @@
 </template>
 
 <script>
-  import LoginNav from "../../layouts/condos-navbars/LoginNav"
-  import VuePhoneNumberInput from 'vue-phone-number-input';
-  import { ValidationProvider } from 'vee-validate';
-  import {API, Auth, graphqlOperation} from "aws-amplify";
-  import { AmplifyEventBus } from "aws-amplify-vue"
-  import {getUnit} from "../../graphql/queries";
-  import {createUser} from "../../graphql/mutations";
-    export default{
+    import LoginNav from "../../layouts/condos-navbars/LoginNav";
+    import VuePhoneNumberInput from "vue-phone-number-input";
+    import {Auth} from "aws-amplify";
+
+    export default {
         data() {
             return {
                 username: "",
@@ -130,32 +135,34 @@
                     mobile: "",
                     tel: "",
                 },
-            }
+            };
         },
-        components:{
+        components: {
             LoginNav, VuePhoneNumberInput,
         },
         methods: {
-            async registerUser(){
-                this.register_btn="Loading..."
-                if(!this.isValid) {
-                Auth.signUp({
-                    username: this.username,
-                    password: this.password,
-                    attributes: {
-                        email: this.email,
-                    }
+            async registerUser() {
+                this.register_btn = "Loading...";
+                if (!this.isValid) {
+                    Auth.signUp({
+                        username: this.username,
+                        password: this.password,
+                        attributes: {
+                            email: this.email,
+                        }
 
-                })
-                .then(data=>{
-                    this.newUser.id = data.userSub;
-                    this.newUser.email = this.email;
-                    this.confirm = true;
-                    //API.graphql(graphqlOperation(createUser, {input: this.newUser}));
-                })
-                .catch(err=>{this.errmsg="Username is already taken"; this.register_btn="Create Account";})
-                }
-                else {
+                    })
+                        .then(data => {
+                            this.newUser.id = data.userSub;
+                            this.newUser.email = this.email;
+                            this.confirm = true;
+                            //API.graphql(graphqlOperation(createUser, {input: this.newUser}));
+                        })
+                        .catch(err => {
+                            this.errmsg = "Username is already taken";
+                            this.register_btn = "Create Account";
+                        });
+                } else {
                     Auth.signUp({
                         username: this.username,
                         password: this.password,
@@ -165,7 +172,7 @@
                         }
 
                     })
-                        .then(data=>{
+                        .then(data => {
                             this.newUser.id = data.userSub;
                             this.newUser.email = this.email;
                             this.newUser.mobile = this.formattedNumber;
@@ -173,112 +180,148 @@
                             this.confirm = true;
                             //API.graphql(graphqlOperation(createUser, {input: this.newUser}))
                         })
-                        .catch(err=>{this.errmsg="Username is already taken"; this.register_btn="Create Account";})
+                        .catch(err => {
+                            this.errmsg = "Username is already taken";
+                            this.register_btn = "Create Account";
+                        });
                 }
-                },
+            },
             formatNumber(payload) {
                 this.formattedNumber = payload.formattedNumber;
                 this.isValid = payload.isValid;
             },
             async confirmSignUp() {
-                this.confirm_btn="Loading..."
-                this.errmsg_confirm="",
-                Auth.confirmSignUp(this.username, this.confirmation_code)
-                    .then(data=>{
-                        console.log(data);
-                        this.$router.push('/login').catch(() => {})
-                    })
-                    .catch(err=>{this.errmsg_confirm="Wrong code"; this.confirm_btn="Confirm"})
+                this.confirm_btn = "Loading...";
+                this.errmsg_confirm = "",
+                    Auth.confirmSignUp(this.username, this.confirmation_code)
+                        .then(data => {
+                            //console.log(data);
+                            this.$router.push("/login").catch(() => {
+                            });
+                        })
+                        .catch(err => {
+                            this.errmsg_confirm = "Wrong code";
+                            this.confirm_btn = "Confirm";
+                        });
             },
             async resendSignUp() {
-                this.confirm_btn= "Loading..."
-                this.confirmation_code=""
-                this.errmsg_confirm=""
+                this.confirm_btn = "Loading...";
+                this.confirmation_code = "";
+                this.errmsg_confirm = "";
                 Auth.resendSignUp(this.username)
-                    .then(data=>{
-                        this.confirm_btn="Confirm"
+                    .then(data => {
+                        this.confirm_btn = "Confirm";
                     })
-                    .catch(err=>{this.errmsg_confirm="Oops, something went wrong"; this.confirm_btn="Confirm"})
+                    .catch(err => {
+                        this.errmsg_confirm = "Oops, something went wrong";
+                        this.confirm_btn = "Confirm";
+                    });
             },
-            },
+        },
         computed: {
-            validateForm () {
-                return !this.errors.any() && this.email !== '' && this.password !== '' && this.username !== ''
+            validateForm() {
+                return !this.errors.any() && this.email !== "" && this.password !== "" && this.username !== "";
             },
-            validateConfirm () {
-                return !this.errors.any() && this.confirmation_code !== ''
+            validateConfirm() {
+                return !this.errors.any() && this.confirmation_code !== "";
             },
         },
         mounted() {
-           console.log(this.phone_number)
+            //console.log(this.phone_number)
 
         }
-        }
+    };
 
 </script>
 
 <style lang="scss">
-  app{
+  app {
     background: #000000;
   }
-  body{
+
+  body {
     background: #f8f8f8 !important;
   }
-  @media(min-height:850px){
-  .screen{
-    height: 100vh !important;
+
+  @media(min-height: 850px) {
+    .screen {
+      height: 100vh !important;
+    }
   }
-  }
+
   #page-register {
     .social-login-buttons {
-      .bg-facebook { background-color: #1551b1 }
-      .bg-twitter { background-color: #00aaff }
-      .bg-google { background-color: #4285F4 }
-      .bg-github { background-color: #333 }
+      .bg-facebook {
+        background-color: #1551b1
+      }
+
+      .bg-twitter {
+        background-color: #00aaff
+      }
+
+      .bg-google {
+        background-color: #4285F4
+      }
+
+      .bg-github {
+        background-color: #333
+      }
     }
-    .text-danger{
+
+    .text-danger {
       margin-left: 5px;
     }
-    input{
+
+    input {
       background-color: #f0f0f0;
       border: none !important;
     }
-    .prepend-text{
+
+    .prepend-text {
       background-color: #f0f0f0;
     }
-    .login-tabs-container{
+
+    .login-tabs-container {
       padding: 8rem;
       width: 100%;
       margin-top: 11%;
     }
-    .vue-phone-number-input{
+
+    .vue-phone-number-input {
       margin-top: 10px;
     }
-    @media(max-width:1024px){
-      .login-tabs-container{
+
+    @media(max-width: 1024px) {
+      .login-tabs-container {
 
       }
     }
-    .vs-input--label{
+
+    .vs-input--label {
       padding-left: 0;
       font-size: 15px;
       font-weight: 700;
     }
-    label{
+
+    label {
       font-weight: 700;
     }
-    .vs-con-input{
-      margin-top:10px;
+
+    .vs-con-input {
+      margin-top: 10px;
     }
-    .title{
+
+    .title {
       padding-bottom: 2rem;
     }
-    .login-background{
+
+    .login-background {
       width: 100%;
       height: 100%;
       opacity: 0.12;
     }
-    .slogan{
+
+    .slogan {
       position: absolute;
       top: 72%;
       font-size: 30px;
@@ -286,47 +329,52 @@
       text-align: center;
       left: 13%;
     }
-    .login-right{
+
+    .login-right {
       background-color: #f7f7f7;
     }
-    .login-left{
+
+    .login-left {
       background-image: url('https://i.pinimg.com/474x/70/d3/55/70d3551d3a4270163e985f7cd5d15ce6.jpg');
       color: #FBBF81;
       background-repeat: no-repeat;
       background-size: cover;
       height: 120vh !important;
     }
-    .login-left .overlay{
+
+    .login-left .overlay {
       width: 100%;
       height: 100%;
       background: black;
       opacity: 0.4;
     }
-    .login-link{
+
+    .login-link {
       color: #fbbf81;
     }
-    @media(min-width: 1400px){
-      .login-left{
+
+    @media(min-width: 1400px) {
+      .login-left {
         max-height: 100vh;
         height: 110vh !important;
       }
     }
-    @media(max-width: 767px){
-      .login-right{
+    @media(max-width: 767px) {
+      .login-right {
         width: 100vw;
       }
-      .login-tabs-container{
+      .login-tabs-container {
         padding: 0;
         padding-left: 0.5rem;
         padding-right: 0.5rem;
         margin-top: 10rem;
       }
-      .sign-in-button{
+      .sign-in-button {
         width: 45%;
       }
     }
-    @media(max-width:680px){
-      .sign-in-button{
+    @media(max-width: 680px) {
+      .sign-in-button {
         width: auto;
       }
     }

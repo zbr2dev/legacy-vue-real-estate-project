@@ -2,7 +2,7 @@
   <div>
     <div class="flex flex-wrap justify-center sm:justify-around">
 
-      <condos-deal-card :deal="item" v-for="item in deals"></condos-deal-card>
+      <condos-deal-card :deal="item" :key="index" v-for="item,index in deals"></condos-deal-card>
     </div>
   </div>
 </template>
@@ -87,8 +87,8 @@
                     filter: {or: [{privacy: {eq: "Public"}}, {privacy: {eq: "Private"}}, {owner: {eq: this.$store.state.userObject.id}}]}
                 }));
                 this.deals = this.deals.data.listDeals.items;
-                console.log(this.deals[0]);
-                console.log(12);
+                //console.log(this.deals[0]);
+                //console.log(12);
             }
         },
         created() {

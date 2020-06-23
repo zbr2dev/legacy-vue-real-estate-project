@@ -9,8 +9,9 @@
              v-for="request, index in item.accessRequets.items">
           <span>User {{request.user}} had requested access to {{request.unit.nickname}}</span>
           <div class="flex">
-            <vs-button @click="allowAccess(request.unit.id, request.user, request.unit.userAccess, request.id, parent_index, index)"
-                       class="ml-2">
+            <vs-button
+                @click="allowAccess(request.unit.id, request.user, request.unit.userAccess, request.id, parent_index, index)"
+                class="ml-2">
               Allow
             </vs-button>
             <vs-button @click="denyAccess(request.id, parent_index, index)" class="ml-2">Deny</vs-button>
@@ -30,8 +31,9 @@
              v-for="request, index in item.accessRequets.items">
           <span>User {{request.user}} had requested access to {{request.building.name}}</span>
           <div class="flex">
-            <vs-button @click="allowBuildingAccess(request.building.id, request.user, request.building.userAccess, request.id, parent_index, index)"
-                       class="ml-2">
+            <vs-button
+                @click="allowBuildingAccess(request.building.id, request.user, request.building.userAccess, request.id, parent_index, index)"
+                class="ml-2">
               Allow
             </vs-button>
             <vs-button @click="denyAccess(request.id, parent_index, index)" class="ml-2">Deny</vs-button>
@@ -51,8 +53,9 @@
              v-for="request, index in item.accessRequets.items">
           <span>User {{request.user}} had requested access to deal</span>
           <div class="flex">
-            <vs-button @click="allowDealAccess(request.deal.id, request.user, request.deal.userAccess, request.id, parent_index, index)"
-                       class="ml-2">
+            <vs-button
+                @click="allowDealAccess(request.deal.id, request.user, request.deal.userAccess, request.id, parent_index, index)"
+                class="ml-2">
               Allow
             </vs-button>
             <vs-button @click="denyAccess(request.id, parent_index, index)" class="ml-2">Deny</vs-button>
@@ -108,9 +111,9 @@
                     id: requestID
                 };
                 await API.graphql(graphqlOperation(deleteAccessRequest, {input: deleteRequest}));
-                console.log(this.myUnits[parent_index].accessRequets.items);
+                //console.log(this.myUnits[parent_index].accessRequets.items);
                 this.myUnits[parent_index].accessRequets.items.splice(index, 1);
-                console.log(this.myUnits[parent_index].accessRequets.items);
+                //console.log(this.myUnits[parent_index].accessRequets.items);
                 this.$vs.loading.close();
             },
             async allowBuildingAccess(id, user, accessArray, requestID, parent_index, index) {
@@ -126,9 +129,9 @@
                     id: requestID
                 };
                 await API.graphql(graphqlOperation(deleteAccessRequest, {input: deleteRequest}));
-                console.log(this.myBuildings[parent_index].accessRequets.items);
+                //console.log(this.myBuildings[parent_index].accessRequets.items);
                 this.myBuildings[parent_index].accessRequets.items.splice(index, 1);
-                console.log(this.myBuildings[parent_index].accessRequets.items);
+                //console.log(this.myBuildings[parent_index].accessRequets.items);
                 this.$vs.loading.close();
             },
             async allowDealAccess(id, user, accessArray, requestID, parent_index, index) {
@@ -144,9 +147,9 @@
                     id: requestID
                 };
                 await API.graphql(graphqlOperation(deleteAccessRequest, {input: deleteRequest}));
-                console.log(this.myDeals[parent_index].accessRequets.items);
+                //console.log(this.myDeals[parent_index].accessRequets.items);
                 this.myDeals[parent_index].accessRequets.items.splice(index, 1);
-                console.log(this.myDeals[parent_index].accessRequets.items);
+                //console.log(this.myDeals[parent_index].accessRequets.items);
                 this.$vs.loading.close();
             },
             async denyAccess(requestID, parent_index, index) {
