@@ -262,6 +262,7 @@ export const listMyUnits = /* GraphQL */ `
           items{
             id
             user
+            user_name
             unit{
             id
             nickname
@@ -454,6 +455,7 @@ export const listMyBuildings = /* GraphQL */ `
            items{
            id
            user
+           user_name
            building{
            id
            name
@@ -475,6 +477,7 @@ export const listMyDeals = /* GraphQL */ `
     listDeals(filter: $filter, limit: $limit, nextToken: $nextToken) {
       items {
         id
+        title
         active
         building {
           id
@@ -548,9 +551,11 @@ export const listMyDeals = /* GraphQL */ `
           items {
           id
           user
+          user_name
           deal {
             id
             userAccess
+            title
           }
           }
         }

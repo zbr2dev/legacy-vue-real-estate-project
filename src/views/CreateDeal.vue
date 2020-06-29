@@ -237,7 +237,12 @@
                     updateInput.rentalAssumptions = ra;
                     this.storagePutOtherDocsAdd();
                     this.storagePutOfferingMemorandum();
+                    if(this.newDeal.offeringMemorandum === undefined)
+                    updateInput.offeringMemorandum = null;
+                    else
                     updateInput.offeringMemorandum = this.newDeal.offeringMemorandum;
+                    console.log(this.newDeal.offeringMemorandum);
+                    console.log(updateInput);
                     if (document.getElementById("uploadOtherDocs") != null) {
                         updateInput.otherDocs = this.newDeal.otherDocs;
                     }
@@ -430,6 +435,7 @@
             deleteMemorandum() {
                 this.pdfLink = "";
                 this.newDeal.offeringMemorandum = null;
+                console.log(this.newDeal);
             },
             deleteDoc(index) {
                 this.newDeal.otherDocs.splice(index, 1);

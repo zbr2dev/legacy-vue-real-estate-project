@@ -2,68 +2,59 @@
   <div class="h-full">
     <h1>Unit Access Requests</h1>
     <div :key="parent_index" class="access-request flex flex-col w-1/2 justify-between items-start"
-         v-for="item, parent_index in myUnits">
-      <div class="h-full" v-if="item.accessRequets.items.length > null">
-        <h2>Unit Nickname: {{item.nickname}}</h2>
-        <div :key="index" class="flex items-center mt-2 flex-grow-1 justify-between"
+         v-for="item, parent_index in myUnits" v-if="item.accessRequets.items.length > 0">
+      <div class="h-full w-full">
+        <h4>Unit Nickname: {{item.nickname}}</h4>
+        <div :key="index" class="flex items-center mt-2 flex-grow-1 justify-between w-full"
              v-for="request, index in item.accessRequets.items">
-          <span>User {{request.user}} had requested access to {{request.unit.nickname}}</span>
+          <span>User {{request.user_name}} had requested access</span>
           <div class="flex">
             <vs-button
                 @click="allowAccess(request.unit.id, request.user, request.unit.userAccess, request.id, parent_index, index)"
                 class="ml-2">
               Allow
             </vs-button>
-            <vs-button @click="denyAccess(request.id, parent_index, index)" class="ml-2">Deny</vs-button>
+            <vs-button @click="denyAccess(request.id, parent_index, index, 1)" class="ml-2">Deny</vs-button>
           </div>
         </div>
-      </div>
-      <div class="h-full" v-else>
-        Nothing here right now...
       </div>
     </div>
     <h1>Building Access Requests</h1>
     <div :key="parent_index" class="access-request flex flex-col w-1/2 justify-between items-start"
-         v-for="item, parent_index in myBuildings">
-      <div class="h-full" v-if="item.accessRequets.items.length > null">
-        <h2>Building Name: {{item.name}}</h2>
-        <div :key="index" class="flex items-center mt-2 flex-grow-1 justify-between"
+         v-for="item, parent_index in myBuildings" v-if="item.accessRequets.items.length > 0">
+      <div class="h-full w-full" v-if="item.accessRequets.items.length > 0">
+        <h4>Building Name: {{item.name}}</h4>
+        <div :key="index" class="flex items-center mt-2 flex-grow-1 justify-between w-full"
              v-for="request, index in item.accessRequets.items">
-          <span>User {{request.user}} had requested access to {{request.building.name}}</span>
+          <span>User {{request.user_name}} had requested access</span>
           <div class="flex">
             <vs-button
                 @click="allowBuildingAccess(request.building.id, request.user, request.building.userAccess, request.id, parent_index, index)"
                 class="ml-2">
               Allow
             </vs-button>
-            <vs-button @click="denyAccess(request.id, parent_index, index)" class="ml-2">Deny</vs-button>
+            <vs-button @click="denyAccess(request.id, parent_index, index, 2)" class="ml-2">Deny</vs-button>
           </div>
         </div>
-      </div>
-      <div class="h-full" v-else>
-        Nothing here right now...
       </div>
     </div>
     <h1>Deal Access Requests</h1>
     <div :key="parent_index" class="access-request flex flex-col w-1/2 justify-between items-start"
-         v-for="item, parent_index in myDeals">
-      <div class="h-full" v-if="item.accessRequets.items.length > null">
-        <h2>Deal: {{item.id}}</h2>
-        <div :key="index" class="flex items-center mt-2 flex-grow-1 justify-between"
+         v-for="item, parent_index in myDeals" v-if="item.accessRequets.items.length > 0">
+      <div class="h-full w-full" v-if="item.accessRequets.items.length > 0">
+        <h4>Deal: {{item.title}}</h4>
+        <div :key="index" class="flex items-center mt-2 flex-grow-1 justify-between w-full"
              v-for="request, index in item.accessRequets.items">
-          <span>User {{request.user}} had requested access to deal</span>
+          <span>User {{request.user_name}} had requested access</span>
           <div class="flex">
             <vs-button
                 @click="allowDealAccess(request.deal.id, request.user, request.deal.userAccess, request.id, parent_index, index)"
                 class="ml-2">
               Allow
             </vs-button>
-            <vs-button @click="denyAccess(request.id, parent_index, index)" class="ml-2">Deny</vs-button>
+            <vs-button @click="denyAccess(request.id, parent_index, index, 3)" class="ml-2">Deny</vs-button>
           </div>
         </div>
-      </div>
-      <div class="h-full" v-else>
-        Nothing here right now...
       </div>
     </div>
   </div>
@@ -152,13 +143,18 @@
                 //console.log(this.myDeals[parent_index].accessRequets.items);
                 this.$vs.loading.close();
             },
-            async denyAccess(requestID, parent_index, index) {
+            async denyAccess(requestID, parent_index, index, type) {
                 this.$vs.loading({background: "white"});
                 let deleteRequest = {
                     id: requestID
                 };
                 await API.graphql(graphqlOperation(deleteAccessRequest, {input: deleteRequest}));
+                if(type === 2)
                 this.myBuildings[parent_index].accessRequets.items.splice(index, 1);
+                if(type === 1)
+                this.myUnits[parent_index].accessRequets.items.splice(index, 1);
+                if(type === 3)
+                this.myDeals[parent_index].accessRequets.items.splice(index, 1);
                 this.$vs.loading.close();
             }
         },
@@ -171,5 +167,9 @@
 </script>
 
 <style>
-
+.access-request{
+  box-shadow: 0 3px 6px rgba(0,0,0,0.16), 0 3px 6px rgba(0,0,0,0.23);
+  padding: 1rem;
+  margin: 1rem;
+}
 </style>

@@ -248,6 +248,7 @@
                     unitInput.rentalAssumptions = transformRental;
                     //console.log(unitInput);
                     //console.log("ama input");
+                    console.log(unitInput);
                     this.createdUnit = await API.graphql(graphqlOperation(updateUnit, {input: unitInput}));
                     this.$router.push("../../devtools/3/update");
                 }
@@ -279,6 +280,8 @@
                     //console.log(buffer);
                     buffer = buffer.data.getUnit;
                     this.newUnit = buffer;
+                    delete this.newUnit.createdAt;
+                    delete this.newUnit.updatedAt;
                     if(this.newUnit.price % 1 == 0)
                     this.price = this.newUnit.price * 100;
                     else this.price = this.newUnit.price;

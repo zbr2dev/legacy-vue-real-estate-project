@@ -262,7 +262,7 @@
                 let currentUser = await API.graphql(graphqlOperation(getUser, {id: this.$store.state.currentUserID}));
                 currentUser = currentUser.data.getUser;
                 this.$store.commit("setUserObject", currentUser);
-                //console.log(this.$store.state.userObject);
+                console.log(this.$store.state.userObject);
                 if (this.$store.state.userObject.favorites == null)
                     this.$store.commit("updateUserFav", 1);
                 if (this.$store.state.userObject.accessRequests == null)

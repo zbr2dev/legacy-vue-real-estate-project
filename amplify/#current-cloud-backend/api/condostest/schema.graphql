@@ -197,6 +197,7 @@ type AccessRequest @model{
   unit: Unit @connection(name: "UnitAccessRequests")
   deal: Deal @connection(name: "DealAccessRequests")
   user: ID
+  user_name: String
 }
 type Lead @model{
   id: ID!

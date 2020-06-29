@@ -66,9 +66,15 @@
                 this.$router.push("../deal-details/" + id);
             },
             async requestAccess(id) {
+                let userName = "";
+                if(this.$store.state.userObject.firstName && this.$store.state.userObject.lastName)
+                userName = this.$store.state.userObject.firstName + " " + this.$store.state.userObject.lastName;
+                else userName = "John Doe" 
+                console.log (this.$store.state.userObject.firstName);
                 let request = {
                     user: this.$store.state.userObject.id,
-                    accessRequestDealId: id
+                    accessRequestDealId: id,
+                    user_name: userName,
                 };
                 let check = await API.graphql(
                     graphqlOperation(createAccessRequest, {input: request})
