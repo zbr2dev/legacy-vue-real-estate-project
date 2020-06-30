@@ -267,7 +267,7 @@
                     this.$store.commit("updateUserFav", 1);
                 if (this.$store.state.userObject.accessRequests == null)
                     this.$store.commit("updateUserAccessRequests", 1);
-                //console.log("I'm here :))")
+                console.log("I'm here :))")
             }
         },
         mounted() {

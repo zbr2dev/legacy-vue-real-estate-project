@@ -49,6 +49,11 @@ export const getUser = /* GraphQL */ `
           favoriteBuildings
           favoriteDeals
           accessRequests
+          notificationRequests
+          notificationGranted
+          notificationDenied
+          notificationNew
+          notificationDigest
           createdAt
           updatedAt
         }
@@ -380,6 +385,9 @@ export const getUser = /* GraphQL */ `
         privateDesc
         rentalAssumptions
         discount
+        notifications {
+          nextToken
+        }
         createdAt
         updatedAt
       }
@@ -395,6 +403,31 @@ export const getUser = /* GraphQL */ `
       favoriteBuildings
       favoriteDeals
       accessRequests
+      notificationRequests
+      notificationGranted
+      notificationDenied
+      notificationNew
+      notificationDigest
+      notifications {
+        items {
+          id
+          type
+          text
+          createdAt
+          updatedAt
+        }
+        nextToken
+      }
+      sentNotifications {
+        items {
+          id
+          type
+          text
+          createdAt
+          updatedAt
+        }
+        nextToken
+      }
       createdAt
       updatedAt
     }
@@ -545,6 +578,517 @@ export const listUsers = /* GraphQL */ `
         favoriteBuildings
         favoriteDeals
         accessRequests
+        notificationRequests
+        notificationGranted
+        notificationDenied
+        notificationNew
+        notificationDigest
+        notifications {
+          nextToken
+        }
+        sentNotifications {
+          nextToken
+        }
+        createdAt
+        updatedAt
+      }
+      nextToken
+    }
+  }
+`;
+export const getNotification = /* GraphQL */ `
+  query GetNotification($id: ID!) {
+    getNotification(id: $id) {
+      id
+      type
+      deal {
+        id
+        active
+        title
+        building {
+          id
+          neighborhood
+          totalSF
+          name
+          city
+          addres
+          state
+          zip
+          priceRange
+          beds
+          baths
+          yearBuilt
+          unitBreakout
+          totalUnits
+          floors
+          views
+          coordinates
+          amenities
+          architect
+          description
+          avgLPrice
+          avgSFPrice
+          avgRPrice
+          avgDOM
+          fhaApproval
+          fnmaApproval
+          rentalApproval
+          devIncentive
+          images
+          videos
+          sitePlan
+          floorPlans
+          marketingCollateral
+          offeringMemorandum
+          nickname
+          condoDues
+          userAccess
+          createdDate
+          privacy
+          status
+          owner
+          createdAt
+          updatedAt
+        }
+        unitNumbers {
+          nextToken
+        }
+        developer {
+          id
+          name
+          address
+          city
+          state
+          zip
+          webAddress
+          email
+          tel
+          mobile
+          nonCircumvent
+          dealsPosted
+          numberOfProjects
+          yearFormed
+          reservationAssignmentTerms
+          contractFlippingTerms
+          createdAt
+          updatedAt
+        }
+        buyerRebate
+        devIncentive
+        dollarValues
+        leads {
+          nextToken
+        }
+        userAccess
+        createdDate
+        privacy
+        owner
+        rentalApproval
+        accessRequets {
+          nextToken
+        }
+        offeringMemorandum
+        otherDocs
+        publicDesc
+        privateDesc
+        rentalAssumptions
+        discount
+        notifications {
+          nextToken
+        }
+        createdAt
+        updatedAt
+      }
+      user {
+        id
+        firstName
+        lastName
+        email
+        tel
+        mobile
+        developer {
+          id
+          name
+          address
+          city
+          state
+          zip
+          webAddress
+          email
+          tel
+          mobile
+          nonCircumvent
+          dealsPosted
+          numberOfProjects
+          yearFormed
+          reservationAssignmentTerms
+          contractFlippingTerms
+          createdAt
+          updatedAt
+        }
+        nonCircumvent
+        preApproved
+        accredited
+        priorTransactions {
+          nextToken
+        }
+        myOffers {
+          id
+          address
+          city
+          state
+          zip
+          unitNumber
+          price
+          bed
+          bath
+          squareFootage
+          priceSF
+          views
+          description
+          amenities
+          devIncentive
+          images
+          videos
+          floorPlan
+          marketingCollateral
+          offeringMemorandum
+          nickname
+          userAccess
+          createdDate
+          privacy
+          status
+          owner
+          rentalApproval
+          quantity
+          dealPrice
+          number
+          quantityInDeal
+          rentalAssumptions
+          createdAt
+          updatedAt
+        }
+        myReservations {
+          id
+          address
+          city
+          state
+          zip
+          unitNumber
+          price
+          bed
+          bath
+          squareFootage
+          priceSF
+          views
+          description
+          amenities
+          devIncentive
+          images
+          videos
+          floorPlan
+          marketingCollateral
+          offeringMemorandum
+          nickname
+          userAccess
+          createdDate
+          privacy
+          status
+          owner
+          rentalApproval
+          quantity
+          dealPrice
+          number
+          quantityInDeal
+          rentalAssumptions
+          createdAt
+          updatedAt
+        }
+        savedDeals {
+          id
+          active
+          title
+          buyerRebate
+          devIncentive
+          dollarValues
+          userAccess
+          createdDate
+          privacy
+          owner
+          rentalApproval
+          offeringMemorandum
+          otherDocs
+          publicDesc
+          privateDesc
+          rentalAssumptions
+          discount
+          createdAt
+          updatedAt
+        }
+        alerts {
+          id
+          text
+          createdAt
+          updatedAt
+        }
+        newsletter
+        avatar
+        favorites
+        favoriteBuildings
+        favoriteDeals
+        accessRequests
+        notificationRequests
+        notificationGranted
+        notificationDenied
+        notificationNew
+        notificationDigest
+        notifications {
+          nextToken
+        }
+        sentNotifications {
+          nextToken
+        }
+        createdAt
+        updatedAt
+      }
+      sender {
+        id
+        firstName
+        lastName
+        email
+        tel
+        mobile
+        developer {
+          id
+          name
+          address
+          city
+          state
+          zip
+          webAddress
+          email
+          tel
+          mobile
+          nonCircumvent
+          dealsPosted
+          numberOfProjects
+          yearFormed
+          reservationAssignmentTerms
+          contractFlippingTerms
+          createdAt
+          updatedAt
+        }
+        nonCircumvent
+        preApproved
+        accredited
+        priorTransactions {
+          nextToken
+        }
+        myOffers {
+          id
+          address
+          city
+          state
+          zip
+          unitNumber
+          price
+          bed
+          bath
+          squareFootage
+          priceSF
+          views
+          description
+          amenities
+          devIncentive
+          images
+          videos
+          floorPlan
+          marketingCollateral
+          offeringMemorandum
+          nickname
+          userAccess
+          createdDate
+          privacy
+          status
+          owner
+          rentalApproval
+          quantity
+          dealPrice
+          number
+          quantityInDeal
+          rentalAssumptions
+          createdAt
+          updatedAt
+        }
+        myReservations {
+          id
+          address
+          city
+          state
+          zip
+          unitNumber
+          price
+          bed
+          bath
+          squareFootage
+          priceSF
+          views
+          description
+          amenities
+          devIncentive
+          images
+          videos
+          floorPlan
+          marketingCollateral
+          offeringMemorandum
+          nickname
+          userAccess
+          createdDate
+          privacy
+          status
+          owner
+          rentalApproval
+          quantity
+          dealPrice
+          number
+          quantityInDeal
+          rentalAssumptions
+          createdAt
+          updatedAt
+        }
+        savedDeals {
+          id
+          active
+          title
+          buyerRebate
+          devIncentive
+          dollarValues
+          userAccess
+          createdDate
+          privacy
+          owner
+          rentalApproval
+          offeringMemorandum
+          otherDocs
+          publicDesc
+          privateDesc
+          rentalAssumptions
+          discount
+          createdAt
+          updatedAt
+        }
+        alerts {
+          id
+          text
+          createdAt
+          updatedAt
+        }
+        newsletter
+        avatar
+        favorites
+        favoriteBuildings
+        favoriteDeals
+        accessRequests
+        notificationRequests
+        notificationGranted
+        notificationDenied
+        notificationNew
+        notificationDigest
+        notifications {
+          nextToken
+        }
+        sentNotifications {
+          nextToken
+        }
+        createdAt
+        updatedAt
+      }
+      text
+      createdAt
+      updatedAt
+    }
+  }
+`;
+export const listNotifications = /* GraphQL */ `
+  query ListNotifications(
+    $filter: ModelNotificationFilterInput
+    $limit: Int
+    $nextToken: String
+  ) {
+    listNotifications(filter: $filter, limit: $limit, nextToken: $nextToken) {
+      items {
+        id
+        type
+        deal {
+          id
+          active
+          title
+          buyerRebate
+          devIncentive
+          dollarValues
+          userAccess
+          createdDate
+          privacy
+          owner
+          rentalApproval
+          offeringMemorandum
+          otherDocs
+          publicDesc
+          privateDesc
+          rentalAssumptions
+          discount
+          createdAt
+          updatedAt
+        }
+        user {
+          id
+          firstName
+          lastName
+          email
+          tel
+          mobile
+          nonCircumvent
+          preApproved
+          accredited
+          newsletter
+          avatar
+          favorites
+          favoriteBuildings
+          favoriteDeals
+          accessRequests
+          notificationRequests
+          notificationGranted
+          notificationDenied
+          notificationNew
+          notificationDigest
+          createdAt
+          updatedAt
+        }
+        sender {
+          id
+          firstName
+          lastName
+          email
+          tel
+          mobile
+          nonCircumvent
+          preApproved
+          accredited
+          newsletter
+          avatar
+          favorites
+          favoriteBuildings
+          favoriteDeals
+          accessRequests
+          notificationRequests
+          notificationGranted
+          notificationDenied
+          notificationNew
+          notificationDigest
+          createdAt
+          updatedAt
+        }
+        text
         createdAt
         updatedAt
       }
@@ -748,6 +1292,17 @@ export const getTransaction = /* GraphQL */ `
         favoriteBuildings
         favoriteDeals
         accessRequests
+        notificationRequests
+        notificationGranted
+        notificationDenied
+        notificationNew
+        notificationDigest
+        notifications {
+          nextToken
+        }
+        sentNotifications {
+          nextToken
+        }
         createdAt
         updatedAt
       }
@@ -781,6 +1336,11 @@ export const listTransactions = /* GraphQL */ `
           favoriteBuildings
           favoriteDeals
           accessRequests
+          notificationRequests
+          notificationGranted
+          notificationDenied
+          notificationNew
+          notificationDigest
           createdAt
           updatedAt
         }
@@ -1047,6 +1607,17 @@ export const getDeveloper = /* GraphQL */ `
         favoriteBuildings
         favoriteDeals
         accessRequests
+        notificationRequests
+        notificationGranted
+        notificationDenied
+        notificationNew
+        notificationDigest
+        notifications {
+          nextToken
+        }
+        sentNotifications {
+          nextToken
+        }
         createdAt
         updatedAt
       }
@@ -1101,6 +1672,11 @@ export const listDevelopers = /* GraphQL */ `
           favoriteBuildings
           favoriteDeals
           accessRequests
+          notificationRequests
+          notificationGranted
+          notificationDenied
+          notificationNew
+          notificationDigest
           createdAt
           updatedAt
         }
@@ -1339,6 +1915,11 @@ export const getBuilding = /* GraphQL */ `
           favoriteBuildings
           favoriteDeals
           accessRequests
+          notificationRequests
+          notificationGranted
+          notificationDenied
+          notificationNew
+          notificationDigest
           createdAt
           updatedAt
         }
@@ -1446,6 +2027,9 @@ export const getBuilding = /* GraphQL */ `
         privateDesc
         rentalAssumptions
         discount
+        notifications {
+          nextToken
+        }
         createdAt
         updatedAt
       }
@@ -1842,6 +2426,9 @@ export const getUnit = /* GraphQL */ `
         privateDesc
         rentalAssumptions
         discount
+        notifications {
+          nextToken
+        }
         createdAt
         updatedAt
       }
@@ -2182,6 +2769,11 @@ export const getDeal = /* GraphQL */ `
           favoriteBuildings
           favoriteDeals
           accessRequests
+          notificationRequests
+          notificationGranted
+          notificationDenied
+          notificationNew
+          notificationDigest
           createdAt
           updatedAt
         }
@@ -2226,6 +2818,16 @@ export const getDeal = /* GraphQL */ `
       privateDesc
       rentalAssumptions
       discount
+      notifications {
+        items {
+          id
+          type
+          text
+          createdAt
+          updatedAt
+        }
+        nextToken
+      }
       createdAt
       updatedAt
     }
@@ -2330,6 +2932,9 @@ export const listDeals = /* GraphQL */ `
         privateDesc
         rentalAssumptions
         discount
+        notifications {
+          nextToken
+        }
         createdAt
         updatedAt
       }
@@ -2642,6 +3247,9 @@ export const getAccessRequest = /* GraphQL */ `
         privateDesc
         rentalAssumptions
         discount
+        notifications {
+          nextToken
+        }
         createdAt
         updatedAt
       }
@@ -2872,6 +3480,9 @@ export const getLead = /* GraphQL */ `
         privateDesc
         rentalAssumptions
         discount
+        notifications {
+          nextToken
+        }
         createdAt
         updatedAt
       }
