@@ -2,6 +2,7 @@ type User @model{
   id: ID!
   firstName: String
   lastName: String
+  username: String
   email: String
   tel: String
   mobile: String

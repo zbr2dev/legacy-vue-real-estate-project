@@ -7,6 +7,7 @@ export const getUser = /* GraphQL */ `
       id
       firstName
       lastName
+      username
       email
       tel
       mobile
@@ -37,6 +38,7 @@ export const getUser = /* GraphQL */ `
           id
           firstName
           lastName
+          username
           email
           tel
           mobile
@@ -444,6 +446,7 @@ export const listUsers = /* GraphQL */ `
         id
         firstName
         lastName
+        username
         email
         tel
         mobile
@@ -703,6 +706,7 @@ export const getNotification = /* GraphQL */ `
         id
         firstName
         lastName
+        username
         email
         tel
         mobile
@@ -855,6 +859,7 @@ export const getNotification = /* GraphQL */ `
         id
         firstName
         lastName
+        username
         email
         tel
         mobile
@@ -1044,6 +1049,7 @@ export const listNotifications = /* GraphQL */ `
           id
           firstName
           lastName
+          username
           email
           tel
           mobile
@@ -1068,6 +1074,7 @@ export const listNotifications = /* GraphQL */ `
           id
           firstName
           lastName
+          username
           email
           tel
           mobile
@@ -1158,6 +1165,7 @@ export const getTransaction = /* GraphQL */ `
         id
         firstName
         lastName
+        username
         email
         tel
         mobile
@@ -1324,6 +1332,7 @@ export const listTransactions = /* GraphQL */ `
           id
           firstName
           lastName
+          username
           email
           tel
           mobile
@@ -1473,6 +1482,7 @@ export const getDeveloper = /* GraphQL */ `
         id
         firstName
         lastName
+        username
         email
         tel
         mobile
@@ -1660,6 +1670,7 @@ export const listDevelopers = /* GraphQL */ `
           id
           firstName
           lastName
+          username
           email
           tel
           mobile
@@ -1903,6 +1914,7 @@ export const getBuilding = /* GraphQL */ `
           id
           firstName
           lastName
+          username
           email
           tel
           mobile
@@ -2757,6 +2769,7 @@ export const getDeal = /* GraphQL */ `
           id
           firstName
           lastName
+          username
           email
           tel
           mobile

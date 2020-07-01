@@ -4,11 +4,12 @@
 
     <vs-dropdown class="cursor-pointer" vs-custom-content vs-trigger-click>
 
-      <div class="con-img ml-3">
+      <div class="con-img ml-3 relative">
         <img :src="userImage" alt="user-img" class="rounded-full shadow-md cursor-pointer block" height="40" key="onlineImg" v-if="userImage != '' "
              width="40"/>
         <span class="rounded-full shadow-md block flex items-center justify-center" style="width:40px; height:40px;"
               v-else>JD</span>
+              <vs-chip  color="danger" class="absolute notifications-count">{{this.$store.state.userObject.notifications.items.length}}</vs-chip>
       </div>
 
       <vs-dropdown-menu class="vx-navbar-dropdown">
@@ -21,8 +22,9 @@
           <li class="flex py-2 px-4 cursor-pointer hover:bg-primary hover:text-white">
             <router-link class="dropdown-link" to="../edit-developer">Profile</router-link>
           </li>
-          <li class="flex py-2 px-4 cursor-pointer hover:bg-primary hover:text-white">
-            <router-link class="dropdown-link" to="../edit-developer">Notifications</router-link>
+          <li class="flex py-2 px-4 cursor-pointer hover:bg-primary hover:text-white relative">
+            <router-link class="dropdown-link" to="../notifications">Notifications</router-link>
+            <vs-chip  color="danger" class="absolute notifications-count notification-count--inner">{{this.$store.state.userObject.notifications.items.length}}</vs-chip>
           </li>
           <li class="flex py-2 px-4 cursor-pointer hover:bg-primary hover:text-white">
             <router-link class="dropdown-link" to="../../access-requests">Access Requests</router-link>
@@ -96,5 +98,19 @@
   .name-navbar {
     font-size: 13px;
     font-family: "Montserrat", Helvetica, Arial, sans-serif;
+  }
+
+  .notifications-count {
+    top: -20%;
+    right: -30%;
+    cursor: pointer;
+    z-index: 1000;
+  }
+
+  .notification-count--inner{
+    left: -15%;
+    top: 12%;
+    right: unset;
+
   }
 </style>

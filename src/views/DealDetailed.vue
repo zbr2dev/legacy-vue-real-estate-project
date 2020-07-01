@@ -710,7 +710,7 @@
     import StarRating from "vue-dynamic-star-rating";
     import {getDeal} from "../graphql/queries";
     import {API, graphqlOperation, Storage} from "aws-amplify";
-    import {createAccessRequest, updateUser} from "../graphql/mutations";
+    import {createAccessRequest, updateUser, createNotification} from "../graphql/mutations";
     import VueSlickCarousel from "vue-slick-carousel";
     import "vue-slick-carousel/dist/vue-slick-carousel.css";
     import "vue-slick-carousel/dist/vue-slick-carousel-theme.css";
@@ -907,6 +907,12 @@
 
                 await API.graphql(graphqlOperation(updateUser, {input: updatedUser}));
                 console.log(check);
+                let notificationInput = {};
+                notificationInput.notificationDealId = this.deal.id;
+                notificationInput.notificationSenderId = this.$store.state.userObject.id;
+                notificationInput.notificationUserId = this.deal.owner;
+                notificationInput.type = 1;
+                await API.graphql(graphqlOperation(createNotification, {input: notificationInput}));
             },
             printLinks() {
                 //console.log(this.memorandumLink);

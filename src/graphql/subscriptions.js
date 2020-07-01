@@ -7,6 +7,7 @@ export const onCreateUser = /* GraphQL */ `
       id
       firstName
       lastName
+      username
       email
       tel
       mobile
@@ -37,6 +38,7 @@ export const onCreateUser = /* GraphQL */ `
           id
           firstName
           lastName
+          username
           email
           tel
           mobile
@@ -439,6 +441,7 @@ export const onUpdateUser = /* GraphQL */ `
       id
       firstName
       lastName
+      username
       email
       tel
       mobile
@@ -469,6 +472,7 @@ export const onUpdateUser = /* GraphQL */ `
           id
           firstName
           lastName
+          username
           email
           tel
           mobile
@@ -871,6 +875,7 @@ export const onDeleteUser = /* GraphQL */ `
       id
       firstName
       lastName
+      username
       email
       tel
       mobile
@@ -901,6 +906,7 @@ export const onDeleteUser = /* GraphQL */ `
           id
           firstName
           lastName
+          username
           email
           tel
           mobile
@@ -1404,6 +1410,7 @@ export const onCreateNotification = /* GraphQL */ `
         id
         firstName
         lastName
+        username
         email
         tel
         mobile
@@ -1556,6 +1563,7 @@ export const onCreateNotification = /* GraphQL */ `
         id
         firstName
         lastName
+        username
         email
         tel
         mobile
@@ -1817,6 +1825,7 @@ export const onUpdateNotification = /* GraphQL */ `
         id
         firstName
         lastName
+        username
         email
         tel
         mobile
@@ -1969,6 +1978,7 @@ export const onUpdateNotification = /* GraphQL */ `
         id
         firstName
         lastName
+        username
         email
         tel
         mobile
@@ -2230,6 +2240,7 @@ export const onDeleteNotification = /* GraphQL */ `
         id
         firstName
         lastName
+        username
         email
         tel
         mobile
@@ -2382,6 +2393,7 @@ export const onDeleteNotification = /* GraphQL */ `
         id
         firstName
         lastName
+        username
         email
         tel
         mobile
@@ -2604,6 +2616,7 @@ export const onCreateTransaction = /* GraphQL */ `
         id
         firstName
         lastName
+        username
         email
         tel
         mobile
@@ -2765,6 +2778,7 @@ export const onUpdateTransaction = /* GraphQL */ `
         id
         firstName
         lastName
+        username
         email
         tel
         mobile
@@ -2926,6 +2940,7 @@ export const onDeleteTransaction = /* GraphQL */ `
         id
         firstName
         lastName
+        username
         email
         tel
         mobile
@@ -3204,6 +3219,7 @@ export const onCreateDeveloper = /* GraphQL */ `
         id
         firstName
         lastName
+        username
         email
         tel
         mobile
@@ -3452,6 +3468,7 @@ export const onUpdateDeveloper = /* GraphQL */ `
         id
         firstName
         lastName
+        username
         email
         tel
         mobile
@@ -3700,6 +3717,7 @@ export const onDeleteDeveloper = /* GraphQL */ `
         id
         firstName
         lastName
+        username
         email
         tel
         mobile
@@ -4174,6 +4192,7 @@ export const onCreateBuilding = /* GraphQL */ `
           id
           firstName
           lastName
+          username
           email
           tel
           mobile
@@ -4429,6 +4448,7 @@ export const onUpdateBuilding = /* GraphQL */ `
           id
           firstName
           lastName
+          username
           email
           tel
           mobile
@@ -4684,6 +4704,7 @@ export const onDeleteBuilding = /* GraphQL */ `
           id
           firstName
           lastName
+          username
           email
           tel
           mobile
@@ -5817,6 +5838,7 @@ export const onCreateDeal = /* GraphQL */ `
           id
           firstName
           lastName
+          username
           email
           tel
           mobile
@@ -6063,6 +6085,7 @@ export const onUpdateDeal = /* GraphQL */ `
           id
           firstName
           lastName
+          username
           email
           tel
           mobile
@@ -6309,6 +6332,7 @@ export const onDeleteDeal = /* GraphQL */ `
           id
           firstName
           lastName
+          username
           email
           tel
           mobile

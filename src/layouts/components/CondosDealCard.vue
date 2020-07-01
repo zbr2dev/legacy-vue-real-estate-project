@@ -44,7 +44,7 @@
 
 <script>
     import {API, graphqlOperation, Storage} from "aws-amplify";
-    import {createAccessRequest, updateUser} from "../../graphql/mutations";
+    import {createAccessRequest, updateUser, createNotification} from "../../graphql/mutations";
 
     export default {
         data() {
@@ -91,6 +91,12 @@
                     title: "Access Requested",
                     text: "You have succesfully requested access"
                 });
+                let notificationInput = {};
+                notificationInput.notificationDealId = id;
+                notificationInput.notificationSenderId = this.$store.state.userObject.id;
+                notificationInput.notificationUserId = this.deal.owner;
+                notificationInput.type = 1;
+                await API.graphql(graphqlOperation(createNotification, {input: notificationInput}));
             },
             cl() {
                 if (this.deal.userAccess == null) {

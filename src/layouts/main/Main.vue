@@ -141,6 +141,7 @@
     import themeConfig from "@/../themeConfig.js";
     import {API, graphqlOperation} from "aws-amplify";
     import {getUser} from "../../graphql/queries";
+    import {getUserNotifications} from "../../graphql/custom-queries";
 
     export default {
         components: {
@@ -259,7 +260,8 @@
                 this.$router.push("/login");
             },
             async getUser() {
-                let currentUser = await API.graphql(graphqlOperation(getUser, {id: this.$store.state.currentUserID}));
+              console.log(this.$store.state.userObject)
+                let currentUser = await API.graphql(graphqlOperation(getUserNotifications, {id: this.$store.state.currentUserID}));
                 currentUser = currentUser.data.getUser;
                 this.$store.commit("setUserObject", currentUser);
                 console.log(this.$store.state.userObject);
@@ -268,6 +270,11 @@
                 if (this.$store.state.userObject.accessRequests == null)
                     this.$store.commit("updateUserAccessRequests", 1);
                 console.log("I'm here :))")
+            },
+            async checkNotifications() {
+              let notifications = await API.graphql(graphqlOperation(getUserNotifications, {id: this.$store.state.userObject.id}));
+              this.$store.commit('setUserObject', notifications.data.getUser);
+              console.log(this.$store.state.userObject);
             }
         },
         mounted() {
@@ -276,7 +283,10 @@
             this.updateNavbarColor(color);
             this.setNavMenuVisibility(this.$store.state.mainLayoutType);
             if (!this.$store.state.isLoggedIn) this.pushBack();
-        }
+        },
+        beforeUpdate() {
+          this.getUser();
+        },
     };
 
 </script>
