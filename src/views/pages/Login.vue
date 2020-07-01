@@ -85,6 +85,7 @@
                 this.login_btn = "Loading...";
                 Auth.signIn(this.username, this.password)
                     .then(data => {
+                        this.newUser.username = data.username;
                         this.newUser.id = data.attributes.sub;
                         this.$store.commit("setCurrentUserID", data.attributes.sub);
                         this.newUser.email = data.attributes.email;

@@ -300,9 +300,15 @@
                 this.images_loaded = true;
             },
             async requestAccess() {
+                let userName = "";
+                if(this.$store.state.userObject.firstName && this.$store.state.userObject.lastName)
+                userName = this.$store.state.userObject.firstName + " " + this.$store.state.userObject.lastName;
+                else userName = "John Doe" 
+                console.log (this.$store.state.userObject.firstName);
                 let request = {
                     user: this.$store.state.userObject.id,
-                    accessRequestUnitId: this.$route.params.id
+                    accessRequestUnitId: this.$route.params.id,
+                    user_name: userName,
                 };
                 await API.graphql(
                     graphqlOperation(createAccessRequest, {input: request})

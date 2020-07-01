@@ -195,6 +195,22 @@ const router = new Router({
                         nav: true,
                     }
                 },
+                {
+                    path: '/notification-settings',
+                    name: 'notification-settings',
+                    component: () => import('./views/NotificationSettings'),
+                    meta: {
+                        nav: true,
+                    }
+                },
+                {
+                    path: '/notifications',
+                    name: 'notifications',
+                    component: () => import('./views/Notifications'),
+                    meta: {
+                        nav: true,
+                    }
+                },
             ],
         },
     // =============================================================================

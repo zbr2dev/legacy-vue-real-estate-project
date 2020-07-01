@@ -10,6 +10,7 @@ export const createUser = /* GraphQL */ `
       id
       firstName
       lastName
+      username
       email
       tel
       mobile
@@ -40,6 +41,7 @@ export const createUser = /* GraphQL */ `
           id
           firstName
           lastName
+          username
           email
           tel
           mobile
@@ -52,7 +54,16 @@ export const createUser = /* GraphQL */ `
           favoriteBuildings
           favoriteDeals
           accessRequests
+          notificationRequests
+          notificationGranted
+          notificationDenied
+          notificationNew
+          notificationDigest
+          createdAt
+          updatedAt
         }
+        createdAt
+        updatedAt
       }
       nonCircumvent
       preApproved
@@ -60,6 +71,8 @@ export const createUser = /* GraphQL */ `
       priorTransactions {
         items {
           id
+          createdAt
+          updatedAt
         }
         nextToken
       }
@@ -68,6 +81,8 @@ export const createUser = /* GraphQL */ `
         community {
           id
           name
+          createdAt
+          updatedAt
         }
         buildingName {
           id
@@ -111,6 +126,8 @@ export const createUser = /* GraphQL */ `
           privacy
           status
           owner
+          createdAt
+          updatedAt
         }
         address
         city
@@ -143,6 +160,8 @@ export const createUser = /* GraphQL */ `
           privateDesc
           rentalAssumptions
           discount
+          createdAt
+          updatedAt
         }
         devIncentive
         images
@@ -165,12 +184,16 @@ export const createUser = /* GraphQL */ `
         number
         quantityInDeal
         rentalAssumptions
+        createdAt
+        updatedAt
       }
       myReservations {
         id
         community {
           id
           name
+          createdAt
+          updatedAt
         }
         buildingName {
           id
@@ -214,6 +237,8 @@ export const createUser = /* GraphQL */ `
           privacy
           status
           owner
+          createdAt
+          updatedAt
         }
         address
         city
@@ -246,6 +271,8 @@ export const createUser = /* GraphQL */ `
           privateDesc
           rentalAssumptions
           discount
+          createdAt
+          updatedAt
         }
         devIncentive
         images
@@ -268,6 +295,8 @@ export const createUser = /* GraphQL */ `
         number
         quantityInDeal
         rentalAssumptions
+        createdAt
+        updatedAt
       }
       savedDeals {
         id
@@ -315,6 +344,8 @@ export const createUser = /* GraphQL */ `
           privacy
           status
           owner
+          createdAt
+          updatedAt
         }
         unitNumbers {
           nextToken
@@ -336,6 +367,8 @@ export const createUser = /* GraphQL */ `
           yearFormed
           reservationAssignmentTerms
           contractFlippingTerms
+          createdAt
+          updatedAt
         }
         buyerRebate
         devIncentive
@@ -357,10 +390,17 @@ export const createUser = /* GraphQL */ `
         privateDesc
         rentalAssumptions
         discount
+        notifications {
+          nextToken
+        }
+        createdAt
+        updatedAt
       }
       alerts {
         id
         text
+        createdAt
+        updatedAt
       }
       newsletter
       avatar
@@ -368,6 +408,33 @@ export const createUser = /* GraphQL */ `
       favoriteBuildings
       favoriteDeals
       accessRequests
+      notificationRequests
+      notificationGranted
+      notificationDenied
+      notificationNew
+      notificationDigest
+      notifications {
+        items {
+          id
+          type
+          text
+          createdAt
+          updatedAt
+        }
+        nextToken
+      }
+      sentNotifications {
+        items {
+          id
+          type
+          text
+          createdAt
+          updatedAt
+        }
+        nextToken
+      }
+      createdAt
+      updatedAt
     }
   }
 `;
@@ -380,6 +447,7 @@ export const updateUser = /* GraphQL */ `
       id
       firstName
       lastName
+      username
       email
       tel
       mobile
@@ -410,6 +478,7 @@ export const updateUser = /* GraphQL */ `
           id
           firstName
           lastName
+          username
           email
           tel
           mobile
@@ -422,7 +491,16 @@ export const updateUser = /* GraphQL */ `
           favoriteBuildings
           favoriteDeals
           accessRequests
+          notificationRequests
+          notificationGranted
+          notificationDenied
+          notificationNew
+          notificationDigest
+          createdAt
+          updatedAt
         }
+        createdAt
+        updatedAt
       }
       nonCircumvent
       preApproved
@@ -430,6 +508,8 @@ export const updateUser = /* GraphQL */ `
       priorTransactions {
         items {
           id
+          createdAt
+          updatedAt
         }
         nextToken
       }
@@ -438,6 +518,8 @@ export const updateUser = /* GraphQL */ `
         community {
           id
           name
+          createdAt
+          updatedAt
         }
         buildingName {
           id
@@ -481,6 +563,8 @@ export const updateUser = /* GraphQL */ `
           privacy
           status
           owner
+          createdAt
+          updatedAt
         }
         address
         city
@@ -513,6 +597,8 @@ export const updateUser = /* GraphQL */ `
           privateDesc
           rentalAssumptions
           discount
+          createdAt
+          updatedAt
         }
         devIncentive
         images
@@ -535,12 +621,16 @@ export const updateUser = /* GraphQL */ `
         number
         quantityInDeal
         rentalAssumptions
+        createdAt
+        updatedAt
       }
       myReservations {
         id
         community {
           id
           name
+          createdAt
+          updatedAt
         }
         buildingName {
           id
@@ -584,6 +674,8 @@ export const updateUser = /* GraphQL */ `
           privacy
           status
           owner
+          createdAt
+          updatedAt
         }
         address
         city
@@ -616,6 +708,8 @@ export const updateUser = /* GraphQL */ `
           privateDesc
           rentalAssumptions
           discount
+          createdAt
+          updatedAt
         }
         devIncentive
         images
@@ -638,6 +732,8 @@ export const updateUser = /* GraphQL */ `
         number
         quantityInDeal
         rentalAssumptions
+        createdAt
+        updatedAt
       }
       savedDeals {
         id
@@ -685,6 +781,8 @@ export const updateUser = /* GraphQL */ `
           privacy
           status
           owner
+          createdAt
+          updatedAt
         }
         unitNumbers {
           nextToken
@@ -706,6 +804,8 @@ export const updateUser = /* GraphQL */ `
           yearFormed
           reservationAssignmentTerms
           contractFlippingTerms
+          createdAt
+          updatedAt
         }
         buyerRebate
         devIncentive
@@ -727,10 +827,17 @@ export const updateUser = /* GraphQL */ `
         privateDesc
         rentalAssumptions
         discount
+        notifications {
+          nextToken
+        }
+        createdAt
+        updatedAt
       }
       alerts {
         id
         text
+        createdAt
+        updatedAt
       }
       newsletter
       avatar
@@ -738,6 +845,33 @@ export const updateUser = /* GraphQL */ `
       favoriteBuildings
       favoriteDeals
       accessRequests
+      notificationRequests
+      notificationGranted
+      notificationDenied
+      notificationNew
+      notificationDigest
+      notifications {
+        items {
+          id
+          type
+          text
+          createdAt
+          updatedAt
+        }
+        nextToken
+      }
+      sentNotifications {
+        items {
+          id
+          type
+          text
+          createdAt
+          updatedAt
+        }
+        nextToken
+      }
+      createdAt
+      updatedAt
     }
   }
 `;
@@ -750,6 +884,7 @@ export const deleteUser = /* GraphQL */ `
       id
       firstName
       lastName
+      username
       email
       tel
       mobile
@@ -780,6 +915,7 @@ export const deleteUser = /* GraphQL */ `
           id
           firstName
           lastName
+          username
           email
           tel
           mobile
@@ -792,7 +928,16 @@ export const deleteUser = /* GraphQL */ `
           favoriteBuildings
           favoriteDeals
           accessRequests
+          notificationRequests
+          notificationGranted
+          notificationDenied
+          notificationNew
+          notificationDigest
+          createdAt
+          updatedAt
         }
+        createdAt
+        updatedAt
       }
       nonCircumvent
       preApproved
@@ -800,6 +945,8 @@ export const deleteUser = /* GraphQL */ `
       priorTransactions {
         items {
           id
+          createdAt
+          updatedAt
         }
         nextToken
       }
@@ -808,6 +955,8 @@ export const deleteUser = /* GraphQL */ `
         community {
           id
           name
+          createdAt
+          updatedAt
         }
         buildingName {
           id
@@ -851,6 +1000,8 @@ export const deleteUser = /* GraphQL */ `
           privacy
           status
           owner
+          createdAt
+          updatedAt
         }
         address
         city
@@ -883,6 +1034,8 @@ export const deleteUser = /* GraphQL */ `
           privateDesc
           rentalAssumptions
           discount
+          createdAt
+          updatedAt
         }
         devIncentive
         images
@@ -905,12 +1058,16 @@ export const deleteUser = /* GraphQL */ `
         number
         quantityInDeal
         rentalAssumptions
+        createdAt
+        updatedAt
       }
       myReservations {
         id
         community {
           id
           name
+          createdAt
+          updatedAt
         }
         buildingName {
           id
@@ -954,6 +1111,8 @@ export const deleteUser = /* GraphQL */ `
           privacy
           status
           owner
+          createdAt
+          updatedAt
         }
         address
         city
@@ -986,6 +1145,8 @@ export const deleteUser = /* GraphQL */ `
           privateDesc
           rentalAssumptions
           discount
+          createdAt
+          updatedAt
         }
         devIncentive
         images
@@ -1008,6 +1169,8 @@ export const deleteUser = /* GraphQL */ `
         number
         quantityInDeal
         rentalAssumptions
+        createdAt
+        updatedAt
       }
       savedDeals {
         id
@@ -1055,6 +1218,8 @@ export const deleteUser = /* GraphQL */ `
           privacy
           status
           owner
+          createdAt
+          updatedAt
         }
         unitNumbers {
           nextToken
@@ -1076,6 +1241,8 @@ export const deleteUser = /* GraphQL */ `
           yearFormed
           reservationAssignmentTerms
           contractFlippingTerms
+          createdAt
+          updatedAt
         }
         buyerRebate
         devIncentive
@@ -1097,10 +1264,17 @@ export const deleteUser = /* GraphQL */ `
         privateDesc
         rentalAssumptions
         discount
+        notifications {
+          nextToken
+        }
+        createdAt
+        updatedAt
       }
       alerts {
         id
         text
+        createdAt
+        updatedAt
       }
       newsletter
       avatar
@@ -1108,6 +1282,1287 @@ export const deleteUser = /* GraphQL */ `
       favoriteBuildings
       favoriteDeals
       accessRequests
+      notificationRequests
+      notificationGranted
+      notificationDenied
+      notificationNew
+      notificationDigest
+      notifications {
+        items {
+          id
+          type
+          text
+          createdAt
+          updatedAt
+        }
+        nextToken
+      }
+      sentNotifications {
+        items {
+          id
+          type
+          text
+          createdAt
+          updatedAt
+        }
+        nextToken
+      }
+      createdAt
+      updatedAt
+    }
+  }
+`;
+export const createNotification = /* GraphQL */ `
+  mutation CreateNotification(
+    $input: CreateNotificationInput!
+    $condition: ModelNotificationConditionInput
+  ) {
+    createNotification(input: $input, condition: $condition) {
+      id
+      type
+      deal {
+        id
+        active
+        title
+        building {
+          id
+          neighborhood
+          totalSF
+          name
+          city
+          addres
+          state
+          zip
+          priceRange
+          beds
+          baths
+          yearBuilt
+          unitBreakout
+          totalUnits
+          floors
+          views
+          coordinates
+          amenities
+          architect
+          description
+          avgLPrice
+          avgSFPrice
+          avgRPrice
+          avgDOM
+          fhaApproval
+          fnmaApproval
+          rentalApproval
+          devIncentive
+          images
+          videos
+          sitePlan
+          floorPlans
+          marketingCollateral
+          offeringMemorandum
+          nickname
+          condoDues
+          userAccess
+          createdDate
+          privacy
+          status
+          owner
+          createdAt
+          updatedAt
+        }
+        unitNumbers {
+          nextToken
+        }
+        developer {
+          id
+          name
+          address
+          city
+          state
+          zip
+          webAddress
+          email
+          tel
+          mobile
+          nonCircumvent
+          dealsPosted
+          numberOfProjects
+          yearFormed
+          reservationAssignmentTerms
+          contractFlippingTerms
+          createdAt
+          updatedAt
+        }
+        buyerRebate
+        devIncentive
+        dollarValues
+        leads {
+          nextToken
+        }
+        userAccess
+        createdDate
+        privacy
+        owner
+        rentalApproval
+        accessRequets {
+          nextToken
+        }
+        offeringMemorandum
+        otherDocs
+        publicDesc
+        privateDesc
+        rentalAssumptions
+        discount
+        notifications {
+          nextToken
+        }
+        createdAt
+        updatedAt
+      }
+      user {
+        id
+        firstName
+        lastName
+        username
+        email
+        tel
+        mobile
+        developer {
+          id
+          name
+          address
+          city
+          state
+          zip
+          webAddress
+          email
+          tel
+          mobile
+          nonCircumvent
+          dealsPosted
+          numberOfProjects
+          yearFormed
+          reservationAssignmentTerms
+          contractFlippingTerms
+          createdAt
+          updatedAt
+        }
+        nonCircumvent
+        preApproved
+        accredited
+        priorTransactions {
+          nextToken
+        }
+        myOffers {
+          id
+          address
+          city
+          state
+          zip
+          unitNumber
+          price
+          bed
+          bath
+          squareFootage
+          priceSF
+          views
+          description
+          amenities
+          devIncentive
+          images
+          videos
+          floorPlan
+          marketingCollateral
+          offeringMemorandum
+          nickname
+          userAccess
+          createdDate
+          privacy
+          status
+          owner
+          rentalApproval
+          quantity
+          dealPrice
+          number
+          quantityInDeal
+          rentalAssumptions
+          createdAt
+          updatedAt
+        }
+        myReservations {
+          id
+          address
+          city
+          state
+          zip
+          unitNumber
+          price
+          bed
+          bath
+          squareFootage
+          priceSF
+          views
+          description
+          amenities
+          devIncentive
+          images
+          videos
+          floorPlan
+          marketingCollateral
+          offeringMemorandum
+          nickname
+          userAccess
+          createdDate
+          privacy
+          status
+          owner
+          rentalApproval
+          quantity
+          dealPrice
+          number
+          quantityInDeal
+          rentalAssumptions
+          createdAt
+          updatedAt
+        }
+        savedDeals {
+          id
+          active
+          title
+          buyerRebate
+          devIncentive
+          dollarValues
+          userAccess
+          createdDate
+          privacy
+          owner
+          rentalApproval
+          offeringMemorandum
+          otherDocs
+          publicDesc
+          privateDesc
+          rentalAssumptions
+          discount
+          createdAt
+          updatedAt
+        }
+        alerts {
+          id
+          text
+          createdAt
+          updatedAt
+        }
+        newsletter
+        avatar
+        favorites
+        favoriteBuildings
+        favoriteDeals
+        accessRequests
+        notificationRequests
+        notificationGranted
+        notificationDenied
+        notificationNew
+        notificationDigest
+        notifications {
+          nextToken
+        }
+        sentNotifications {
+          nextToken
+        }
+        createdAt
+        updatedAt
+      }
+      sender {
+        id
+        firstName
+        lastName
+        username
+        email
+        tel
+        mobile
+        developer {
+          id
+          name
+          address
+          city
+          state
+          zip
+          webAddress
+          email
+          tel
+          mobile
+          nonCircumvent
+          dealsPosted
+          numberOfProjects
+          yearFormed
+          reservationAssignmentTerms
+          contractFlippingTerms
+          createdAt
+          updatedAt
+        }
+        nonCircumvent
+        preApproved
+        accredited
+        priorTransactions {
+          nextToken
+        }
+        myOffers {
+          id
+          address
+          city
+          state
+          zip
+          unitNumber
+          price
+          bed
+          bath
+          squareFootage
+          priceSF
+          views
+          description
+          amenities
+          devIncentive
+          images
+          videos
+          floorPlan
+          marketingCollateral
+          offeringMemorandum
+          nickname
+          userAccess
+          createdDate
+          privacy
+          status
+          owner
+          rentalApproval
+          quantity
+          dealPrice
+          number
+          quantityInDeal
+          rentalAssumptions
+          createdAt
+          updatedAt
+        }
+        myReservations {
+          id
+          address
+          city
+          state
+          zip
+          unitNumber
+          price
+          bed
+          bath
+          squareFootage
+          priceSF
+          views
+          description
+          amenities
+          devIncentive
+          images
+          videos
+          floorPlan
+          marketingCollateral
+          offeringMemorandum
+          nickname
+          userAccess
+          createdDate
+          privacy
+          status
+          owner
+          rentalApproval
+          quantity
+          dealPrice
+          number
+          quantityInDeal
+          rentalAssumptions
+          createdAt
+          updatedAt
+        }
+        savedDeals {
+          id
+          active
+          title
+          buyerRebate
+          devIncentive
+          dollarValues
+          userAccess
+          createdDate
+          privacy
+          owner
+          rentalApproval
+          offeringMemorandum
+          otherDocs
+          publicDesc
+          privateDesc
+          rentalAssumptions
+          discount
+          createdAt
+          updatedAt
+        }
+        alerts {
+          id
+          text
+          createdAt
+          updatedAt
+        }
+        newsletter
+        avatar
+        favorites
+        favoriteBuildings
+        favoriteDeals
+        accessRequests
+        notificationRequests
+        notificationGranted
+        notificationDenied
+        notificationNew
+        notificationDigest
+        notifications {
+          nextToken
+        }
+        sentNotifications {
+          nextToken
+        }
+        createdAt
+        updatedAt
+      }
+      text
+      createdAt
+      updatedAt
+    }
+  }
+`;
+export const updateNotification = /* GraphQL */ `
+  mutation UpdateNotification(
+    $input: UpdateNotificationInput!
+    $condition: ModelNotificationConditionInput
+  ) {
+    updateNotification(input: $input, condition: $condition) {
+      id
+      type
+      deal {
+        id
+        active
+        title
+        building {
+          id
+          neighborhood
+          totalSF
+          name
+          city
+          addres
+          state
+          zip
+          priceRange
+          beds
+          baths
+          yearBuilt
+          unitBreakout
+          totalUnits
+          floors
+          views
+          coordinates
+          amenities
+          architect
+          description
+          avgLPrice
+          avgSFPrice
+          avgRPrice
+          avgDOM
+          fhaApproval
+          fnmaApproval
+          rentalApproval
+          devIncentive
+          images
+          videos
+          sitePlan
+          floorPlans
+          marketingCollateral
+          offeringMemorandum
+          nickname
+          condoDues
+          userAccess
+          createdDate
+          privacy
+          status
+          owner
+          createdAt
+          updatedAt
+        }
+        unitNumbers {
+          nextToken
+        }
+        developer {
+          id
+          name
+          address
+          city
+          state
+          zip
+          webAddress
+          email
+          tel
+          mobile
+          nonCircumvent
+          dealsPosted
+          numberOfProjects
+          yearFormed
+          reservationAssignmentTerms
+          contractFlippingTerms
+          createdAt
+          updatedAt
+        }
+        buyerRebate
+        devIncentive
+        dollarValues
+        leads {
+          nextToken
+        }
+        userAccess
+        createdDate
+        privacy
+        owner
+        rentalApproval
+        accessRequets {
+          nextToken
+        }
+        offeringMemorandum
+        otherDocs
+        publicDesc
+        privateDesc
+        rentalAssumptions
+        discount
+        notifications {
+          nextToken
+        }
+        createdAt
+        updatedAt
+      }
+      user {
+        id
+        firstName
+        lastName
+        username
+        email
+        tel
+        mobile
+        developer {
+          id
+          name
+          address
+          city
+          state
+          zip
+          webAddress
+          email
+          tel
+          mobile
+          nonCircumvent
+          dealsPosted
+          numberOfProjects
+          yearFormed
+          reservationAssignmentTerms
+          contractFlippingTerms
+          createdAt
+          updatedAt
+        }
+        nonCircumvent
+        preApproved
+        accredited
+        priorTransactions {
+          nextToken
+        }
+        myOffers {
+          id
+          address
+          city
+          state
+          zip
+          unitNumber
+          price
+          bed
+          bath
+          squareFootage
+          priceSF
+          views
+          description
+          amenities
+          devIncentive
+          images
+          videos
+          floorPlan
+          marketingCollateral
+          offeringMemorandum
+          nickname
+          userAccess
+          createdDate
+          privacy
+          status
+          owner
+          rentalApproval
+          quantity
+          dealPrice
+          number
+          quantityInDeal
+          rentalAssumptions
+          createdAt
+          updatedAt
+        }
+        myReservations {
+          id
+          address
+          city
+          state
+          zip
+          unitNumber
+          price
+          bed
+          bath
+          squareFootage
+          priceSF
+          views
+          description
+          amenities
+          devIncentive
+          images
+          videos
+          floorPlan
+          marketingCollateral
+          offeringMemorandum
+          nickname
+          userAccess
+          createdDate
+          privacy
+          status
+          owner
+          rentalApproval
+          quantity
+          dealPrice
+          number
+          quantityInDeal
+          rentalAssumptions
+          createdAt
+          updatedAt
+        }
+        savedDeals {
+          id
+          active
+          title
+          buyerRebate
+          devIncentive
+          dollarValues
+          userAccess
+          createdDate
+          privacy
+          owner
+          rentalApproval
+          offeringMemorandum
+          otherDocs
+          publicDesc
+          privateDesc
+          rentalAssumptions
+          discount
+          createdAt
+          updatedAt
+        }
+        alerts {
+          id
+          text
+          createdAt
+          updatedAt
+        }
+        newsletter
+        avatar
+        favorites
+        favoriteBuildings
+        favoriteDeals
+        accessRequests
+        notificationRequests
+        notificationGranted
+        notificationDenied
+        notificationNew
+        notificationDigest
+        notifications {
+          nextToken
+        }
+        sentNotifications {
+          nextToken
+        }
+        createdAt
+        updatedAt
+      }
+      sender {
+        id
+        firstName
+        lastName
+        username
+        email
+        tel
+        mobile
+        developer {
+          id
+          name
+          address
+          city
+          state
+          zip
+          webAddress
+          email
+          tel
+          mobile
+          nonCircumvent
+          dealsPosted
+          numberOfProjects
+          yearFormed
+          reservationAssignmentTerms
+          contractFlippingTerms
+          createdAt
+          updatedAt
+        }
+        nonCircumvent
+        preApproved
+        accredited
+        priorTransactions {
+          nextToken
+        }
+        myOffers {
+          id
+          address
+          city
+          state
+          zip
+          unitNumber
+          price
+          bed
+          bath
+          squareFootage
+          priceSF
+          views
+          description
+          amenities
+          devIncentive
+          images
+          videos
+          floorPlan
+          marketingCollateral
+          offeringMemorandum
+          nickname
+          userAccess
+          createdDate
+          privacy
+          status
+          owner
+          rentalApproval
+          quantity
+          dealPrice
+          number
+          quantityInDeal
+          rentalAssumptions
+          createdAt
+          updatedAt
+        }
+        myReservations {
+          id
+          address
+          city
+          state
+          zip
+          unitNumber
+          price
+          bed
+          bath
+          squareFootage
+          priceSF
+          views
+          description
+          amenities
+          devIncentive
+          images
+          videos
+          floorPlan
+          marketingCollateral
+          offeringMemorandum
+          nickname
+          userAccess
+          createdDate
+          privacy
+          status
+          owner
+          rentalApproval
+          quantity
+          dealPrice
+          number
+          quantityInDeal
+          rentalAssumptions
+          createdAt
+          updatedAt
+        }
+        savedDeals {
+          id
+          active
+          title
+          buyerRebate
+          devIncentive
+          dollarValues
+          userAccess
+          createdDate
+          privacy
+          owner
+          rentalApproval
+          offeringMemorandum
+          otherDocs
+          publicDesc
+          privateDesc
+          rentalAssumptions
+          discount
+          createdAt
+          updatedAt
+        }
+        alerts {
+          id
+          text
+          createdAt
+          updatedAt
+        }
+        newsletter
+        avatar
+        favorites
+        favoriteBuildings
+        favoriteDeals
+        accessRequests
+        notificationRequests
+        notificationGranted
+        notificationDenied
+        notificationNew
+        notificationDigest
+        notifications {
+          nextToken
+        }
+        sentNotifications {
+          nextToken
+        }
+        createdAt
+        updatedAt
+      }
+      text
+      createdAt
+      updatedAt
+    }
+  }
+`;
+export const deleteNotification = /* GraphQL */ `
+  mutation DeleteNotification(
+    $input: DeleteNotificationInput!
+    $condition: ModelNotificationConditionInput
+  ) {
+    deleteNotification(input: $input, condition: $condition) {
+      id
+      type
+      deal {
+        id
+        active
+        title
+        building {
+          id
+          neighborhood
+          totalSF
+          name
+          city
+          addres
+          state
+          zip
+          priceRange
+          beds
+          baths
+          yearBuilt
+          unitBreakout
+          totalUnits
+          floors
+          views
+          coordinates
+          amenities
+          architect
+          description
+          avgLPrice
+          avgSFPrice
+          avgRPrice
+          avgDOM
+          fhaApproval
+          fnmaApproval
+          rentalApproval
+          devIncentive
+          images
+          videos
+          sitePlan
+          floorPlans
+          marketingCollateral
+          offeringMemorandum
+          nickname
+          condoDues
+          userAccess
+          createdDate
+          privacy
+          status
+          owner
+          createdAt
+          updatedAt
+        }
+        unitNumbers {
+          nextToken
+        }
+        developer {
+          id
+          name
+          address
+          city
+          state
+          zip
+          webAddress
+          email
+          tel
+          mobile
+          nonCircumvent
+          dealsPosted
+          numberOfProjects
+          yearFormed
+          reservationAssignmentTerms
+          contractFlippingTerms
+          createdAt
+          updatedAt
+        }
+        buyerRebate
+        devIncentive
+        dollarValues
+        leads {
+          nextToken
+        }
+        userAccess
+        createdDate
+        privacy
+        owner
+        rentalApproval
+        accessRequets {
+          nextToken
+        }
+        offeringMemorandum
+        otherDocs
+        publicDesc
+        privateDesc
+        rentalAssumptions
+        discount
+        notifications {
+          nextToken
+        }
+        createdAt
+        updatedAt
+      }
+      user {
+        id
+        firstName
+        lastName
+        username
+        email
+        tel
+        mobile
+        developer {
+          id
+          name
+          address
+          city
+          state
+          zip
+          webAddress
+          email
+          tel
+          mobile
+          nonCircumvent
+          dealsPosted
+          numberOfProjects
+          yearFormed
+          reservationAssignmentTerms
+          contractFlippingTerms
+          createdAt
+          updatedAt
+        }
+        nonCircumvent
+        preApproved
+        accredited
+        priorTransactions {
+          nextToken
+        }
+        myOffers {
+          id
+          address
+          city
+          state
+          zip
+          unitNumber
+          price
+          bed
+          bath
+          squareFootage
+          priceSF
+          views
+          description
+          amenities
+          devIncentive
+          images
+          videos
+          floorPlan
+          marketingCollateral
+          offeringMemorandum
+          nickname
+          userAccess
+          createdDate
+          privacy
+          status
+          owner
+          rentalApproval
+          quantity
+          dealPrice
+          number
+          quantityInDeal
+          rentalAssumptions
+          createdAt
+          updatedAt
+        }
+        myReservations {
+          id
+          address
+          city
+          state
+          zip
+          unitNumber
+          price
+          bed
+          bath
+          squareFootage
+          priceSF
+          views
+          description
+          amenities
+          devIncentive
+          images
+          videos
+          floorPlan
+          marketingCollateral
+          offeringMemorandum
+          nickname
+          userAccess
+          createdDate
+          privacy
+          status
+          owner
+          rentalApproval
+          quantity
+          dealPrice
+          number
+          quantityInDeal
+          rentalAssumptions
+          createdAt
+          updatedAt
+        }
+        savedDeals {
+          id
+          active
+          title
+          buyerRebate
+          devIncentive
+          dollarValues
+          userAccess
+          createdDate
+          privacy
+          owner
+          rentalApproval
+          offeringMemorandum
+          otherDocs
+          publicDesc
+          privateDesc
+          rentalAssumptions
+          discount
+          createdAt
+          updatedAt
+        }
+        alerts {
+          id
+          text
+          createdAt
+          updatedAt
+        }
+        newsletter
+        avatar
+        favorites
+        favoriteBuildings
+        favoriteDeals
+        accessRequests
+        notificationRequests
+        notificationGranted
+        notificationDenied
+        notificationNew
+        notificationDigest
+        notifications {
+          nextToken
+        }
+        sentNotifications {
+          nextToken
+        }
+        createdAt
+        updatedAt
+      }
+      sender {
+        id
+        firstName
+        lastName
+        username
+        email
+        tel
+        mobile
+        developer {
+          id
+          name
+          address
+          city
+          state
+          zip
+          webAddress
+          email
+          tel
+          mobile
+          nonCircumvent
+          dealsPosted
+          numberOfProjects
+          yearFormed
+          reservationAssignmentTerms
+          contractFlippingTerms
+          createdAt
+          updatedAt
+        }
+        nonCircumvent
+        preApproved
+        accredited
+        priorTransactions {
+          nextToken
+        }
+        myOffers {
+          id
+          address
+          city
+          state
+          zip
+          unitNumber
+          price
+          bed
+          bath
+          squareFootage
+          priceSF
+          views
+          description
+          amenities
+          devIncentive
+          images
+          videos
+          floorPlan
+          marketingCollateral
+          offeringMemorandum
+          nickname
+          userAccess
+          createdDate
+          privacy
+          status
+          owner
+          rentalApproval
+          quantity
+          dealPrice
+          number
+          quantityInDeal
+          rentalAssumptions
+          createdAt
+          updatedAt
+        }
+        myReservations {
+          id
+          address
+          city
+          state
+          zip
+          unitNumber
+          price
+          bed
+          bath
+          squareFootage
+          priceSF
+          views
+          description
+          amenities
+          devIncentive
+          images
+          videos
+          floorPlan
+          marketingCollateral
+          offeringMemorandum
+          nickname
+          userAccess
+          createdDate
+          privacy
+          status
+          owner
+          rentalApproval
+          quantity
+          dealPrice
+          number
+          quantityInDeal
+          rentalAssumptions
+          createdAt
+          updatedAt
+        }
+        savedDeals {
+          id
+          active
+          title
+          buyerRebate
+          devIncentive
+          dollarValues
+          userAccess
+          createdDate
+          privacy
+          owner
+          rentalApproval
+          offeringMemorandum
+          otherDocs
+          publicDesc
+          privateDesc
+          rentalAssumptions
+          discount
+          createdAt
+          updatedAt
+        }
+        alerts {
+          id
+          text
+          createdAt
+          updatedAt
+        }
+        newsletter
+        avatar
+        favorites
+        favoriteBuildings
+        favoriteDeals
+        accessRequests
+        notificationRequests
+        notificationGranted
+        notificationDenied
+        notificationNew
+        notificationDigest
+        notifications {
+          nextToken
+        }
+        sentNotifications {
+          nextToken
+        }
+        createdAt
+        updatedAt
+      }
+      text
+      createdAt
+      updatedAt
     }
   }
 `;
@@ -1119,6 +2574,8 @@ export const createCity = /* GraphQL */ `
     createCity(input: $input, condition: $condition) {
       id
       name
+      createdAt
+      updatedAt
     }
   }
 `;
@@ -1130,6 +2587,8 @@ export const updateCity = /* GraphQL */ `
     updateCity(input: $input, condition: $condition) {
       id
       name
+      createdAt
+      updatedAt
     }
   }
 `;
@@ -1141,6 +2600,8 @@ export const deleteCity = /* GraphQL */ `
     deleteCity(input: $input, condition: $condition) {
       id
       name
+      createdAt
+      updatedAt
     }
   }
 `;
@@ -1152,6 +2613,8 @@ export const createView = /* GraphQL */ `
     createView(input: $input, condition: $condition) {
       id
       name
+      createdAt
+      updatedAt
     }
   }
 `;
@@ -1163,6 +2626,8 @@ export const updateView = /* GraphQL */ `
     updateView(input: $input, condition: $condition) {
       id
       name
+      createdAt
+      updatedAt
     }
   }
 `;
@@ -1174,6 +2639,8 @@ export const deleteView = /* GraphQL */ `
     deleteView(input: $input, condition: $condition) {
       id
       name
+      createdAt
+      updatedAt
     }
   }
 `;
@@ -1188,6 +2655,7 @@ export const createTransaction = /* GraphQL */ `
         id
         firstName
         lastName
+        username
         email
         tel
         mobile
@@ -1208,6 +2676,8 @@ export const createTransaction = /* GraphQL */ `
           yearFormed
           reservationAssignmentTerms
           contractFlippingTerms
+          createdAt
+          updatedAt
         }
         nonCircumvent
         preApproved
@@ -1248,6 +2718,8 @@ export const createTransaction = /* GraphQL */ `
           number
           quantityInDeal
           rentalAssumptions
+          createdAt
+          updatedAt
         }
         myReservations {
           id
@@ -1282,6 +2754,8 @@ export const createTransaction = /* GraphQL */ `
           number
           quantityInDeal
           rentalAssumptions
+          createdAt
+          updatedAt
         }
         savedDeals {
           id
@@ -1301,10 +2775,14 @@ export const createTransaction = /* GraphQL */ `
           privateDesc
           rentalAssumptions
           discount
+          createdAt
+          updatedAt
         }
         alerts {
           id
           text
+          createdAt
+          updatedAt
         }
         newsletter
         avatar
@@ -1312,7 +2790,22 @@ export const createTransaction = /* GraphQL */ `
         favoriteBuildings
         favoriteDeals
         accessRequests
+        notificationRequests
+        notificationGranted
+        notificationDenied
+        notificationNew
+        notificationDigest
+        notifications {
+          nextToken
+        }
+        sentNotifications {
+          nextToken
+        }
+        createdAt
+        updatedAt
       }
+      createdAt
+      updatedAt
     }
   }
 `;
@@ -1327,6 +2820,7 @@ export const updateTransaction = /* GraphQL */ `
         id
         firstName
         lastName
+        username
         email
         tel
         mobile
@@ -1347,6 +2841,8 @@ export const updateTransaction = /* GraphQL */ `
           yearFormed
           reservationAssignmentTerms
           contractFlippingTerms
+          createdAt
+          updatedAt
         }
         nonCircumvent
         preApproved
@@ -1387,6 +2883,8 @@ export const updateTransaction = /* GraphQL */ `
           number
           quantityInDeal
           rentalAssumptions
+          createdAt
+          updatedAt
         }
         myReservations {
           id
@@ -1421,6 +2919,8 @@ export const updateTransaction = /* GraphQL */ `
           number
           quantityInDeal
           rentalAssumptions
+          createdAt
+          updatedAt
         }
         savedDeals {
           id
@@ -1440,10 +2940,14 @@ export const updateTransaction = /* GraphQL */ `
           privateDesc
           rentalAssumptions
           discount
+          createdAt
+          updatedAt
         }
         alerts {
           id
           text
+          createdAt
+          updatedAt
         }
         newsletter
         avatar
@@ -1451,7 +2955,22 @@ export const updateTransaction = /* GraphQL */ `
         favoriteBuildings
         favoriteDeals
         accessRequests
+        notificationRequests
+        notificationGranted
+        notificationDenied
+        notificationNew
+        notificationDigest
+        notifications {
+          nextToken
+        }
+        sentNotifications {
+          nextToken
+        }
+        createdAt
+        updatedAt
       }
+      createdAt
+      updatedAt
     }
   }
 `;
@@ -1466,6 +2985,7 @@ export const deleteTransaction = /* GraphQL */ `
         id
         firstName
         lastName
+        username
         email
         tel
         mobile
@@ -1486,6 +3006,8 @@ export const deleteTransaction = /* GraphQL */ `
           yearFormed
           reservationAssignmentTerms
           contractFlippingTerms
+          createdAt
+          updatedAt
         }
         nonCircumvent
         preApproved
@@ -1526,6 +3048,8 @@ export const deleteTransaction = /* GraphQL */ `
           number
           quantityInDeal
           rentalAssumptions
+          createdAt
+          updatedAt
         }
         myReservations {
           id
@@ -1560,6 +3084,8 @@ export const deleteTransaction = /* GraphQL */ `
           number
           quantityInDeal
           rentalAssumptions
+          createdAt
+          updatedAt
         }
         savedDeals {
           id
@@ -1579,10 +3105,14 @@ export const deleteTransaction = /* GraphQL */ `
           privateDesc
           rentalAssumptions
           discount
+          createdAt
+          updatedAt
         }
         alerts {
           id
           text
+          createdAt
+          updatedAt
         }
         newsletter
         avatar
@@ -1590,7 +3120,22 @@ export const deleteTransaction = /* GraphQL */ `
         favoriteBuildings
         favoriteDeals
         accessRequests
+        notificationRequests
+        notificationGranted
+        notificationDenied
+        notificationNew
+        notificationDigest
+        notifications {
+          nextToken
+        }
+        sentNotifications {
+          nextToken
+        }
+        createdAt
+        updatedAt
       }
+      createdAt
+      updatedAt
     }
   }
 `;
@@ -1602,6 +3147,8 @@ export const createAlert = /* GraphQL */ `
     createAlert(input: $input, condition: $condition) {
       id
       text
+      createdAt
+      updatedAt
     }
   }
 `;
@@ -1613,6 +3160,8 @@ export const updateAlert = /* GraphQL */ `
     updateAlert(input: $input, condition: $condition) {
       id
       text
+      createdAt
+      updatedAt
     }
   }
 `;
@@ -1624,6 +3173,8 @@ export const deleteAlert = /* GraphQL */ `
     deleteAlert(input: $input, condition: $condition) {
       id
       text
+      createdAt
+      updatedAt
     }
   }
 `;
@@ -1668,6 +3219,8 @@ export const createDeveloper = /* GraphQL */ `
           privateDesc
           rentalAssumptions
           discount
+          createdAt
+          updatedAt
         }
         nextToken
       }
@@ -1714,6 +3267,8 @@ export const createDeveloper = /* GraphQL */ `
           privacy
           status
           owner
+          createdAt
+          updatedAt
         }
         nextToken
       }
@@ -1721,6 +3276,7 @@ export const createDeveloper = /* GraphQL */ `
         id
         firstName
         lastName
+        username
         email
         tel
         mobile
@@ -1741,6 +3297,8 @@ export const createDeveloper = /* GraphQL */ `
           yearFormed
           reservationAssignmentTerms
           contractFlippingTerms
+          createdAt
+          updatedAt
         }
         nonCircumvent
         preApproved
@@ -1781,6 +3339,8 @@ export const createDeveloper = /* GraphQL */ `
           number
           quantityInDeal
           rentalAssumptions
+          createdAt
+          updatedAt
         }
         myReservations {
           id
@@ -1815,6 +3375,8 @@ export const createDeveloper = /* GraphQL */ `
           number
           quantityInDeal
           rentalAssumptions
+          createdAt
+          updatedAt
         }
         savedDeals {
           id
@@ -1834,10 +3396,14 @@ export const createDeveloper = /* GraphQL */ `
           privateDesc
           rentalAssumptions
           discount
+          createdAt
+          updatedAt
         }
         alerts {
           id
           text
+          createdAt
+          updatedAt
         }
         newsletter
         avatar
@@ -1845,7 +3411,22 @@ export const createDeveloper = /* GraphQL */ `
         favoriteBuildings
         favoriteDeals
         accessRequests
+        notificationRequests
+        notificationGranted
+        notificationDenied
+        notificationNew
+        notificationDigest
+        notifications {
+          nextToken
+        }
+        sentNotifications {
+          nextToken
+        }
+        createdAt
+        updatedAt
       }
+      createdAt
+      updatedAt
     }
   }
 `;
@@ -1890,6 +3471,8 @@ export const updateDeveloper = /* GraphQL */ `
           privateDesc
           rentalAssumptions
           discount
+          createdAt
+          updatedAt
         }
         nextToken
       }
@@ -1936,6 +3519,8 @@ export const updateDeveloper = /* GraphQL */ `
           privacy
           status
           owner
+          createdAt
+          updatedAt
         }
         nextToken
       }
@@ -1943,6 +3528,7 @@ export const updateDeveloper = /* GraphQL */ `
         id
         firstName
         lastName
+        username
         email
         tel
         mobile
@@ -1963,6 +3549,8 @@ export const updateDeveloper = /* GraphQL */ `
           yearFormed
           reservationAssignmentTerms
           contractFlippingTerms
+          createdAt
+          updatedAt
         }
         nonCircumvent
         preApproved
@@ -2003,6 +3591,8 @@ export const updateDeveloper = /* GraphQL */ `
           number
           quantityInDeal
           rentalAssumptions
+          createdAt
+          updatedAt
         }
         myReservations {
           id
@@ -2037,6 +3627,8 @@ export const updateDeveloper = /* GraphQL */ `
           number
           quantityInDeal
           rentalAssumptions
+          createdAt
+          updatedAt
         }
         savedDeals {
           id
@@ -2056,10 +3648,14 @@ export const updateDeveloper = /* GraphQL */ `
           privateDesc
           rentalAssumptions
           discount
+          createdAt
+          updatedAt
         }
         alerts {
           id
           text
+          createdAt
+          updatedAt
         }
         newsletter
         avatar
@@ -2067,7 +3663,22 @@ export const updateDeveloper = /* GraphQL */ `
         favoriteBuildings
         favoriteDeals
         accessRequests
+        notificationRequests
+        notificationGranted
+        notificationDenied
+        notificationNew
+        notificationDigest
+        notifications {
+          nextToken
+        }
+        sentNotifications {
+          nextToken
+        }
+        createdAt
+        updatedAt
       }
+      createdAt
+      updatedAt
     }
   }
 `;
@@ -2112,6 +3723,8 @@ export const deleteDeveloper = /* GraphQL */ `
           privateDesc
           rentalAssumptions
           discount
+          createdAt
+          updatedAt
         }
         nextToken
       }
@@ -2158,6 +3771,8 @@ export const deleteDeveloper = /* GraphQL */ `
           privacy
           status
           owner
+          createdAt
+          updatedAt
         }
         nextToken
       }
@@ -2165,6 +3780,7 @@ export const deleteDeveloper = /* GraphQL */ `
         id
         firstName
         lastName
+        username
         email
         tel
         mobile
@@ -2185,6 +3801,8 @@ export const deleteDeveloper = /* GraphQL */ `
           yearFormed
           reservationAssignmentTerms
           contractFlippingTerms
+          createdAt
+          updatedAt
         }
         nonCircumvent
         preApproved
@@ -2225,6 +3843,8 @@ export const deleteDeveloper = /* GraphQL */ `
           number
           quantityInDeal
           rentalAssumptions
+          createdAt
+          updatedAt
         }
         myReservations {
           id
@@ -2259,6 +3879,8 @@ export const deleteDeveloper = /* GraphQL */ `
           number
           quantityInDeal
           rentalAssumptions
+          createdAt
+          updatedAt
         }
         savedDeals {
           id
@@ -2278,10 +3900,14 @@ export const deleteDeveloper = /* GraphQL */ `
           privateDesc
           rentalAssumptions
           discount
+          createdAt
+          updatedAt
         }
         alerts {
           id
           text
+          createdAt
+          updatedAt
         }
         newsletter
         avatar
@@ -2289,7 +3915,22 @@ export const deleteDeveloper = /* GraphQL */ `
         favoriteBuildings
         favoriteDeals
         accessRequests
+        notificationRequests
+        notificationGranted
+        notificationDenied
+        notificationNew
+        notificationDigest
+        notifications {
+          nextToken
+        }
+        sentNotifications {
+          nextToken
+        }
+        createdAt
+        updatedAt
       }
+      createdAt
+      updatedAt
     }
   }
 `;
@@ -2301,6 +3942,8 @@ export const createArchitect = /* GraphQL */ `
     createArchitect(input: $input, condition: $condition) {
       id
       name
+      createdAt
+      updatedAt
     }
   }
 `;
@@ -2312,6 +3955,8 @@ export const updateArchitect = /* GraphQL */ `
     updateArchitect(input: $input, condition: $condition) {
       id
       name
+      createdAt
+      updatedAt
     }
   }
 `;
@@ -2323,6 +3968,8 @@ export const deleteArchitect = /* GraphQL */ `
     deleteArchitect(input: $input, condition: $condition) {
       id
       name
+      createdAt
+      updatedAt
     }
   }
 `;
@@ -2334,6 +3981,8 @@ export const createService = /* GraphQL */ `
     createService(input: $input, condition: $condition) {
       id
       name
+      createdAt
+      updatedAt
     }
   }
 `;
@@ -2345,6 +3994,8 @@ export const updateService = /* GraphQL */ `
     updateService(input: $input, condition: $condition) {
       id
       name
+      createdAt
+      updatedAt
     }
   }
 `;
@@ -2356,6 +4007,8 @@ export const deleteService = /* GraphQL */ `
     deleteService(input: $input, condition: $condition) {
       id
       name
+      createdAt
+      updatedAt
     }
   }
 `;
@@ -2410,9 +4063,13 @@ export const createCommunity = /* GraphQL */ `
           privacy
           status
           owner
+          createdAt
+          updatedAt
         }
         nextToken
       }
+      createdAt
+      updatedAt
     }
   }
 `;
@@ -2467,9 +4124,13 @@ export const updateCommunity = /* GraphQL */ `
           privacy
           status
           owner
+          createdAt
+          updatedAt
         }
         nextToken
       }
+      createdAt
+      updatedAt
     }
   }
 `;
@@ -2524,9 +4185,13 @@ export const deleteCommunity = /* GraphQL */ `
           privacy
           status
           owner
+          createdAt
+          updatedAt
         }
         nextToken
       }
+      createdAt
+      updatedAt
     }
   }
 `;
@@ -2538,6 +4203,8 @@ export const createAmenity = /* GraphQL */ `
     createAmenity(input: $input, condition: $condition) {
       id
       name
+      createdAt
+      updatedAt
     }
   }
 `;
@@ -2549,6 +4216,8 @@ export const updateAmenity = /* GraphQL */ `
     updateAmenity(input: $input, condition: $condition) {
       id
       name
+      createdAt
+      updatedAt
     }
   }
 `;
@@ -2560,6 +4229,8 @@ export const deleteAmenity = /* GraphQL */ `
     deleteAmenity(input: $input, condition: $condition) {
       id
       name
+      createdAt
+      updatedAt
     }
   }
 `;
@@ -2576,6 +4247,8 @@ export const createBuilding = /* GraphQL */ `
         buildings {
           nextToken
         }
+        createdAt
+        updatedAt
       }
       neighborhood
       totalSF
@@ -2621,6 +4294,7 @@ export const createBuilding = /* GraphQL */ `
           id
           firstName
           lastName
+          username
           email
           tel
           mobile
@@ -2633,7 +4307,16 @@ export const createBuilding = /* GraphQL */ `
           favoriteBuildings
           favoriteDeals
           accessRequests
+          notificationRequests
+          notificationGranted
+          notificationDenied
+          notificationNew
+          notificationDigest
+          createdAt
+          updatedAt
         }
+        createdAt
+        updatedAt
       }
       architect
       description
@@ -2690,6 +4373,8 @@ export const createBuilding = /* GraphQL */ `
           privacy
           status
           owner
+          createdAt
+          updatedAt
         }
         unitNumbers {
           nextToken
@@ -2711,6 +4396,8 @@ export const createBuilding = /* GraphQL */ `
           yearFormed
           reservationAssignmentTerms
           contractFlippingTerms
+          createdAt
+          updatedAt
         }
         buyerRebate
         devIncentive
@@ -2732,6 +4419,11 @@ export const createBuilding = /* GraphQL */ `
         privateDesc
         rentalAssumptions
         discount
+        notifications {
+          nextToken
+        }
+        createdAt
+        updatedAt
       }
       devIncentive
       images
@@ -2776,6 +4468,8 @@ export const createBuilding = /* GraphQL */ `
           number
           quantityInDeal
           rentalAssumptions
+          createdAt
+          updatedAt
         }
         nextToken
       }
@@ -2788,9 +4482,14 @@ export const createBuilding = /* GraphQL */ `
         items {
           id
           user
+          user_name
+          createdAt
+          updatedAt
         }
         nextToken
       }
+      createdAt
+      updatedAt
     }
   }
 `;
@@ -2807,6 +4506,8 @@ export const updateBuilding = /* GraphQL */ `
         buildings {
           nextToken
         }
+        createdAt
+        updatedAt
       }
       neighborhood
       totalSF
@@ -2852,6 +4553,7 @@ export const updateBuilding = /* GraphQL */ `
           id
           firstName
           lastName
+          username
           email
           tel
           mobile
@@ -2864,7 +4566,16 @@ export const updateBuilding = /* GraphQL */ `
           favoriteBuildings
           favoriteDeals
           accessRequests
+          notificationRequests
+          notificationGranted
+          notificationDenied
+          notificationNew
+          notificationDigest
+          createdAt
+          updatedAt
         }
+        createdAt
+        updatedAt
       }
       architect
       description
@@ -2921,6 +4632,8 @@ export const updateBuilding = /* GraphQL */ `
           privacy
           status
           owner
+          createdAt
+          updatedAt
         }
         unitNumbers {
           nextToken
@@ -2942,6 +4655,8 @@ export const updateBuilding = /* GraphQL */ `
           yearFormed
           reservationAssignmentTerms
           contractFlippingTerms
+          createdAt
+          updatedAt
         }
         buyerRebate
         devIncentive
@@ -2963,6 +4678,11 @@ export const updateBuilding = /* GraphQL */ `
         privateDesc
         rentalAssumptions
         discount
+        notifications {
+          nextToken
+        }
+        createdAt
+        updatedAt
       }
       devIncentive
       images
@@ -3007,6 +4727,8 @@ export const updateBuilding = /* GraphQL */ `
           number
           quantityInDeal
           rentalAssumptions
+          createdAt
+          updatedAt
         }
         nextToken
       }
@@ -3019,9 +4741,14 @@ export const updateBuilding = /* GraphQL */ `
         items {
           id
           user
+          user_name
+          createdAt
+          updatedAt
         }
         nextToken
       }
+      createdAt
+      updatedAt
     }
   }
 `;
@@ -3038,6 +4765,8 @@ export const deleteBuilding = /* GraphQL */ `
         buildings {
           nextToken
         }
+        createdAt
+        updatedAt
       }
       neighborhood
       totalSF
@@ -3083,6 +4812,7 @@ export const deleteBuilding = /* GraphQL */ `
           id
           firstName
           lastName
+          username
           email
           tel
           mobile
@@ -3095,7 +4825,16 @@ export const deleteBuilding = /* GraphQL */ `
           favoriteBuildings
           favoriteDeals
           accessRequests
+          notificationRequests
+          notificationGranted
+          notificationDenied
+          notificationNew
+          notificationDigest
+          createdAt
+          updatedAt
         }
+        createdAt
+        updatedAt
       }
       architect
       description
@@ -3152,6 +4891,8 @@ export const deleteBuilding = /* GraphQL */ `
           privacy
           status
           owner
+          createdAt
+          updatedAt
         }
         unitNumbers {
           nextToken
@@ -3173,6 +4914,8 @@ export const deleteBuilding = /* GraphQL */ `
           yearFormed
           reservationAssignmentTerms
           contractFlippingTerms
+          createdAt
+          updatedAt
         }
         buyerRebate
         devIncentive
@@ -3194,6 +4937,11 @@ export const deleteBuilding = /* GraphQL */ `
         privateDesc
         rentalAssumptions
         discount
+        notifications {
+          nextToken
+        }
+        createdAt
+        updatedAt
       }
       devIncentive
       images
@@ -3238,6 +4986,8 @@ export const deleteBuilding = /* GraphQL */ `
           number
           quantityInDeal
           rentalAssumptions
+          createdAt
+          updatedAt
         }
         nextToken
       }
@@ -3250,9 +5000,14 @@ export const deleteBuilding = /* GraphQL */ `
         items {
           id
           user
+          user_name
+          createdAt
+          updatedAt
         }
         nextToken
       }
+      createdAt
+      updatedAt
     }
   }
 `;
@@ -3269,12 +5024,16 @@ export const createUnit = /* GraphQL */ `
         buildings {
           nextToken
         }
+        createdAt
+        updatedAt
       }
       buildingName {
         id
         community {
           id
           name
+          createdAt
+          updatedAt
         }
         neighborhood
         totalSF
@@ -3310,6 +5069,8 @@ export const createUnit = /* GraphQL */ `
           yearFormed
           reservationAssignmentTerms
           contractFlippingTerms
+          createdAt
+          updatedAt
         }
         architect
         description
@@ -3338,6 +5099,8 @@ export const createUnit = /* GraphQL */ `
           privateDesc
           rentalAssumptions
           discount
+          createdAt
+          updatedAt
         }
         devIncentive
         images
@@ -3359,6 +5122,8 @@ export const createUnit = /* GraphQL */ `
         accessRequets {
           nextToken
         }
+        createdAt
+        updatedAt
       }
       address
       city
@@ -3419,6 +5184,8 @@ export const createUnit = /* GraphQL */ `
           privacy
           status
           owner
+          createdAt
+          updatedAt
         }
         unitNumbers {
           nextToken
@@ -3440,6 +5207,8 @@ export const createUnit = /* GraphQL */ `
           yearFormed
           reservationAssignmentTerms
           contractFlippingTerms
+          createdAt
+          updatedAt
         }
         buyerRebate
         devIncentive
@@ -3461,6 +5230,11 @@ export const createUnit = /* GraphQL */ `
         privateDesc
         rentalAssumptions
         discount
+        notifications {
+          nextToken
+        }
+        createdAt
+        updatedAt
       }
       devIncentive
       images
@@ -3479,6 +5253,9 @@ export const createUnit = /* GraphQL */ `
         items {
           id
           user
+          user_name
+          createdAt
+          updatedAt
         }
         nextToken
       }
@@ -3487,6 +5264,8 @@ export const createUnit = /* GraphQL */ `
       number
       quantityInDeal
       rentalAssumptions
+      createdAt
+      updatedAt
     }
   }
 `;
@@ -3503,12 +5282,16 @@ export const updateUnit = /* GraphQL */ `
         buildings {
           nextToken
         }
+        createdAt
+        updatedAt
       }
       buildingName {
         id
         community {
           id
           name
+          createdAt
+          updatedAt
         }
         neighborhood
         totalSF
@@ -3544,6 +5327,8 @@ export const updateUnit = /* GraphQL */ `
           yearFormed
           reservationAssignmentTerms
           contractFlippingTerms
+          createdAt
+          updatedAt
         }
         architect
         description
@@ -3572,6 +5357,8 @@ export const updateUnit = /* GraphQL */ `
           privateDesc
           rentalAssumptions
           discount
+          createdAt
+          updatedAt
         }
         devIncentive
         images
@@ -3593,6 +5380,8 @@ export const updateUnit = /* GraphQL */ `
         accessRequets {
           nextToken
         }
+        createdAt
+        updatedAt
       }
       address
       city
@@ -3653,6 +5442,8 @@ export const updateUnit = /* GraphQL */ `
           privacy
           status
           owner
+          createdAt
+          updatedAt
         }
         unitNumbers {
           nextToken
@@ -3674,6 +5465,8 @@ export const updateUnit = /* GraphQL */ `
           yearFormed
           reservationAssignmentTerms
           contractFlippingTerms
+          createdAt
+          updatedAt
         }
         buyerRebate
         devIncentive
@@ -3695,6 +5488,11 @@ export const updateUnit = /* GraphQL */ `
         privateDesc
         rentalAssumptions
         discount
+        notifications {
+          nextToken
+        }
+        createdAt
+        updatedAt
       }
       devIncentive
       images
@@ -3713,6 +5511,9 @@ export const updateUnit = /* GraphQL */ `
         items {
           id
           user
+          user_name
+          createdAt
+          updatedAt
         }
         nextToken
       }
@@ -3721,6 +5522,8 @@ export const updateUnit = /* GraphQL */ `
       number
       quantityInDeal
       rentalAssumptions
+      createdAt
+      updatedAt
     }
   }
 `;
@@ -3737,12 +5540,16 @@ export const deleteUnit = /* GraphQL */ `
         buildings {
           nextToken
         }
+        createdAt
+        updatedAt
       }
       buildingName {
         id
         community {
           id
           name
+          createdAt
+          updatedAt
         }
         neighborhood
         totalSF
@@ -3778,6 +5585,8 @@ export const deleteUnit = /* GraphQL */ `
           yearFormed
           reservationAssignmentTerms
           contractFlippingTerms
+          createdAt
+          updatedAt
         }
         architect
         description
@@ -3806,6 +5615,8 @@ export const deleteUnit = /* GraphQL */ `
           privateDesc
           rentalAssumptions
           discount
+          createdAt
+          updatedAt
         }
         devIncentive
         images
@@ -3827,6 +5638,8 @@ export const deleteUnit = /* GraphQL */ `
         accessRequets {
           nextToken
         }
+        createdAt
+        updatedAt
       }
       address
       city
@@ -3887,6 +5700,8 @@ export const deleteUnit = /* GraphQL */ `
           privacy
           status
           owner
+          createdAt
+          updatedAt
         }
         unitNumbers {
           nextToken
@@ -3908,6 +5723,8 @@ export const deleteUnit = /* GraphQL */ `
           yearFormed
           reservationAssignmentTerms
           contractFlippingTerms
+          createdAt
+          updatedAt
         }
         buyerRebate
         devIncentive
@@ -3929,6 +5746,11 @@ export const deleteUnit = /* GraphQL */ `
         privateDesc
         rentalAssumptions
         discount
+        notifications {
+          nextToken
+        }
+        createdAt
+        updatedAt
       }
       devIncentive
       images
@@ -3947,6 +5769,9 @@ export const deleteUnit = /* GraphQL */ `
         items {
           id
           user
+          user_name
+          createdAt
+          updatedAt
         }
         nextToken
       }
@@ -3955,6 +5780,8 @@ export const deleteUnit = /* GraphQL */ `
       number
       quantityInDeal
       rentalAssumptions
+      createdAt
+      updatedAt
     }
   }
 `;
@@ -3972,6 +5799,8 @@ export const createDeal = /* GraphQL */ `
         community {
           id
           name
+          createdAt
+          updatedAt
         }
         neighborhood
         totalSF
@@ -4007,6 +5836,8 @@ export const createDeal = /* GraphQL */ `
           yearFormed
           reservationAssignmentTerms
           contractFlippingTerms
+          createdAt
+          updatedAt
         }
         architect
         description
@@ -4035,6 +5866,8 @@ export const createDeal = /* GraphQL */ `
           privateDesc
           rentalAssumptions
           discount
+          createdAt
+          updatedAt
         }
         devIncentive
         images
@@ -4056,6 +5889,8 @@ export const createDeal = /* GraphQL */ `
         accessRequets {
           nextToken
         }
+        createdAt
+        updatedAt
       }
       unitNumbers {
         items {
@@ -4091,6 +5926,8 @@ export const createDeal = /* GraphQL */ `
           number
           quantityInDeal
           rentalAssumptions
+          createdAt
+          updatedAt
         }
         nextToken
       }
@@ -4121,6 +5958,7 @@ export const createDeal = /* GraphQL */ `
           id
           firstName
           lastName
+          username
           email
           tel
           mobile
@@ -4133,7 +5971,16 @@ export const createDeal = /* GraphQL */ `
           favoriteBuildings
           favoriteDeals
           accessRequests
+          notificationRequests
+          notificationGranted
+          notificationDenied
+          notificationNew
+          notificationDigest
+          createdAt
+          updatedAt
         }
+        createdAt
+        updatedAt
       }
       buyerRebate
       devIncentive
@@ -4147,6 +5994,8 @@ export const createDeal = /* GraphQL */ `
           phone
           submissionDT
           offerAmount
+          createdAt
+          updatedAt
         }
         nextToken
       }
@@ -4159,6 +6008,9 @@ export const createDeal = /* GraphQL */ `
         items {
           id
           user
+          user_name
+          createdAt
+          updatedAt
         }
         nextToken
       }
@@ -4168,6 +6020,18 @@ export const createDeal = /* GraphQL */ `
       privateDesc
       rentalAssumptions
       discount
+      notifications {
+        items {
+          id
+          type
+          text
+          createdAt
+          updatedAt
+        }
+        nextToken
+      }
+      createdAt
+      updatedAt
     }
   }
 `;
@@ -4185,6 +6049,8 @@ export const updateDeal = /* GraphQL */ `
         community {
           id
           name
+          createdAt
+          updatedAt
         }
         neighborhood
         totalSF
@@ -4220,6 +6086,8 @@ export const updateDeal = /* GraphQL */ `
           yearFormed
           reservationAssignmentTerms
           contractFlippingTerms
+          createdAt
+          updatedAt
         }
         architect
         description
@@ -4248,6 +6116,8 @@ export const updateDeal = /* GraphQL */ `
           privateDesc
           rentalAssumptions
           discount
+          createdAt
+          updatedAt
         }
         devIncentive
         images
@@ -4269,6 +6139,8 @@ export const updateDeal = /* GraphQL */ `
         accessRequets {
           nextToken
         }
+        createdAt
+        updatedAt
       }
       unitNumbers {
         items {
@@ -4304,6 +6176,8 @@ export const updateDeal = /* GraphQL */ `
           number
           quantityInDeal
           rentalAssumptions
+          createdAt
+          updatedAt
         }
         nextToken
       }
@@ -4334,6 +6208,7 @@ export const updateDeal = /* GraphQL */ `
           id
           firstName
           lastName
+          username
           email
           tel
           mobile
@@ -4346,7 +6221,16 @@ export const updateDeal = /* GraphQL */ `
           favoriteBuildings
           favoriteDeals
           accessRequests
+          notificationRequests
+          notificationGranted
+          notificationDenied
+          notificationNew
+          notificationDigest
+          createdAt
+          updatedAt
         }
+        createdAt
+        updatedAt
       }
       buyerRebate
       devIncentive
@@ -4360,6 +6244,8 @@ export const updateDeal = /* GraphQL */ `
           phone
           submissionDT
           offerAmount
+          createdAt
+          updatedAt
         }
         nextToken
       }
@@ -4372,6 +6258,9 @@ export const updateDeal = /* GraphQL */ `
         items {
           id
           user
+          user_name
+          createdAt
+          updatedAt
         }
         nextToken
       }
@@ -4381,6 +6270,18 @@ export const updateDeal = /* GraphQL */ `
       privateDesc
       rentalAssumptions
       discount
+      notifications {
+        items {
+          id
+          type
+          text
+          createdAt
+          updatedAt
+        }
+        nextToken
+      }
+      createdAt
+      updatedAt
     }
   }
 `;
@@ -4398,6 +6299,8 @@ export const deleteDeal = /* GraphQL */ `
         community {
           id
           name
+          createdAt
+          updatedAt
         }
         neighborhood
         totalSF
@@ -4433,6 +6336,8 @@ export const deleteDeal = /* GraphQL */ `
           yearFormed
           reservationAssignmentTerms
           contractFlippingTerms
+          createdAt
+          updatedAt
         }
         architect
         description
@@ -4461,6 +6366,8 @@ export const deleteDeal = /* GraphQL */ `
           privateDesc
           rentalAssumptions
           discount
+          createdAt
+          updatedAt
         }
         devIncentive
         images
@@ -4482,6 +6389,8 @@ export const deleteDeal = /* GraphQL */ `
         accessRequets {
           nextToken
         }
+        createdAt
+        updatedAt
       }
       unitNumbers {
         items {
@@ -4517,6 +6426,8 @@ export const deleteDeal = /* GraphQL */ `
           number
           quantityInDeal
           rentalAssumptions
+          createdAt
+          updatedAt
         }
         nextToken
       }
@@ -4547,6 +6458,7 @@ export const deleteDeal = /* GraphQL */ `
           id
           firstName
           lastName
+          username
           email
           tel
           mobile
@@ -4559,7 +6471,16 @@ export const deleteDeal = /* GraphQL */ `
           favoriteBuildings
           favoriteDeals
           accessRequests
+          notificationRequests
+          notificationGranted
+          notificationDenied
+          notificationNew
+          notificationDigest
+          createdAt
+          updatedAt
         }
+        createdAt
+        updatedAt
       }
       buyerRebate
       devIncentive
@@ -4573,6 +6494,8 @@ export const deleteDeal = /* GraphQL */ `
           phone
           submissionDT
           offerAmount
+          createdAt
+          updatedAt
         }
         nextToken
       }
@@ -4585,6 +6508,9 @@ export const deleteDeal = /* GraphQL */ `
         items {
           id
           user
+          user_name
+          createdAt
+          updatedAt
         }
         nextToken
       }
@@ -4594,6 +6520,18 @@ export const deleteDeal = /* GraphQL */ `
       privateDesc
       rentalAssumptions
       discount
+      notifications {
+        items {
+          id
+          type
+          text
+          createdAt
+          updatedAt
+        }
+        nextToken
+      }
+      createdAt
+      updatedAt
     }
   }
 `;
@@ -4609,6 +6547,8 @@ export const createAccessRequest = /* GraphQL */ `
         community {
           id
           name
+          createdAt
+          updatedAt
         }
         neighborhood
         totalSF
@@ -4644,6 +6584,8 @@ export const createAccessRequest = /* GraphQL */ `
           yearFormed
           reservationAssignmentTerms
           contractFlippingTerms
+          createdAt
+          updatedAt
         }
         architect
         description
@@ -4672,6 +6614,8 @@ export const createAccessRequest = /* GraphQL */ `
           privateDesc
           rentalAssumptions
           discount
+          createdAt
+          updatedAt
         }
         devIncentive
         images
@@ -4693,12 +6637,16 @@ export const createAccessRequest = /* GraphQL */ `
         accessRequets {
           nextToken
         }
+        createdAt
+        updatedAt
       }
       unit {
         id
         community {
           id
           name
+          createdAt
+          updatedAt
         }
         buildingName {
           id
@@ -4742,6 +6690,8 @@ export const createAccessRequest = /* GraphQL */ `
           privacy
           status
           owner
+          createdAt
+          updatedAt
         }
         address
         city
@@ -4774,6 +6724,8 @@ export const createAccessRequest = /* GraphQL */ `
           privateDesc
           rentalAssumptions
           discount
+          createdAt
+          updatedAt
         }
         devIncentive
         images
@@ -4796,6 +6748,8 @@ export const createAccessRequest = /* GraphQL */ `
         number
         quantityInDeal
         rentalAssumptions
+        createdAt
+        updatedAt
       }
       deal {
         id
@@ -4843,6 +6797,8 @@ export const createAccessRequest = /* GraphQL */ `
           privacy
           status
           owner
+          createdAt
+          updatedAt
         }
         unitNumbers {
           nextToken
@@ -4864,6 +6820,8 @@ export const createAccessRequest = /* GraphQL */ `
           yearFormed
           reservationAssignmentTerms
           contractFlippingTerms
+          createdAt
+          updatedAt
         }
         buyerRebate
         devIncentive
@@ -4885,8 +6843,16 @@ export const createAccessRequest = /* GraphQL */ `
         privateDesc
         rentalAssumptions
         discount
+        notifications {
+          nextToken
+        }
+        createdAt
+        updatedAt
       }
       user
+      user_name
+      createdAt
+      updatedAt
     }
   }
 `;
@@ -4902,6 +6868,8 @@ export const updateAccessRequest = /* GraphQL */ `
         community {
           id
           name
+          createdAt
+          updatedAt
         }
         neighborhood
         totalSF
@@ -4937,6 +6905,8 @@ export const updateAccessRequest = /* GraphQL */ `
           yearFormed
           reservationAssignmentTerms
           contractFlippingTerms
+          createdAt
+          updatedAt
         }
         architect
         description
@@ -4965,6 +6935,8 @@ export const updateAccessRequest = /* GraphQL */ `
           privateDesc
           rentalAssumptions
           discount
+          createdAt
+          updatedAt
         }
         devIncentive
         images
@@ -4986,12 +6958,16 @@ export const updateAccessRequest = /* GraphQL */ `
         accessRequets {
           nextToken
         }
+        createdAt
+        updatedAt
       }
       unit {
         id
         community {
           id
           name
+          createdAt
+          updatedAt
         }
         buildingName {
           id
@@ -5035,6 +7011,8 @@ export const updateAccessRequest = /* GraphQL */ `
           privacy
           status
           owner
+          createdAt
+          updatedAt
         }
         address
         city
@@ -5067,6 +7045,8 @@ export const updateAccessRequest = /* GraphQL */ `
           privateDesc
           rentalAssumptions
           discount
+          createdAt
+          updatedAt
         }
         devIncentive
         images
@@ -5089,6 +7069,8 @@ export const updateAccessRequest = /* GraphQL */ `
         number
         quantityInDeal
         rentalAssumptions
+        createdAt
+        updatedAt
       }
       deal {
         id
@@ -5136,6 +7118,8 @@ export const updateAccessRequest = /* GraphQL */ `
           privacy
           status
           owner
+          createdAt
+          updatedAt
         }
         unitNumbers {
           nextToken
@@ -5157,6 +7141,8 @@ export const updateAccessRequest = /* GraphQL */ `
           yearFormed
           reservationAssignmentTerms
           contractFlippingTerms
+          createdAt
+          updatedAt
         }
         buyerRebate
         devIncentive
@@ -5178,8 +7164,16 @@ export const updateAccessRequest = /* GraphQL */ `
         privateDesc
         rentalAssumptions
         discount
+        notifications {
+          nextToken
+        }
+        createdAt
+        updatedAt
       }
       user
+      user_name
+      createdAt
+      updatedAt
     }
   }
 `;
@@ -5195,6 +7189,8 @@ export const deleteAccessRequest = /* GraphQL */ `
         community {
           id
           name
+          createdAt
+          updatedAt
         }
         neighborhood
         totalSF
@@ -5230,6 +7226,8 @@ export const deleteAccessRequest = /* GraphQL */ `
           yearFormed
           reservationAssignmentTerms
           contractFlippingTerms
+          createdAt
+          updatedAt
         }
         architect
         description
@@ -5258,6 +7256,8 @@ export const deleteAccessRequest = /* GraphQL */ `
           privateDesc
           rentalAssumptions
           discount
+          createdAt
+          updatedAt
         }
         devIncentive
         images
@@ -5279,12 +7279,16 @@ export const deleteAccessRequest = /* GraphQL */ `
         accessRequets {
           nextToken
         }
+        createdAt
+        updatedAt
       }
       unit {
         id
         community {
           id
           name
+          createdAt
+          updatedAt
         }
         buildingName {
           id
@@ -5328,6 +7332,8 @@ export const deleteAccessRequest = /* GraphQL */ `
           privacy
           status
           owner
+          createdAt
+          updatedAt
         }
         address
         city
@@ -5360,6 +7366,8 @@ export const deleteAccessRequest = /* GraphQL */ `
           privateDesc
           rentalAssumptions
           discount
+          createdAt
+          updatedAt
         }
         devIncentive
         images
@@ -5382,6 +7390,8 @@ export const deleteAccessRequest = /* GraphQL */ `
         number
         quantityInDeal
         rentalAssumptions
+        createdAt
+        updatedAt
       }
       deal {
         id
@@ -5429,6 +7439,8 @@ export const deleteAccessRequest = /* GraphQL */ `
           privacy
           status
           owner
+          createdAt
+          updatedAt
         }
         unitNumbers {
           nextToken
@@ -5450,6 +7462,8 @@ export const deleteAccessRequest = /* GraphQL */ `
           yearFormed
           reservationAssignmentTerms
           contractFlippingTerms
+          createdAt
+          updatedAt
         }
         buyerRebate
         devIncentive
@@ -5471,8 +7485,16 @@ export const deleteAccessRequest = /* GraphQL */ `
         privateDesc
         rentalAssumptions
         discount
+        notifications {
+          nextToken
+        }
+        createdAt
+        updatedAt
       }
       user
+      user_name
+      createdAt
+      updatedAt
     }
   }
 `;
@@ -5533,6 +7555,8 @@ export const createLead = /* GraphQL */ `
           privacy
           status
           owner
+          createdAt
+          updatedAt
         }
         unitNumbers {
           nextToken
@@ -5554,6 +7578,8 @@ export const createLead = /* GraphQL */ `
           yearFormed
           reservationAssignmentTerms
           contractFlippingTerms
+          createdAt
+          updatedAt
         }
         buyerRebate
         devIncentive
@@ -5575,9 +7601,16 @@ export const createLead = /* GraphQL */ `
         privateDesc
         rentalAssumptions
         discount
+        notifications {
+          nextToken
+        }
+        createdAt
+        updatedAt
       }
       submissionDT
       offerAmount
+      createdAt
+      updatedAt
     }
   }
 `;
@@ -5638,6 +7671,8 @@ export const updateLead = /* GraphQL */ `
           privacy
           status
           owner
+          createdAt
+          updatedAt
         }
         unitNumbers {
           nextToken
@@ -5659,6 +7694,8 @@ export const updateLead = /* GraphQL */ `
           yearFormed
           reservationAssignmentTerms
           contractFlippingTerms
+          createdAt
+          updatedAt
         }
         buyerRebate
         devIncentive
@@ -5680,9 +7717,16 @@ export const updateLead = /* GraphQL */ `
         privateDesc
         rentalAssumptions
         discount
+        notifications {
+          nextToken
+        }
+        createdAt
+        updatedAt
       }
       submissionDT
       offerAmount
+      createdAt
+      updatedAt
     }
   }
 `;
@@ -5743,6 +7787,8 @@ export const deleteLead = /* GraphQL */ `
           privacy
           status
           owner
+          createdAt
+          updatedAt
         }
         unitNumbers {
           nextToken
@@ -5764,6 +7810,8 @@ export const deleteLead = /* GraphQL */ `
           yearFormed
           reservationAssignmentTerms
           contractFlippingTerms
+          createdAt
+          updatedAt
         }
         buyerRebate
         devIncentive
@@ -5785,9 +7833,16 @@ export const deleteLead = /* GraphQL */ `
         privateDesc
         rentalAssumptions
         discount
+        notifications {
+          nextToken
+        }
+        createdAt
+        updatedAt
       }
       submissionDT
       offerAmount
+      createdAt
+      updatedAt
     }
   }
 `;

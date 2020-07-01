@@ -2,6 +2,7 @@ type User @model{
   id: ID!
   firstName: String
   lastName: String
+  username: String
   email: String
   tel: String
   mobile: String
@@ -20,6 +21,23 @@ type User @model{
   favoriteBuildings: [String]
   favoriteDeals: [String]
   accessRequests: [String]
+  notificationRequests: Boolean
+  notificationGranted: Boolean
+  notificationDenied: Boolean
+  notificationNew: Boolean
+  notificationDigest: Boolean
+  notifications: [Notification] @connection(name:"UserNotifications")
+  sentNotifications: [Notification] @connection(name:"UserSentNotifications")
+  
+}
+
+type Notification @model{
+  id: ID!
+  type: Int
+  deal: Deal @connection(name:"DealNotifications")
+  user: User @connection(name:"UserNotifications")
+  sender: User @connection(name:"UserSentNotifications")
+  text: String 
 }
 
 type City @model{
@@ -190,6 +208,7 @@ type Deal @model{
   privateDesc: String
   rentalAssumptions: Float
   discount: Float
+  notifications: [Notification] @connection(name:"DealNotifications")
 }
 type AccessRequest @model{
   id: ID!
@@ -197,6 +216,7 @@ type AccessRequest @model{
   unit: Unit @connection(name: "UnitAccessRequests")
   deal: Deal @connection(name: "DealAccessRequests")
   user: ID
+  user_name: String
 }
 type Lead @model{
   id: ID!

@@ -223,6 +223,8 @@
                     //console.log(buffer);
                     buffer = buffer.data.getBuilding;
                     this.newBuilding = buffer;
+                    delete this.newBuilding.createdAt;
+                    delete this.newBuilding.updatedAt;
                     //console.log(buffer.condoDues);
                     this.dues = this.newBuilding.condoDues;
                     this.loaded = true;

@@ -44,7 +44,7 @@
 
 <script>
     import {API, graphqlOperation, Storage} from "aws-amplify";
-    import {createAccessRequest, updateUser} from "../../graphql/mutations";
+    import {createAccessRequest, updateUser, createNotification} from "../../graphql/mutations";
 
     export default {
         data() {
@@ -66,9 +66,15 @@
                 this.$router.push("../deal-details/" + id);
             },
             async requestAccess(id) {
+                let userName = "";
+                if(this.$store.state.userObject.firstName && this.$store.state.userObject.lastName)
+                userName = this.$store.state.userObject.firstName + " " + this.$store.state.userObject.lastName;
+                else userName = "John Doe" 
+                console.log (this.$store.state.userObject.firstName);
                 let request = {
                     user: this.$store.state.userObject.id,
-                    accessRequestDealId: id
+                    accessRequestDealId: id,
+                    user_name: userName,
                 };
                 let check = await API.graphql(
                     graphqlOperation(createAccessRequest, {input: request})
@@ -85,6 +91,12 @@
                     title: "Access Requested",
                     text: "You have succesfully requested access"
                 });
+                let notificationInput = {};
+                notificationInput.notificationDealId = id;
+                notificationInput.notificationSenderId = this.$store.state.userObject.id;
+                notificationInput.notificationUserId = this.deal.owner;
+                notificationInput.type = 1;
+                await API.graphql(graphqlOperation(createNotification, {input: notificationInput}));
             },
             cl() {
                 if (this.deal.userAccess == null) {

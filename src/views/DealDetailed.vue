@@ -5,6 +5,7 @@
         <div class="location-info w-full flex flex-col justify-center items-start mb-8">
           <span>{{this.deal.building.name}}</span>
           <span>{{this.deal.building.addres}}</span>
+
           <span>{{this.deal.building.city}}</span>
           <span class="info-display"><span class="font-bold">Loan Amount:</span> {{(this.deal.dollarValues - this.bidAmount).toLocaleString("en-US", {style: "currency", currency: "USD"})}}</span>
           <span class="info-display"><span class="font-bold">Loan Term:</span> {{loanTerm}}</span>
@@ -22,6 +23,7 @@
           <span class="info-display"><span class="font-bold">Net Operating Income:</span> {{noi.toLocaleString("en-US", {style: "currency", currency: "USD"})}}</span>
           <span class="info-display"><span class="font-bold">Sale Price In {{holdPeriod}} years:</span> {{salePrice.toLocaleString("en-US", {style: "currency", currency: "USD"})}}</span>
           <span class="info-display"><span
+
               class="font-bold">Cap Rate In {{holdPeriod}} years:</span> {{(futureCapRate * 100).toFixed(2)}}%</span>
           <span class="info-display"><span class="font-bold">Cash Flow Per Year: </span> {{yearCashFlow.toLocaleString("en-US", {style: "currency", currency: "USD"})}}</span>
           <span class="info-display"><span class="font-bold">Appreciation Per Year: </span> {{yearAppreciation.toLocaleString("en-US", {style: "currency", currency: "USD"})}}</span>
@@ -110,16 +112,16 @@
 
         <div class="money-wrapper" v-if="hasAccess()">
           <div class="investment-type w-full flex">
-            <button @click="investmentType = 1" class="invest-type-btn type-selected w-1/2 flex justify-center"
-                    v-bind:class="investmentType === 1 ? 'btn-active' : 'btn-na'">
-              <p>
-                <span class="font-bold">Investment Type:</span> RENTAL
-              </p>
-            </button>
             <button @click="investmentType = 2" class="invest-type-btn w-1/2 flex justify-center"
                     v-bind:class="investmentType === 2 ? 'btn-active' : 'btn-na'">
               <p>
                 <span class="font-bold">Investment Type:</span> $ per SF
+              </p>
+            </button>
+            <button @click="investmentType = 1" class="invest-type-btn type-selected w-1/2 flex justify-center"
+                    v-bind:class="investmentType === 1 ? 'btn-active' : 'btn-na'">
+              <p>
+                <span class="font-bold">Investment Type:</span> RENTAL
               </p>
             </button>
           </div>
@@ -161,11 +163,9 @@
                   <vs-input v-if="rent===3" v-money="money" v-model="customRent"/>
                 </div>
                 <div class="btn-group flex justify-center" v-if="investmentType === 1">
-                  <vs-button :color="rent===1 ? '#FBBF81' : '#FDDFC0'" @click="rent = 1" class="left-btn">Current
+                  <vs-button :color="rent===1 ? '#FBBF81' : '#FDDFC0'" @click="rent = 1" class="left-btn w-1/2">Est. Market
                   </vs-button>
-                  <vs-button :color="rent===2 ? '#FBBF81' : '#FDDFC0'" @click="rent = 2" class="mid-btn">Est. Market
-                  </vs-button>
-                  <vs-button :color="rent===3 ? '#FBBF81' : '#FDDFC0'" @click="rent = 3" class="right-btn">Custom
+                  <vs-button :color="rent===3 ? '#FBBF81' : '#FDDFC0'" @click="rent = 3" class="right-btn w-1/2">Custom
                   </vs-button>
                 </div>
                 <vx-input-group class="mb-3 mt-8">
@@ -693,7 +693,7 @@
     import StarRating from "vue-dynamic-star-rating";
     import {getDeal} from "../graphql/queries";
     import {API, graphqlOperation, Storage} from "aws-amplify";
-    import {createAccessRequest, updateUser} from "../graphql/mutations";
+    import {createAccessRequest, updateUser, createNotification} from "../graphql/mutations";
     import VueSlickCarousel from "vue-slick-carousel";
     import "vue-slick-carousel/dist/vue-slick-carousel.css";
     import "vue-slick-carousel/dist/vue-slick-carousel-theme.css";
@@ -717,8 +717,8 @@
                 title1: 0,
                 favorites: [],
                 rent: 1,
+                investmentType: 2,
                 estRent: 0,
-                investmentType: 1,
                 bidAmount: "",
                 discount: "5000$",
                 dollarValuesInitial: 0,
@@ -894,9 +894,15 @@
                 //console.log(this.from_now);
             },
             async requestAccess() {
+                let userName = "";
+                if(this.$store.state.userObject.firstName && this.$store.state.userObject.lastName)
+                userName = this.$store.state.userObject.firstName + " " + this.$store.state.userObject.lastName;
+                else userName = "John Doe" 
+                console.log (this.$store.state.userObject.firstName);
                 let request = {
                     user: this.$store.state.userObject.id,
                     accessRequestDealId: this.$route.params.id,
+                    user_name: userName,
                 };
                 let check = await API.graphql(
                     graphqlOperation(createAccessRequest, {input: request})
@@ -907,11 +913,17 @@
                 this.$store.commit("updateUserAccessRequests", this.$route.params.id);
                 if (updatedUser.accessRequests === null) updatedUser.accessRequests = [];
                 updatedUser.accessRequests.push(this.$route.params.id);
-                //console.log(this.$store.state.userObject.accessRequests);
-                //console.log(updatedUser);
+                console.log(this.$store.state.userObject.accessRequests);
+                console.log(updatedUser);
 
                 await API.graphql(graphqlOperation(updateUser, {input: updatedUser}));
-                //console.log(check);
+                console.log(check);
+                let notificationInput = {};
+                notificationInput.notificationDealId = this.deal.id;
+                notificationInput.notificationSenderId = this.$store.state.userObject.id;
+                notificationInput.notificationUserId = this.deal.owner;
+                notificationInput.type = 1;
+                await API.graphql(graphqlOperation(createNotification, {input: notificationInput}));
             },
             printLinks() {
                 //console.log(this.memorandumLink);

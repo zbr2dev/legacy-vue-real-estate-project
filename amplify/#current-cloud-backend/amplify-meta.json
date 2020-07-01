@@ -21,7 +21,7 @@
 				"s3TemplateURL": "https://s3.amazonaws.com/amplify-condos-newdev-171019-deployment/amplify-cfn-templates/auth/condosd3761e03-cloudformation-template.yml",
 				"logicalId": "authcondosd3761e03"
 			},
-			"lastPushTimeStamp": "2020-06-20T14:20:24.383Z",
+			"lastPushTimeStamp": "2020-07-01T08:35:25.956Z",
 			"output": {
 				"AppClientSecret": "1807f9346b9brpqaghnm896536ueq8n9hg4nnih78fn669ctejj2",
 				"UserPoolId": "us-east-2_ymf98HBAn",
@@ -55,8 +55,8 @@
 				"s3TemplateURL": "https://s3.amazonaws.com/amplify-condos-newdev-171019-deployment/amplify-cfn-templates/api/cloudformation-template.json",
 				"logicalId": "apicondostest"
 			},
-			"lastPushTimeStamp": "2020-06-20T14:20:24.383Z",
-			"lastPushDirHash": "l2tzP5RiBBwyJTBZ0udGF4s16SQ="
+			"lastPushTimeStamp": "2020-07-01T08:35:38.745Z",
+			"lastPushDirHash": "9ZtRDeXVB1NXG/c916tiMb6+l1w="
 		}
 	},
 	"function": {
@@ -71,7 +71,7 @@
 				"s3TemplateURL": "https://s3.amazonaws.com/amplify-condos-newdev-171019-deployment/amplify-cfn-templates/function/S3Trigger97290a95-cloudformation-template.json",
 				"logicalId": "functionS3Trigger97290a95"
 			},
-			"lastPushTimeStamp": "2020-06-20T14:20:24.383Z",
+			"lastPushTimeStamp": "2020-07-01T08:35:25.988Z",
 			"output": {
 				"Region": "us-east-2",
 				"Arn": "arn:aws:lambda:us-east-2:972347561772:function:S3Trigger97290a95-newdev",
@@ -100,7 +100,7 @@
 				"s3TemplateURL": "https://s3.amazonaws.com/amplify-condos-newdev-171019-deployment/amplify-cfn-templates/storage/s3-cloudformation-template.json",
 				"logicalId": "storagecondoss3"
 			},
-			"lastPushTimeStamp": "2020-06-20T14:20:24.383Z",
+			"lastPushTimeStamp": "2020-07-01T08:35:26.003Z",
 			"output": {
 				"BucketName": "condos5bd79dce04934e24b24f7f607f13c41d171019-newdev",
 				"Region": "us-east-2"
