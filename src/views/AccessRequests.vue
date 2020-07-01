@@ -63,7 +63,7 @@
 <script>
     import {API, graphqlOperation} from "aws-amplify";
     import {listMyBuildings, listMyDeals, listMyUnits} from "../graphql/custom-queries";
-    import {deleteAccessRequest, updateBuilding, updateDeal, updateUnit} from "../graphql/mutations";
+    import {deleteAccessRequest, updateBuilding, updateDeal, updateUnit, createNotification} from "../graphql/mutations";
 
     export default {
         data() {
@@ -141,6 +141,12 @@
                 //console.log(this.myDeals[parent_index].accessRequets.items);
                 this.myDeals[parent_index].accessRequets.items.splice(index, 1);
                 //console.log(this.myDeals[parent_index].accessRequets.items);
+                let notificationInput = {};
+                notificationInput.notificationDealId = id;
+                notificationInput.notificationSenderId = this.$store.state.userObject.id;
+                notificationInput.notificationUserId = user;
+                notificationInput.type = 2;
+                await API.graphql(graphqlOperation(createNotification, {input: notificationInput}));
                 this.$vs.loading.close();
             },
             async denyAccess(requestID, parent_index, index, type) {
