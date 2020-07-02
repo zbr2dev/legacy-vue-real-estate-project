@@ -126,6 +126,12 @@ export const createUser = /* GraphQL */ `
           privacy
           status
           owner
+          totalSfForSale
+          totalSfValue
+          lastSaleDate
+          lastSaleAmount
+          lastSaleSF
+          historicalAppreciation
           createdAt
           updatedAt
         }
@@ -184,6 +190,10 @@ export const createUser = /* GraphQL */ `
         number
         quantityInDeal
         rentalAssumptions
+        managementSF
+        propertyTaxSF
+        insuranceSF
+        repairSF
         createdAt
         updatedAt
       }
@@ -237,6 +247,12 @@ export const createUser = /* GraphQL */ `
           privacy
           status
           owner
+          totalSfForSale
+          totalSfValue
+          lastSaleDate
+          lastSaleAmount
+          lastSaleSF
+          historicalAppreciation
           createdAt
           updatedAt
         }
@@ -295,6 +311,10 @@ export const createUser = /* GraphQL */ `
         number
         quantityInDeal
         rentalAssumptions
+        managementSF
+        propertyTaxSF
+        insuranceSF
+        repairSF
         createdAt
         updatedAt
       }
@@ -344,6 +364,12 @@ export const createUser = /* GraphQL */ `
           privacy
           status
           owner
+          totalSfForSale
+          totalSfValue
+          lastSaleDate
+          lastSaleAmount
+          lastSaleSF
+          historicalAppreciation
           createdAt
           updatedAt
         }
@@ -563,6 +589,12 @@ export const updateUser = /* GraphQL */ `
           privacy
           status
           owner
+          totalSfForSale
+          totalSfValue
+          lastSaleDate
+          lastSaleAmount
+          lastSaleSF
+          historicalAppreciation
           createdAt
           updatedAt
         }
@@ -621,6 +653,10 @@ export const updateUser = /* GraphQL */ `
         number
         quantityInDeal
         rentalAssumptions
+        managementSF
+        propertyTaxSF
+        insuranceSF
+        repairSF
         createdAt
         updatedAt
       }
@@ -674,6 +710,12 @@ export const updateUser = /* GraphQL */ `
           privacy
           status
           owner
+          totalSfForSale
+          totalSfValue
+          lastSaleDate
+          lastSaleAmount
+          lastSaleSF
+          historicalAppreciation
           createdAt
           updatedAt
         }
@@ -732,6 +774,10 @@ export const updateUser = /* GraphQL */ `
         number
         quantityInDeal
         rentalAssumptions
+        managementSF
+        propertyTaxSF
+        insuranceSF
+        repairSF
         createdAt
         updatedAt
       }
@@ -781,6 +827,12 @@ export const updateUser = /* GraphQL */ `
           privacy
           status
           owner
+          totalSfForSale
+          totalSfValue
+          lastSaleDate
+          lastSaleAmount
+          lastSaleSF
+          historicalAppreciation
           createdAt
           updatedAt
         }
@@ -1000,6 +1052,12 @@ export const deleteUser = /* GraphQL */ `
           privacy
           status
           owner
+          totalSfForSale
+          totalSfValue
+          lastSaleDate
+          lastSaleAmount
+          lastSaleSF
+          historicalAppreciation
           createdAt
           updatedAt
         }
@@ -1058,6 +1116,10 @@ export const deleteUser = /* GraphQL */ `
         number
         quantityInDeal
         rentalAssumptions
+        managementSF
+        propertyTaxSF
+        insuranceSF
+        repairSF
         createdAt
         updatedAt
       }
@@ -1111,6 +1173,12 @@ export const deleteUser = /* GraphQL */ `
           privacy
           status
           owner
+          totalSfForSale
+          totalSfValue
+          lastSaleDate
+          lastSaleAmount
+          lastSaleSF
+          historicalAppreciation
           createdAt
           updatedAt
         }
@@ -1169,6 +1237,10 @@ export const deleteUser = /* GraphQL */ `
         number
         quantityInDeal
         rentalAssumptions
+        managementSF
+        propertyTaxSF
+        insuranceSF
+        repairSF
         createdAt
         updatedAt
       }
@@ -1218,6 +1290,12 @@ export const deleteUser = /* GraphQL */ `
           privacy
           status
           owner
+          totalSfForSale
+          totalSfValue
+          lastSaleDate
+          lastSaleAmount
+          lastSaleSF
+          historicalAppreciation
           createdAt
           updatedAt
         }
@@ -1366,6 +1444,12 @@ export const createNotification = /* GraphQL */ `
           privacy
           status
           owner
+          totalSfForSale
+          totalSfValue
+          lastSaleDate
+          lastSaleAmount
+          lastSaleSF
+          historicalAppreciation
           createdAt
           updatedAt
         }
@@ -1485,6 +1569,10 @@ export const createNotification = /* GraphQL */ `
           number
           quantityInDeal
           rentalAssumptions
+          managementSF
+          propertyTaxSF
+          insuranceSF
+          repairSF
           createdAt
           updatedAt
         }
@@ -1521,6 +1609,10 @@ export const createNotification = /* GraphQL */ `
           number
           quantityInDeal
           rentalAssumptions
+          managementSF
+          propertyTaxSF
+          insuranceSF
+          repairSF
           createdAt
           updatedAt
         }
@@ -1638,6 +1730,10 @@ export const createNotification = /* GraphQL */ `
           number
           quantityInDeal
           rentalAssumptions
+          managementSF
+          propertyTaxSF
+          insuranceSF
+          repairSF
           createdAt
           updatedAt
         }
@@ -1674,6 +1770,10 @@ export const createNotification = /* GraphQL */ `
           number
           quantityInDeal
           rentalAssumptions
+          managementSF
+          propertyTaxSF
+          insuranceSF
+          repairSF
           createdAt
           updatedAt
         }
@@ -1784,6 +1884,12 @@ export const updateNotification = /* GraphQL */ `
           privacy
           status
           owner
+          totalSfForSale
+          totalSfValue
+          lastSaleDate
+          lastSaleAmount
+          lastSaleSF
+          historicalAppreciation
           createdAt
           updatedAt
         }
@@ -1903,6 +2009,10 @@ export const updateNotification = /* GraphQL */ `
           number
           quantityInDeal
           rentalAssumptions
+          managementSF
+          propertyTaxSF
+          insuranceSF
+          repairSF
           createdAt
           updatedAt
         }
@@ -1939,6 +2049,10 @@ export const updateNotification = /* GraphQL */ `
           number
           quantityInDeal
           rentalAssumptions
+          managementSF
+          propertyTaxSF
+          insuranceSF
+          repairSF
           createdAt
           updatedAt
         }
@@ -2056,6 +2170,10 @@ export const updateNotification = /* GraphQL */ `
           number
           quantityInDeal
           rentalAssumptions
+          managementSF
+          propertyTaxSF
+          insuranceSF
+          repairSF
           createdAt
           updatedAt
         }
@@ -2092,6 +2210,10 @@ export const updateNotification = /* GraphQL */ `
           number
           quantityInDeal
           rentalAssumptions
+          managementSF
+          propertyTaxSF
+          insuranceSF
+          repairSF
           createdAt
           updatedAt
         }
@@ -2202,6 +2324,12 @@ export const deleteNotification = /* GraphQL */ `
           privacy
           status
           owner
+          totalSfForSale
+          totalSfValue
+          lastSaleDate
+          lastSaleAmount
+          lastSaleSF
+          historicalAppreciation
           createdAt
           updatedAt
         }
@@ -2321,6 +2449,10 @@ export const deleteNotification = /* GraphQL */ `
           number
           quantityInDeal
           rentalAssumptions
+          managementSF
+          propertyTaxSF
+          insuranceSF
+          repairSF
           createdAt
           updatedAt
         }
@@ -2357,6 +2489,10 @@ export const deleteNotification = /* GraphQL */ `
           number
           quantityInDeal
           rentalAssumptions
+          managementSF
+          propertyTaxSF
+          insuranceSF
+          repairSF
           createdAt
           updatedAt
         }
@@ -2474,6 +2610,10 @@ export const deleteNotification = /* GraphQL */ `
           number
           quantityInDeal
           rentalAssumptions
+          managementSF
+          propertyTaxSF
+          insuranceSF
+          repairSF
           createdAt
           updatedAt
         }
@@ -2510,6 +2650,10 @@ export const deleteNotification = /* GraphQL */ `
           number
           quantityInDeal
           rentalAssumptions
+          managementSF
+          propertyTaxSF
+          insuranceSF
+          repairSF
           createdAt
           updatedAt
         }
@@ -2718,6 +2862,10 @@ export const createTransaction = /* GraphQL */ `
           number
           quantityInDeal
           rentalAssumptions
+          managementSF
+          propertyTaxSF
+          insuranceSF
+          repairSF
           createdAt
           updatedAt
         }
@@ -2754,6 +2902,10 @@ export const createTransaction = /* GraphQL */ `
           number
           quantityInDeal
           rentalAssumptions
+          managementSF
+          propertyTaxSF
+          insuranceSF
+          repairSF
           createdAt
           updatedAt
         }
@@ -2883,6 +3035,10 @@ export const updateTransaction = /* GraphQL */ `
           number
           quantityInDeal
           rentalAssumptions
+          managementSF
+          propertyTaxSF
+          insuranceSF
+          repairSF
           createdAt
           updatedAt
         }
@@ -2919,6 +3075,10 @@ export const updateTransaction = /* GraphQL */ `
           number
           quantityInDeal
           rentalAssumptions
+          managementSF
+          propertyTaxSF
+          insuranceSF
+          repairSF
           createdAt
           updatedAt
         }
@@ -3048,6 +3208,10 @@ export const deleteTransaction = /* GraphQL */ `
           number
           quantityInDeal
           rentalAssumptions
+          managementSF
+          propertyTaxSF
+          insuranceSF
+          repairSF
           createdAt
           updatedAt
         }
@@ -3084,6 +3248,10 @@ export const deleteTransaction = /* GraphQL */ `
           number
           quantityInDeal
           rentalAssumptions
+          managementSF
+          propertyTaxSF
+          insuranceSF
+          repairSF
           createdAt
           updatedAt
         }
@@ -3267,6 +3435,12 @@ export const createDeveloper = /* GraphQL */ `
           privacy
           status
           owner
+          totalSfForSale
+          totalSfValue
+          lastSaleDate
+          lastSaleAmount
+          lastSaleSF
+          historicalAppreciation
           createdAt
           updatedAt
         }
@@ -3339,6 +3513,10 @@ export const createDeveloper = /* GraphQL */ `
           number
           quantityInDeal
           rentalAssumptions
+          managementSF
+          propertyTaxSF
+          insuranceSF
+          repairSF
           createdAt
           updatedAt
         }
@@ -3375,6 +3553,10 @@ export const createDeveloper = /* GraphQL */ `
           number
           quantityInDeal
           rentalAssumptions
+          managementSF
+          propertyTaxSF
+          insuranceSF
+          repairSF
           createdAt
           updatedAt
         }
@@ -3519,6 +3701,12 @@ export const updateDeveloper = /* GraphQL */ `
           privacy
           status
           owner
+          totalSfForSale
+          totalSfValue
+          lastSaleDate
+          lastSaleAmount
+          lastSaleSF
+          historicalAppreciation
           createdAt
           updatedAt
         }
@@ -3591,6 +3779,10 @@ export const updateDeveloper = /* GraphQL */ `
           number
           quantityInDeal
           rentalAssumptions
+          managementSF
+          propertyTaxSF
+          insuranceSF
+          repairSF
           createdAt
           updatedAt
         }
@@ -3627,6 +3819,10 @@ export const updateDeveloper = /* GraphQL */ `
           number
           quantityInDeal
           rentalAssumptions
+          managementSF
+          propertyTaxSF
+          insuranceSF
+          repairSF
           createdAt
           updatedAt
         }
@@ -3771,6 +3967,12 @@ export const deleteDeveloper = /* GraphQL */ `
           privacy
           status
           owner
+          totalSfForSale
+          totalSfValue
+          lastSaleDate
+          lastSaleAmount
+          lastSaleSF
+          historicalAppreciation
           createdAt
           updatedAt
         }
@@ -3843,6 +4045,10 @@ export const deleteDeveloper = /* GraphQL */ `
           number
           quantityInDeal
           rentalAssumptions
+          managementSF
+          propertyTaxSF
+          insuranceSF
+          repairSF
           createdAt
           updatedAt
         }
@@ -3879,6 +4085,10 @@ export const deleteDeveloper = /* GraphQL */ `
           number
           quantityInDeal
           rentalAssumptions
+          managementSF
+          propertyTaxSF
+          insuranceSF
+          repairSF
           createdAt
           updatedAt
         }
@@ -4063,6 +4273,12 @@ export const createCommunity = /* GraphQL */ `
           privacy
           status
           owner
+          totalSfForSale
+          totalSfValue
+          lastSaleDate
+          lastSaleAmount
+          lastSaleSF
+          historicalAppreciation
           createdAt
           updatedAt
         }
@@ -4124,6 +4340,12 @@ export const updateCommunity = /* GraphQL */ `
           privacy
           status
           owner
+          totalSfForSale
+          totalSfValue
+          lastSaleDate
+          lastSaleAmount
+          lastSaleSF
+          historicalAppreciation
           createdAt
           updatedAt
         }
@@ -4185,6 +4407,12 @@ export const deleteCommunity = /* GraphQL */ `
           privacy
           status
           owner
+          totalSfForSale
+          totalSfValue
+          lastSaleDate
+          lastSaleAmount
+          lastSaleSF
+          historicalAppreciation
           createdAt
           updatedAt
         }
@@ -4373,6 +4601,12 @@ export const createBuilding = /* GraphQL */ `
           privacy
           status
           owner
+          totalSfForSale
+          totalSfValue
+          lastSaleDate
+          lastSaleAmount
+          lastSaleSF
+          historicalAppreciation
           createdAt
           updatedAt
         }
@@ -4468,6 +4702,10 @@ export const createBuilding = /* GraphQL */ `
           number
           quantityInDeal
           rentalAssumptions
+          managementSF
+          propertyTaxSF
+          insuranceSF
+          repairSF
           createdAt
           updatedAt
         }
@@ -4488,6 +4726,12 @@ export const createBuilding = /* GraphQL */ `
         }
         nextToken
       }
+      totalSfForSale
+      totalSfValue
+      lastSaleDate
+      lastSaleAmount
+      lastSaleSF
+      historicalAppreciation
       createdAt
       updatedAt
     }
@@ -4632,6 +4876,12 @@ export const updateBuilding = /* GraphQL */ `
           privacy
           status
           owner
+          totalSfForSale
+          totalSfValue
+          lastSaleDate
+          lastSaleAmount
+          lastSaleSF
+          historicalAppreciation
           createdAt
           updatedAt
         }
@@ -4727,6 +4977,10 @@ export const updateBuilding = /* GraphQL */ `
           number
           quantityInDeal
           rentalAssumptions
+          managementSF
+          propertyTaxSF
+          insuranceSF
+          repairSF
           createdAt
           updatedAt
         }
@@ -4747,6 +5001,12 @@ export const updateBuilding = /* GraphQL */ `
         }
         nextToken
       }
+      totalSfForSale
+      totalSfValue
+      lastSaleDate
+      lastSaleAmount
+      lastSaleSF
+      historicalAppreciation
       createdAt
       updatedAt
     }
@@ -4891,6 +5151,12 @@ export const deleteBuilding = /* GraphQL */ `
           privacy
           status
           owner
+          totalSfForSale
+          totalSfValue
+          lastSaleDate
+          lastSaleAmount
+          lastSaleSF
+          historicalAppreciation
           createdAt
           updatedAt
         }
@@ -4986,6 +5252,10 @@ export const deleteBuilding = /* GraphQL */ `
           number
           quantityInDeal
           rentalAssumptions
+          managementSF
+          propertyTaxSF
+          insuranceSF
+          repairSF
           createdAt
           updatedAt
         }
@@ -5006,6 +5276,12 @@ export const deleteBuilding = /* GraphQL */ `
         }
         nextToken
       }
+      totalSfForSale
+      totalSfValue
+      lastSaleDate
+      lastSaleAmount
+      lastSaleSF
+      historicalAppreciation
       createdAt
       updatedAt
     }
@@ -5122,6 +5398,12 @@ export const createUnit = /* GraphQL */ `
         accessRequets {
           nextToken
         }
+        totalSfForSale
+        totalSfValue
+        lastSaleDate
+        lastSaleAmount
+        lastSaleSF
+        historicalAppreciation
         createdAt
         updatedAt
       }
@@ -5184,6 +5466,12 @@ export const createUnit = /* GraphQL */ `
           privacy
           status
           owner
+          totalSfForSale
+          totalSfValue
+          lastSaleDate
+          lastSaleAmount
+          lastSaleSF
+          historicalAppreciation
           createdAt
           updatedAt
         }
@@ -5264,6 +5552,10 @@ export const createUnit = /* GraphQL */ `
       number
       quantityInDeal
       rentalAssumptions
+      managementSF
+      propertyTaxSF
+      insuranceSF
+      repairSF
       createdAt
       updatedAt
     }
@@ -5380,6 +5672,12 @@ export const updateUnit = /* GraphQL */ `
         accessRequets {
           nextToken
         }
+        totalSfForSale
+        totalSfValue
+        lastSaleDate
+        lastSaleAmount
+        lastSaleSF
+        historicalAppreciation
         createdAt
         updatedAt
       }
@@ -5442,6 +5740,12 @@ export const updateUnit = /* GraphQL */ `
           privacy
           status
           owner
+          totalSfForSale
+          totalSfValue
+          lastSaleDate
+          lastSaleAmount
+          lastSaleSF
+          historicalAppreciation
           createdAt
           updatedAt
         }
@@ -5522,6 +5826,10 @@ export const updateUnit = /* GraphQL */ `
       number
       quantityInDeal
       rentalAssumptions
+      managementSF
+      propertyTaxSF
+      insuranceSF
+      repairSF
       createdAt
       updatedAt
     }
@@ -5638,6 +5946,12 @@ export const deleteUnit = /* GraphQL */ `
         accessRequets {
           nextToken
         }
+        totalSfForSale
+        totalSfValue
+        lastSaleDate
+        lastSaleAmount
+        lastSaleSF
+        historicalAppreciation
         createdAt
         updatedAt
       }
@@ -5700,6 +6014,12 @@ export const deleteUnit = /* GraphQL */ `
           privacy
           status
           owner
+          totalSfForSale
+          totalSfValue
+          lastSaleDate
+          lastSaleAmount
+          lastSaleSF
+          historicalAppreciation
           createdAt
           updatedAt
         }
@@ -5780,6 +6100,10 @@ export const deleteUnit = /* GraphQL */ `
       number
       quantityInDeal
       rentalAssumptions
+      managementSF
+      propertyTaxSF
+      insuranceSF
+      repairSF
       createdAt
       updatedAt
     }
@@ -5889,6 +6213,12 @@ export const createDeal = /* GraphQL */ `
         accessRequets {
           nextToken
         }
+        totalSfForSale
+        totalSfValue
+        lastSaleDate
+        lastSaleAmount
+        lastSaleSF
+        historicalAppreciation
         createdAt
         updatedAt
       }
@@ -5926,6 +6256,10 @@ export const createDeal = /* GraphQL */ `
           number
           quantityInDeal
           rentalAssumptions
+          managementSF
+          propertyTaxSF
+          insuranceSF
+          repairSF
           createdAt
           updatedAt
         }
@@ -6139,6 +6473,12 @@ export const updateDeal = /* GraphQL */ `
         accessRequets {
           nextToken
         }
+        totalSfForSale
+        totalSfValue
+        lastSaleDate
+        lastSaleAmount
+        lastSaleSF
+        historicalAppreciation
         createdAt
         updatedAt
       }
@@ -6176,6 +6516,10 @@ export const updateDeal = /* GraphQL */ `
           number
           quantityInDeal
           rentalAssumptions
+          managementSF
+          propertyTaxSF
+          insuranceSF
+          repairSF
           createdAt
           updatedAt
         }
@@ -6389,6 +6733,12 @@ export const deleteDeal = /* GraphQL */ `
         accessRequets {
           nextToken
         }
+        totalSfForSale
+        totalSfValue
+        lastSaleDate
+        lastSaleAmount
+        lastSaleSF
+        historicalAppreciation
         createdAt
         updatedAt
       }
@@ -6426,6 +6776,10 @@ export const deleteDeal = /* GraphQL */ `
           number
           quantityInDeal
           rentalAssumptions
+          managementSF
+          propertyTaxSF
+          insuranceSF
+          repairSF
           createdAt
           updatedAt
         }
@@ -6637,6 +6991,12 @@ export const createAccessRequest = /* GraphQL */ `
         accessRequets {
           nextToken
         }
+        totalSfForSale
+        totalSfValue
+        lastSaleDate
+        lastSaleAmount
+        lastSaleSF
+        historicalAppreciation
         createdAt
         updatedAt
       }
@@ -6690,6 +7050,12 @@ export const createAccessRequest = /* GraphQL */ `
           privacy
           status
           owner
+          totalSfForSale
+          totalSfValue
+          lastSaleDate
+          lastSaleAmount
+          lastSaleSF
+          historicalAppreciation
           createdAt
           updatedAt
         }
@@ -6748,6 +7114,10 @@ export const createAccessRequest = /* GraphQL */ `
         number
         quantityInDeal
         rentalAssumptions
+        managementSF
+        propertyTaxSF
+        insuranceSF
+        repairSF
         createdAt
         updatedAt
       }
@@ -6797,6 +7167,12 @@ export const createAccessRequest = /* GraphQL */ `
           privacy
           status
           owner
+          totalSfForSale
+          totalSfValue
+          lastSaleDate
+          lastSaleAmount
+          lastSaleSF
+          historicalAppreciation
           createdAt
           updatedAt
         }
@@ -6958,6 +7334,12 @@ export const updateAccessRequest = /* GraphQL */ `
         accessRequets {
           nextToken
         }
+        totalSfForSale
+        totalSfValue
+        lastSaleDate
+        lastSaleAmount
+        lastSaleSF
+        historicalAppreciation
         createdAt
         updatedAt
       }
@@ -7011,6 +7393,12 @@ export const updateAccessRequest = /* GraphQL */ `
           privacy
           status
           owner
+          totalSfForSale
+          totalSfValue
+          lastSaleDate
+          lastSaleAmount
+          lastSaleSF
+          historicalAppreciation
           createdAt
           updatedAt
         }
@@ -7069,6 +7457,10 @@ export const updateAccessRequest = /* GraphQL */ `
         number
         quantityInDeal
         rentalAssumptions
+        managementSF
+        propertyTaxSF
+        insuranceSF
+        repairSF
         createdAt
         updatedAt
       }
@@ -7118,6 +7510,12 @@ export const updateAccessRequest = /* GraphQL */ `
           privacy
           status
           owner
+          totalSfForSale
+          totalSfValue
+          lastSaleDate
+          lastSaleAmount
+          lastSaleSF
+          historicalAppreciation
           createdAt
           updatedAt
         }
@@ -7279,6 +7677,12 @@ export const deleteAccessRequest = /* GraphQL */ `
         accessRequets {
           nextToken
         }
+        totalSfForSale
+        totalSfValue
+        lastSaleDate
+        lastSaleAmount
+        lastSaleSF
+        historicalAppreciation
         createdAt
         updatedAt
       }
@@ -7332,6 +7736,12 @@ export const deleteAccessRequest = /* GraphQL */ `
           privacy
           status
           owner
+          totalSfForSale
+          totalSfValue
+          lastSaleDate
+          lastSaleAmount
+          lastSaleSF
+          historicalAppreciation
           createdAt
           updatedAt
         }
@@ -7390,6 +7800,10 @@ export const deleteAccessRequest = /* GraphQL */ `
         number
         quantityInDeal
         rentalAssumptions
+        managementSF
+        propertyTaxSF
+        insuranceSF
+        repairSF
         createdAt
         updatedAt
       }
@@ -7439,6 +7853,12 @@ export const deleteAccessRequest = /* GraphQL */ `
           privacy
           status
           owner
+          totalSfForSale
+          totalSfValue
+          lastSaleDate
+          lastSaleAmount
+          lastSaleSF
+          historicalAppreciation
           createdAt
           updatedAt
         }
@@ -7555,6 +7975,12 @@ export const createLead = /* GraphQL */ `
           privacy
           status
           owner
+          totalSfForSale
+          totalSfValue
+          lastSaleDate
+          lastSaleAmount
+          lastSaleSF
+          historicalAppreciation
           createdAt
           updatedAt
         }
@@ -7671,6 +8097,12 @@ export const updateLead = /* GraphQL */ `
           privacy
           status
           owner
+          totalSfForSale
+          totalSfValue
+          lastSaleDate
+          lastSaleAmount
+          lastSaleSF
+          historicalAppreciation
           createdAt
           updatedAt
         }
@@ -7787,6 +8219,12 @@ export const deleteLead = /* GraphQL */ `
           privacy
           status
           owner
+          totalSfForSale
+          totalSfValue
+          lastSaleDate
+          lastSaleAmount
+          lastSaleSF
+          historicalAppreciation
           createdAt
           updatedAt
         }

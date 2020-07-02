@@ -49,6 +49,40 @@
           <vs-input :key="loaded" class="w-full" label-placeholder="Condo Dues Per SF" name="Condo Dues"
                     v-model.lazy="dues" v-money="money"></vs-input>
         </div>
+
+        <div class="input-wrapper md:w-2/5 w-full">
+          <vs-input class="w-full" label-placeholder="Total SF Avaliable For Sale" name="SF For Sale"
+                    v-model="newBuilding.totalSfForSale"></vs-input>
+          <span class="text-danger text-sm" v-show="errors.has('SF For Sale')">{{ errors.first("SF For Sale") }}</span>
+        </div>
+
+        <div class="input-wrapper md:w-2/5 w-full">
+          <vs-input class="w-full" label-placeholder="SF For Sale Value" name="SF For Sale Value"
+                    v-money="money" v-model="totalValueSfFormatted"></vs-input>
+          <span class="text-danger text-sm" v-show="errors.has('SF For Sale Value')">{{ errors.first("SF For Sale Value") }}</span>
+        </div>
+
+        <div class="input-wrapper md:w-2/5 w-full">
+          <datepicker placeholder="Last Unit Sale Date" v-model="newBuilding.lastSaleDate" class="w-full datepicker"> </datepicker>
+        </div>
+        <div class="input-wrapper md:w-2/5 w-full">
+          <vs-input class="w-full" label-placeholder="Last Unit Sale Amount" name="Last Unit Sale Amount"
+                    v-money="money" v-model="lastSaleAmountFormatted"></vs-input>
+          <span class="text-danger text-sm" v-show="errors.has('Last Unit Sale Amount')">{{ errors.first("Last Unit Sale Amount") }}</span>
+        </div>
+        
+        <div class="input-wrapper md:w-2/5 w-full">
+          <vs-input class="w-full" label-placeholder="Last Unit Sale SF" name="Last Unit Sale SF"
+                    v-model="newBuilding.lastSaleSF"></vs-input>
+          <span class="text-danger text-sm" v-show="errors.has('Last Unit Sale SF')">{{ errors.first("Last Unit Sale SF") }}</span>
+        </div>
+
+        <div class="input-wrapper md:w-2/5 w-full">
+          <vs-input class="w-full" label-placeholder="Historical Appreciation" name="Historical Appreciation"
+                    v-model="newBuilding.historicalAppreciation" v-validate="'numeric'"></vs-input>
+          <span class="text-danger text-sm" v-show="errors.has('Historical Appreciation')">{{ errors.first("Historical Appreciation") }}</span>
+        </div>
+
         <!-- <v-select placeholder="Select Amenities" multiple label="name" :options="amenities.data.listAmenitys.items" class="w-full"></v-select> -->
         <div class="input-wrapper md:w-2/5 w-full">
           <v-select :options="['Private', 'Public', 'Hidden']" class="w-full" placeholder="Select Privacy"
@@ -122,6 +156,7 @@
     import moment from "moment";
     import {VMoney} from "v-money";
     import pdf from "vue-pdf";
+    import Datepicker from "vuejs-datepicker";
 
     export default {
         data() {
@@ -153,14 +188,34 @@
                 imageLinks: [],
                 videoLinks: [],
                 pdfLink: "",
+                totalValueSfFormatted: "",
+                lastSaleAmountFormatted: "",
             };
         },
         components: {
-            vSelect, pdf
+            vSelect, pdf, Datepicker,
         },
         directives: {money: VMoney},
         props: {
             dealMode: Boolean
+        },
+        watch: {
+          totalValueSfFormatted: function(){
+            let buffer;
+            if(typeof(this.totalValueSfFormatted) != 'number')
+            buffer = this.totalValueSfFormatted.replace(/,/g, "");
+            buffer = parseFloat(buffer);
+            this.newBuilding.totalSfValue = buffer;
+            console.log(this.newBuilding.totalSfValue);
+          },
+          lastSaleAmountFormatted: function(){
+            let buffer
+            if(typeof(this.lastSaleAmountFormatted) != 'number')
+            buffer = this.lastSaleAmountFormatted.replace(/,/g, "");
+            buffer = parseFloat(buffer);
+            this.newBuilding.lastSaleAmount = buffer;
+            console.log(this.newBuilding.lastSaleAmount);
+          },
         },
         methods: {
             async createBuilding() {
@@ -215,12 +270,11 @@
                     this.createdBuilding = await API.graphql(graphqlOperation(updateBuilding, {input: buildingInput}));
                     this.$router.push("../../devtools/4");
                 }
-                //console.log(this.createdBuilding);
             },
             async getUnit() {
                 if (this.$route.params.mode == "edit") {
                     let buffer = await API.graphql(graphqlOperation(getBuilding, {id: this.$route.params.id}));
-                    //console.log(buffer);
+                    console.log(buffer);
                     buffer = buffer.data.getBuilding;
                     this.newBuilding = buffer;
                     delete this.newBuilding.createdAt;
@@ -231,6 +285,15 @@
                     //console.log(this.dues);
                     this.selectedPrivacy = buffer.privacy;
                     this.selectedViews = buffer.views;
+                    console.log(buffer);
+                    if (buffer.totalSfValue % 1 == 0)
+                    this.totalValueSfFormatted = buffer.totalSfValue * 100
+                    else this.totalValueSfFormatted = buffer.totalSfValue;
+
+                    if (buffer.lastSaleAmount % 1 == 0)
+                    this.lastSaleAmountFormatted = buffer.lastSaleAmount * 100
+                    else this.lastSaleAmountFormatted = buffer.lastSaleAmount;
+
                     this.selectedAmenities = buffer.amenities;
                     if (this.newBuilding.images != null && this.newBuilding.images.length > 0) {
                         let imagesArray = [];

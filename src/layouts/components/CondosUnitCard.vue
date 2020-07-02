@@ -7,37 +7,28 @@
         src="https://sydneyexpert.com/wp-content/uploads/2019/11/Sydney-street-in-the-Rocks-at-night.jpg"
         v-if="titleImage == ''"
       />
-      <img
-        :src="titleImage"
-        alt="user-profile-cover"
-        class="responsive overlay-img"
-        v-else
-      />
+      <img :src="titleImage" alt="user-profile-cover" class="responsive overlay-img" v-else />
       <div class="card-overlay text-white h-full flex flex-col justify-center">
-        <p class="building-status text-center mb-2" v-if="unit.status != null">
-          {{ unit.status }}
-        </p>
-        <h4 class="text-white text-center mb-4 deal-title">
-          {{ unit.nickname }}
-        </h4>
-        <h5 class="text-white text-center mb-2 unit-count">
-          {{ unit.beds }} Beds / {{ unit.baths }} Baths
-        </h5>
+        <p class="building-status text-center mb-2" v-if="unit.status != null">{{ unit.status }}</p>
+        <h4 class="text-white text-center mb-4 deal-title">{{ unit.nickname }}</h4>
+        <h5
+          class="text-white text-center mb-2 unit-count"
+        >{{ unit.bed }} Beds / {{ unit.bath }} Baths</h5>
         <h4 class="text-white text-center mb-2 unit-count">
           {{
-            unit.rentalAssumptions.toLocaleString("en-US", {
-              style: "currency",
-              currency: "USD",
-            })
+          unit.rentalAssumptions.toLocaleString("en-US", {
+          style: "currency",
+          currency: "USD",
+          })
           }}
           RENT PER MONTH
         </h4>
         <h6 class="text-white text-center mb-4 unit-count">
           {{
-            unit.price.toLocaleString("en-US", {
-              style: "currency",
-              currency: "USD",
-            })
+          unit.price.toLocaleString("en-US", {
+          style: "currency",
+          currency: "USD",
+          })
           }}
           MARKET PRICE
         </h6>
@@ -45,8 +36,7 @@
           @click="viewDetails(unit.id)"
           class="view-btn text-black self-center mb-2"
           color="#FFFFFF"
-          >View Details
-        </vs-button>
+        >View Details</vs-button>
       </div>
     </template>
     <template slot="footer">
@@ -72,14 +62,14 @@ import { API, graphqlOperation, Storage } from "aws-amplify";
 export default {
   data() {
     return {
-      titleImage: "",
+      titleImage: ""
     };
   },
   name: "unitCard",
   props: {
     unit: {
-      type: Object,
-    },
+      type: Object
+    }
   },
   methods: {
     viewDetails(id) {
@@ -91,15 +81,15 @@ export default {
         this.unit.images.length > 0
       ) {
         let imageKey = this.unit.images[1];
-        Storage.get(imageKey).then((result) => {
+        Storage.get(imageKey).then(result => {
           this.titleImage = result;
         });
       }
-    },
+    }
   },
   beforeMount() {
     this.findImage();
-  },
+  }
 };
 </script>
 

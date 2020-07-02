@@ -8,22 +8,11 @@
           <vs-input class="w-full" label-placeholder="Unit Nickname" v-model="newUnit.nickname"></vs-input>
         </div>
         <div class="input-container">
-          <vs-input class="w-full" label-placeholder="Unit Address" v-model="newUnit.address"></vs-input>
+          <vs-input class="w-full" label-placeholder="Unit #" name="Unit #" v-model="newUnit.unitNumber" v-validate="'numeric'">></vs-input>
+          <span class="text-danger text-sm" v-show="errors.has('Unit #')">{{ errors.first("Unit #") }}</span>
         </div>
         <div class="input-container">
-          <vs-input class="w-full" label-placeholder="Unit City" v-model="newUnit.city"></vs-input>
-        </div>
-        <div class="input-container">
-          <vs-input class="w-full" label-placeholder="Unit State" v-model="newUnit.state"></vs-input>
-        </div>
-        <div class="input-container">
-          <vs-input class="w-full" label-placeholder="Unit ZIP" v-model="newUnit.zip"></vs-input>
-        </div>
-        <div class="input-container">
-          <vs-input class="w-full" label-placeholder="Unit ZIP" v-model="newUnit.unitNumber"></vs-input>
-        </div>
-        <div class="input-container">
-          <vs-input :key="loaded" class="w-full" label-placeholder="Unit Price" name="Unit Price" v-model="price"
+          <vs-input :key="loaded" class="w-full" label-placeholder="Unit Market Price" name="Unit Market Price" v-model="price"
                     v-money="money"></vs-input>
         </div>
         <div class="input-container">
@@ -31,20 +20,36 @@
                     v-model="dealPrice" v-money="money"></vs-input>
         </div>
         <div class="input-container">
+          <vs-input :key="loaded" class="w-full" label-placeholder="Management Cost Per SF" name="Management"
+                    v-model="managementFormatted" v-money="money"></vs-input>
+        </div>
+        <div class="input-container">
+          <vs-input :key="loaded" class="w-full" label-placeholder="Property Tax Cost Per SF" name="Property Tax"
+                    v-model="propertyTaxFormatted" v-money="money"></vs-input>
+        </div>
+        <div class="input-container">
+          <vs-input :key="loaded" class="w-full" label-placeholder="Insurance Cost Per SF" name="Insurance"
+                    v-model="insuranceFormatted" v-money="money"></vs-input>
+        </div>
+        <div class="input-container">
+          <vs-input :key="loaded" class="w-full" label-placeholder="Repair Cost Per SF" name="Repair"
+                    v-model="repairFormatted" v-money="money"></vs-input>
+        </div>
+        <div class="input-container">
           <vs-input class="w-full" label-placeholder="Unit Beds Count" name="Bed Count" v-model="newUnit.bed"
                     v-validate="'numeric'"></vs-input>
-          <span class="text-danger text-sm" v-show="errors.has('Bed Count')">{{ errors.first("Unit Price") }}</span>
+          <span class="text-danger text-sm" v-show="errors.has('Bed Count')">{{ errors.first("Bed Count") }}</span>
         </div>
         <div class="input-container">
           <vs-input class="w-full" label-placeholder="Unit Baths Count" name="Bath Count" v-model="newUnit.bath"
                     v-validate="'numeric'"></vs-input>
-          <span class="text-danger text-sm" v-show="errors.has('Bath Count')">{{ errors.first("Unit Price") }}</span>
+          <span class="text-danger text-sm" v-show="errors.has('Bath Count')">{{ errors.first("Bath Count") }}</span>
         </div>
         <div class="input-container">
           <vs-input class="w-full" label-placeholder="Unit Square Footage" name="Square Footage"
                     v-model="newUnit.squareFootage" v-validate="'decimal:2'"></vs-input>
           <span class="text-danger text-sm"
-                v-show="errors.has('Square Footage')">{{ errors.first("Unit Price") }}</span>
+                v-show="errors.has('Square Footage')">{{ errors.first("Square Footage") }}</span>
         </div>
         <div class="input-container">
           <vs-input class="w-full" label-placeholder="Unit Developer Incentive"
@@ -95,9 +100,6 @@
             id="uploadUnitBrochure"
             type="file">
         </div>
-        <div class="input-wrapper w-full flex items-center justify-center">
-          <vs-checkbox v-model="rentalAllowed">Rental Approved?</vs-checkbox>
-        </div>
         <vs-button :disabled="!validateForm" @click="createUnit()" class="sm:w-1/4 mt-2"
                    v-if="this.$route.params.mode != 'edit'">Create Unit
         </vs-button>
@@ -122,7 +124,7 @@
         },
         computed: {
             validateForm() {
-                return !this.errors.any() && this.newUnit.nickname && this.newUnit.address && this.newUnit.city && this.newUnit.state && this.newUnit.zip && this.price && this.newUnit.bed && this.newUnit.bath && this.price && this.newUnit.squareFootage && this.selectedBuilding && this.selectedPrivacy && this.price != "0.00" && this.dealPrice != "0.00" && this.rentalPrice != "0.00";
+                return !this.errors.any() && this.newUnit.nickname && this.price && this.newUnit.bed && this.newUnit.bath && this.price && this.newUnit.squareFootage && this.selectedBuilding && this.selectedPrivacy && this.price != "0.00" && this.dealPrice != "0.00" && this.rentalPrice != "0.00";
             }
         },
         created() {
@@ -168,9 +170,50 @@
                 imageLinks: [],
                 videoLinks: [],
                 rentalPrice: "",
+                managementFormatted: "",
+                insuranceFormatted: "",
+                repairFormatted: "",
+                propertyTaxFormatted: "",
+                management: 0,
+                insurance: 0,
+                repair: 0,
+                property: 0,
             };
         },
         directives: {money: VMoney},
+        watch: {
+          managementFormatted: function(){
+              let buffer = this.managementFormatted.replace(/,/g, "");
+              buffer = parseFloat(buffer);
+              this.management = buffer;
+              console.log(this.management);
+          },
+                insuranceFormatted: function(){
+              let buffer = this.insuranceFormatted.replace(/,/g, "");
+              buffer = parseFloat(buffer);
+              this.insurance = buffer;
+              console.log(this.insurance);
+          },
+                repairFormatted: function(){
+              let buffer = this.repairFormatted.replace(/,/g, "");
+              buffer = parseFloat(buffer);
+              this.repair = buffer;
+              console.log(this.repair);
+          },
+                propertyTaxFormatted: function(){
+              let buffer = this.propertyTaxFormatted.replace(/,/g, "");
+              buffer = parseFloat(buffer);
+              this.property = buffer;
+              console.log(this.property);
+          },
+        },
+        computed: {
+          perSfPrice() {
+            let buffer = this.price.replace(/,/g, "");
+            buffer = parseFloat(buffer);
+            return buffer;
+          }
+        },
         methods: {
             cl() {
                 this.newUnit.price = this.newUnit.price.replace(/,/g, "");
@@ -184,6 +227,10 @@
                     this.createNewUnit.dealPrice = this.dealPrice.replace(/,/g, "");
                     let transform = parseFloat(this.createNewUnit.price);
                     let transformDeal = parseFloat(this.createNewUnit.dealPrice);
+                    this.createNewUnit.managementSF = this.management;
+                    this.createNewUnit.propertyTaxSF = this.property;
+                    this.createNewUnit.insuranceSF = this.insurance;
+                    this.createNewUnit.repairSF = this.repair;
                     this.createNewUnit.price = transform;
                     this.createNewUnit.dealPrice = transformDeal;
                     //this.createNewUnit.price = 120;
@@ -202,7 +249,8 @@
                     this.storagePutUnitVideo();
                     this.storagePutUnitBrochure();
                     this.createNewUnit.marketingCollateral = this.newUnit.marketingCollateral;
-                    //console.log(this.createNewUnit.price);
+                    console.log(this.createNewUnit.price);
+                    console.log(this.createNewUnit);
                     this.createdUnit = await API.graphql(graphqlOperation(createUnit, {input: this.createNewUnit}));
                     //console.log(this.createdUnit);
                     let parentProp = {};
@@ -223,7 +271,15 @@
                     delete unitInput.deal;
                     delete unitInput.owner;
                     delete unitInput.community;
+                    delete unitInput.state;
+                    delete unitInput.city;
+                    delete unitInput.zip;
+                    delete unitInput.address;
                     this.storagePutUnitBrochure();
+                    unitInput.managementSF = this.management;
+                    unitInput.propertyTaxSF = this.property;
+                    unitInput.insuranceSF = this.insurance;
+                    unitInput.repairSF = this.repair;
                     //console.log(this.newUnit.marketingCollateral);
                     //console.log("ama collateral");
                     unitInput.marketingCollateral = this.newUnit.marketingCollateral;
@@ -292,6 +348,23 @@
                     this.selectedPrivacy = buffer.privacy;
                     this.selectedAmenities = buffer.amenities;
                     this.selectedViews = buffer.views;
+
+                    if(buffer.propertyTaxSF % 1 == 0)
+                    this.propertyFormatted = buffer.propertyTaxSF * 100;
+                    else this.propertyTaxFormatted = buffer.propertyTaxSF;
+
+                    if(buffer.management % 1 == 0)
+                    this.managementFormatted = buffer.managementSF * 100;
+                    else this.managementFormatted = buffer.managementSF;
+
+                    if(buffer.repairSF % 1 == 0)
+                    this.repairFormatted = buffer.repairSF * 100;
+                    else this.repairFormatted = buffer.repairSF;
+
+                    if(buffer.insuranceSF % 1 == 0)
+                    this.insuranceFormatted = buffer.insuranceSF * 100;
+                    else this.insuranceFormatted = buffer.insuranceSF;
+
                     //console.log(buffer);
                     if(buffer.rentalAssumptions % 1 == 0)
                     this.rentalPrice = buffer.rentalAssumptions * 100;
@@ -459,6 +532,8 @@
     display: flex;
     flex-direction: column;
     width: 100%;
+    margin-top: 25px;
+    margin-bottom: 25px;
   }
 
   @media (min-width: 576px) {
@@ -482,15 +557,6 @@
     }
   }
 
-  .inputs .vs-input {
-    margin-top: 25px;
-    margin-bottom: 25px;
-  }
-
-  .v-select {
-    margin-top: 25px;
-    margin-bottom: 25px;
-  }
 
   .upload {
     margin-top: 25px;

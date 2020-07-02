@@ -1,4 +1,4 @@
-type User @model{
+type User @model {
   id: ID!
   firstName: String
   lastName: String
@@ -6,11 +6,11 @@ type User @model{
   email: String
   tel: String
   mobile: String
-  developer: Developer @connection(name:"IsDeveloper")
+  developer: Developer @connection(name: "IsDeveloper")
   nonCircumvent: String
   preApproved: Boolean
   accredited: Boolean
-  priorTransactions: [Transaction] @connection(name:"UserTransactions")
+  priorTransactions: [Transaction] @connection(name: "UserTransactions")
   myOffers: [Unit]
   myReservations: [Unit]
   savedDeals: [Deal]
@@ -26,41 +26,40 @@ type User @model{
   notificationDenied: Boolean
   notificationNew: Boolean
   notificationDigest: Boolean
-  notifications: [Notification] @connection(name:"UserNotifications")
-  sentNotifications: [Notification] @connection(name:"UserSentNotifications")
-  
+  notifications: [Notification] @connection(name: "UserNotifications")
+  sentNotifications: [Notification] @connection(name: "UserSentNotifications")
 }
 
-type Notification @model{
+type Notification @model {
   id: ID!
   type: Int
-  deal: Deal @connection(name:"DealNotifications")
-  user: User @connection(name:"UserNotifications")
-  sender: User @connection(name:"UserSentNotifications")
-  text: String 
+  deal: Deal @connection(name: "DealNotifications")
+  user: User @connection(name: "UserNotifications")
+  sender: User @connection(name: "UserSentNotifications")
+  text: String
 }
 
-type City @model{
+type City @model {
   id: ID!
   name: String!
 }
 
-type View @model{
+type View @model {
   id: ID!
   name: String!
 }
 
-type Transaction @model{
+type Transaction @model {
   id: ID!
-  user: User @connection(name:"UserTransactions")
+  user: User @connection(name: "UserTransactions")
 }
 
-type Alert @model{
+type Alert @model {
   id: ID!
   text: String
 }
 
-type Developer @model{
+type Developer @model {
   id: ID!
   name: String!
   address: String
@@ -81,25 +80,25 @@ type Developer @model{
   buildings: [Building] @connection(name: "DeveloperBuildings")
   user: User @connection(name: "IsDeveloper")
 }
-type Architect @model{
+type Architect @model {
   id: ID!
   name: String!
 }
-type Service @model{
+type Service @model {
   id: ID!
   name: String!
 }
-type Community @model{
+type Community @model {
   id: ID!
   name: String
   buildings: [Building] @connection(name: "CommunityBuildings")
 }
-type Amenity @model{
+type Amenity @model {
   id: ID!
   name: String
 }
 
-type Building @model{
+type Building @model {
   id: ID!
   community: Community @connection(name: "CommunityBuildings")
   neighborhood: String
@@ -139,15 +138,21 @@ type Building @model{
   offeringMemorandum: String
   nickname: String
   condoDues: Float
-  units: [Unit] @connection(name:"BuildingUnits")
+  units: [Unit] @connection(name: "BuildingUnits")
   userAccess: [String]
   createdDate: String
   privacy: String
   status: String
   owner: String
   accessRequets: [AccessRequest] @connection(name: "BuildingAccessRequests")
+  totalSfForSale: Float
+  totalSfValue: Float
+  lastSaleDate: String
+  lastSaleAmount: Float
+  lastSaleSF: Float
+  historicalAppreciation: Float
 }
-type Unit @aws_api_key @aws_cognito_user_pools @model{
+type Unit @aws_api_key @aws_cognito_user_pools @model {
   id: ID!
   community: Community @connection
   buildingName: Building @connection(name: "BuildingUnits")
@@ -184,8 +189,12 @@ type Unit @aws_api_key @aws_cognito_user_pools @model{
   number: Int
   quantityInDeal: Float
   rentalAssumptions: Float
+  managementSF: Float
+  propertyTaxSF: Float
+  insuranceSF: Float
+  repairSF: Float
 }
-type Deal @model{
+type Deal @model {
   id: ID!
   active: Boolean
   title: String
@@ -208,9 +217,9 @@ type Deal @model{
   privateDesc: String
   rentalAssumptions: Float
   discount: Float
-  notifications: [Notification] @connection(name:"DealNotifications")
+  notifications: [Notification] @connection(name: "DealNotifications")
 }
-type AccessRequest @model{
+type AccessRequest @model {
   id: ID!
   building: Building @connection(name: "BuildingAccessRequests")
   unit: Unit @connection(name: "UnitAccessRequests")
@@ -218,7 +227,7 @@ type AccessRequest @model{
   user: ID
   user_name: String
 }
-type Lead @model{
+type Lead @model {
   id: ID!
   firstName: String!
   lastName: String!
