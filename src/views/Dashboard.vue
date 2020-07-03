@@ -1,35 +1,8 @@
 <template>
   <div>
     <div class="flex flex-wrap justify-between w-full">
-      <div class="flex tab-nav">
-        <router-link
-          @click.native="type = 1"
-          to=""
-          v-bind:class="type == 1 ? 'active' : ''"
-          >Units</router-link
-        >
-        <router-link
-          @click.native="type = 2"
-          to=""
-          v-bind:class="type == 2 ? 'active' : ''"
-          >Buildings</router-link
-        >
-        <router-link
-          @click.native="type = 3"
-          to=""
-          v-bind:class="type == 3 ? 'active' : ''"
-          >Sellers</router-link
-        >
-        <router-link
-          @click.native="type = 4"
-          class="last"
-          to=""
-          v-bind:class="type == 4 ? 'active' : ''"
-          >Cities
-        </router-link>
-      </div>
       <div
-        class="flex sort w-2/12 justify-end lg:justify-between items-center mt-4 md:mt-0"
+        class="flex sort w-full justify-end lg:justify-between items-center mt-4 md:mt-0"
       >
         <span>Sort by</span>
         <v-select
@@ -41,53 +14,36 @@
       </div>
     </div>
     <div class="flex flex-wrap justify-between">
-      <condos-unit-card
-        :key="index"
-        :unit="item"
-        class=""
-        v-for="(item, index) in this.units"
-      ></condos-unit-card>
+      <condos-deal-card
+        :deal="deal"
+        :key="deal.id"
+        v-for="deal in featuredDeals"
+      >
+      </condos-deal-card>
     </div>
     <div class="w-full flex justify-between favorites mt-4 items-center">
       <span class="section-header">My Favorites</span>
-      <span
-        @click="collapseFav = !collapseFav"
-        class="view-all font-bold cursor-pointer"
-        v-show="collapseFav"
-        >View All</span
-      >
-      <span
-        @click="collapseFav = !collapseFav"
-        class="view-all font-bold cursor-pointer"
-        v-show="!collapseFav"
-        >Collapse</span
-      >
     </div>
     <div class="flex flex-wrap justify-between">
-      <condos-card
+      <condos-deal-card
+        :deal="favorite"
         :key="index"
-        :unit="item"
-        class=""
-        v-for="(item, index) in this.favorites"
-      ></condos-card>
+        @unFav="remove(index)"
+        class="xl:flex-grow"
+        v-for="(favorite, index) in favorites"
+      ></condos-deal-card>
     </div>
     <div class="w-full flex justify-between my-deals mt-4 items-center">
       <span class="section-header">My Deals</span>
-      <span
-        @click="collapseDeals = !collapseDeals"
-        class="view-all font-bold cursor-pointer"
-        v-show="collapseDeals"
-        >View All</span
-      >
-      <span
-        @click="collapseDeals = !collapseDeals"
-        class="view-all font-bold cursor-pointer"
-        v-show="!collapseDeals"
-        >Collapse</span
-      >
     </div>
     <div class="flex flex-wrap justify-between">
-      <!--<condos-card :unit="item" v-for="item in this.myDeals" class=""></condos-card>-->
+      <condos-deal-card
+        :deal="myDeal"
+        :key="index"
+        @unFav="remove(index)"
+        class="xl:flex-grow"
+        v-for="(myDeal, index) in myDeals"
+      ></condos-deal-card>
     </div>
   </div>
 </template>
@@ -152,10 +108,11 @@ body {
 <script>
 import HNavMenu from "@/layouts/components/horizontal-nav-menu/HorizontalNavMenu.vue";
 import CondosUnitCard from "../layouts/components/CondosUnitCard.vue";
+import CondosDealCard from "../layouts/components/CondosDealCard.vue";
 import CondosCard from "../layouts/components/CondosCard.vue";
 import CondosCardBig from "../layouts/components/CondosCardBig.vue";
 import { API, graphqlOperation } from "aws-amplify";
-import { getUnit, listUnits } from "../graphql/queries";
+import { getUnit, listUnits, getDeal } from "../graphql/queries";
 import { listBuildingsDashboard, listDeals } from "../graphql/custom-queries";
 import vSelect from "vue-select";
 import pdf from "vue-pdf";
@@ -180,6 +137,7 @@ export default {
       getAccesibleFilter: {
         or: [{ privacy: { eq: "Public" } }, { privacy: { eq: "Private" } }],
       },
+      featuredDeals: [],
     };
   },
   methods: {
@@ -201,18 +159,16 @@ export default {
       this.units = this.units.data.listUnits.items;
       this.$vs.loading.close();
     },
-    getFavorites() {
-      let unitIDS = [];
-      this.$store.state.userObject.favorites.forEach(async function(
-        item,
-        index
-      ) {
-        let unitObject = await API.graphql(
-          graphqlOperation(getUnit, { id: item })
-        );
-        unitIDS.push(unitObject.data.getUnit);
-      });
-      this.favorites = unitIDS;
+    async getFeaturedDeals() {
+      let buffer = await API.graphql(
+        graphqlOperation(listDeals, {
+          limit: 1000,
+          filter: {
+            featured: { eq: "True" },
+          },
+        })
+      );
+      this.featuredDeals = buffer.data.listDeals.items;
     },
     async getMyDeals() {
       this.myDeals = await API.graphql(
@@ -241,12 +197,40 @@ export default {
       this.units = this.units.data.listBuildings.items;
       this.$vs.loading.close();
     },
+    getFavorites() {
+      let dealIDS = [];
+      this.$store.state.userObject.favorites.forEach(async function(
+        item,
+        index
+      ) {
+        //console.log("LOLOLO");
+        let dealObject = await API.graphql(
+          graphqlOperation(getDeal, { id: item })
+        );
+        dealIDS.push(dealObject.data.getDeal);
+      });
+      this.favorites = dealIDS;
+      //console.log(this.deals);
+    },
+    remove(index) {
+      this.favorites.splice(index, 1);
+    },
+    async getMyDeals() {
+      this.myDeals = await API.graphql(
+        graphqlOperation(listDeals, {
+          filter: { owner: { eq: this.$store.state.userObject.id } },
+        })
+      );
+      this.myDeals = this.myDeals.data.listDeals.items;
+      //console.log(this.deals);
+    },
   },
   components: {
     HNavMenu,
     CondosCard,
     CondosCardBig,
     CondosUnitCard,
+    CondosDealCard,
     vSelect,
     pdf,
   },
@@ -261,6 +245,8 @@ export default {
   mounted() {
     this.listUnits();
     this.getFavorites();
+    this.getMyDeals();
+    this.getFeaturedDeals();
     this.getMyDeals();
   },
 };

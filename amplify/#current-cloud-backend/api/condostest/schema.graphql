@@ -218,6 +218,7 @@ type Deal @model {
   rentalAssumptions: Float
   discount: Float
   notifications: [Notification] @connection(name: "DealNotifications")
+  featured: Boolean
 }
 type AccessRequest @model {
   id: ID!

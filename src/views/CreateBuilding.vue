@@ -58,7 +58,7 @@
 
         <div class="input-wrapper md:w-2/5 w-full">
           <vs-input class="w-full" label-placeholder="SF For Sale Value" name="SF For Sale Value"
-                    v-money="money" v-model="totalValueSfFormatted"></vs-input>
+                    :key="loaded" v-money="money" v-model="totalValueSfFormatted"></vs-input>
           <span class="text-danger text-sm" v-show="errors.has('SF For Sale Value')">{{ errors.first("SF For Sale Value") }}</span>
         </div>
 
@@ -67,7 +67,7 @@
         </div>
         <div class="input-wrapper md:w-2/5 w-full">
           <vs-input class="w-full" label-placeholder="Last Unit Sale Amount" name="Last Unit Sale Amount"
-                    v-money="money" v-model="lastSaleAmountFormatted"></vs-input>
+                    :key="loaded" v-money="money" v-model="lastSaleAmountFormatted"></vs-input>
           <span class="text-danger text-sm" v-show="errors.has('Last Unit Sale Amount')">{{ errors.first("Last Unit Sale Amount") }}</span>
         </div>
         
@@ -271,54 +271,7 @@
                     this.$router.push("../../devtools/4");
                 }
             },
-            async getUnit() {
-                if (this.$route.params.mode == "edit") {
-                    let buffer = await API.graphql(graphqlOperation(getBuilding, {id: this.$route.params.id}));
-                    console.log(buffer);
-                    buffer = buffer.data.getBuilding;
-                    this.newBuilding = buffer;
-                    delete this.newBuilding.createdAt;
-                    delete this.newBuilding.updatedAt;
-                    //console.log(buffer.condoDues);
-                    this.dues = this.newBuilding.condoDues;
-                    this.loaded = true;
-                    //console.log(this.dues);
-                    this.selectedPrivacy = buffer.privacy;
-                    this.selectedViews = buffer.views;
-                    console.log(buffer);
-                    if (buffer.totalSfValue % 1 == 0)
-                    this.totalValueSfFormatted = buffer.totalSfValue * 100
-                    else this.totalValueSfFormatted = buffer.totalSfValue;
-
-                    if (buffer.lastSaleAmount % 1 == 0)
-                    this.lastSaleAmountFormatted = buffer.lastSaleAmount * 100
-                    else this.lastSaleAmountFormatted = buffer.lastSaleAmount;
-
-                    this.selectedAmenities = buffer.amenities;
-                    if (this.newBuilding.images != null && this.newBuilding.images.length > 0) {
-                        let imagesArray = [];
-                        this.newBuilding.images.forEach(function (item) {
-                            Storage.get(item).then(result => imagesArray.push(result));
-                        });
-                        this.imageLinks = imagesArray;
-                    }
-                    if (this.newBuilding.videos != null && this.newBuilding.videos.length > 0) {
-                        let videosArray = [];
-                        this.newBuilding.videos.forEach(function (item) {
-                            Storage.get(item).then(result => videosArray.push(result));
-                        });
-                        this.videoLinks = videosArray;
-                    }
-                    if (this.newBuilding.floorPlans != null) {
-                        Storage.get(this.newBuilding.floorPlans).then(result => this.pdfLink = result);
-                        //console.log(this.pdfLink);
-                    }
-                    //this.selectedBuilding = buffer.buildingName;
-                    //this.selectedPrivacy = buffer.privacy;
-                    //this.selectedAmenities = buffer.amenities;
-                    //this.selectedViews = buffer.views;
-                }
-            },
+           
             moment1() {
                 this.moment = moment().format("YYYY.M.DD");
                 this.moment = this.moment.split(".").map(Number);
@@ -464,6 +417,57 @@
                 //console.log(this.newBuilding.floorPlans);
                 //console.log("I'm deleted")
             },
+             async getBuilding() {
+                if (this.$route.params.mode == "edit") {
+                    let buffer = await API.graphql(graphqlOperation(getBuilding, {id: this.$route.params.id}));
+                    console.log(buffer);
+                     console.log(buffer.data.getBuilding.lastSaleAmount);
+
+                      if (buffer.data.getBuilding.totalSfValue % 1 == 0)
+                    this.totalValueSfFormatted = buffer.data.getBuilding.totalSfValue * 100
+                    else this.totalValueSfFormatted = buffer.data.getBuilding.totalSfValue;
+                    console.log(this.totalValueSfFormatted)
+                    if (buffer.data.getBuilding.lastSaleAmount % 1 == 0)
+                    this.lastSaleAmountFormatted = buffer.data.getBuilding.lastSaleAmount * 100
+                    else this.lastSaleAmountFormatted = buffer.data.getBuilding.lastSaleAmount;
+
+                     console.log(this.lastSaleAmountFormatted);
+                    buffer = buffer.data.getBuilding;
+                    this.newBuilding = buffer;
+                    delete this.newBuilding.createdAt;
+                    delete this.newBuilding.updatedAt;
+                    //console.log(buffer.condoDues);
+                    this.dues = this.newBuilding.condoDues;
+                    this.loaded = true;
+                    //console.log(this.dues);
+                    this.selectedPrivacy = buffer.privacy;
+                    this.selectedViews = buffer.views;
+                    console.log(buffer);
+                    this.selectedAmenities = buffer.amenities;
+                    if (this.newBuilding.images != null && this.newBuilding.images.length > 0) {
+                        let imagesArray = [];
+                        this.newBuilding.images.forEach(function (item) {
+                            Storage.get(item).then(result => imagesArray.push(result));
+                        });
+                        this.imageLinks = imagesArray;
+                    }
+                    if (this.newBuilding.videos != null && this.newBuilding.videos.length > 0) {
+                        let videosArray = [];
+                        this.newBuilding.videos.forEach(function (item) {
+                            Storage.get(item).then(result => videosArray.push(result));
+                        });
+                        this.videoLinks = videosArray;
+                    }
+                    if (this.newBuilding.floorPlans != null) {
+                        Storage.get(this.newBuilding.floorPlans).then(result => this.pdfLink = result);
+                        //console.log(this.pdfLink);
+                    }
+                    //this.selectedBuilding = buffer.buildingName;
+                    //this.selectedPrivacy = buffer.privacy;
+                    //this.selectedAmenities = buffer.amenities;
+                    //this.selectedViews = buffer.views;
+                }
+            },
         },
         computed: {
             validateForm() {
@@ -477,25 +481,19 @@
             this.listAmenities();
             this.listBuildings();
             this.listViews();
-            this.getUnit();
+            this.getBuilding();
         }
     };
 </script>
 
 <style>
-  .inputs .vs-input {
-    margin-top: 25px;
-    margin-bottom: 25px;
-  }
-
-  .v-select {
-    margin-top: 25px;
-    margin-bottom: 25px;
-  }
+  
 
   .input-wrapper {
     display: flex;
     flex-direction: column;
+    margin-top: 25px;
+    margin-bottom: 25px;
   }
 
   h4 {
@@ -511,5 +509,8 @@
   .delete-btn {
     top: 0;
     right: 0;
+  }
+  .datepicker{
+    margin-top:21px;
   }
 </style>

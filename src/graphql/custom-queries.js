@@ -1,10 +1,12 @@
 export const listBuildings = /* GraphQL */ `
-  query ListBuildings(
-  
-    $limit: Int
-    $nextToken: String
-  ) {
-    listBuildings(filter: {or: [{privacy: {eq: "Public"}},{privacy: {eq: "Private"}}]}, limit: $limit, nextToken: $nextToken) {
+  query ListBuildings($limit: Int, $nextToken: String) {
+    listBuildings(
+      filter: {
+        or: [{ privacy: { eq: "Public" } }, { privacy: { eq: "Private" } }]
+      }
+      limit: $limit
+      nextToken: $nextToken
+    ) {
       items {
         id
         community {
@@ -69,27 +71,29 @@ export const listBuildings = /* GraphQL */ `
         nickname
         condoDues
         units {
-          items{
-          id
-          nickname
-          price
-          dealPrice
-          rentalAssumptions
+          items {
+            id
+            nickname
+            price
+            dealPrice
+            rentalAssumptions
           }
         }
         userAccess
-        
       }
       nextToken
     }
   }
 `;
 export const listUnits = /* GraphQL */ `
-  query ListUnits(
-    $limit: Int
-    $nextToken: String
-  ) {
-    listUnits(filter: {or: [{privacy: {eq: "Public"}},{privacy: {eq: "Private"}}]}, limit: $limit, nextToken: $nextToken) {
+  query ListUnits($limit: Int, $nextToken: String) {
+    listUnits(
+      filter: {
+        or: [{ privacy: { eq: "Public" } }, { privacy: { eq: "Private" } }]
+      }
+      limit: $limit
+      nextToken: $nextToken
+    ) {
       items {
         id
         community {
@@ -259,14 +263,14 @@ export const listMyUnits = /* GraphQL */ `
         status
         owner
         accessRequets {
-          items{
+          items {
             id
             user
             user_name
-            unit{
-            id
-            nickname
-            userAccess
+            unit {
+              id
+              nickname
+              userAccess
             }
           }
         }
@@ -289,7 +293,16 @@ export const listDeals = /* GraphQL */ `
         title
         building {
           id
+          community {
+            id
+            name
+            createdAt
+            updatedAt
+          }
+          neighborhood
+          totalSF
           name
+          city
           addres
           state
           zip
@@ -303,6 +316,27 @@ export const listDeals = /* GraphQL */ `
           views
           coordinates
           amenities
+          developer {
+            id
+            name
+            address
+            city
+            state
+            zip
+            webAddress
+            email
+            tel
+            mobile
+            nonCircumvent
+            dealsPosted
+            numberOfProjects
+            yearFormed
+            reservationAssignmentTerms
+            contractFlippingTerms
+            createdAt
+            updatedAt
+          }
+          architect
           description
           avgLPrice
           avgSFPrice
@@ -310,6 +344,28 @@ export const listDeals = /* GraphQL */ `
           avgDOM
           fhaApproval
           fnmaApproval
+          rentalApproval
+          deal {
+            id
+            active
+            title
+            buyerRebate
+            devIncentive
+            dollarValues
+            userAccess
+            createdDate
+            privacy
+            owner
+            rentalApproval
+            offeringMemorandum
+            otherDocs
+            publicDesc
+            privateDesc
+            rentalAssumptions
+            discount
+            createdAt
+            updatedAt
+          }
           devIncentive
           images
           videos
@@ -319,23 +375,74 @@ export const listDeals = /* GraphQL */ `
           offeringMemorandum
           nickname
           condoDues
+          units {
+            nextToken
+          }
           userAccess
           createdDate
           privacy
           status
           owner
+          accessRequets {
+            nextToken
+          }
+          totalSfForSale
+          totalSfValue
+          lastSaleDate
+          lastSaleAmount
+          lastSaleSF
+          historicalAppreciation
+          createdAt
+          updatedAt
         }
         unitNumbers {
-          items{
-          id
-          nickname
-          images
+          items {
+            id
+            address
+            city
+            state
+            zip
+            unitNumber
+            price
+            bed
+            bath
+            squareFootage
+            priceSF
+            views
+            description
+            amenities
+            devIncentive
+            images
+            videos
+            floorPlan
+            marketingCollateral
+            offeringMemorandum
+            nickname
+            userAccess
+            createdDate
+            privacy
+            status
+            owner
+            rentalApproval
+            quantity
+            dealPrice
+            number
+            quantityInDeal
+            rentalAssumptions
+            managementSF
+            propertyTaxSF
+            insuranceSF
+            repairSF
+            createdAt
+            updatedAt
           }
+          nextToken
         }
         developer {
           id
           name
           address
+          city
           state
           zip
           webAddress
@@ -348,20 +455,90 @@ export const listDeals = /* GraphQL */ `
           yearFormed
           reservationAssignmentTerms
           contractFlippingTerms
+          deals {
+            nextToken
+          }
+          buildings {
+            nextToken
+          }
+          user {
+            id
+            firstName
+            lastName
+            username
+            email
+            tel
+            mobile
+            nonCircumvent
+            preApproved
+            accredited
+            newsletter
+            avatar
+            favorites
+            favoriteBuildings
+            favoriteDeals
+            accessRequests
+            notificationRequests
+            notificationGranted
+            notificationDenied
+            notificationNew
+            notificationDigest
+            createdAt
+            updatedAt
+          }
+          createdAt
+          updatedAt
         }
         buyerRebate
         devIncentive
         dollarValues
         leads {
+          items {
+            id
+            firstName
+            lastName
+            email
+            phone
+            submissionDT
+            offerAmount
+            createdAt
+            updatedAt
+          }
           nextToken
         }
         userAccess
         createdDate
         privacy
         owner
+        rentalApproval
         accessRequets {
+          items {
+            id
+            user
+            user_name
+            createdAt
+            updatedAt
+          }
           nextToken
         }
+        offeringMemorandum
+        otherDocs
+        publicDesc
+        privateDesc
+        rentalAssumptions
+        discount
+        notifications {
+          items {
+            id
+            type
+            text
+            createdAt
+            updatedAt
+          }
+          nextToken
+        }
+        createdAt
+        updatedAt
       }
       nextToken
     }
@@ -442,8 +619,8 @@ export const listMyBuildings = /* GraphQL */ `
         nickname
         condoDues
         units {
-          items{
-          id
+          items {
+            id
           }
         }
         userAccess
@@ -452,16 +629,16 @@ export const listMyBuildings = /* GraphQL */ `
         status
         owner
         accessRequets {
-           items{
-           id
-           user
-           user_name
-           building{
-           id
-           name
-           userAccess
-           }
-           }
+          items {
+            id
+            user
+            user_name
+            building {
+              id
+              name
+              userAccess
+            }
+          }
         }
       }
       nextToken
@@ -549,14 +726,14 @@ export const listMyDeals = /* GraphQL */ `
         owner
         accessRequets {
           items {
-          id
-          user
-          user_name
-          deal {
             id
-            userAccess
-            title
-          }
+            user
+            user_name
+            deal {
+              id
+              userAccess
+              title
+            }
           }
         }
       }
@@ -642,8 +819,8 @@ export const listBuildingsDashboard = /* GraphQL */ `
         nickname
         condoDues
         units {
-          items{
-          id
+          items {
+            id
           }
         }
         userAccess
@@ -740,12 +917,12 @@ export const editDeal = /* GraphQL */ `
         nickname
         condoDues
         units {
-          items{
-          id
-          nickname
-          rentalAssumptions
-          price
-          dealPrice
+          items {
+            id
+            nickname
+            rentalAssumptions
+            price
+            dealPrice
           }
         }
         userAccess
@@ -1279,11 +1456,11 @@ export const getUserNotifications = /* GraphQL */ `
           text
           createdAt
           updatedAt
-          deal{
+          deal {
             id
             title
           }
-          sender{
+          sender {
             id
             firstName
             lastName
@@ -1298,11 +1475,11 @@ export const getUserNotifications = /* GraphQL */ `
           text
           createdAt
           updatedAt
-          deal{
+          deal {
             id
             title
           }
-          user{
+          user {
             id
             firstName
             lastName

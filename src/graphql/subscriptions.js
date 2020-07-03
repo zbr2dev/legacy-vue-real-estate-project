@@ -163,6 +163,7 @@ export const onCreateUser = /* GraphQL */ `
           privateDesc
           rentalAssumptions
           discount
+          featured
           createdAt
           updatedAt
         }
@@ -284,6 +285,7 @@ export const onCreateUser = /* GraphQL */ `
           privateDesc
           rentalAssumptions
           discount
+          featured
           createdAt
           updatedAt
         }
@@ -416,6 +418,7 @@ export const onCreateUser = /* GraphQL */ `
         notifications {
           nextToken
         }
+        featured
         createdAt
         updatedAt
       }
@@ -623,6 +626,7 @@ export const onUpdateUser = /* GraphQL */ `
           privateDesc
           rentalAssumptions
           discount
+          featured
           createdAt
           updatedAt
         }
@@ -744,6 +748,7 @@ export const onUpdateUser = /* GraphQL */ `
           privateDesc
           rentalAssumptions
           discount
+          featured
           createdAt
           updatedAt
         }
@@ -876,6 +881,7 @@ export const onUpdateUser = /* GraphQL */ `
         notifications {
           nextToken
         }
+        featured
         createdAt
         updatedAt
       }
@@ -1083,6 +1089,7 @@ export const onDeleteUser = /* GraphQL */ `
           privateDesc
           rentalAssumptions
           discount
+          featured
           createdAt
           updatedAt
         }
@@ -1204,6 +1211,7 @@ export const onDeleteUser = /* GraphQL */ `
           privateDesc
           rentalAssumptions
           discount
+          featured
           createdAt
           updatedAt
         }
@@ -1336,6 +1344,7 @@ export const onDeleteUser = /* GraphQL */ `
         notifications {
           nextToken
         }
+        featured
         createdAt
         updatedAt
       }
@@ -1487,6 +1496,7 @@ export const onCreateNotification = /* GraphQL */ `
         notifications {
           nextToken
         }
+        featured
         createdAt
         updatedAt
       }
@@ -1622,6 +1632,7 @@ export const onCreateNotification = /* GraphQL */ `
           privateDesc
           rentalAssumptions
           discount
+          featured
           createdAt
           updatedAt
         }
@@ -1783,6 +1794,7 @@ export const onCreateNotification = /* GraphQL */ `
           privateDesc
           rentalAssumptions
           discount
+          featured
           createdAt
           updatedAt
         }
@@ -1924,6 +1936,7 @@ export const onUpdateNotification = /* GraphQL */ `
         notifications {
           nextToken
         }
+        featured
         createdAt
         updatedAt
       }
@@ -2059,6 +2072,7 @@ export const onUpdateNotification = /* GraphQL */ `
           privateDesc
           rentalAssumptions
           discount
+          featured
           createdAt
           updatedAt
         }
@@ -2220,6 +2234,7 @@ export const onUpdateNotification = /* GraphQL */ `
           privateDesc
           rentalAssumptions
           discount
+          featured
           createdAt
           updatedAt
         }
@@ -2361,6 +2376,7 @@ export const onDeleteNotification = /* GraphQL */ `
         notifications {
           nextToken
         }
+        featured
         createdAt
         updatedAt
       }
@@ -2496,6 +2512,7 @@ export const onDeleteNotification = /* GraphQL */ `
           privateDesc
           rentalAssumptions
           discount
+          featured
           createdAt
           updatedAt
         }
@@ -2657,6 +2674,7 @@ export const onDeleteNotification = /* GraphQL */ `
           privateDesc
           rentalAssumptions
           discount
+          featured
           createdAt
           updatedAt
         }
@@ -2888,6 +2906,7 @@ export const onCreateTransaction = /* GraphQL */ `
           privateDesc
           rentalAssumptions
           discount
+          featured
           createdAt
           updatedAt
         }
@@ -3058,6 +3077,7 @@ export const onUpdateTransaction = /* GraphQL */ `
           privateDesc
           rentalAssumptions
           discount
+          featured
           createdAt
           updatedAt
         }
@@ -3228,6 +3248,7 @@ export const onDeleteTransaction = /* GraphQL */ `
           privateDesc
           rentalAssumptions
           discount
+          featured
           createdAt
           updatedAt
         }
@@ -3330,6 +3351,7 @@ export const onCreateDeveloper = /* GraphQL */ `
           privateDesc
           rentalAssumptions
           discount
+          featured
           createdAt
           updatedAt
         }
@@ -3521,6 +3543,7 @@ export const onCreateDeveloper = /* GraphQL */ `
           privateDesc
           rentalAssumptions
           discount
+          featured
           createdAt
           updatedAt
         }
@@ -3593,6 +3616,7 @@ export const onUpdateDeveloper = /* GraphQL */ `
           privateDesc
           rentalAssumptions
           discount
+          featured
           createdAt
           updatedAt
         }
@@ -3784,6 +3808,7 @@ export const onUpdateDeveloper = /* GraphQL */ `
           privateDesc
           rentalAssumptions
           discount
+          featured
           createdAt
           updatedAt
         }
@@ -3856,6 +3881,7 @@ export const onDeleteDeveloper = /* GraphQL */ `
           privateDesc
           rentalAssumptions
           discount
+          featured
           createdAt
           updatedAt
         }
@@ -4047,6 +4073,7 @@ export const onDeleteDeveloper = /* GraphQL */ `
           privateDesc
           rentalAssumptions
           discount
+          featured
           createdAt
           updatedAt
         }
@@ -4554,6 +4581,7 @@ export const onCreateBuilding = /* GraphQL */ `
         notifications {
           nextToken
         }
+        featured
         createdAt
         updatedAt
       }
@@ -4826,6 +4854,7 @@ export const onUpdateBuilding = /* GraphQL */ `
         notifications {
           nextToken
         }
+        featured
         createdAt
         updatedAt
       }
@@ -5098,6 +5127,7 @@ export const onDeleteBuilding = /* GraphQL */ `
         notifications {
           nextToken
         }
+        featured
         createdAt
         updatedAt
       }
@@ -5264,6 +5294,7 @@ export const onCreateUnit = /* GraphQL */ `
           privateDesc
           rentalAssumptions
           discount
+          featured
           createdAt
           updatedAt
         }
@@ -5410,6 +5441,7 @@ export const onCreateUnit = /* GraphQL */ `
         notifications {
           nextToken
         }
+        featured
         createdAt
         updatedAt
       }
@@ -5535,6 +5567,7 @@ export const onUpdateUnit = /* GraphQL */ `
           privateDesc
           rentalAssumptions
           discount
+          featured
           createdAt
           updatedAt
         }
@@ -5681,6 +5714,7 @@ export const onUpdateUnit = /* GraphQL */ `
         notifications {
           nextToken
         }
+        featured
         createdAt
         updatedAt
       }
@@ -5806,6 +5840,7 @@ export const onDeleteUnit = /* GraphQL */ `
           privateDesc
           rentalAssumptions
           discount
+          featured
           createdAt
           updatedAt
         }
@@ -5952,6 +5987,7 @@ export const onDeleteUnit = /* GraphQL */ `
         notifications {
           nextToken
         }
+        featured
         createdAt
         updatedAt
       }
@@ -6070,6 +6106,7 @@ export const onCreateDeal = /* GraphQL */ `
           privateDesc
           rentalAssumptions
           discount
+          featured
           createdAt
           updatedAt
         }
@@ -6244,6 +6281,7 @@ export const onCreateDeal = /* GraphQL */ `
         }
         nextToken
       }
+      featured
       createdAt
       updatedAt
     }
@@ -6327,6 +6365,7 @@ export const onUpdateDeal = /* GraphQL */ `
           privateDesc
           rentalAssumptions
           discount
+          featured
           createdAt
           updatedAt
         }
@@ -6501,6 +6540,7 @@ export const onUpdateDeal = /* GraphQL */ `
         }
         nextToken
       }
+      featured
       createdAt
       updatedAt
     }
@@ -6584,6 +6624,7 @@ export const onDeleteDeal = /* GraphQL */ `
           privateDesc
           rentalAssumptions
           discount
+          featured
           createdAt
           updatedAt
         }
@@ -6758,6 +6799,7 @@ export const onDeleteDeal = /* GraphQL */ `
         }
         nextToken
       }
+      featured
       createdAt
       updatedAt
     }
@@ -6839,6 +6881,7 @@ export const onCreateAccessRequest = /* GraphQL */ `
           privateDesc
           rentalAssumptions
           discount
+          featured
           createdAt
           updatedAt
         }
@@ -6961,6 +7004,7 @@ export const onCreateAccessRequest = /* GraphQL */ `
           privateDesc
           rentalAssumptions
           discount
+          featured
           createdAt
           updatedAt
         }
@@ -7093,6 +7137,7 @@ export const onCreateAccessRequest = /* GraphQL */ `
         notifications {
           nextToken
         }
+        featured
         createdAt
         updatedAt
       }
@@ -7179,6 +7224,7 @@ export const onUpdateAccessRequest = /* GraphQL */ `
           privateDesc
           rentalAssumptions
           discount
+          featured
           createdAt
           updatedAt
         }
@@ -7301,6 +7347,7 @@ export const onUpdateAccessRequest = /* GraphQL */ `
           privateDesc
           rentalAssumptions
           discount
+          featured
           createdAt
           updatedAt
         }
@@ -7433,6 +7480,7 @@ export const onUpdateAccessRequest = /* GraphQL */ `
         notifications {
           nextToken
         }
+        featured
         createdAt
         updatedAt
       }
@@ -7519,6 +7567,7 @@ export const onDeleteAccessRequest = /* GraphQL */ `
           privateDesc
           rentalAssumptions
           discount
+          featured
           createdAt
           updatedAt
         }
@@ -7641,6 +7690,7 @@ export const onDeleteAccessRequest = /* GraphQL */ `
           privateDesc
           rentalAssumptions
           discount
+          featured
           createdAt
           updatedAt
         }
@@ -7773,6 +7823,7 @@ export const onDeleteAccessRequest = /* GraphQL */ `
         notifications {
           nextToken
         }
+        featured
         createdAt
         updatedAt
       }
@@ -7892,6 +7943,7 @@ export const onCreateLead = /* GraphQL */ `
         notifications {
           nextToken
         }
+        featured
         createdAt
         updatedAt
       }
@@ -8011,6 +8063,7 @@ export const onUpdateLead = /* GraphQL */ `
         notifications {
           nextToken
         }
+        featured
         createdAt
         updatedAt
       }
@@ -8130,6 +8183,7 @@ export const onDeleteLead = /* GraphQL */ `
         notifications {
           nextToken
         }
+        featured
         createdAt
         updatedAt
       }

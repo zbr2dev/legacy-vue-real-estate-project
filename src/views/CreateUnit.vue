@@ -122,11 +122,6 @@
         components: {
             vSelect, pdf
         },
-        computed: {
-            validateForm() {
-                return !this.errors.any() && this.newUnit.nickname && this.price && this.newUnit.bed && this.newUnit.bath && this.price && this.newUnit.squareFootage && this.selectedBuilding && this.selectedPrivacy && this.price != "0.00" && this.dealPrice != "0.00" && this.rentalPrice != "0.00";
-            }
-        },
         created() {
             this.listCommunities();
             this.listBuildings();
@@ -206,13 +201,23 @@
               this.property = buffer;
               console.log(this.property);
           },
+          price: function(){
+              let buffer = this.price.replace(/,/g, "");
+              buffer = parseFloat(buffer);
+              this.newUnit.price = buffer;
+              console.log(this.price);
+              console.log(this.newUnit.price);
+          },
         },
         computed: {
           perSfPrice() {
             let buffer = this.price.replace(/,/g, "");
             buffer = parseFloat(buffer);
             return buffer;
-          }
+          },
+           validateForm() {
+                return !this.errors.any() && this.newUnit.nickname && this.newUnit.price && this.newUnit.bed && this.newUnit.bath && this.newUnit.squareFootage && this.selectedBuilding && this.selectedPrivacy && this.price != "0.00" && this.dealPrice != "0.00" && this.rentalPrice != "0.00";
+            },
         },
         methods: {
             cl() {
@@ -409,6 +414,7 @@
             },
             async listCommunities() {
                 this.communities = await API.graphql(graphqlOperation(listCommunitys));
+                console.log(this.errors);
                 //console.log(this.communities);
             },
             async listViews() {

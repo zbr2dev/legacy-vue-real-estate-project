@@ -1745,6 +1745,8 @@ export default {
       }
     },
     noi() {
+      console.log(this.rentalIncome);
+      console.log(this.totalOperatingExpenses);
       return this.rentalIncome - this.totalOperatingExpenses;
     },
     capRate() {
