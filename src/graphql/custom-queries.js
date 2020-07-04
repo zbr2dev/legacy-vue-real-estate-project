@@ -85,6 +85,92 @@ export const listBuildings = /* GraphQL */ `
     }
   }
 `;
+export const listBuildingsCreate = /* GraphQL */ `
+  query ListBuildings(
+    $limit: Int
+    $nextToken: String
+    $filter: ModelBuildingFilterInput
+  ) {
+    listBuildings(filter: $filter, limit: $limit, nextToken: $nextToken) {
+      items {
+        id
+        community {
+          id
+          name
+        }
+        name
+        city
+        owner
+        addres
+        state
+        zip
+        priceRange
+        beds
+        baths
+        yearBuilt
+        unitBreakout
+        totalUnits
+        floors
+        views
+        coordinates
+        developer {
+          id
+          name
+          address
+          state
+          zip
+          webAddress
+          email
+          tel
+          mobile
+          nonCircumvent
+          dealsPosted
+          numberOfProjects
+          yearFormed
+          reservationAssignmentTerms
+          contractFlippingTerms
+        }
+        architect
+        description
+        avgLPrice
+        avgSFPrice
+        avgRPrice
+        avgDOM
+        fhaApproval
+        fnmaApproval
+        rentalApproval
+        deal {
+          id
+          active
+          buyerRebate
+          devIncentive
+          dollarValues
+        }
+        createdDate
+        devIncentive
+        images
+        videos
+        sitePlan
+        floorPlans
+        marketingCollateral
+        offeringMemorandum
+        nickname
+        condoDues
+        units {
+          items {
+            id
+            nickname
+            price
+            dealPrice
+            rentalAssumptions
+          }
+        }
+        userAccess
+      }
+      nextToken
+    }
+  }
+`;
 export const listUnits = /* GraphQL */ `
   query ListUnits($limit: Int, $nextToken: String) {
     listUnits(

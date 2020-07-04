@@ -1,259 +1,268 @@
 <template>
   <div v-if="this.deal.building" class="flex flex-wrap">
     <div class="flex w-full flex-wrap lg:flex-no-wrap">
-      <div
-        class="col-wrapper building-info lg:w-1/2 w-full flex flex-wrap mb-10 lg:mb-0 lg:mr-8"
-      >
-        <div
-          class="location-info w-full flex flex-col justify-center items-start mb-8"
-        >
-          <span>{{ this.deal.building.name }}</span>
-          <span>{{ this.deal.building.addres }}</span>
-
+      <div class="col-wrapper building-info lg:w-1/2 w-full flex flex-wrap mb-10 lg:mb-0 lg:mr-8">
+        <div class="location-info w-full flex flex-col justify-center items-start mb-8">
+          <span>{{this.deal.title}}</span>
           <span
-            >{{ this.deal.building.city }}, {{ this.deal.building.state }}</span
-          >
-          <span class="info-display"
-            ><span class="font-bold">Loan Amount:</span>
+            v-if="
+              this.deal.privacy === 'Public' ||
+                this.deal.userAccess.includes(
+                  this.$store.state.userObject.id
+                ) ||
+                this.deal.owner === this.$store.state.userObject.id
+            "
+          >{{ this.deal.building.name }}</span>
+          <span
+            v-if="
+              this.deal.privacy === 'Public' ||
+                this.deal.userAccess.includes(
+                  this.$store.state.userObject.id
+                ) ||
+                this.deal.owner === this.$store.state.userObject.id
+            "
+          >{{ this.deal.building.addres }}</span>
+          <span>{{ this.deal.building.city }}, {{ this.deal.building.state }}</span>
+          <span class="info-display">
+            <span class="font-bold">Loan Amount:</span>
             {{
-              (this.deal.dollarValues - this.bidAmount).toLocaleString(
-                "en-US",
-                { style: "currency", currency: "USD" }
-              )
-            }}</span
-          >
-          <span class="info-display"
-            ><span class="font-bold">Loan Term:</span> {{ loanTerm }}</span
-          >
-          <span class="info-display"
-            ><span class="font-bold">p Months:</span> {{ pMonths }}</span
-          >
-          <span class="info-display"
-            ><span class="font-bold">Monthly interest rate:</span>
-            {{ (monthlyRate * 100).toFixed(2) }}%</span
-          >
-          <span class="info-display"
-            ><span class="font-bold">Total Debt Service:</span>
+            (this.deal.dollarValues - this.bidAmount).toLocaleString(
+            "en-US",
+            { style: "currency", currency: "USD" }
+            )
+            }}
+          </span>
+          <span class="info-display">
+            <span class="font-bold">Loan Term:</span>
+            {{ loanTerm }}
+          </span>
+          <span class="info-display">
+            <span class="font-bold">p Months:</span>
+            {{ pMonths }}
+          </span>
+          <span class="info-display">
+            <span class="font-bold">Monthly interest rate:</span>
+            {{ (monthlyRate * 100).toFixed(2) }}%
+          </span>
+          <span class="info-display">
+            <span class="font-bold">Total Debt Service:</span>
             {{
-              debtService.toLocaleString("en-US", {
-                style: "currency",
-                currency: "USD",
-              })
-            }}</span
-          >
-          <span class="info-display"
-            ><span class="font-bold">Monthly Payment:</span>
+            debtService.toLocaleString("en-US", {
+            style: "currency",
+            currency: "USD",
+            })
+            }}
+          </span>
+          <span class="info-display">
+            <span class="font-bold">Monthly Payment:</span>
             {{
-              monthlyPayment.toLocaleString("en-US", {
-                style: "currency",
-                currency: "USD",
-              })
-            }}</span
-          >
-          <span class="info-display"
-            ><span class="font-bold">Balance After N Months:</span>
+            monthlyPayment.toLocaleString("en-US", {
+            style: "currency",
+            currency: "USD",
+            })
+            }}
+          </span>
+          <span class="info-display">
+            <span class="font-bold">Balance After N Months:</span>
             {{
-              balanceAfterN.toLocaleString("en-US", {
-                style: "currency",
-                currency: "USD",
-              })
-            }}</span
-          >
-          <span class="info-display"
-            ><span class="font-bold">Mortgage:</span>
+            balanceAfterN.toLocaleString("en-US", {
+            style: "currency",
+            currency: "USD",
+            })
+            }}
+          </span>
+          <span class="info-display">
+            <span class="font-bold">Mortgage:</span>
             {{
-              mortgage.toLocaleString("en-US", {
-                style: "currency",
-                currency: "USD",
-              })
-            }}</span
-          >
-          <span class="info-display"
-            ><span class="font-bold">Total SF:</span> {{ totalSF }} sf</span
-          >
-          <span class="info-display"
-            ><span class="font-bold">Avg Unit SF:</span>
-            {{ totalSF / this.deal.unitNumbers.items.length }} sf</span
-          >
-          <span class="info-display"
-            ><span class="font-bold">Rent Per Unit Per Month:</span>
+            mortgage.toLocaleString("en-US", {
+            style: "currency",
+            currency: "USD",
+            })
+            }}
+          </span>
+          <span class="info-display">
+            <span class="font-bold">Total SF:</span>
+            {{ totalSF }} sf
+          </span>
+          <span class="info-display">
+            <span class="font-bold">Avg Unit SF:</span>
+            {{ totalSF / this.deal.unitNumbers.items.length }} sf
+          </span>
+          <span class="info-display">
+            <span class="font-bold">Average Rent Per Unit Per Month:</span>
             {{
-              moRentUnit.toLocaleString("en-US", {
-                style: "currency",
-                currency: "USD",
-              })
-            }}</span
-          >
-          <span class="info-display"
-            ><span class="font-bold">Total Operating Expenses:</span>
+            moRentUnit.toLocaleString("en-US", {
+            style: "currency",
+            currency: "USD",
+            })
+            }}
+          </span>
+          <span class="info-display">
+            <span class="font-bold">Total Operating Expenses:</span>
             {{
-              totalOperatingExpenses.toLocaleString("en-US", {
-                style: "currency",
-                currency: "USD",
-              })
-            }}</span
-          >
-          <span class="info-display"
-            ><span class="font-bold">Rental Income / Year:</span>
+            totalOperatingExpenses.toLocaleString("en-US", {
+            style: "currency",
+            currency: "USD",
+            })
+            }}
+          </span>
+          <span class="info-display">
+            <span class="font-bold">Rental Income / Year:</span>
             {{
-              rentalIncome.toLocaleString("en-US", {
-                style: "currency",
-                currency: "USD",
-              })
-            }}</span
-          >
-          <span class="info-display"
-            ><span class="font-bold">Net Operating Income:</span>
+            rentalIncome.toLocaleString("en-US", {
+            style: "currency",
+            currency: "USD",
+            })
+            }}
+          </span>
+          <span class="info-display">
+            <span class="font-bold">Net Operating Income:</span>
             {{
-              noi.toLocaleString("en-US", {
-                style: "currency",
-                currency: "USD",
-              })
-            }}</span
-          >
-          <span class="info-display"
-            ><span class="font-bold"
-              >Sale Price In {{ holdPeriod }} years:</span
-            >
+            noi.toLocaleString("en-US", {
+            style: "currency",
+            currency: "USD",
+            })
+            }}
+          </span>
+          <span class="info-display">
+            <span class="font-bold">Sale Price In {{ holdPeriod }} years:</span>
             {{
-              salePrice.toLocaleString("en-US", {
-                style: "currency",
-                currency: "USD",
-              })
-            }}</span
-          >
-          <span class="info-display"
-            ><span class="font-bold">Cap Rate In {{ holdPeriod }} years:</span>
-            {{ (futureCapRate * 100).toFixed(2) }}%</span
-          >
-          <span class="info-display"
-            ><span class="font-bold">Cash Flow Per Year: </span>
+            salePrice.toLocaleString("en-US", {
+            style: "currency",
+            currency: "USD",
+            })
+            }}
+          </span>
+          <span class="info-display">
+            <span class="font-bold">Cap Rate In {{ holdPeriod }} years:</span>
+            {{ (futureCapRate * 100).toFixed(2) }}%
+          </span>
+          <span class="info-display">
+            <span class="font-bold">Cash Flow Per Year:</span>
             {{
-              yearCashFlow.toLocaleString("en-US", {
-                style: "currency",
-                currency: "USD",
-              })
-            }}</span
-          >
-          <span class="info-display"
-            ><span class="font-bold">Appreciation Per Year: </span>
+            yearCashFlow.toLocaleString("en-US", {
+            style: "currency",
+            currency: "USD",
+            })
+            }}
+          </span>
+          <span class="info-display">
+            <span class="font-bold">Appreciation Per Year:</span>
             {{
-              yearAppreciation.toLocaleString("en-US", {
-                style: "currency",
-                currency: "USD",
-              })
-            }}</span
-          >
-          <span class="info-display"
-            ><span class="font-bold">Cash Flow In {{ holdPeriod }} years:</span>
+            yearAppreciation.toLocaleString("en-US", {
+            style: "currency",
+            currency: "USD",
+            })
+            }}
+          </span>
+          <span class="info-display">
+            <span class="font-bold">Cash Flow In {{ holdPeriod }} years:</span>
             {{
-              allCashFlow.toLocaleString("en-US", {
-                style: "currency",
-                currency: "USD",
-              })
-            }}</span
-          >
-          <span class="info-display"
-            ><span class="font-bold"
-              >Appreciation In {{ holdPeriod }} years:</span
-            >
+            allCashFlow.toLocaleString("en-US", {
+            style: "currency",
+            currency: "USD",
+            })
+            }}
+          </span>
+          <span class="info-display">
+            <span class="font-bold">Appreciation In {{ holdPeriod }} years:</span>
             {{
-              allAppreciation.toLocaleString("en-US", {
-                style: "currency",
-                currency: "USD",
-              })
-            }}</span
-          >
-          <span class="info-display"
-            ><span class="font-bold">Total Return On Investment:</span>
+            allAppreciation.toLocaleString("en-US", {
+            style: "currency",
+            currency: "USD",
+            })
+            }}
+          </span>
+          <span class="info-display">
+            <span class="font-bold">Total Return On Investment:</span>
             {{
-              totalReturnOnInvestment.toLocaleString("en-US", {
-                style: "currency",
-                currency: "USD",
-              })
-            }}</span
-          >
-          <span class="info-display"
-            ><span class="font-bold">Cash Invested:</span>
+            totalReturnOnInvestment.toLocaleString("en-US", {
+            style: "currency",
+            currency: "USD",
+            })
+            }}
+          </span>
+          <span class="info-display">
+            <span class="font-bold">Cash Invested:</span>
             {{
-              cashInvested.toLocaleString("en-US", {
-                style: "currency",
-                currency: "USD",
-              })
-            }}</span
-          >
-          <span class="info-display"
-            ><span class="font-bold">Gain On Sale:</span>
+            cashInvested.toLocaleString("en-US", {
+            style: "currency",
+            currency: "USD",
+            })
+            }}
+          </span>
+          <span class="info-display">
+            <span class="font-bold">Gain On Sale:</span>
             {{
-              gainOnSale.toLocaleString("en-US", {
-                style: "currency",
-                currency: "USD",
-              })
-            }}</span
-          >
-          <span class="info-display"
-            ><span class="font-bold">Rent Per SF:</span>
+            gainOnSale.toLocaleString("en-US", {
+            style: "currency",
+            currency: "USD",
+            })
+            }}
+          </span>
+          <span class="info-display">
+            <span class="font-bold">Rent Per SF:</span>
             {{
-              rentPerSF.toLocaleString("en-US", {
-                style: "currency",
-                currency: "USD",
-              })
-            }}</span
-          >
-          <span class="info-display"
-            ><span class="font-bold">Sale Per SF:</span>
+            rentPerSF.toLocaleString("en-US", {
+            style: "currency",
+            currency: "USD",
+            })
+            }}
+          </span>
+          <span class="info-display">
+            <span class="font-bold">Sale Per SF:</span>
             {{
-              salePerSF.toLocaleString("en-US", {
-                style: "currency",
-                currency: "USD",
-              })
-            }}</span
-          >
-          <span class="info-display"
-            ><span class="font-bold">Purchase Per SF:</span>
+            salePerSF.toLocaleString("en-US", {
+            style: "currency",
+            currency: "USD",
+            })
+            }}
+          </span>
+          <span class="info-display">
+            <span class="font-bold">Purchase Per SF:</span>
             {{
-              purchaseSF.toLocaleString("en-US", {
-                style: "currency",
-                currency: "USD",
-              })
-            }}</span
-          >
-          <span class="info-display"
-            ><span class="font-bold">Total Return With Principal:</span>
+            purchaseSF.toLocaleString("en-US", {
+            style: "currency",
+            currency: "USD",
+            })
+            }}
+          </span>
+          <span class="info-display">
+            <span class="font-bold">Total Return With Principal:</span>
             {{
-              totalReturnWithPrincipal.toLocaleString("en-US", {
-                style: "currency",
-                currency: "USD",
-              })
-            }}</span
-          >
-          <span class="info-display"
-            ><span class="font-bold">Total Return Without NOI:</span>
+            totalReturnWithPrincipal.toLocaleString("en-US", {
+            style: "currency",
+            currency: "USD",
+            })
+            }}
+          </span>
+          <span class="info-display">
+            <span class="font-bold">Total Return Without NOI:</span>
             {{
-              totalReturnIncomeWithoutNoi.toLocaleString("en-US", {
-                style: "currency",
-                currency: "USD",
-              })
-            }}</span
-          >
-          <span class="info-display"
-            ><span class="font-bold">Total Return Percentage:</span>
+            totalReturnIncomeWithoutNoi.toLocaleString("en-US", {
+            style: "currency",
+            currency: "USD",
+            })
+            }}
+          </span>
+          <span class="info-display">
+            <span class="font-bold">Total Return Percentage:</span>
             {{
-              (totalReturnPercentage * 100).toLocaleString("en-US", {
-                style: "currency",
-                currency: "USD",
-              })
-            }}%</span
-          >
-          <span class="info-display"
-            ><span class="font-bold">Rental Income Per SF Per Year:</span>
+            (totalReturnPercentage * 100).toLocaleString("en-US", {
+            style: "currency",
+            currency: "USD",
+            })
+            }}%
+          </span>
+          <span class="info-display">
+            <span class="font-bold">Rental Income Per SF Per Year:</span>
             {{
-              rentPerSfPerYear.toLocaleString("en-US", {
-                style: "currency",
-                currency: "USD",
-              })
-            }}</span
-          >
+            rentPerSfPerYear.toLocaleString("en-US", {
+            style: "currency",
+            currency: "USD",
+            })
+            }}
+          </span>
 
           <span
             class="access-list-container flex flex-col"
@@ -273,29 +282,29 @@
               <span class="font-bold">Total square footage:</span>
               {{ totalSF }} m2
             </span>
-            <span class="font-bold"
-              >{{
-                (deal.dollarValues / totalSF).toLocaleString("en-US", {
-                  style: "currency",
-                  currency: "USD",
-                })
-              }}/sf</span
-            >
+            <span class="font-bold">
+              {{
+              (deal.dollarValues / totalSF).toLocaleString("en-US", {
+              style: "currency",
+              currency: "USD",
+              })
+              }}/sf
+            </span>
             <span v-if="discount">
-              <span class="font-bold">Your personal discount: </span
-              >{{
-                deal.discount.toLocaleString("en-US", {
-                  style: "currency",
-                  currency: "USD",
-                })
+              <span class="font-bold">Your personal discount:</span>
+              {{
+              deal.discount.toLocaleString("en-US", {
+              style: "currency",
+              currency: "USD",
+              })
               }}
             </span>
-            <span v-if="deal.rentalApproval"
-              ><span class="font-bold">Rental Allowed:</span> Yes</span
-            >
-            <span v-else
-              ><span class="font-bold">Rental Allowed:</span> No</span
-            >
+            <span v-if="deal.rentalApproval">
+              <span class="font-bold">Rental Allowed:</span> Yes
+            </span>
+            <span v-else>
+              <span class="font-bold">Rental Allowed:</span> No
+            </span>
           </span>
         </div>
         <VueSlickCarousel
@@ -327,9 +336,7 @@
           </div>
         </VueSlickCarousel>
       </div>
-      <div
-        class="money-info lg:w-1/2 w-full flex flex-col items-center col-wrapper"
-      >
+      <div class="money-info lg:w-1/2 w-full flex flex-col items-center col-wrapper">
         <div
           class="flex flex-col align-center text-center lg:text-left w-full mb-8 lg:mb-0"
           v-if="
@@ -358,8 +365,7 @@
             "
             @click="requestAccess()"
             class="self-center w-full text-lg lg:w-1/2"
-            >Request Access
-          </vs-button>
+          >Request Access</vs-button>
           <span
             class="self-center mt-2 text-lg"
             v-if="
@@ -367,8 +373,7 @@
                 this.$route.params.id
               )
             "
-            >You have requested access</span
-          >
+          >You have requested access</span>
         </div>
 
         <div class="money-wrapper" v-if="hasAccess()">
@@ -378,14 +383,18 @@
               class="invest-type-btn w-1/2 flex justify-center"
               v-bind:class="investmentType === 2 ? 'btn-active' : 'btn-na'"
             >
-              <p><span class="font-bold">Investment Type:</span> $ per SF</p>
+              <p>
+                <span class="font-bold">Investment Type:</span> $ per SF
+              </p>
             </button>
             <button
               @click="investmentType = 1"
               class="invest-type-btn type-selected w-1/2 flex justify-center"
               v-bind:class="investmentType === 1 ? 'btn-active' : 'btn-na'"
             >
-              <p><span class="font-bold">Investment Type:</span> RENTAL</p>
+              <p>
+                <span class="font-bold">Investment Type:</span> RENTAL
+              </p>
             </button>
           </div>
           <div class="bid flex w-full flex">
@@ -394,27 +403,27 @@
                 <span>Open House Price</span>
                 <p>
                   {{
-                    deal.dollarValues.toLocaleString("en-US", {
-                      style: "currency",
-                      currency: "USD",
-                    })
+                  deal.dollarValues.toLocaleString("en-US", {
+                  style: "currency",
+                  currency: "USD",
+                  })
                   }}
-                  <span
-                    >{{
-                      (deal.dollarValues / totalSF).toLocaleString("en-US", {
-                        style: "currency",
-                        currency: "USD",
-                      })
-                    }}/sf</span
-                  >
+                  <span>
+                    {{
+                    (deal.dollarValues / totalSF).toLocaleString("en-US", {
+                    style: "currency",
+                    currency: "USD",
+                    })
+                    }}/sf
+                  </span>
                 </p>
                 <span>
                   <span>Initial Investment:</span>
                   {{
-                    cashInvested.toLocaleString("en-US", {
-                      style: "currency",
-                      currency: "USD",
-                    })
+                  cashInvested.toLocaleString("en-US", {
+                  style: "currency",
+                  currency: "USD",
+                  })
                   }}
                 </span>
               </div>
@@ -422,12 +431,14 @@
                 <div class="mt-12">
                   <div class="flex w-full justify-between">
                     <label>Purchase Price</label>
-                    <label>{{
+                    <label>
+                      {{
                       deal.dollarValues.toLocaleString("en-US", {
-                        style: "currency",
-                        currency: "USD",
+                      style: "currency",
+                      currency: "USD",
                       })
-                    }}</label>
+                      }}
+                    </label>
                   </div>
                   <vs-slider
                     :disabled="overrideBid"
@@ -442,52 +453,42 @@
                     <label>Down Payment</label>
                     <label>{{ downPayment }}%</label>
                   </div>
-                  <vs-slider
-                    :disabled="overrideBid"
-                    :max="100"
-                    :min="20"
-                    v-model="downPayment"
-                  ></vs-slider>
+                  <vs-slider :disabled="overrideBid" :max="100" :min="20" v-model="downPayment"></vs-slider>
                 </div>
                 <div
                   class="flex justify-between items-center mt-12 mb-4"
                   v-if="investmentType === 1"
                 >
                   <span class="font-bold">Rent</span>
-                  <span v-if="rent === 1">{{
-                    (this.deal.rentalAssumptions * 12).toLocaleString("en-US", {
-                      style: "currency",
-                      currency: "USD",
+                  <span v-if="rent === 1">
+                    {{
+                    (this.deal.rentalAssumptions).toLocaleString("en-US", {
+                    style: "currency",
+                    currency: "USD",
                     })
-                  }}</span>
-                  <span v-if="rent === 2">{{
+                    }}
+                  </span>
+                  <span v-if="rent === 2">
+                    {{
                     (this.deal.rentalAssumptions * 12).toLocaleString("en-US", {
-                      style: "currency",
-                      currency: "USD",
+                    style: "currency",
+                    currency: "USD",
                     })
-                  }}</span>
-                  <vs-input
-                    v-if="rent === 3"
-                    v-money="money"
-                    v-model="customRent"
-                  />
+                    }}
+                  </span>
+                  <vs-input v-if="rent === 3" v-money="money" v-model="customRent" />
                 </div>
-                <div
-                  class="btn-group flex justify-center"
-                  v-if="investmentType === 1"
-                >
+                <div class="btn-group flex justify-center" v-if="investmentType === 1">
                   <vs-button
                     :color="rent === 1 ? '#FBBF81' : '#FDDFC0'"
                     @click="rent = 1"
                     class="left-btn w-1/2"
-                    >Est. Market
-                  </vs-button>
+                  >Est. Market</vs-button>
                   <vs-button
                     :color="rent === 3 ? '#FBBF81' : '#FDDFC0'"
                     @click="rent = 3"
                     class="right-btn w-1/2"
-                    >Custom
-                  </vs-button>
+                  >Custom</vs-button>
                 </div>
                 <vx-input-group class="mb-3 mt-8">
                   <template slot="prepend">
@@ -496,24 +497,16 @@
                     </div>
                   </template>
 
-                  <vs-input
-                    :disabled="true"
-                    v-if="!overrideBid"
-                    v-model="bidAmount"
-                  />
+                  <vs-input :disabled="true" v-if="!overrideBid" v-model="bidAmount" />
                   <vs-input
                     :value="manualBid"
                     @change.native="manualBid = $event.target.value"
                     v-else
                   ></vs-input>
                 </vx-input-group>
-                <vs-checkbox class="mb-4" v-model="overrideBid"
-                  >Manual Bid</vs-checkbox
-                >
+                <vs-checkbox class="mb-4" v-model="overrideBid">Manual Bid</vs-checkbox>
                 <div>
-                  <vs-button @click="printLinks()" class="w-full"
-                    >Review Bid</vs-button
-                  >
+                  <vs-button @click="printLinks()" class="w-full">Review Bid</vs-button>
                 </div>
               </div>
             </div>
@@ -532,8 +525,7 @@
                     v-if="
                       !this.$store.state.userObject.favorites.includes(deal.id)
                     "
-                    >Save</span
-                  >
+                  >Save</span>
                   <span v-else>Unsave</span>
                   <feather-icon icon="HeartIcon" svgClasses="w-4 h-4" />
                 </button>
@@ -547,57 +539,49 @@
                   :color="holdPeriod === 5 ? '#FBBF81' : '#FDDFC0'"
                   @click="holdPeriod = 5"
                   class="left-btn"
-                  >5 Yrs
-                </vs-button>
+                >5 Yrs</vs-button>
                 <vs-button
                   :color="holdPeriod === 10 ? '#FBBF81' : '#FDDFC0'"
                   @click="holdPeriod = 10"
                   class="mid-btn"
-                  >10 Yrs
-                </vs-button>
+                >10 Yrs</vs-button>
                 <vs-button
                   :color="holdPeriod === 20 ? '#FBBF81' : '#FDDFC0'"
                   @click="holdPeriod = 20"
                   class="mid-btn"
-                  >20 Yrs
-                </vs-button>
+                >20 Yrs</vs-button>
                 <vs-button
                   :color="holdPeriod === 30 ? '#FBBF81' : '#FDDFC0'"
                   @click="holdPeriod = 30"
                   class="right-btn"
-                  >30 Yrs
-                </vs-button>
+                >30 Yrs</vs-button>
               </div>
               <div class="flex justify-between calculated">
                 <span class="font-medium">Annualized Return</span>
                 <span>{{ (totalAnnualizedReturn * 100).toFixed(2) }}%</span>
               </div>
               <div class="flex justify-between calculated">
-                <span class="font-medium">Gross Yield</span>
-                <span>{{ (yield * 100).toFixed(2) }}%</span>
+                <span class="font-medium">Total Return</span>
+                <span>{{ (totalReturnPercentage * 100).toFixed(2) }}%</span>
               </div>
               <div class="flex justify-between calculated">
                 <span class="font-medium">Appreciation</span>
                 <span>{{ projectedAppreciation }}%</span>
               </div>
-              <div
-                class="flex justify-between calculated"
-                v-if="investmentType === 1"
-              >
+              <div class="flex justify-between calculated" v-if="investmentType === 1">
                 <span class="font-medium">Cap Rate</span>
                 <span>{{ (capRate * 100).toFixed(2) }}%</span>
               </div>
-              <div
-                class="flex justify-between calculated"
-                v-if="investmentType === 1"
-              >
+              <div class="flex justify-between calculated" v-if="investmentType === 1">
                 <span class="font-medium">Cash Flow</span>
-                <span>{{
+                <span>
+                  {{
                   yearCashFlow.toLocaleString("en-US", {
-                    style: "currency",
-                    currency: "USD",
+                  style: "currency",
+                  currency: "USD",
                   })
-                }}</span>
+                  }}
+                </span>
               </div>
               <div class="w-full">
                 <p v-if="deal.rentalApproval">
@@ -606,7 +590,9 @@
                 <p v-else>
                   <span class="font-bold">Short term rentals allowed:</span> No
                 </p>
-                <p><span class="font-bold">Fee Simple:</span> Yes</p>
+                <p>
+                  <span class="font-bold">Fee Simple:</span> Yes
+                </p>
               </div>
             </div>
           </div>
@@ -615,63 +601,51 @@
     </div>
     <div
       :key="docLinks.length"
-      class="w-full flex flex-wrap  justify-around"
+      class="w-full flex flex-wrap justify-around"
       v-if="memorandumLink != '' || docLinks.length > 0"
     >
       <h1 class="w-full text-center mb-4">Documents</h1>
-      <div
-        @click="viewBrochure(memorandumLink)"
-        class="w-5/12 border-pdf pdf-wrapper m-2"
-      >
-        <pdf :src="memorandumLink" class=""></pdf>
+      <div @click="viewBrochure(memorandumLink)" class="w-5/12 border-pdf pdf-wrapper m-2">
+        <pdf :src="memorandumLink" class></pdf>
       </div>
       <div
         @click="viewBrochure(item)"
         class="w-5/12 h-auto border-pdf pdf-wrapper m-2"
         v-for="item in docLinks"
       >
-        <pdf :src="item" class=""></pdf>
+        <pdf :src="item" class></pdf>
       </div>
     </div>
     <div class="flex flex-wrap w-full cards-info" v-if="hasAccess()">
-      <div
-        class="card w-10/12 sm:w-1/2 md:w-1/3 xl:w-1/5"
-        v-if="investmentType === 1"
-      >
+      <div class="card w-10/12 sm:w-1/2 md:w-1/3 xl:w-1/5" v-if="investmentType === 1">
         <div class="card-wrapper">
           <span>Estimated rental income in this building</span>
-          <span class="value"
-            >{{
-              (rentPerSfPerYear / 12).toLocaleString("en-US", {
-                style: "currency",
-                currency: "USD",
-              })
+          <span class="value">
+            {{
+            (rentPerSfPerYear / 12).toLocaleString("en-US", {
+            style: "currency",
+            currency: "USD",
+            })
             }}
-            per sf Condos.com</span
-          >
+            per sf Condos.com
+          </span>
           <!-- <span class="value">$2.25 seller estimate</span> -->
         </div>
       </div>
 
-      <div
-        class="card w-10/12 sm:w-1/2 md:w-1/3 xl:w-1/5"
-        v-if="investmentType === 1"
-      >
+      <div class="card w-10/12 sm:w-1/2 md:w-1/3 xl:w-1/5" v-if="investmentType === 1">
         <div class="card-wrapper">
           <span>Estimated NOI</span>
 
-          <span class="value">{{
+          <span class="value">
+            {{
             noi.toLocaleString("en-US", { style: "currency", currency: "USD" })
-          }}</span>
-          <vs-button
-            @click="rentExpAssumptions"
-            class="w-full rounded-full"
-            color="#fbbf81"
-            >DETAILS
-          </vs-button>
+            }}
+          </span>
+          <vs-button @click="rentExpAssumptions" class="w-full rounded-full" color="#fbbf81">DETAILS</vs-button>
           <vs-prompt
             :active.sync="activePrompt"
-            @accept=""
+            @accept
             @cancel="discardRentAssumptions"
             @close="discardRentAssumptions"
             title="Edit Assumptions"
@@ -680,7 +654,7 @@
               <p>Income</p>
               <div class="assumption-input w-full">
                 <span>Rent</span>
-                <vx-input-group class="">
+                <vx-input-group class>
                   <template slot="prepend">
                     <div class="prepend-text bg-primary">
                       <span>$</span>
@@ -692,7 +666,7 @@
               </div>
               <div class="assumption-input w-full">
                 <span>Estimated Vacancy</span>
-                <vx-input-group class="">
+                <vx-input-group class>
                   <template slot="prepend">
                     <div class="prepend-text bg-primary">
                       <span>%</span>
@@ -705,18 +679,20 @@
               <vs-divider></vs-divider>
               <div class="w-full flex justify-between items-center">
                 <span>Expected Rent</span>
-                <span class="value">{{
+                <span class="value">
+                  {{
                   expectedRent.toLocaleString("en-US", {
-                    style: "currency",
-                    currency: "USD",
+                  style: "currency",
+                  currency: "USD",
                   })
-                }}</span>
+                  }}
+                </span>
               </div>
 
               <p class="mt-1">Expenses</p>
               <div class="assumption-input w-full">
                 <span>Property Tax</span>
-                <vx-input-group class="">
+                <vx-input-group class>
                   <template slot="prepend">
                     <div class="prepend-text bg-primary">
                       <span>$</span>
@@ -727,8 +703,11 @@
                 </vx-input-group>
               </div>
               <div class="assumption-input w-full">
-                <span>Property <br />Management</span>
-                <vx-input-group class="">
+                <span>
+                  Property
+                  <br />Management
+                </span>
+                <vx-input-group class>
                   <template slot="prepend">
                     <div class="prepend-text bg-primary">
                       <span>$</span>
@@ -740,7 +719,7 @@
               </div>
               <div class="assumption-input w-full">
                 <span>Repairs</span>
-                <vx-input-group class="">
+                <vx-input-group class>
                   <template slot="prepend">
                     <div class="prepend-text bg-primary">
                       <span>$</span>
@@ -752,7 +731,7 @@
               </div>
               <div class="assumption-input w-full">
                 <span>Insurance</span>
-                <vx-input-group class="">
+                <vx-input-group class>
                   <template slot="prepend">
                     <div class="prepend-text bg-primary">
                       <span>$</span>
@@ -765,32 +744,28 @@
               <vs-divider></vs-divider>
               <div class="w-full flex justify-between items-center">
                 <span>Expected Rent</span>
-                <span class="value">{{
+                <span class="value">
+                  {{
                   totalOperatingExpenses.toLocaleString("en-US", {
-                    style: "currency",
-                    currency: "USD",
+                  style: "currency",
+                  currency: "USD",
                   })
-                }}</span>
+                  }}
+                </span>
               </div>
             </div>
           </vs-prompt>
         </div>
       </div>
 
-      <div
-        class="card w-10/12 sm:w-1/2 md:w-1/3 xl:w-1/5"
-        v-if="investmentType === 1"
-      >
+      <div class="card w-10/12 sm:w-1/2 md:w-1/3 xl:w-1/5" v-if="investmentType === 1">
         <div class="card-wrapper">
           <span>Current Cap Rate</span>
           <span class="value">{{ (capRate * 100).toFixed(2) }}%</span>
         </div>
       </div>
 
-      <div
-        class="card w-10/12 sm:w-1/2 md:w-1/3 xl:w-1/5"
-        v-if="investmentType === 1"
-      >
+      <div class="card w-10/12 sm:w-1/2 md:w-1/3 xl:w-1/5" v-if="investmentType === 1">
         <div class="card-wrapper">
           <span>Days on Market</span>
           <span class="value">{{ from_now }}</span>
@@ -800,32 +775,31 @@
       <div class="card w-10/12 sm:w-1/2 md:w-1/3 xl:w-1/5">
         <div class="card-wrapper">
           <span>Carrying Cost</span>
-          <span class="value"
-            >{{
-              (totalOperatingExpenses / totalSF).toLocaleString("en-US", {
-                style: "currency",
-                currency: "USD",
-              })
-            }}/sf</span
-          >
-          <span class="value"
-            >{{
-              totalOperatingExpenses.toLocaleString("en-US", {
-                style: "currency",
-                currency: "USD",
-              })
+          <span class="value">
+            {{
+            (totalOperatingExpenses / totalSF).toLocaleString("en-US", {
+            style: "currency",
+            currency: "USD",
+            })
+            }}/sf
+          </span>
+          <span class="value">
+            {{
+            totalOperatingExpenses.toLocaleString("en-US", {
+            style: "currency",
+            currency: "USD",
+            })
             }}
-            total for the unit</span
-          >
+            total for the unit
+          </span>
           <vs-button
             @click="purchaseAssumptions"
             class="w-full rounded-full"
             color="#fbbf81"
-            >DETAILS
-          </vs-button>
+          >DETAILS</vs-button>
           <vs-prompt
             :active.sync="activePrompt2"
-            @accept=""
+            @accept
             @cancel="discardAssumptions"
             @close="discardAssumptions"
             title="Edit Assumptions"
@@ -833,7 +807,7 @@
             <div class="w-full">
               <div class="assumption-input w-full">
                 <span>Property Tax</span>
-                <vx-input-group class="">
+                <vx-input-group class>
                   <template slot="prepend">
                     <div class="prepend-text bg-primary">
                       <span>$</span>
@@ -844,8 +818,11 @@
                 </vx-input-group>
               </div>
               <div class="assumption-input w-full">
-                <span>Property <br />Management</span>
-                <vx-input-group class="">
+                <span>
+                  Property
+                  <br />Management
+                </span>
+                <vx-input-group class>
                   <template slot="prepend">
                     <div class="prepend-text bg-primary">
                       <span>$</span>
@@ -857,7 +834,7 @@
               </div>
               <div class="assumption-input w-full">
                 <span>Repairs</span>
-                <vx-input-group class="">
+                <vx-input-group class>
                   <template slot="prepend">
                     <div class="prepend-text bg-primary">
                       <span>$</span>
@@ -869,7 +846,7 @@
               </div>
               <div class="assumption-input w-full">
                 <span>Insurance</span>
-                <vx-input-group class="">
+                <vx-input-group class>
                   <template slot="prepend">
                     <div class="prepend-text bg-primary">
                       <span>$</span>
@@ -887,12 +864,14 @@
       <div class="card w-10/12 sm:w-1/2 md:w-1/3 xl:w-1/5">
         <div class="card-wrapper">
           <span>Retail Price /sf</span>
-          <span class="value">{{
+          <span class="value">
+            {{
             (marketPrice / totalSF).toLocaleString("en-US", {
-              style: "currency",
-              currency: "USD",
+            style: "currency",
+            currency: "USD",
             })
-          }}</span>
+            }}
+          </span>
         </div>
       </div>
 
@@ -913,23 +892,10 @@
       <div class="card w-10/12 sm:w-1/2 md:w-1/3 xl:w-1/5">
         <div class="card-wrapper">
           <span>Last Sale Amount</span>
-          <vs-input
-            v-money="money"
-            label-placeholder="Per SF"
-            v-model="saleSF"
-            class="mb-1"
-          />
-          <vs-input
-            v-money="money"
-            label-placeholder="Total"
-            v-model="saleTotal"
-          />
+          <vs-input v-money="money" label-placeholder="Per SF" v-model="saleSF" class="mb-1" />
+          <vs-input v-money="money" label-placeholder="Total" v-model="saleTotal" />
           <span>Date of sale:</span>
-          <datepicker
-            placeholder="Select Date"
-            v-model="lastSale"
-            class="w-full datepicker"
-          ></datepicker>
+          <datepicker placeholder="Select Date" v-model="lastSale" class="w-full datepicker"></datepicker>
         </div>
       </div>
 
@@ -942,10 +908,10 @@
             placeholder="0"
           />
           <span>Total SF Available for sale</span>
-          <span class="value"
-            >{{ totalSF }} sf = {{ ((totalSF / buildingSF) * 100).toFixed(2) }}%
-            of total building</span
-          >
+          <span class="value">
+            {{ totalSF }} sf = {{ ((totalSF / buildingSF) * 100).toFixed(2) }}%
+            of total building
+          </span>
         </div>
       </div>
 
@@ -966,24 +932,28 @@
       <div class="card w-10/12 sm:w-1/2 md:w-1/3 xl:w-1/5">
         <div class="card-wrapper">
           <span>Return on Investment /sf</span>
-          <span class="value">{{
+          <span class="value">
+            {{
             (totalReturnOnInvestment / totalSF).toLocaleString("en-US", {
-              style: "currency",
-              currency: "USD",
+            style: "currency",
+            currency: "USD",
             })
-          }}</span>
+            }}
+          </span>
         </div>
       </div>
 
       <div class="card w-10/12 sm:w-1/2 md:w-1/3 xl:w-1/5">
         <div class="card-wrapper">
           <span>Market Price</span>
-          <span class="value">{{
+          <span class="value">
+            {{
             marketPrice.toLocaleString("en-US", {
-              style: "currency",
-              currency: "USD",
+            style: "currency",
+            currency: "USD",
             })
-          }}</span>
+            }}
+          </span>
         </div>
       </div>
 
@@ -1003,39 +973,42 @@
       <div class="card w-10/12 sm:w-1/2 md:w-1/3 xl:w-1/5">
         <div class="card-wrapper">
           <span>Final Sale Price</span>
-          <span class="value">{{
+          <span class="value">
+            {{
             salePrice.toLocaleString("en-US", {
-              style: "currency",
-              currency: "USD",
+            style: "currency",
+            currency: "USD",
             })
-          }}</span>
+            }}
+          </span>
         </div>
       </div>
 
-      <div
-        class="card w-10/12 sm:w-1/2 md:w-1/3 xl:w-1/5"
-        v-if="investmentType === 1"
-      >
+      <div class="card w-10/12 sm:w-1/2 md:w-1/3 xl:w-1/5" v-if="investmentType === 1">
         <div class="card-wrapper">
           <span>Total Return on Asset (with rental income)</span>
-          <span class="value">{{
+          <span class="value">
+            {{
             totalReturnOnInvestment.toLocaleString("en-US", {
-              style: "currency",
-              currency: "USD",
+            style: "currency",
+            currency: "USD",
             })
-          }}</span>
+            }}
+          </span>
         </div>
       </div>
 
       <div class="card w-10/12 sm:w-1/2 md:w-1/3 xl:w-1/5">
         <div class="card-wrapper">
           <span>Total Return on Asset (without rental income)</span>
-          <span class="value">{{
+          <span class="value">
+            {{
             allAppreciation.toLocaleString("en-US", {
-              style: "currency",
-              currency: "USD",
+            style: "currency",
+            currency: "USD",
             })
-          }}</span>
+            }}
+          </span>
         </div>
       </div>
     </div>
@@ -1046,62 +1019,16 @@
     <div class="w-full" v-if="hasAccess()">
       <h1 class="w-full text-center mb-4">Units In This Deal</h1>
       <div class="deal-units w-full flex justify-around flex-wrap">
-        <div
-          class="unit-card"
-          v-for="(unit, index) in this.deal.unitNumbers.items"
-        >
-          <div class="unit-info">
-            <img
-              :key="image_count"
-              :src="unit.images[0]"
-              class="unit-picture"
-              v-if="unit.images.length > 0"
-            />
-            <div class="fill-unit" v-else>No image</div>
-          </div>
-          <div class="unit-stats flex flex-wrap">
-            <div class="w-1/2 stat flex flex-col">
-              <span>Current Rent</span>
-              <span>{{
-                unit.rentalAssumptions.toLocaleString("en-US", {
-                  style: "currency",
-                  currency: "USD",
-                })
-              }}</span>
-            </div>
-            <div class="w-1/2 stat flex flex-col">
-              <span>Cap Rate</span>
-              <span>3.62%</span>
-            </div>
-            <div class="w-1/2 stat flex flex-col">
-              <span>Total Return</span>
-              <span>
-                $48,067
-                <span>/5 Yr</span>
-              </span>
-            </div>
-            <div class="w-1/2 stat flex flex-col">
-              <span>Neigbourhood</span>
-              <star-rating
-                :is-indicator-active="false"
-                :rating="rating"
-                :star-style="starStyle"
-                class="star-rating"
-              ></star-rating>
-            </div>
-            <div class="w-full stat address">
-              <span>{{ unit.address }}</span>
-              <span>{{ unit.state }}, {{ unit.zip }}</span>
-            </div>
-          </div>
-        </div>
+        <condos-unit-card
+          :unit="unit"
+          :key="unit.id"
+          v-for="(unit,index) in this.deal.unitNumbers.items "
+        ></condos-unit-card>
       </div>
     </div>
     <div class="about-section w-full">
       <div class="about-unit w-full">
-        <div class="section-header w-full flex justify-center">
-          The Buying Process
-        </div>
+        <div class="section-header w-full flex justify-center">The Buying Process</div>
         <div class="about flex justify-center">
           <div class="characteristics lg:w-7/12 flex flex-col">
             <div class="header w-full">
@@ -1110,65 +1037,56 @@
             </div>
             <div class="flex flex-col sm:flex-row">
               <div class="buttons flex flex-col w-full sm:w-5/12 lg:w-1/3 pr-5">
+                <vs-button class="float-right options-btn w-full" color="#fbbf81">Open House</vs-button>
                 <vs-button
                   class="float-right options-btn w-full"
                   color="#fbbf81"
-                  >Open House</vs-button
-                >
+                >Inspection Contingency</vs-button>
                 <vs-button
                   class="float-right options-btn w-full"
                   color="#fbbf81"
-                  >Inspection Contingency
-                </vs-button>
+                >Roofstock Exclusive</vs-button>
                 <vs-button
                   class="float-right options-btn w-full"
                   color="#fbbf81"
-                  >Roofstock Exclusive
-                </vs-button>
-                <vs-button
-                  class="float-right options-btn w-full"
-                  color="#fbbf81"
-                  >Roofstock Guarantee
-                </vs-button>
+                >Roofstock Guarantee</vs-button>
               </div>
               <div class="desc w-full sm:w-1/2 lg:w-2/3">
                 <p class="pl-3 text-2xl">Open House</p>
-                <span class="inline-block pl-3"
-                  >Lorem ipsum dolor sit amet, consectetur adipisicing elit. At
+                <span class="inline-block pl-3">
+                  Lorem ipsum dolor sit amet, consectetur adipisicing elit. At
                   corporis impedit laudantium libero minima quis quo. Animi
                   deserunt, dolor dolorem facilis maxime minima minus, nihil
-                  omnis quibusdam quisquam, sed temporibus!</span
-                >
+                  omnis quibusdam quisquam, sed temporibus!
+                </span>
                 <ul>
                   <li>
                     <span class="li-desc">Access of newest listings:</span>
-                    <span
-                      >Lorem ipsum dolor sit amet, consectetur adipisicing elit.
+                    <span>
+                      Lorem ipsum dolor sit amet, consectetur adipisicing elit.
                       Accusantium delectus deleniti dolore hic ipsum itaque
                       laborum minus, molestiae nisi porro ratione, reprehenderit
-                      rerum saepe sed sint soluta unde veniam voluptatem!</span
-                    >
+                      rerum saepe sed sint soluta unde veniam voluptatem!
+                    </span>
                   </li>
                   <li>
                     <span class="li-desc">Engage sooner with sellers:</span>
-                    <span
-                      >Lorem ipsum dolor sit amet, consectetur adipisicing elit.
+                    <span>
+                      Lorem ipsum dolor sit amet, consectetur adipisicing elit.
                       Amet asperiores dignissimos expedita natus nostrum omnis
                       quasi vel, voluptates! Architecto, cumque dicta doloribus
-                      magnam mollitia nemo quidem quod quos rem saepe.</span
-                    >
+                      magnam mollitia nemo quidem quod quos rem saepe.
+                    </span>
                   </li>
                   <li>
-                    <span class="li-desc"
-                      >Tip - Make your bid more competitive:</span
-                    >
-                    <span
-                      >Lorem ipsum dolor sit amet, consectetur adipisicing elit.
+                    <span class="li-desc">Tip - Make your bid more competitive:</span>
+                    <span>
+                      Lorem ipsum dolor sit amet, consectetur adipisicing elit.
                       Assumenda consequatur dicta dolore eligendi enim,
                       explicabo facere impedit ipsam, iure laborum officia omnis
                       quaerat quisquam sed suscipit tempore ullam velit
-                      voluptatem!</span
-                    >
+                      voluptatem!
+                    </span>
                   </li>
                 </ul>
               </div>
@@ -1179,20 +1097,19 @@
             <div class="explain-card-wrapper">
               <div class="explain-card">
                 <p>Why choose?</p>
-                <span
-                  >Lorem ipsum dolor sit amet, consectetur adipisicing elit.
+                <span>
+                  Lorem ipsum dolor sit amet, consectetur adipisicing elit.
                   Accusamus animi aperiam dicta dolorum esse, exercitationem
                   fuga illo inventore ipsa nihil nisi odio odit pariatur
-                  perferendis, quam quasi soluta, suscipit veniam?</span
-                >
+                  perferendis, quam quasi soluta, suscipit veniam?
+                </span>
               </div>
             </div>
             <vs-button
               class="float-right options-btn w-1/2"
               color="#fbbf81"
               type="border"
-              >View Options
-            </vs-button>
+            >View Options</vs-button>
           </div>
         </div>
       </div>
@@ -1207,7 +1124,7 @@ import { API, graphqlOperation, Storage } from "aws-amplify";
 import {
   createAccessRequest,
   updateUser,
-  createNotification,
+  createNotification
 } from "../graphql/mutations";
 import VueSlickCarousel from "vue-slick-carousel";
 import "vue-slick-carousel/dist/vue-slick-carousel.css";
@@ -1216,6 +1133,7 @@ import moment from "moment";
 import pdf from "vue-pdf";
 import { VMoney } from "v-money";
 import Datepicker from "vuejs-datepicker";
+import CondosUnitCard from "../layouts/components/CondosUnitCard.vue";
 export default {
   data() {
     return {
@@ -1245,18 +1163,18 @@ export default {
         fullStarColor: "#ed8a19",
         emptyStarColor: "#737373",
         starWidth: 15,
-        starHeight: 15,
+        starHeight: 15
       },
       configCarousel: {
         main: {
           slidesToShow: 1,
           arrows: false,
           fade: true,
-          lazyLoad: "progressive",
+          lazyLoad: "progressive"
         },
         thumbnail: {
-          slidesToShow: 5,
-        },
+          slidesToShow: 5
+        }
       },
       memorandumLink: "",
       docLinks: [],
@@ -1307,8 +1225,8 @@ export default {
         thousands: ",",
         precision: 2,
         masked: false,
-        prefix: "$",
-      },
+        prefix: "$"
+      }
     };
   },
   components: {
@@ -1316,6 +1234,7 @@ export default {
     VueSlickCarousel,
     pdf,
     Datepicker,
+    CondosUnitCard
   },
   directives: { money: VMoney },
   methods: {
@@ -1355,11 +1274,11 @@ export default {
         mp = mp + item.price;
         if (item.images.length > 0) {
           item.images.forEach(function(item) {
-            Storage.get(item).then((result) => {
+            Storage.get(item).then(result => {
               imageLinks.push(result);
             });
           });
-          Storage.get(item.images[0]).then((result) => {
+          Storage.get(item.images[0]).then(result => {
             this.deal.unitNumbers.items[index].images[0] = result;
             this.image_count++;
           });
@@ -1369,7 +1288,7 @@ export default {
         let getLink = this.deal.offeringMemorandum;
         //console.log(getLink);
         var resultLink = "";
-        Storage.get(getLink).then((result) => {
+        Storage.get(getLink).then(result => {
           resultLink = result;
           this.memorandumLink = resultLink;
         });
@@ -1381,7 +1300,7 @@ export default {
         let getLinks = this.deal.otherDocs;
         let readyLinks = [];
         getLinks.forEach(function(item) {
-          Storage.get(item).then((result) => readyLinks.push(result));
+          Storage.get(item).then(result => readyLinks.push(result));
         });
         //console.log(readyLinks);
         this.docLinks = readyLinks;
@@ -1420,7 +1339,7 @@ export default {
       let request = {
         user: this.$store.state.userObject.id,
         accessRequestDealId: this.$route.params.id,
-        user_name: userName,
+        user_name: userName
       };
       let check = await API.graphql(
         graphqlOperation(createAccessRequest, { input: request })
@@ -1465,7 +1384,7 @@ export default {
       this.$vs.notify({
         color: "success",
         title: "Copied",
-        text: "Link was copied to clipboard",
+        text: "Link was copied to clipboard"
       });
     },
     async addToFavorites(id) {
@@ -1473,7 +1392,7 @@ export default {
       if (currentFavorites.favorites == null) currentFavorites.favorites = [];
       let updateFavorites = {
         id: this.$store.state.currentUserID,
-        favorites: [...currentFavorites.favorites],
+        favorites: [...currentFavorites.favorites]
       };
       if (updateFavorites.favorites.includes(id) === false) {
         updateFavorites.favorites.push(id);
@@ -1484,11 +1403,11 @@ export default {
         this.$vs.notify({
           color: "success",
           title: "Saved",
-          text: "Added to favorites successfully",
+          text: "Added to favorites successfully"
         });
       } else {
         updateFavorites.favorites = updateFavorites.favorites.filter(
-          (item) => item !== id
+          item => item !== id
         );
         this.$store.commit("deleteUserFav", id);
         this.$emit("unFav");
@@ -1498,7 +1417,7 @@ export default {
         this.$vs.notify({
           color: "danger",
           title: "Unsaved",
-          text: "Deleted from favorites successfully",
+          text: "Deleted from favorites successfully"
         });
       }
     },
@@ -1550,7 +1469,7 @@ export default {
       this.bufferManagement = 0;
       this.bufferRepairs = 0;
       this.estRentBuffer = 0;
-    },
+    }
   },
   watch: {
     customRent: function() {
@@ -1652,7 +1571,7 @@ export default {
       this.debtService;
       this.monthlyPayment;
       this.balanceAfterN;
-    },
+    }
   },
   computed: {
     totalReturn() {
@@ -1663,7 +1582,7 @@ export default {
         )
       ).toLocaleString("en-US", {
         style: "currency",
-        currency: "USD",
+        currency: "USD"
       });
     },
     loanAmount() {
@@ -1740,7 +1659,7 @@ export default {
           else return 0;
         }
       } else {
-        if (this.investmentType === 1) return this.customRentFormatted;
+        if (this.investmentType === 1) return this.customRentFormatted * 12;
         else return 0;
       }
     },
@@ -1836,11 +1755,11 @@ export default {
     },
     rentPerSfPerYear() {
       return this.rentalIncome / this.totalSF;
-    },
+    }
   },
   beforeMount() {
     this.getDeal();
-  },
+  }
 };
 </script>
 

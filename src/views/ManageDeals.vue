@@ -1,59 +1,52 @@
 <template>
   <div class="units-wrapper">
-    <vs-table
-        :data="myDeals"
-        search
-        stripe>
+    <vs-table :data="myDeals" search stripe>
       <template slot="header">
-        <h3>
-          My Deals
-        </h3>
+        <h3>My Deals</h3>
       </template>
       <template slot="thead">
-        <vs-th>
-          Title
-        </vs-th>
-        <vs-th>
-          Building
-        </vs-th>
-        <vs-th>
-          Unit Count
-        </vs-th>
-        <vs-th>
-          Actions
-        </vs-th>
+        <vs-th>Title</vs-th>
+        <vs-th>Building</vs-th>
+        <vs-th>Unit Count</vs-th>
+        <vs-th>Actions</vs-th>
       </template>
       <template slot-scope="{data}">
         <vs-tr
-            :data="tr"
-            :key="indextr" v-for="(tr, indextr) in data"
-            v-if="data[indextr].building != null && data[indextr].unitNumbers != null && data[indextr].unitNumbers.items.length > 0">
-          <vs-td :data="data[indextr]" v-if="data[indextr].title != null">
-            {{data[indextr].title}}
-          </vs-td>
-          <vs-td v-else>
-            Deal
-          </vs-td>
-          <vs-td :data="data[indextr].building.name" v-if="data[indextr].building != null">
-            {{data[indextr].building.name}}
-          </vs-td>
-          <vs-td v-else>
-            None
-          </vs-td>
-          <vs-td :data="data[indextr].unitNumbers" v-if="data[indextr].unitNumbers != null">
-            {{data[indextr].unitNumbers.items.length}}
-          </vs-td>
-
+          :data="tr"
+          :key="indextr"
+          v-for="(tr, indextr) in data"
+          v-if="data[indextr].building != null && data[indextr].unitNumbers != null && data[indextr].unitNumbers.items.length > 0"
+        >
+          <vs-td :data="data[indextr]" v-if="data[indextr].title != null">{{data[indextr].title}}</vs-td>
+          <vs-td v-else>Deal</vs-td>
+          <vs-td
+            :data="data[indextr].building.name"
+            v-if="data[indextr].building != null"
+          >{{data[indextr].building.name}}</vs-td>
+          <vs-td v-else>None</vs-td>
+          <vs-td
+            :data="data[indextr].unitNumbers"
+            v-if="data[indextr].unitNumbers != null"
+          >{{data[indextr].unitNumbers.items.length}}</vs-td>
 
           <vs-td :data="data[indextr].id">
-            <router-link :to="'../../deal-details/' + data[indextr].id" class="ml-2 mr-2" target="_blank">
+            <router-link
+              :to="'../../deal-details/' + data[indextr].id"
+              class="ml-2 mr-2"
+              target="_blank"
+            >
               <vs-icon color="#626262" icon="visibility" size="small"></vs-icon>
             </router-link>
-            <router-link :to="'../../create-deal/' + data[indextr].id + '/edit'" class="ml-2 mr-2" target="_blank">
+            <router-link :to="'../../create-deal/' + data[indextr].id + '/edit'" class="ml-2 mr-2">
               <vs-icon color="#626262" icon="create" size="small"></vs-icon>
             </router-link>
-            <vs-icon @click="deleteDeal(data[indextr].id, indextr)" class="ml-2 mr-2 cursor-pointer" color="#626262"
-                     icon="delete_forever" size="small"></vs-icon>
+            <vs-icon
+              @click="deleteDeal(data[indextr].id, indextr)"
+              class="ml-2 mr-2 cursor-pointer"
+              color="#626262"
+              icon="delete_forever"
+              size="small"
+            ></vs-icon>
           </vs-td>
         </vs-tr>
       </template>
@@ -62,39 +55,40 @@
 </template>
 
 <script>
-    import {API, graphqlOperation} from "aws-amplify";
-    import {deleteDeal} from "../graphql/mutations";
-    import {listDeals} from "../graphql/custom-queries";
+import { API, graphqlOperation } from "aws-amplify";
+import { deleteDeal } from "../graphql/mutations";
+import { listDeals } from "../graphql/custom-queries";
 
-    export default {
-        data() {
-            return {
-                myDeals: [],
-                selected: [],
-            };
-        },
-        methods: {
-            async listMyDeals() {
-                this.myDeals = await API.graphql(graphqlOperation(listDeals, {
-                    limit: 1000,
-                    filter: {owner: {eq: this.$store.state.userObject.id}}
-                }));
-                this.myDeals = this.myDeals.data.listDeals.items;
-                //console.log(this.myDeals);
-            },
-            async deleteDeal(id, index) {
-                let deleteInput = {};
-                deleteInput.id = id;
-                await API.graphql(graphqlOperation(deleteDeal, {input: deleteInput}));
-                this.myDeals.splice(index, 1);
-            }
-        },
-        mounted() {
-            this.listMyDeals();
-        }
+export default {
+  data() {
+    return {
+      myDeals: [],
+      selected: []
     };
+  },
+  methods: {
+    async listMyDeals() {
+      this.myDeals = await API.graphql(
+        graphqlOperation(listDeals, {
+          limit: 1000,
+          filter: { owner: { eq: this.$store.state.userObject.id } }
+        })
+      );
+      this.myDeals = this.myDeals.data.listDeals.items;
+      //console.log(this.myDeals);
+    },
+    async deleteDeal(id, index) {
+      let deleteInput = {};
+      deleteInput.id = id;
+      await API.graphql(graphqlOperation(deleteDeal, { input: deleteInput }));
+      this.myDeals.splice(index, 1);
+    }
+  },
+  mounted() {
+    this.listMyDeals();
+  }
+};
 </script>
 
 <style>
-
 </style>

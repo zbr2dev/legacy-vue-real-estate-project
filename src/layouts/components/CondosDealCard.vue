@@ -37,7 +37,9 @@
           })
           }}
         </h4>
-        <h6 class="text-white text-center mb-4 unit-count">20% Discount / $4mm Savings</h6>
+        <h6
+          class="text-white text-center mb-4 unit-count"
+        >{{(purchaseDiscount * 100).toFixed(0)}}% Discount / ${{deal.discount / 1000000}}mm Savings</h6>
         <vs-button
           @click="viewDetails(deal.id)"
           class="view-btn text-black self-center mb-2"

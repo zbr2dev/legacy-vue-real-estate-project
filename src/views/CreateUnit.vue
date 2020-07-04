@@ -2,7 +2,7 @@
   <div>
     <div class="flex">
       <div class="sm:w-full flex flex-wrap justify-around inputs">
-        <h1 class="w-full text-center" v-if="this.$route.params.mode != 'edit'">Create New Unit</h1>
+        <h1 class="w-full text-center" v-if="this.$route.params.mode != 'edit' || this.dealMode != 'true'">Create New Unit</h1>
         <h1 class="w-full text-center" v-else>Update Unit</h1>
         <div class="input-container">
           <vs-input class="w-full" label-placeholder="Unit Nickname" v-model="newUnit.nickname"></vs-input>
@@ -60,7 +60,8 @@
                     v-model.lazy="rentalPrice" v-money="money"></vs-input>
         </div>
         <vs-textarea class="w-full sm:w-11/12" label="Unit Description" v-model="newUnit.description"></vs-textarea>
-        <v-select :disabled="this.$route.params.mode == 'edit' || this.dealMode == true"
+        <v-select v-if="buildings != {} "
+        :disabled="this.$route.params.mode == 'edit' || this.dealMode == true"
                   :options="buildings.data.listBuildings.items"
                   class="w-full md:w-5/12" label="name" placeholder="Select Building"
                   v-model="selectedBuilding"></v-select>
@@ -100,6 +101,12 @@
             id="uploadUnitBrochure"
             type="file">
         </div>
+        <div class="w-full flex justify-center">
+          <span>{{perSfPrice.toLocaleString("en-US", {
+        style: "currency",
+        currency: "USD"
+      })}} / SF</span>
+          </div>
         <vs-button :disabled="!validateForm" @click="createUnit()" class="sm:w-1/4 mt-2"
                    v-if="this.$route.params.mode != 'edit'">Create Unit
         </vs-button>
@@ -213,7 +220,9 @@
           perSfPrice() {
             let buffer = this.price.replace(/,/g, "");
             buffer = parseFloat(buffer);
-            return buffer;
+            if(this.newUnit.squareFootage != 0){
+            return buffer / this.newUnit.squareFootage;
+            } else return buffer;
           },
            validateForm() {
                 return !this.errors.any() && this.newUnit.nickname && this.newUnit.price && this.newUnit.bed && this.newUnit.bath && this.newUnit.squareFootage && this.selectedBuilding && this.selectedPrivacy && this.price != "0.00" && this.dealPrice != "0.00" && this.rentalPrice != "0.00";
@@ -227,6 +236,9 @@
             },
             async createUnit() {
                 if (this.$route.params.mode != "edit") {
+                  
+                    delete this.newUnit.createdAt;
+                    delete this.newUnit.updatedAt;
                     this.createNewUnit = this.newUnit;
                     this.createNewUnit.price = this.price.replace(/,/g, "");
                     this.createNewUnit.dealPrice = this.dealPrice.replace(/,/g, "");
@@ -269,6 +281,9 @@
                         this.$router.push("../../devtools/3/create");
                     }
                 } else {
+                  
+                    delete this.newUnit.createdAt;
+                    delete this.newUnit.updatedAt;
                     let unitInput = this.newUnit;
                     delete unitInput.accessRequets;
                     delete unitInput.buildingName;
@@ -336,13 +351,11 @@
                 }
             },
             async getUnit() {
-                if (this.$route.params.mode == "edit") {
+                if (this.$route.params.mode == "edit" && this.dealMode == 'false') {
                     let buffer = await API.graphql(graphqlOperation(getUnit, {id: this.$route.params.id}));
                     //console.log(buffer);
                     buffer = buffer.data.getUnit;
                     this.newUnit = buffer;
-                    delete this.newUnit.createdAt;
-                    delete this.newUnit.updatedAt;
                     if(this.newUnit.price % 1 == 0)
                     this.price = this.newUnit.price * 100;
                     else this.price = this.newUnit.price;
@@ -409,7 +422,10 @@
                 this.amenities = newAmenities;
             },
             async listBuildings() {
-                this.buildings = await API.graphql(graphqlOperation(listBuildings));
+                this.buildings = await API.graphql(graphqlOperation(listBuildings, {
+                  limit: 1000,
+          filter: { owner: { eq: this.$store.state.userObject.id } }
+        }));
                 //console.log(this.buildings);
             },
             async listCommunities() {

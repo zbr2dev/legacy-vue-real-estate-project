@@ -39,20 +39,6 @@
         >View Details</vs-button>
       </div>
     </template>
-    <template slot="footer">
-      <div class="flex justify-around fields">
-        <span class="w-2/12 first-margin">CAP RATE</span>
-        <span class="w-3/12">PROJ. NOI</span>
-        <span class="w-2/12">PROJ. ROI</span>
-        <span class="w-3/12">5YR APPR</span>
-      </div>
-      <div class="flex justify-around values h-full w-full background-white">
-        <span class="w-2/12 first-margin">12%</span>
-        <span class="w-3/12">$120k/mo</span>
-        <span class="w-2/12">67%</span>
-        <span class="w-3/12">+$2.3m</span>
-      </div>
-    </template>
   </vx-card>
 </template>
 
