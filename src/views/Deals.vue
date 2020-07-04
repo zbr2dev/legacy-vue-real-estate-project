@@ -1,16 +1,19 @@
 <template>
   <div>
+    <div class="flex sort w-full justify-end items-center mt-4 md:mt-0 w-full flex-wrap">
+      <div class="sort-options">
+        <span>Sort by</span>
+        <v-select
+          :options="['Alphabetical', 'Price', 'Most Recent']"
+          :clearable="false"
+          class="border-0 sort-select ml-2 w-9/12"
+          placeholder="Alphabetical"
+          v-model="sort"
+        ></v-select>
+      </div>
+    </div>
     <div class="flex flex-wrap justify-center sm:justify-around">
-      <vs-button @click="sortAlphabetical()" class="w-full"
-        >Sort Alphabetical</vs-button
-      >
-      <vs-button @click="sortPrice()" class="w-full">Sort Price</vs-button>
-      <vs-button @click="sortDate()" class="w-full">Sort Date</vs-button>
-      <condos-deal-card
-        :deal="item"
-        :key="index"
-        v-for="(item, index) in deals"
-      ></condos-deal-card>
+      <condos-deal-card :deal="item" :key="index" v-for="(item, index) in deals"></condos-deal-card>
     </div>
   </div>
 </template>
@@ -38,7 +41,7 @@ body {
 }
 
 .sort {
-  margin-right: 1.5%;
+  margin-top: 20px !important;
 }
 
 .view-all {
@@ -51,6 +54,30 @@ body {
 
 .tab-nav .last {
   margin-right: 0;
+}
+
+@media (max-width: 767px) {
+  .sort {
+    width: 100%;
+  }
+}
+
+.sort-options {
+  min-width: 286px;
+  max-width: 286px;
+  display: flex;
+  align-items: center;
+  justify-content: end;
+  margin-right: 2%;
+}
+
+@media (max-width: 568px) {
+  .sort-options {
+    width: 100%;
+  }
+  .sort {
+    justify-content: flex-start !important;
+  }
 }
 
 @media (max-width: 600px) {
@@ -71,6 +98,7 @@ import HNavMenu from "@/layouts/components/horizontal-nav-menu/HorizontalNavMenu
 import CondosDealCard from "../layouts/components/CondosDealCard.vue";
 import { API, graphqlOperation } from "aws-amplify";
 import { listDeals } from "../graphql/custom-queries";
+import vSelect from "vue-select";
 
 export default {
   data() {
@@ -86,6 +114,8 @@ export default {
       buildingName: "Downtown Brickell",
       favBuilding: "Boulevard Royale",
       myBuildings: "Sunny Hills",
+      sort: "Alphabetical",
+      loaded: 0
     };
   },
   methods: {
@@ -98,14 +128,15 @@ export default {
             or: [
               { privacy: { eq: "Public" } },
               { privacy: { eq: "Private" } },
-              { owner: { eq: this.$store.state.userObject.id } },
-            ],
-          },
+              { owner: { eq: this.$store.state.userObject.id } }
+            ]
+          }
         })
       );
       this.deals = this.deals.data.listDeals.items;
       //console.log(this.deals[0]);
       //console.log(12);
+      this.loaded = this.loaded + 1;
     },
     dynamicSort(property) {
       var sortOrder = 1;
@@ -117,8 +148,19 @@ export default {
         /* next line works with strings and numbers,
          * and you may want to customize it to your needs
          */
-        var result =
-          a[property] < b[property] ? -1 : a[property] > b[property] ? 1 : 0;
+        var result = 0;
+        if (property != "dollarValues")
+          result =
+            a[property].toString().toLowerCase() <
+            b[property].toString().toLowerCase()
+              ? -1
+              : a[property].toString().toLowerCase() >
+                b[property].toString().toLowerCase()
+              ? 1
+              : 0;
+        else
+          result =
+            a[property] < b[property] ? -1 : a[property] > b[property] ? 1 : 0;
         return result * sortOrder;
       };
     },
@@ -129,8 +171,19 @@ export default {
       this.deals.sort(this.dynamicSort("dollarValues"));
     },
     sortDate() {
-      this.deals.sort(this.dynamicSort("createdAt"));
+      this.deals.sort(this.dynamicSort("-createdAt"));
+    }
+  },
+  watch: {
+    sort: function() {
+      console.log("sorted");
+      if (this.sort == "Alphabetical") this.sortAlphabetical();
+      if (this.sort == "Price") this.sortPrice();
+      if (this.sort == "Most Recent") this.sortDate();
     },
+    loaded: function() {
+      this.sortAlphabetical();
+    }
   },
   created() {
     this.listDeals();
@@ -138,6 +191,7 @@ export default {
   components: {
     HNavMenu,
     CondosDealCard,
-  },
+    vSelect
+  }
 };
 </script>

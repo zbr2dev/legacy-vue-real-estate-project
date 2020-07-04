@@ -7,12 +7,7 @@
         src="https://sydneyexpert.com/wp-content/uploads/2019/11/Sydney-street-in-the-Rocks-at-night.jpg"
         v-if="titleImage == ''"
       />
-      <img
-        :src="titleImage"
-        alt="user-profile-cover"
-        class="responsive overlay-img"
-        v-else
-      />
+      <img :src="titleImage" alt="user-profile-cover" class="responsive overlay-img" v-else />
       <vs-icon
         :icon="
           this.$store.state.userObject.favorites.includes(deal.id)
@@ -28,33 +23,26 @@
         <p
           class="building-status text-center mb-2"
           v-if="deal.building != null"
-        >
-          {{ deal.building.status }}
-        </p>
+        >{{ deal.building.status }}</p>
         <h4 class="text-white text-center mb-4 deal-title">{{ deal.title }}</h4>
         <h5
           class="text-white text-center mb-2 unit-count"
           v-if="deal.unitNumbers != null"
-        >
-          {{ deal.unitNumbers.items.length }} Units
-        </h5>
+        >{{ deal.unitNumbers.items.length }} Units</h5>
         <h4 class="text-white text-center mb-2 unit-count">
           {{
-            deal.dollarValues.toLocaleString("en-US", {
-              style: "currency",
-              currency: "USD",
-            })
+          deal.dollarValues.toLocaleString("en-US", {
+          style: "currency",
+          currency: "USD",
+          })
           }}
         </h4>
-        <h6 class="text-white text-center mb-4 unit-count">
-          20% Discount / $4mm Savings
-        </h6>
+        <h6 class="text-white text-center mb-4 unit-count">20% Discount / $4mm Savings</h6>
         <vs-button
           @click="viewDetails(deal.id)"
           class="view-btn text-black self-center mb-2"
           color="#FFFFFF"
-          >View Details
-        </vs-button>
+        >View Details</vs-button>
         <vs-button
           @click="requestAccess(deal.id)"
           class="request-btn text-white self-center"
@@ -67,9 +55,7 @@
               this.$store.state.userObject.accessRequests != null &&
               !this.$store.state.userObject.accessRequests.includes(deal.id)
           "
-        >
-          Request Access
-        </vs-button>
+        >Request Access</vs-button>
       </div>
     </template>
     <template slot="footer">
@@ -80,14 +66,10 @@
         <span class="w-3/12">5YR APPR</span>
       </div>
       <div class="flex justify-around values h-full w-full background-white">
-        <span class="w-2/12 first-margin"
-          >{{ (capRate * 100).toFixed(2) }}%</span
-        >
+        <span class="w-2/12 first-margin">{{ (capRate * 100).toFixed(2) }}%</span>
         <span class="w-3/12">${{ (noi / 1000).toFixed(0) }}k/mo</span>
         <span class="w-2/12">67%</span>
-        <span class="w-3/12"
-          >+${{ (allAppreciation / 1000000).toFixed(1) }}m</span
-        >
+        <span class="w-3/12">+${{ (allAppreciation / 1000000).toFixed(1) }}m</span>
       </div>
     </template>
   </vx-card>
@@ -98,7 +80,7 @@ import { API, graphqlOperation, Storage } from "aws-amplify";
 import {
   createAccessRequest,
   updateUser,
-  createNotification,
+  createNotification
 } from "../../graphql/mutations";
 
 export default {
@@ -133,18 +115,18 @@ export default {
         fullStarColor: "#ed8a19",
         emptyStarColor: "#737373",
         starWidth: 15,
-        starHeight: 15,
+        starHeight: 15
       },
       configCarousel: {
         main: {
           slidesToShow: 1,
           arrows: false,
           fade: true,
-          lazyLoad: "progressive",
+          lazyLoad: "progressive"
         },
         thumbnail: {
-          slidesToShow: 5,
-        },
+          slidesToShow: 5
+        }
       },
       memorandumLink: "",
       docLinks: [],
@@ -189,14 +171,14 @@ export default {
       estRentFormatted: "",
       tradedFor: "",
       moment: "",
-      estRentBuffer: 0,
+      estRentBuffer: 0
     };
   },
   name: "dealCard",
   props: {
     deal: {
-      type: Object,
-    },
+      type: Object
+    }
   },
   methods: {
     viewDetails(id) {
@@ -217,7 +199,7 @@ export default {
       let request = {
         user: this.$store.state.userObject.id,
         accessRequestDealId: id,
-        user_name: userName,
+        user_name: userName
       };
       let check = await API.graphql(
         graphqlOperation(createAccessRequest, { input: request })
@@ -232,7 +214,7 @@ export default {
       this.$vs.notify({
         color: "success",
         title: "Access Requested",
-        text: "You have succesfully requested access",
+        text: "You have succesfully requested access"
       });
       let notificationInput = {};
       notificationInput.notificationDealId = id;
@@ -278,7 +260,7 @@ export default {
       if (currentFavorites.favorites == null) currentFavorites.favorites = [];
       let updateFavorites = {
         id: this.$store.state.currentUserID,
-        favorites: [...currentFavorites.favorites],
+        favorites: [...currentFavorites.favorites]
       };
       if (updateFavorites.favorites.includes(id) === false) {
         updateFavorites.favorites.push(id);
@@ -288,7 +270,7 @@ export default {
         );
       } else {
         updateFavorites.favorites = updateFavorites.favorites.filter(
-          (item) => item !== id
+          item => item !== id
         );
         this.$store.commit("deleteUserFav", id);
         this.$emit("unFav");
@@ -306,14 +288,14 @@ export default {
         //console.log(dealImages);
         for (let i = 0; i < dealImages.length; i++) {
           if (dealImages[i].images.length > 0) {
-            Storage.get(dealImages[i].images[0]).then((result) => {
+            Storage.get(dealImages[i].images[0]).then(result => {
               this.titleImage = result;
               //console.log(this.titleImage);
             });
           }
         }
       }
-    },
+    }
   },
   computed: {
     totalReturn() {
@@ -324,7 +306,7 @@ export default {
         )
       ).toLocaleString("en-US", {
         style: "currency",
-        currency: "USD",
+        currency: "USD"
       });
     },
     loanAmount() {
@@ -485,7 +467,7 @@ export default {
     },
     rentPerSfPerYear() {
       return this.rentalIncome / this.totalSF;
-    },
+    }
   },
   watch: {
     customRent: function() {
@@ -552,12 +534,12 @@ export default {
       this.debtService;
       this.monthlyPayment;
       this.balanceAfterN;
-    },
+    }
   },
   beforeMount() {
     this.cl();
     this.findImage();
-  },
+  }
 };
 </script>
 
@@ -649,6 +631,6 @@ export default {
   position: absolute;
   right: 2%;
   top: 2%;
-  z-index: 1000;
+  z-index: 1;
 }
 </style>

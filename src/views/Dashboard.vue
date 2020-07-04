@@ -2,27 +2,58 @@
   <div>
     <div class="flex flex-wrap justify-between w-full">
       <div
-        class="flex sort w-full justify-end lg:justify-between items-center mt-4 md:mt-0"
+        class="flex sort w-full justify-between lg:justify-between items-center mt-4 md:mt-0 w-full flex-wrap"
       >
-        <span>Sort by</span>
-        <v-select
-          :options="['Alphabetical', 'Price', 'Most Recent']"
-          class="border-0 sort-select ml-2 w-9/12"
-          placeholder="Alphabetical"
-          v-model="sort"
-        ></v-select>
+        <span class="section-header self-start">Featured Deals</span>
+        <div class="sort-options">
+          <span>Sort by</span>
+          <v-select
+            :options="['Alphabetical', 'Price', 'Most Recent']"
+            :clearable="false"
+            class="border-0 sort-select ml-2 w-9/12"
+            placeholder="Alphabetical"
+            v-model="sort_featured"
+          ></v-select>
+        </div>
       </div>
     </div>
     <div class="flex flex-wrap justify-between">
-      <condos-deal-card
-        :deal="deal"
-        :key="deal.id"
-        v-for="deal in featuredDeals"
-      >
-      </condos-deal-card>
+      <condos-deal-card :deal="deal" :key="deal.id" v-for="deal in featuredDeals"></condos-deal-card>
     </div>
-    <div class="w-full flex justify-between favorites mt-4 items-center">
-      <span class="section-header">My Favorites</span>
+    <div class="flex flex-wrap justify-between w-full">
+      <div
+        class="flex sort w-full justify-between lg:justify-between items-center mt-4 md:mt-0 w-full flex-wrap"
+      >
+        <span class="section-header self-start">Latest Listings</span>
+        <div class="sort-options">
+          <span>Sort by</span>
+          <v-select
+            :options="['Alphabetical', 'Price', 'Most Recent']"
+            :clearable="false"
+            class="border-0 sort-select ml-2 w-9/12"
+            placeholder="Alphabetical"
+            v-model="sort_latest"
+          ></v-select>
+        </div>
+      </div>
+    </div>
+    <div class="flex flex-wrap justify-between">
+      <condos-deal-card :deal="deal" :key="deal.id" v-for="deal in deals"></condos-deal-card>
+    </div>
+    <div
+      class="flex sort w-full justify-between lg:justify-between items-center mt-4 md:mt-0 w-full flex-wrap"
+    >
+      <span class="section-header self-start">My Favorites</span>
+      <div class="sort-options">
+        <span>Sort by</span>
+        <v-select
+          :options="['Alphabetical', 'Price', 'Most Recent']"
+          :clearable="false"
+          class="border-0 sort-select ml-2 w-9/12"
+          placeholder="Alphabetical"
+          v-model="sort_favorites"
+        ></v-select>
+      </div>
     </div>
     <div class="flex flex-wrap justify-between">
       <condos-deal-card
@@ -33,8 +64,20 @@
         v-for="(favorite, index) in favorites"
       ></condos-deal-card>
     </div>
-    <div class="w-full flex justify-between my-deals mt-4 items-center">
-      <span class="section-header">My Deals</span>
+    <div
+      class="flex sort w-full justify-between lg:justify-between items-center mt-4 md:mt-0 w-full flex-wrap"
+    >
+      <span class="section-header self-start">My Deals</span>
+      <div class="sort-options">
+        <span>Sort by</span>
+        <v-select
+          :options="['Alphabetical', 'Price', 'Most Recent']"
+          :clearable="false"
+          class="border-0 sort-select ml-2 w-9/12"
+          placeholder="Alphabetical"
+          v-model="sort_my"
+        ></v-select>
+      </div>
     </div>
     <div class="flex flex-wrap justify-between">
       <condos-deal-card
@@ -71,9 +114,7 @@ body {
 }
 
 .sort {
-  margin-right: 1.5%;
-  min-width: 286px;
-  max-width: 286px;
+  margin-top: 20px !important;
 }
 
 .view-all {
@@ -100,8 +141,22 @@ body {
   }
 }
 
-.sort-select * {
-  border: 0;
+.sort-options {
+  min-width: 286px;
+  max-width: 286px;
+  display: flex;
+  align-items: center;
+  justify-content: end;
+  margin-right: 1.5%;
+}
+
+@media (max-width: 568px) {
+  .sort-options {
+    width: 100%;
+  }
+  .sort {
+    justify-content: flex-start !important;
+  }
 }
 </style>
 
@@ -123,6 +178,7 @@ export default {
       items: [],
       favorites: [],
       myDeals: [],
+      deals: [],
       collapseDeals: true,
       activeItem: true,
       collapseFav: true,
@@ -135,9 +191,14 @@ export default {
       type: 1,
       active: "unit",
       getAccesibleFilter: {
-        or: [{ privacy: { eq: "Public" } }, { privacy: { eq: "Private" } }],
+        or: [{ privacy: { eq: "Public" } }, { privacy: { eq: "Private" } }]
       },
       featuredDeals: [],
+      sort_featured: "Alphabetical",
+      sort_my: "Alphabetical",
+      sort_favorites: "Alphabetical",
+      sort_latest: "Most Recent",
+      loaded: 0
     };
   },
   methods: {
@@ -151,9 +212,9 @@ export default {
             or: [
               { privacy: { eq: "Public" } },
               { privacy: { eq: "Private" } },
-              { owner: { eq: this.$store.state.currentUserID } },
-            ],
-          },
+              { owner: { eq: this.$store.state.currentUserID } }
+            ]
+          }
         })
       );
       this.units = this.units.data.listUnits.items;
@@ -164,8 +225,8 @@ export default {
         graphqlOperation(listDeals, {
           limit: 1000,
           filter: {
-            featured: { eq: "True" },
-          },
+            featured: { eq: "True" }
+          }
         })
       );
       this.featuredDeals = buffer.data.listDeals.items;
@@ -174,7 +235,7 @@ export default {
       this.myDeals = await API.graphql(
         graphqlOperation(listDeals, {
           limit: 1000,
-          filter: { owner: { eq: this.$store.state.currentUserID } },
+          filter: { owner: { eq: this.$store.state.currentUserID } }
         })
       );
       this.myDeals = this.myDeals.data.listDeals.items;
@@ -189,12 +250,13 @@ export default {
             or: [
               { privacy: { eq: "Public" } },
               { privacy: { eq: "Private" } },
-              { owner: { eq: this.$store.state.currentUserID } },
-            ],
-          },
+              { owner: { eq: this.$store.state.currentUserID } }
+            ]
+          }
         })
       );
       this.units = this.units.data.listBuildings.items;
+      this.loaded = this.loaded + 1;
       this.$vs.loading.close();
     },
     getFavorites() {
@@ -207,10 +269,13 @@ export default {
         let dealObject = await API.graphql(
           graphqlOperation(getDeal, { id: item })
         );
-        dealIDS.push(dealObject.data.getDeal);
+
+        if (dealObject.data.getDeal != null)
+          dealIDS.push(dealObject.data.getDeal);
       });
       this.favorites = dealIDS;
-      //console.log(this.deals);
+      console.log(this.favorites);
+      this.loaded = this.loaded + 1;
     },
     remove(index) {
       this.favorites.splice(index, 1);
@@ -218,12 +283,103 @@ export default {
     async getMyDeals() {
       this.myDeals = await API.graphql(
         graphqlOperation(listDeals, {
-          filter: { owner: { eq: this.$store.state.userObject.id } },
+          filter: { owner: { eq: this.$store.state.userObject.id } }
         })
       );
       this.myDeals = this.myDeals.data.listDeals.items;
       //console.log(this.deals);
+      this.loaded = this.loaded + 1;
     },
+    async listAllDeals() {
+      let buffer = await API.graphql(
+        graphqlOperation(listDeals, {
+          limit: 1000,
+          filter: {
+            or: [
+              { privacy: { eq: "Public" } },
+              { privacy: { eq: "Private" } },
+              { owner: { eq: this.$store.state.currentUserID } }
+            ]
+          }
+        })
+      );
+      this.deals = buffer.data.listDeals.items;
+      this.loaded = this.loaded + 1;
+    },
+    dynamicSort(property) {
+      var sortOrder = 1;
+      if (property[0] === "-") {
+        sortOrder = -1;
+        property = property.substr(1);
+      }
+      return function(a, b) {
+        /* next line works with strings and numbers,
+         * and you may want to customize it to your needs
+         */
+        var result = 0;
+        if (property != "dollarValues")
+          result =
+            a[property].toString().toLowerCase() <
+            b[property].toString().toLowerCase()
+              ? -1
+              : a[property].toString().toLowerCase() >
+                b[property].toString().toLowerCase()
+              ? 1
+              : 0;
+        else
+          result =
+            a[property] < b[property] ? -1 : a[property] > b[property] ? 1 : 0;
+        return result * sortOrder;
+      };
+    },
+    sortAlphaFavorites() {
+      this.favorites.sort(this.dynamicSort("title"));
+      console.log("sorted");
+    },
+    sortPriceFavorites() {
+      this.favorites.sort(this.dynamicSort("dollarValues"));
+      console.log("sorted");
+    },
+    sortDateFavorites() {
+      this.favorites.sort(this.dynamicSort("-createdAt"));
+      console.log("sorted");
+    },
+    sortAlphaFeatured() {
+      this.featuredDeals.sort(this.dynamicSort("title"));
+      console.log("sorted");
+    },
+    sortPriceFeatured() {
+      this.featuredDeals.sort(this.dynamicSort("dollarValues"));
+      console.log("sorted");
+    },
+    sortDateFeatured() {
+      this.featuredDeals.sort(this.dynamicSort("-createdAt"));
+      console.log("sorted");
+    },
+    sortAlphaMy() {
+      this.myDeals.sort(this.dynamicSort("title"));
+      console.log("sorted");
+    },
+    sortPriceMy() {
+      this.myDeals.sort(this.dynamicSort("dollarValues"));
+      console.log("sorted");
+    },
+    sortDateMy() {
+      this.myDeals.sort(this.dynamicSort("-createdAt"));
+      console.log("sorted");
+    },
+    sortAlphaLatest() {
+      this.deals.sort(this.dynamicSort("title"));
+      console.log("sorted");
+    },
+    sortPriceLatest() {
+      this.deals.sort(this.dynamicSort("dollarValues"));
+      console.log("sorted");
+    },
+    sortDateLatest() {
+      this.deals.sort(this.dynamicSort("-createdAt"));
+      console.log("sorted");
+    }
   },
   components: {
     HNavMenu,
@@ -232,7 +388,7 @@ export default {
     CondosUnitCard,
     CondosDealCard,
     vSelect,
-    pdf,
+    pdf
   },
   watch: {
     type: function() {
@@ -241,6 +397,36 @@ export default {
       if (this.type == 3) this.active = "developer";
       if (this.type == 4) this.active = "city";
     },
+    sort_featured: function() {
+      console.log("sorted");
+      if (this.sort_featured == "Alphabetical") this.sortAlphaFeatured();
+      if (this.sort_featured == "Price") this.sortPriceFeatured();
+      if (this.sort_featured == "Most Recent") this.sortDateFeatured();
+    },
+    sort_my: function() {
+      console.log("sorted");
+      if (this.sort_my == "Alphabetical") this.sortAlphaMy();
+      if (this.sort_my == "Price") this.sortPriceMy();
+      if (this.sort_my == "Most Recent") this.sortDateMy();
+    },
+    sort_favorites: function() {
+      console.log("sorted");
+      if (this.sort_favorites == "Alphabetical") this.sortAlphaFavorites();
+      if (this.sort_favorites == "Price") this.sortPriceFavorites();
+      if (this.sort_favorites == "Most Recent") this.sortDateFavorites();
+    },
+    sort_latest: function() {
+      console.log("sorted");
+      if (this.sort_latest == "Alphabetical") this.sortAlphaLatest();
+      if (this.sort_latest == "Price") this.sortPriceLatest();
+      if (this.sort_latest == "Most Recent") this.sortDateLatest();
+    },
+    loaded: function() {
+      this.sortDateLatest();
+      this.sortAlphaMy();
+      this.sortAlphaFavorites();
+      this.sortAlphaFeatured();
+    }
   },
   mounted() {
     this.listUnits();
@@ -248,6 +434,11 @@ export default {
     this.getMyDeals();
     this.getFeaturedDeals();
     this.getMyDeals();
-  },
+    this.listAllDeals();
+    this.sortDateLatest();
+    this.sortAlphaMy();
+    this.sortAlphaFavorites();
+    this.sortAlphaFeatured();
+  }
 };
 </script>
