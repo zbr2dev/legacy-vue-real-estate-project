@@ -70,7 +70,7 @@
       <div class="flex justify-around values h-full w-full background-white">
         <span class="w-2/12 first-margin">{{ (capRate * 100).toFixed(2) }}%</span>
         <span class="w-3/12">${{ (noi / 1000).toFixed(0) }}k/mo</span>
-        <span class="w-2/12">67%</span>
+        <span class="w-2/12">{{(totalReturnOnInvestment / bidAmount).toFixed(2)}}%</span>
         <span class="w-3/12">+${{ (allAppreciation / 1000000).toFixed(1) }}m</span>
       </div>
     </template>

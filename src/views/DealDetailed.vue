@@ -599,6 +599,13 @@
         </div>
       </div>
     </div>
+
+    <div class="charts flex flex-wrap w-full justify-between" v-if="investmentType == 1" :key="noi">
+      <doughnut-chart :chartdata="chartData"
+                      :options="options" class="w-5/12" :key="chartAppreciation"></doughnut-chart>
+      <stacked-chart :chartdata="lineData" :options="optionsLines" class="w-5/12" :key="lineChart.noi"></stacked-chart>
+    </div>
+
     <div
       :key="docLinks.length"
       class="w-full flex flex-wrap justify-around"
@@ -1134,6 +1141,8 @@ import pdf from "vue-pdf";
 import { VMoney } from "v-money";
 import Datepicker from "vuejs-datepicker";
 import CondosUnitCard from "../layouts/components/CondosUnitCard.vue";
+import DoughnutChart from "../layouts/components/DoughnutChart.vue";
+import StackedChart from "../layouts/components/StackedChart.vue";
 export default {
   data() {
     return {
@@ -1157,8 +1166,9 @@ export default {
       dollarValuesInitial: 0,
       localDollarValues: 0,
       downPayment: 20,
-      holdPeriod: 5,
+      holdPeriod: 0,
       vacancy: 0,
+        loaded: false,
       starStyle: {
         fullStarColor: "#ed8a19",
         emptyStarColor: "#737373",
@@ -1219,6 +1229,9 @@ export default {
       estRentFormatted: "",
       tradedFor: "",
       moment: "",
+        lineChartNOI: [],
+        lineChartDiscount: [],
+        lineChartAppreciation: [],
       estRentBuffer: 0,
       money: {
         decimal: ".",
@@ -1226,15 +1239,84 @@ export default {
         precision: 2,
         masked: false,
         prefix: "$"
-      }
-    };
+      },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            animation: {
+                animateRotate: false
+            }
+        },
+        chartData: {
+            datasets: [{
+                data: [10, 20, 30]
+            }],
+
+            // These labels appear in the legend and in the tooltips when hovering different arcs
+            labels: [
+                'Discount',
+                'Appreciation',
+                'NOI'
+            ]
+        },
+        optionsLines: {
+            responsive: true,
+            // Can't just just `stacked: true` like the docs say
+            scales: {
+                yAxes: [{
+                    stacked: true,
+                }],
+                xAxes: [{
+                    ticks: {
+                        suggestedMin: 0,
+                        suggestedMax: 60,
+                    }
+                }]
+            },
+            animation: {
+                duration: 750,
+            },
+        },
+        lineChart: {
+          discount: [],
+            noi: [],
+            appreciation: [],
+        },
+        lineData: {
+            datasets: [{
+                label: "Discount",
+                fill: true,
+                borderCapStyle: 'butt',
+                data: 1,
+                backgroundColor: 'rgb(0,166,81)',
+            }, {
+                label: "Appreciation",
+                fill: true,
+                borderCapStyle: 'butt',
+                data: 1,
+                backgroundColor: 'rgb(0,131,64)',
+
+            }, {
+                label: "NOI",
+                fill: true,
+                borderCapStyle: 'butt',
+                data: 1,
+
+                backgroundColor: 'rgb(66,133,244)'
+            }],
+            labels: ['Discount', 'Appreciation', 'NOI']
+        },
+
+    }
   },
   components: {
     StarRating,
     VueSlickCarousel,
     pdf,
     Datepicker,
-    CondosUnitCard
+    CondosUnitCard,
+      DoughnutChart,
+      StackedChart,
   },
   directives: { money: VMoney },
   methods: {
@@ -1250,11 +1332,18 @@ export default {
     },
     async getDeal() {
       this.$vs.loading({ background: "white" });
+        this.holdPeriod = 5;
+        console.log(this.lineChart.discount);
       this.deal = await API.graphql(
         graphqlOperation(getDeal, { id: this.$route.params.id })
       );
       //console.log(this.deal);
       this.deal = this.deal.data.getDeal;
+      this.loaded = true;
+
+      this.lineChart.discount = new Array(60).fill(this.deal.discount);
+        this.lineData.datasets[0].data = this.lineChart.discount;
+      console.log(this.lineChart.discount);
       if (this.deal.userAccess === null) {
         this.deal.userAccess = [];
       }
@@ -1571,7 +1660,35 @@ export default {
       this.debtService;
       this.monthlyPayment;
       this.balanceAfterN;
-    }
+    },
+      noi: function(){
+        this.chartData.datasets[0].data[2] = Math.floor((this.noi / 12) * this.pMonths);
+          this.chartData.datasets[0].data[0] = Math.floor(this.deal.discount);
+          this.lineChart.noi = [];
+          this.lineChart.noi[0] = this.noi / 12;
+          //console.log(this.lineChart.noi[0]);
+          for(let i=1;i<this.pMonths;i++){
+              this.lineChart.noi.push(Math.floor((this.noi / 12) + this.lineChart.noi[i-1]));
+          }
+          //0-discount 1-appr
+          this.lineData.datasets[2].data = this.lineChart.noi;
+          console.log(this.lineData.datasets[2].data);
+      },
+      pMonths: function() {
+          this.chartData.datasets[0].data[2] = Math.floor((this.noi / 12) * this.pMonths);
+          if(this.loaded === true) this.lineChart.discount = new Array(60).fill(this.deal.discount);
+          console.log(this.lineChart.discount);
+      },
+      chartAppreciation: function() {
+        this.chartData.datasets[0].data[1] = Math.floor(this.chartAppreciation);
+          this.lineChart.appreciation = [];
+          for(let i=0;i<this.pMonths;i++){
+        this.lineChart.appreciation.push(Math.floor((this.marketPrice * (Math.pow((1+ (this.projectedAppreciation / 100)), ((i+1) / 12)))) - this.marketPrice))
+          }
+          console.log(this.lineChart.appreciation);
+
+          this.lineData.datasets[1].data = this.lineChart.appreciation;
+      }
   },
   computed: {
     totalReturn() {
@@ -1755,6 +1872,9 @@ export default {
     },
     rentPerSfPerYear() {
       return this.rentalIncome / this.totalSF;
+    },
+    chartAppreciation() {
+      return (this.marketPrice * (Math.pow((1+ (this.projectedAppreciation / 100)), (this.pMonths / 12)))) - this.marketPrice;
     }
   },
   beforeMount() {
