@@ -123,6 +123,14 @@
             class="create"
           ></create-unit>
         </div>
+        <div class="input-wrapper md:w-2/5 w-full" v-if="selectedUnits" v-for="(item,index) in selectedUnits">
+          <vs-input
+              class="w-full"
+              :label-placeholder="'Unit ' + item.nickname + ' quantity'"
+              name="Unit quantity"
+              v-model="unitQuantity[index]"
+          ></vs-input>
+        </div>
         <div
           class="input-wrapper md:w-2/5 w-full"
           v-if="selectedBuilding && selectedUnits.length > 0"
@@ -265,7 +273,7 @@ export default {
       price: "",
       discount: "",
       perUnitPrice: "",
-      loaded: false
+      unitQuantity: [],
     };
   },
   components: {
@@ -300,6 +308,7 @@ export default {
         this.newDeal.dealBuildingId = this.selectedBuilding.id;
         this.newDeal.userAccess = [];
         let ra = this.rentalAssumptions;
+        this.newDeal.unitQuantity = this.unitQuantity;
         if (typeof ra != "number") {
           console.log(this.rentalAssumptions);
           ra = ra.replace(/,/g, "");
@@ -419,6 +428,33 @@ export default {
         }
       }
     },
+
+      dynamicSort(property) {
+          var sortOrder = 1;
+          if (property[0] === "-") {
+              sortOrder = -1;
+              property = property.substr(1);
+          }
+          return function(a, b) {
+              /* next line works with strings and numbers,
+               * and you may want to customize it to your needs
+               */
+              var result = 0;
+              if (property != "dollarValues")
+                  result =
+                      a[property].toString().toLowerCase() <
+                      b[property].toString().toLowerCase()
+                          ? -1
+                          : a[property].toString().toLowerCase() >
+                          b[property].toString().toLowerCase()
+                          ? 1
+                          : 0;
+              else
+                  result =
+                      a[property] < b[property] ? -1 : a[property] > b[property] ? 1 : 0;
+              return result * sortOrder;
+          };
+      },
     async getEditDeal() {
       if (this.$route.params) {
         if (
@@ -448,11 +484,21 @@ export default {
           if (response.data.getDeal.dollarValues % 1 == 0)
             this.manualPrice = response.data.getDeal.dollarValues * 100;
           else this.manualPrice = response.data.getDeal.dollarValues;
+          let checkUnitPrice = 0;
+          let checkDiscount = 0;
+          this.selectedUnits.forEach(item => {
+              checkUnitPrice += item.dealPrice;
+              checkDiscount += (item.price - item.dealPrice)
+          })
+          if(this.newDeal.dollarValues != checkUnitPrice){
           this.overridePrice = true;
+          }
           //console.log(response);
           //console.log(this.manualDiscount);
           //console.log("123456");
           this.loaded = true;
+          console.log(checkDiscount);
+          if(this.newDeal.discount != checkDiscount)
           this.overrideDiscount = true;
           // console.log(this.newDeal.building.units.items);
           //console.log(this.startUnits);
@@ -582,6 +628,9 @@ export default {
     }
   },
   computed: {
+      selectedUnitsLength() {
+          return this.selectedUnits.length;
+      },
     validateForm() {
       return (
         !this.errors.any() &&
@@ -605,6 +654,9 @@ export default {
     }
   },
   watch: {
+      selectedUnitsLength: function() {
+    this.selectedUnits.sort(this.dynamicSort('nickname'));
+},
     selectedUnits: function() {
       //console.log("I'm watch");
       let newSum = 0;

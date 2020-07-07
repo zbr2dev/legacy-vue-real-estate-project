@@ -59,6 +59,9 @@ const mutations = {
     if(state.userObject.accessRequests == null) state.userObject.accessRequests = [];
     state.userObject.accessRequests.push(val);
   },
+  sa(state, val){
+    state.sa = val;
+  },
 
 
   // VxAutoSuggest

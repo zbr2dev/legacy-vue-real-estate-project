@@ -10,6 +10,11 @@
             "StackName": "amplify-condos-newdev-171019",
             "StackId": "arn:aws:cloudformation:us-east-2:972347561772:stack/amplify-condos-newdev-171019/c8733720-b2ff-11ea-a2d4-02860fd3b864",
             "AmplifyAppId": "d2wc2wl61wgxq9"
+        },
+        "categories": {
+            "auth": {
+                "condosd3761e03": {}
+            }
         }
     }
 }

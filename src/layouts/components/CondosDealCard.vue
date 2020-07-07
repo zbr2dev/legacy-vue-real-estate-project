@@ -68,10 +68,14 @@
         <span class="w-3/12">5YR APPR</span>
       </div>
       <div class="flex justify-around values h-full w-full background-white">
-        <span class="w-2/12 first-margin">{{ (capRate * 100).toFixed(2) }}%</span>
-        <span class="w-3/12">${{ (noi / 1000).toFixed(0) }}k/mo</span>
-        <span class="w-2/12">{{(totalReturnOnInvestment / bidAmount).toFixed(2)}}%</span>
-        <span class="w-3/12">+${{ (allAppreciation / 1000000).toFixed(1) }}m</span>
+        <span class="w-2/12 first-margin" v-if="capRate >= 0">{{ (capRate * 100).toFixed(2) }}%</span>
+        <span class="w-2/12 first-margin" v-else>N/A</span>
+        <span class="w-3/12" v-if="noi >= 0">${{ (noi / 1000).toFixed(0) }}k/mo</span>
+        <span class="w-3/12" v-else>N/A</span>
+        <span class="w-2/12" v-if="(totalReturnOnInvestment / bidAmount) >= 0">{{(totalReturnOnInvestment / bidAmount).toFixed(2) * 100}}%</span>
+        <span class="w-2/12" v-else>N/A</span>
+        <span class="w-3/12" v-if="allAppreciation >= 0">+${{ (allAppreciation / 1000000).toFixed(1) }}m</span>
+        <span class="w-3/12" v-else>N/A</span>
       </div>
     </template>
   </vx-card>

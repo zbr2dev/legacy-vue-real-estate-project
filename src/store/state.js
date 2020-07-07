@@ -68,6 +68,7 @@ const state = {
     currentUser             : "default",
     currentUserID           : "default",
     userObject              : {},
+    sa                      : false,
     // Can be used to get current window with
     // Note: Above breakpoint state is for internal use of sidebar & navbar component
     windowWidth: null,

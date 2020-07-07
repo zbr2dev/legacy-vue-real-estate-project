@@ -59,6 +59,7 @@ export const createUser = /* GraphQL */ `
           notificationDenied
           notificationNew
           notificationDigest
+          is_sa
           createdAt
           updatedAt
         }
@@ -167,6 +168,7 @@ export const createUser = /* GraphQL */ `
           rentalAssumptions
           discount
           featured
+          unitQuantity
           createdAt
           updatedAt
         }
@@ -289,6 +291,7 @@ export const createUser = /* GraphQL */ `
           rentalAssumptions
           discount
           featured
+          unitQuantity
           createdAt
           updatedAt
         }
@@ -422,6 +425,7 @@ export const createUser = /* GraphQL */ `
           nextToken
         }
         featured
+        unitQuantity
         createdAt
         updatedAt
       }
@@ -462,6 +466,7 @@ export const createUser = /* GraphQL */ `
         }
         nextToken
       }
+      is_sa
       createdAt
       updatedAt
     }
@@ -525,6 +530,7 @@ export const updateUser = /* GraphQL */ `
           notificationDenied
           notificationNew
           notificationDigest
+          is_sa
           createdAt
           updatedAt
         }
@@ -633,6 +639,7 @@ export const updateUser = /* GraphQL */ `
           rentalAssumptions
           discount
           featured
+          unitQuantity
           createdAt
           updatedAt
         }
@@ -755,6 +762,7 @@ export const updateUser = /* GraphQL */ `
           rentalAssumptions
           discount
           featured
+          unitQuantity
           createdAt
           updatedAt
         }
@@ -888,6 +896,7 @@ export const updateUser = /* GraphQL */ `
           nextToken
         }
         featured
+        unitQuantity
         createdAt
         updatedAt
       }
@@ -928,6 +937,7 @@ export const updateUser = /* GraphQL */ `
         }
         nextToken
       }
+      is_sa
       createdAt
       updatedAt
     }
@@ -991,6 +1001,7 @@ export const deleteUser = /* GraphQL */ `
           notificationDenied
           notificationNew
           notificationDigest
+          is_sa
           createdAt
           updatedAt
         }
@@ -1099,6 +1110,7 @@ export const deleteUser = /* GraphQL */ `
           rentalAssumptions
           discount
           featured
+          unitQuantity
           createdAt
           updatedAt
         }
@@ -1221,6 +1233,7 @@ export const deleteUser = /* GraphQL */ `
           rentalAssumptions
           discount
           featured
+          unitQuantity
           createdAt
           updatedAt
         }
@@ -1354,6 +1367,7 @@ export const deleteUser = /* GraphQL */ `
           nextToken
         }
         featured
+        unitQuantity
         createdAt
         updatedAt
       }
@@ -1394,6 +1408,7 @@ export const deleteUser = /* GraphQL */ `
         }
         nextToken
       }
+      is_sa
       createdAt
       updatedAt
     }
@@ -1509,6 +1524,7 @@ export const createNotification = /* GraphQL */ `
           nextToken
         }
         featured
+        unitQuantity
         createdAt
         updatedAt
       }
@@ -1645,6 +1661,7 @@ export const createNotification = /* GraphQL */ `
           rentalAssumptions
           discount
           featured
+          unitQuantity
           createdAt
           updatedAt
         }
@@ -1671,6 +1688,7 @@ export const createNotification = /* GraphQL */ `
         sentNotifications {
           nextToken
         }
+        is_sa
         createdAt
         updatedAt
       }
@@ -1807,6 +1825,7 @@ export const createNotification = /* GraphQL */ `
           rentalAssumptions
           discount
           featured
+          unitQuantity
           createdAt
           updatedAt
         }
@@ -1833,6 +1852,7 @@ export const createNotification = /* GraphQL */ `
         sentNotifications {
           nextToken
         }
+        is_sa
         createdAt
         updatedAt
       }
@@ -1952,6 +1972,7 @@ export const updateNotification = /* GraphQL */ `
           nextToken
         }
         featured
+        unitQuantity
         createdAt
         updatedAt
       }
@@ -2088,6 +2109,7 @@ export const updateNotification = /* GraphQL */ `
           rentalAssumptions
           discount
           featured
+          unitQuantity
           createdAt
           updatedAt
         }
@@ -2114,6 +2136,7 @@ export const updateNotification = /* GraphQL */ `
         sentNotifications {
           nextToken
         }
+        is_sa
         createdAt
         updatedAt
       }
@@ -2250,6 +2273,7 @@ export const updateNotification = /* GraphQL */ `
           rentalAssumptions
           discount
           featured
+          unitQuantity
           createdAt
           updatedAt
         }
@@ -2276,6 +2300,7 @@ export const updateNotification = /* GraphQL */ `
         sentNotifications {
           nextToken
         }
+        is_sa
         createdAt
         updatedAt
       }
@@ -2395,6 +2420,7 @@ export const deleteNotification = /* GraphQL */ `
           nextToken
         }
         featured
+        unitQuantity
         createdAt
         updatedAt
       }
@@ -2531,6 +2557,7 @@ export const deleteNotification = /* GraphQL */ `
           rentalAssumptions
           discount
           featured
+          unitQuantity
           createdAt
           updatedAt
         }
@@ -2557,6 +2584,7 @@ export const deleteNotification = /* GraphQL */ `
         sentNotifications {
           nextToken
         }
+        is_sa
         createdAt
         updatedAt
       }
@@ -2693,6 +2721,7 @@ export const deleteNotification = /* GraphQL */ `
           rentalAssumptions
           discount
           featured
+          unitQuantity
           createdAt
           updatedAt
         }
@@ -2719,6 +2748,7 @@ export const deleteNotification = /* GraphQL */ `
         sentNotifications {
           nextToken
         }
+        is_sa
         createdAt
         updatedAt
       }
@@ -2946,6 +2976,7 @@ export const createTransaction = /* GraphQL */ `
           rentalAssumptions
           discount
           featured
+          unitQuantity
           createdAt
           updatedAt
         }
@@ -2972,6 +3003,7 @@ export const createTransaction = /* GraphQL */ `
         sentNotifications {
           nextToken
         }
+        is_sa
         createdAt
         updatedAt
       }
@@ -3120,6 +3152,7 @@ export const updateTransaction = /* GraphQL */ `
           rentalAssumptions
           discount
           featured
+          unitQuantity
           createdAt
           updatedAt
         }
@@ -3146,6 +3179,7 @@ export const updateTransaction = /* GraphQL */ `
         sentNotifications {
           nextToken
         }
+        is_sa
         createdAt
         updatedAt
       }
@@ -3294,6 +3328,7 @@ export const deleteTransaction = /* GraphQL */ `
           rentalAssumptions
           discount
           featured
+          unitQuantity
           createdAt
           updatedAt
         }
@@ -3320,6 +3355,7 @@ export const deleteTransaction = /* GraphQL */ `
         sentNotifications {
           nextToken
         }
+        is_sa
         createdAt
         updatedAt
       }
@@ -3409,6 +3445,7 @@ export const createDeveloper = /* GraphQL */ `
           rentalAssumptions
           discount
           featured
+          unitQuantity
           createdAt
           updatedAt
         }
@@ -3601,6 +3638,7 @@ export const createDeveloper = /* GraphQL */ `
           rentalAssumptions
           discount
           featured
+          unitQuantity
           createdAt
           updatedAt
         }
@@ -3627,6 +3665,7 @@ export const createDeveloper = /* GraphQL */ `
         sentNotifications {
           nextToken
         }
+        is_sa
         createdAt
         updatedAt
       }
@@ -3677,6 +3716,7 @@ export const updateDeveloper = /* GraphQL */ `
           rentalAssumptions
           discount
           featured
+          unitQuantity
           createdAt
           updatedAt
         }
@@ -3869,6 +3909,7 @@ export const updateDeveloper = /* GraphQL */ `
           rentalAssumptions
           discount
           featured
+          unitQuantity
           createdAt
           updatedAt
         }
@@ -3895,6 +3936,7 @@ export const updateDeveloper = /* GraphQL */ `
         sentNotifications {
           nextToken
         }
+        is_sa
         createdAt
         updatedAt
       }
@@ -3945,6 +3987,7 @@ export const deleteDeveloper = /* GraphQL */ `
           rentalAssumptions
           discount
           featured
+          unitQuantity
           createdAt
           updatedAt
         }
@@ -4137,6 +4180,7 @@ export const deleteDeveloper = /* GraphQL */ `
           rentalAssumptions
           discount
           featured
+          unitQuantity
           createdAt
           updatedAt
         }
@@ -4163,6 +4207,7 @@ export const deleteDeveloper = /* GraphQL */ `
         sentNotifications {
           nextToken
         }
+        is_sa
         createdAt
         updatedAt
       }
@@ -4567,6 +4612,7 @@ export const createBuilding = /* GraphQL */ `
           notificationDenied
           notificationNew
           notificationDigest
+          is_sa
           createdAt
           updatedAt
         }
@@ -4684,6 +4730,7 @@ export const createBuilding = /* GraphQL */ `
           nextToken
         }
         featured
+        unitQuantity
         createdAt
         updatedAt
       }
@@ -4843,6 +4890,7 @@ export const updateBuilding = /* GraphQL */ `
           notificationDenied
           notificationNew
           notificationDigest
+          is_sa
           createdAt
           updatedAt
         }
@@ -4960,6 +5008,7 @@ export const updateBuilding = /* GraphQL */ `
           nextToken
         }
         featured
+        unitQuantity
         createdAt
         updatedAt
       }
@@ -5119,6 +5168,7 @@ export const deleteBuilding = /* GraphQL */ `
           notificationDenied
           notificationNew
           notificationDigest
+          is_sa
           createdAt
           updatedAt
         }
@@ -5236,6 +5286,7 @@ export const deleteBuilding = /* GraphQL */ `
           nextToken
         }
         featured
+        unitQuantity
         createdAt
         updatedAt
       }
@@ -5406,6 +5457,7 @@ export const createUnit = /* GraphQL */ `
           rentalAssumptions
           discount
           featured
+          unitQuantity
           createdAt
           updatedAt
         }
@@ -5553,6 +5605,7 @@ export const createUnit = /* GraphQL */ `
           nextToken
         }
         featured
+        unitQuantity
         createdAt
         updatedAt
       }
@@ -5682,6 +5735,7 @@ export const updateUnit = /* GraphQL */ `
           rentalAssumptions
           discount
           featured
+          unitQuantity
           createdAt
           updatedAt
         }
@@ -5829,6 +5883,7 @@ export const updateUnit = /* GraphQL */ `
           nextToken
         }
         featured
+        unitQuantity
         createdAt
         updatedAt
       }
@@ -5958,6 +6013,7 @@ export const deleteUnit = /* GraphQL */ `
           rentalAssumptions
           discount
           featured
+          unitQuantity
           createdAt
           updatedAt
         }
@@ -6105,6 +6161,7 @@ export const deleteUnit = /* GraphQL */ `
           nextToken
         }
         featured
+        unitQuantity
         createdAt
         updatedAt
       }
@@ -6227,6 +6284,7 @@ export const createDeal = /* GraphQL */ `
           rentalAssumptions
           discount
           featured
+          unitQuantity
           createdAt
           updatedAt
         }
@@ -6347,6 +6405,7 @@ export const createDeal = /* GraphQL */ `
           notificationDenied
           notificationNew
           notificationDigest
+          is_sa
           createdAt
           updatedAt
         }
@@ -6402,6 +6461,7 @@ export const createDeal = /* GraphQL */ `
         nextToken
       }
       featured
+      unitQuantity
       createdAt
       updatedAt
     }
@@ -6489,6 +6549,7 @@ export const updateDeal = /* GraphQL */ `
           rentalAssumptions
           discount
           featured
+          unitQuantity
           createdAt
           updatedAt
         }
@@ -6609,6 +6670,7 @@ export const updateDeal = /* GraphQL */ `
           notificationDenied
           notificationNew
           notificationDigest
+          is_sa
           createdAt
           updatedAt
         }
@@ -6664,6 +6726,7 @@ export const updateDeal = /* GraphQL */ `
         nextToken
       }
       featured
+      unitQuantity
       createdAt
       updatedAt
     }
@@ -6751,6 +6814,7 @@ export const deleteDeal = /* GraphQL */ `
           rentalAssumptions
           discount
           featured
+          unitQuantity
           createdAt
           updatedAt
         }
@@ -6871,6 +6935,7 @@ export const deleteDeal = /* GraphQL */ `
           notificationDenied
           notificationNew
           notificationDigest
+          is_sa
           createdAt
           updatedAt
         }
@@ -6926,6 +6991,7 @@ export const deleteDeal = /* GraphQL */ `
         nextToken
       }
       featured
+      unitQuantity
       createdAt
       updatedAt
     }
@@ -7011,6 +7077,7 @@ export const createAccessRequest = /* GraphQL */ `
           rentalAssumptions
           discount
           featured
+          unitQuantity
           createdAt
           updatedAt
         }
@@ -7134,6 +7201,7 @@ export const createAccessRequest = /* GraphQL */ `
           rentalAssumptions
           discount
           featured
+          unitQuantity
           createdAt
           updatedAt
         }
@@ -7267,6 +7335,7 @@ export const createAccessRequest = /* GraphQL */ `
           nextToken
         }
         featured
+        unitQuantity
         createdAt
         updatedAt
       }
@@ -7357,6 +7426,7 @@ export const updateAccessRequest = /* GraphQL */ `
           rentalAssumptions
           discount
           featured
+          unitQuantity
           createdAt
           updatedAt
         }
@@ -7480,6 +7550,7 @@ export const updateAccessRequest = /* GraphQL */ `
           rentalAssumptions
           discount
           featured
+          unitQuantity
           createdAt
           updatedAt
         }
@@ -7613,6 +7684,7 @@ export const updateAccessRequest = /* GraphQL */ `
           nextToken
         }
         featured
+        unitQuantity
         createdAt
         updatedAt
       }
@@ -7703,6 +7775,7 @@ export const deleteAccessRequest = /* GraphQL */ `
           rentalAssumptions
           discount
           featured
+          unitQuantity
           createdAt
           updatedAt
         }
@@ -7826,6 +7899,7 @@ export const deleteAccessRequest = /* GraphQL */ `
           rentalAssumptions
           discount
           featured
+          unitQuantity
           createdAt
           updatedAt
         }
@@ -7959,6 +8033,7 @@ export const deleteAccessRequest = /* GraphQL */ `
           nextToken
         }
         featured
+        unitQuantity
         createdAt
         updatedAt
       }
@@ -8082,6 +8157,7 @@ export const createLead = /* GraphQL */ `
           nextToken
         }
         featured
+        unitQuantity
         createdAt
         updatedAt
       }
@@ -8205,6 +8281,7 @@ export const updateLead = /* GraphQL */ `
           nextToken
         }
         featured
+        unitQuantity
         createdAt
         updatedAt
       }
@@ -8328,6 +8405,7 @@ export const deleteLead = /* GraphQL */ `
           nextToken
         }
         featured
+        unitQuantity
         createdAt
         updatedAt
       }

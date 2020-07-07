@@ -1,5 +1,5 @@
 <template>
-  <div class="h-full">
+  <div class="h-full" v-if="this.$store.state.sa">
     <h1>Unit Access Requests</h1>
     <div
       :key="parent_index"
@@ -157,27 +157,21 @@ export default {
   methods: {
     async listMyUnits() {
       this.myUnits = await API.graphql(
-        graphqlOperation(listMyUnits, {
-          filter: { owner: { eq: this.$store.state.userObject.id } },
-        })
+        graphqlOperation(listMyUnits)
       );
       this.myUnits = this.myUnits.data.listUnits.items;
       console.log(this.myUnits);
     },
     async listMyBuildings() {
       this.myBuildings = await API.graphql(
-        graphqlOperation(listMyBuildings, {
-          filter: { owner: { eq: this.$store.state.userObject.id } },
-        })
+        graphqlOperation(listMyBuildings)
       );
       this.myBuildings = this.myBuildings.data.listBuildings.items;
       console.log(this.myBuildings);
     },
     async listMyDeals() {
       this.myDeals = await API.graphql(
-        graphqlOperation(listMyDeals, {
-          filter: { owner: { eq: this.$store.state.userObject.id } },
-        })
+        graphqlOperation(listMyDeals)
       );
       this.myDeals = this.myDeals.data.listDeals.items;
       console.log(this.myDeals);

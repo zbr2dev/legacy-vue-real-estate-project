@@ -26,7 +26,7 @@
             <router-link class="dropdown-link" to="../notifications">Notifications</router-link>
             <vs-chip  color="danger" class="absolute notifications-count notification-count--inner">{{this.$store.state.userObject.notifications.items.length}}</vs-chip>
           </li>
-          <li class="flex py-2 px-4 cursor-pointer hover:bg-primary hover:text-white">
+          <li class="flex py-2 px-4 cursor-pointer hover:bg-primary hover:text-white" v-if="this.$store.state.sa">
             <router-link class="dropdown-link" to="../../access-requests">Access Requests</router-link>
           </li>
           <vs-divider class="m-1"/>

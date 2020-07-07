@@ -28,6 +28,7 @@ type User @model {
   notificationDigest: Boolean
   notifications: [Notification] @connection(name: "UserNotifications")
   sentNotifications: [Notification] @connection(name: "UserSentNotifications")
+  is_sa: Boolean
 }
 
 type Notification @model {
@@ -219,6 +220,7 @@ type Deal @model {
   discount: Float
   notifications: [Notification] @connection(name: "DealNotifications")
   featured: Boolean
+  unitQuantity: [String]
 }
 type AccessRequest @model {
   id: ID!
@@ -237,4 +239,11 @@ type Lead @model {
   deal: Deal! @connection(name: "DealLeads")
   submissionDT: String!
   offerAmount: Float
+}
+
+type UnitDealQuantity {
+  id: ID!
+  unit: Unit
+  deal: Deal
+  quantity: Int
 }

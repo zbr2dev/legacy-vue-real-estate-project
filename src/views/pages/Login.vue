@@ -86,6 +86,7 @@
                 Auth.signIn(this.username, this.password)
                     .then(data => {
                         this.newUser.username = data.username;
+                        console.log(data);
                         this.newUser.id = data.attributes.sub;
                         this.$store.commit("setCurrentUserID", data.attributes.sub);
                         this.newUser.email = data.attributes.email;
@@ -94,7 +95,17 @@
                         API.graphql(graphqlOperation(createUser, {input: this.newUser}));
                         this.$store.commit("log");
                         this.$store.commit("setCurrentUser", data.username);
-                        this.$router.push("/dashboard").catch(() => {
+                        Auth.currentAuthenticatedUser().then(data => {
+                            if(data.signInUserSession.idToken.payload['cognito:groups']){
+                            if(data.signInUserSession.idToken.payload['cognito:groups'].includes("SA")) this.$store.commit("sa", true)
+                            else this.$store.commit("sa", false);
+                            console.log(this.$store.state.sa);
+                            } else {
+                                this.$store.commit("sa", false);
+                            console.log(this.$store.state.sa);
+                            }
+                        })
+                       this.$router.push("/dashboard").catch(() => {
                         });
                     })
                     .catch(err => {
