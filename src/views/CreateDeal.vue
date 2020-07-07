@@ -123,14 +123,14 @@
             class="create"
           ></create-unit>
         </div>
-        <div class="input-wrapper md:w-2/5 w-full" v-if="selectedUnits" v-for="(item,index) in selectedUnits">
+       <!-- <div class="input-wrapper md:w-2/5 w-full" v-if="selectedUnits" v-for="(item,index) in selectedUnits">
           <vs-input
               class="w-full"
               :label-placeholder="'Unit ' + item.nickname + ' quantity'"
               name="Unit quantity"
               v-model="unitQuantity[index]"
           ></vs-input>
-        </div>
+        </div>-->
         <div
           class="input-wrapper md:w-2/5 w-full"
           v-if="selectedBuilding && selectedUnits.length > 0"
@@ -308,7 +308,7 @@ export default {
         this.newDeal.dealBuildingId = this.selectedBuilding.id;
         this.newDeal.userAccess = [];
         let ra = this.rentalAssumptions;
-        this.newDeal.unitQuantity = this.unitQuantity;
+        //this.newDeal.unitQuantity = this.unitQuantity;
         if (typeof ra != "number") {
           console.log(this.rentalAssumptions);
           ra = ra.replace(/,/g, "");

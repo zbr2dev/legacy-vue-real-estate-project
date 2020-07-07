@@ -92,6 +92,12 @@
                         this.newUser.email = data.attributes.email;
                         this.newUser.tel = data.attributes.phone_number;
                         this.newUser.mobile = data.attributes.phone_number;
+                        this.newUser.configured = false;
+                        this.newUser.notificationNew = false;
+                        this.newUser.notificationDigest = true;
+                        this.newUser.notificationGranted = true;
+                        this.newUser.notificationDenied = false;
+                        this.newUser.notificationRequests = true;
                         API.graphql(graphqlOperation(createUser, {input: this.newUser}));
                         this.$store.commit("log");
                         this.$store.commit("setCurrentUser", data.username);

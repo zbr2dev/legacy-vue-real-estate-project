@@ -2,23 +2,33 @@
   <div class="flex flex-wrap justify-between edit-profile">
     <h2 class="ml-3 mb-2 sm:mb-0">Profile picture</h2>
     <div class="sm:flex items-center w-full flex-shrink-0 justify-start profile mt-2">
-      <img :src="userImage" alt="user-img" class="user-img shadow-md rounded-lg block ml-3">
+      <img :src="userImage" alt="user-img" class="user-img shadow-md rounded-lg block ml-3" v-if="this.user.avatar!=null">
+        <img v-else class="user-img shadow-md rounded-lg block ml-3" src="https://www.kindpng.com/picc/m/24-248253_user-profile-default-image-png-clipart-png-download.png">
       <input class="ml-3 mt-2 sm:mt-0" id="uploadAvatar" type="file">
     </div>
+    <div class="w-full lg:w-2/5 xxl:w-3/12 m-3">
     <vs-input
-        class="w-full lg:w-2/5 xxl:w-3/12 m-3"
+        class="w-full"
         color="#707070"
-        label="First name"
-        name="given_name"
+        label="First Name"
+        name="First Name"
         placeholder="Enter your first name"
-        v-model="user.firstName"/>
+        v-model="user.firstName"
+        v-validate="'required'"
+    />
+      <span class="text-danger text-sm">{{ errors.first("First Name") }}</span>
+    </div>
+    <div class="w-full lg:w-2/5 xxl:w-3/12 m-3">
     <vs-input
-        class="w-full lg:w-2/5 xxl:w-3/12 m-3"
+        class="w-full"
         color="#707070"
-        label="Last name"
-        name="family_name"
+        label="Last Name"
+        name="Last Name"
         placeholder="Enter your last name"
-        v-model="user.lastName"/>
+        v-model="user.lastName"
+        v-validate="'required'"/>
+      <span class="text-danger text-sm">{{ errors.first("Last Name") }}</span>
+    </div>
     <div class="flex flex-col w-full lg:w-2/5 xxl:w-3/12 m-3">
       <vs-input
           class="w-full"
@@ -30,26 +40,33 @@
           v-validate="'email'"/>
       <span class="text-danger text-sm">{{errors.first("email")}}</span>
     </div>
+    <div class="w-full lg:w-2/5 xxl:w-3/12 m-3">
     <vs-input
-        class="w-full lg:w-2/5 xxl:w-3/12 m-3"
+        class="w-full"
         color="#707070"
         label="Mobile Phone Number"
         name="mobile_phone_number"
-        placeholder="Enter your mobile phone number"
+        placeholder="Enter your mobile phone number(optional)"
         v-model="user.mobile"/>
+    </div>
+
+    <div class="w-full lg:w-2/5 xxl:w-3/12 m-3">
     <vs-input
-        class="w-full lg:w-2/5 xxl:w-3/12 m-3"
+        class="w-full"
         color="#707070"
         label="Phone Number"
-        name="phone_number"
+        name="Phone Number"
         placeholder="Enter your phone number"
-        v-model="user.tel"/>
+        v-model="user.tel"
+        v-validate="'required'"/>
+        <span class="text-danger text-sm">{{errors.first("Phone Number")}}</span>
+    </div>
     <div class="w-full flex flex-col justify-center mt-8">
       <h4>Edit your newsletter</h4>
       <vs-textarea v-model="user.newsletter"/>
     </div>
     <div class="w-full flex justify-center mt-8">
-      <vs-button @click="updateUser()" class="float-right rounded-full sign-in-button" color="#fbbf81" size="large">
+      <vs-button :disabled="!validateForm" @click="updateUser()" class="float-right rounded-full sign-in-button" color="#fbbf81" size="large">
         Save
       </vs-button>
     </div>
@@ -86,12 +103,20 @@
         methods: {
             async getCurrentUser() {
                 this.user = this.$store.state.userObject;
-                if (this.user.newsletter == null) this.user.newsletter = "Hi! My name is " + this.user.firstName + " " + this.user.lastName;
+                if (this.user.newsletter == null) this.user.newsletter = "Hi! I'm " + this.user.username;
+                if(this.$store.state.userObject.configured === false) this.$vs.notify({
+                    color: "danger",
+                    title: "Set Up",
+                    text: "Please set up your profile for the first time. First Name, Last Name and Phone Number are required",
+                    position:'top-center'
+                });
+                if(this.user.avatar!=null){
                 Storage.get(this.user.avatar)
                     .then(result => {
                         this.userImage = result;
                     });
-                //console.log(this.user);
+                }
+                console.log(this.validateForm);
             },
             async updateUser() {
                 this.$vs.loading({background: "white"});
@@ -101,7 +126,9 @@
                 updatedUser.lastName = this.user.lastName;
                 updatedUser.email = this.user.email;
                 updatedUser.mobile = this.user.mobile;
+                updatedUser.tel = this.user.tel;
                 updatedUser.newsletter = this.user.newsletter;
+                if(this.$store.state.userObject.configured === false && updatedUser.firstName && updatedUser.lastName && updatedUser.tel) updatedUser.configured = true;
                 //console.log(updatedUser.newsletter);
                 let selectedFile = document.getElementById("uploadAvatar").files;
                 //console.log(selectedFile[0]);
@@ -118,9 +145,14 @@
                 let mergeUser = {...this.$store.state.userObject, ...this.user};
                 //console.log(mergeUser);
                 this.$store.commit("setUserObject", mergeUser);
+                console.log(this.$store.state.userObject);
                 if (selectedFile[0]) {
                     setTimeout(this.waitUpload, 10000);
-                } else this.$vs.loading.close();
+                    this.$router.push('../../../dashboard')
+                } else {
+                    this.$vs.loading.close();
+                    this.$router.push('../../../dashboard')
+                }
             },
             waitUpload() {
                 this.$router.go(0);
@@ -134,7 +166,16 @@
         components: {
             Datepicker, vSelect
         },
-        computed: {}
+        computed: {
+            validateForm() {
+                return !this.errors.any() && this.user.firstName && this.user.lastName && this.user.tel;
+            }
+        },
+        watch: {
+            user: function() {
+                console.log(this.validateForm);
+            }
+        }
     };
 </script>
 

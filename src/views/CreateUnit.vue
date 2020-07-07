@@ -185,31 +185,46 @@
         directives: {money: VMoney},
         watch: {
           managementFormatted: function(){
-              let buffer = this.managementFormatted.replace(/,/g, "");
+              let buffer = this.managementFormatted;
+              if(typeof(this.managementFormatted) == 'string'){
+              buffer = this.managementFormatted.replace(/,/g, "");
+              }
               buffer = parseFloat(buffer);
               this.management = buffer;
               console.log(this.management);
           },
                 insuranceFormatted: function(){
-              let buffer = this.insuranceFormatted.replace(/,/g, "");
+                    let buffer = this.insuranceFormatted
+                    if(typeof(this.insuranceFormatted) == 'string'){
+              buffer = this.insuranceFormatted.replace(/,/g, "");
+                    }
               buffer = parseFloat(buffer);
               this.insurance = buffer;
               console.log(this.insurance);
           },
                 repairFormatted: function(){
-              let buffer = this.repairFormatted.replace(/,/g, "");
+                    let buffer = this.repairFormatted
+                    if(typeof(this.repairFormatted) == 'string') {
+                        buffer = this.repairFormatted.replace(/,/g, "");
+                    }
               buffer = parseFloat(buffer);
               this.repair = buffer;
               console.log(this.repair);
           },
                 propertyTaxFormatted: function(){
-              let buffer = this.propertyTaxFormatted.replace(/,/g, "");
-              buffer = parseFloat(buffer);
+                    let buffer = this.propertyTaxFormatted
+                    if(typeof(this.propertyTaxFormatted) == 'string') {
+                        buffer = this.propertyTaxFormatted.replace(/,/g, "");
+                         buffer = parseFloat(buffer);
+                    }
               this.property = buffer;
               console.log(this.property);
           },
           price: function(){
-              let buffer = this.price.replace(/,/g, "");
+              let buffer = this.price
+              if(typeof(this.price) == 'string') {
+                  buffer = this.price.replace(/,/g, "");
+              }
               buffer = parseFloat(buffer);
               this.newUnit.price = buffer;
               console.log(this.price);
@@ -218,7 +233,10 @@
         },
         computed: {
           perSfPrice() {
-            let buffer = this.price.replace(/,/g, "");
+              let buffer = this.price
+              if(typeof(this.price) == 'string') {
+                  buffer = this.price.replace(/,/g, "");
+              }
             buffer = parseFloat(buffer);
             if(this.newUnit.squareFootage != 0){
             return buffer / this.newUnit.squareFootage;
@@ -236,7 +254,7 @@
             },
             async createUnit() {
                 if (this.$route.params.mode != "edit") {
-                  
+                    delete this.newUnit.deals; //temp
                     delete this.newUnit.createdAt;
                     delete this.newUnit.updatedAt;
                     this.createNewUnit = this.newUnit;
@@ -281,7 +299,7 @@
                         this.$router.push("../../devtools/3/create");
                     }
                 } else {
-                  
+                    delete this.newUnit.deals; // temp
                     delete this.newUnit.createdAt;
                     delete this.newUnit.updatedAt;
                     let unitInput = this.newUnit;
@@ -351,9 +369,9 @@
                 }
             },
             async getUnit() {
-                if (this.$route.params.mode == "edit" && this.dealMode == 'false') {
+                if (this.$route.params.mode == "edit") {
                     let buffer = await API.graphql(graphqlOperation(getUnit, {id: this.$route.params.id}));
-                    //console.log(buffer);
+                    console.log(buffer);
                     buffer = buffer.data.getUnit;
                     this.newUnit = buffer;
                     if(this.newUnit.price % 1 == 0)
@@ -366,11 +384,11 @@
                     this.selectedPrivacy = buffer.privacy;
                     this.selectedAmenities = buffer.amenities;
                     this.selectedViews = buffer.views;
-
+                    console.log(buffer);
                     if(buffer.propertyTaxSF % 1 == 0)
                     this.propertyFormatted = buffer.propertyTaxSF * 100;
                     else this.propertyTaxFormatted = buffer.propertyTaxSF;
-
+                    console.log(this.propertyTaxFormatted);
                     if(buffer.management % 1 == 0)
                     this.managementFormatted = buffer.managementSF * 100;
                     else this.managementFormatted = buffer.managementSF;

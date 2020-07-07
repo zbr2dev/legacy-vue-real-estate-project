@@ -29,6 +29,7 @@ type User @model {
   notifications: [Notification] @connection(name: "UserNotifications")
   sentNotifications: [Notification] @connection(name: "UserSentNotifications")
   is_sa: Boolean
+  configured: Boolean
 }
 
 type Notification @model {
@@ -194,6 +195,7 @@ type Unit @aws_api_key @aws_cognito_user_pools @model {
   propertyTaxSF: Float
   insuranceSF: Float
   repairSF: Float
+  deals: [UnitDealQuantity] @connection(name:"UnitDeals")
 }
 type Deal @model {
   id: ID!
@@ -221,6 +223,7 @@ type Deal @model {
   notifications: [Notification] @connection(name: "DealNotifications")
   featured: Boolean
   unitQuantity: [String]
+  units: [UnitDealQuantity] @connection(name:"DealUnitsQuantity")
 }
 type AccessRequest @model {
   id: ID!
@@ -241,9 +244,9 @@ type Lead @model {
   offerAmount: Float
 }
 
-type UnitDealQuantity {
+type UnitDealQuantity @model{
   id: ID!
-  unit: Unit
-  deal: Deal
+  unit: Unit @connection(name:"UnitDeals")
+  deal: Deal @connection(name:"DealUnitsQuantity")
   quantity: Int
 }

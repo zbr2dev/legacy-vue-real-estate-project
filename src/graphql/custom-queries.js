@@ -1135,6 +1135,7 @@ export const getUserNotifications = /* GraphQL */ `
       username
       email
       tel
+      configured
       mobile
       developer {
         id
