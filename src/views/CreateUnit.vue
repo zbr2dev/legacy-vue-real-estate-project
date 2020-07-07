@@ -369,7 +369,7 @@
                 }
             },
             async getUnit() {
-                if (this.$route.params.mode == "edit") {
+                if (this.$route.params.mode == "edit" && this.dealMode == false) {
                     let buffer = await API.graphql(graphqlOperation(getUnit, {id: this.$route.params.id}));
                     console.log(buffer);
                     buffer = buffer.data.getUnit;
