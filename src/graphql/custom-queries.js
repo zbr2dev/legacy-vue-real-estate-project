@@ -932,6 +932,18 @@ export const editDeal = /* GraphQL */ `
       discount
       offeringMemorandum
       otherDocs
+      units{
+      items
+      {
+      id
+      quantity
+      index
+      unit{
+      id
+      nickname
+      }
+      }
+      }
       building {
         id
         community {

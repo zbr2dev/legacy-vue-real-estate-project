@@ -123,14 +123,14 @@
             class="create"
           ></create-unit>
         </div>
-       <!-- <div class="input-wrapper md:w-2/5 w-full" v-if="selectedUnits" v-for="(item,index) in selectedUnits">
+        <div class="input-wrapper md:w-2/5 w-full" v-if="selectedUnits" v-for="(item,index) in selectedUnits">
           <vs-input
               class="w-full"
               :label-placeholder="'Unit ' + item.nickname + ' quantity'"
               name="Unit quantity"
               v-model="unitQuantity[index]"
           ></vs-input>
-        </div>-->
+        </div>
         <div
           class="input-wrapper md:w-2/5 w-full"
           v-if="selectedBuilding && selectedUnits.length > 0"
@@ -223,7 +223,7 @@
 </template>
 
 <script>
-import { createDeal, updateDeal, updateUnit } from "../graphql/mutations";
+import { createDeal, updateDeal, updateUnit, createUnitDealQuantity, deleteUnitDealQuantity } from "../graphql/mutations";
 import { editDeal } from "../graphql/custom-queries";
 import { listBuildingsCreate } from "../graphql/custom-queries";
 import { API, graphqlOperation, Storage } from "aws-amplify";
@@ -338,9 +338,16 @@ export default {
         const dealContext = await API.graphql(
           graphqlOperation(createDeal, { input: this.newDeal })
         );
-        this.selectedUnits.forEach(async function(unit) {
+          let quantityArray = this.unitQuantity;
+        this.selectedUnits.forEach(async function(unit,index){
           unit.unitDealId = dealContext.data.createDeal.id;
           await API.graphql(graphqlOperation(updateUnit, { input: unit }));
+          let quantityInput = {};
+          quantityInput.unitDealQuantityUnitId = unit.id;
+          quantityInput.unitDealQuantityDealId = dealContext.data.createDeal.id;
+          quantityInput.quantity = quantityArray[index];
+          quantityInput.index = index;
+          await API.graphql(graphqlOperation(createUnitDealQuantity, {input: quantityInput}))
         });
         this.$router.push("../../devtools/5/create");
       } else {
@@ -389,10 +396,22 @@ export default {
         const dealContext = await API.graphql(
           graphqlOperation(updateDeal, { input: updateInput })
         );
-        this.selectedUnits.forEach(async function(unit) {
+        let quantityArray = this.unitQuantity;
+        this.selectedUnits.forEach(async function(unit,index) {
           unit.unitDealId = dealContext.data.updateDeal.id;
           await API.graphql(graphqlOperation(updateUnit, { input: unit }));
+            let quantityInput = {};
+            quantityInput.unitDealQuantityUnitId = unit.id;
+            quantityInput.unitDealQuantityDealId = unit.unitDealId;
+            quantityInput.quantity = quantityArray[index];
+            quantityInput.index = index;
+            await API.graphql(graphqlOperation(createUnitDealQuantity, {input: quantityInput}))
         });
+        this.newDeal.units.items.forEach(async function(unit, index){
+            let deleteInput = {};
+            deleteInput.id = unit.id;
+            await API.graphql(graphqlOperation(deleteUnitDealQuantity, {input: deleteInput}));
+          });
         this.compareUnits();
         if (this.unitsToDelete.length > 0) {
           this.unitsToDelete.forEach(async function(unit) {
@@ -439,18 +458,7 @@ export default {
               /* next line works with strings and numbers,
                * and you may want to customize it to your needs
                */
-              var result = 0;
-              if (property != "dollarValues")
-                  result =
-                      a[property].toString().toLowerCase() <
-                      b[property].toString().toLowerCase()
-                          ? -1
-                          : a[property].toString().toLowerCase() >
-                          b[property].toString().toLowerCase()
-                          ? 1
-                          : 0;
-              else
-                  result =
+              var result =
                       a[property] < b[property] ? -1 : a[property] > b[property] ? 1 : 0;
               return result * sortOrder;
           };
@@ -470,7 +478,17 @@ export default {
           );
           //console.log(response);
           this.newDeal = response.data.getDeal;
+          console.log(this.newDeal);
           if (this.newDeal.title == null) this.newDeal.title = "Deal";
+          if(this.newDeal.units.items.length > 0){
+              console.log(this.newDeal.units.items);
+              this.newDeal.units.items.sort(this.dynamicSort('index'))
+              console.log(this.newDeal.units.items);
+              this.newDeal.units.items.forEach((unit,index) => {
+                this.unitQuantity[index] = unit.quantity;
+                console.log(this.unitQuantity);
+              })
+          }
           this.selectedBuilding = [];
           this.selectedBuilding[0] = {};
           this.selectedBuilding[0].name = this.newDeal.building.name;
@@ -642,12 +660,12 @@ export default {
     rentalAssumptions: {
       get: function() {
         let newRental = 0;
-        this.selectedUnits.forEach(function(item) {
-          //console.log(item);
-          newRental = newRental + item.rentalAssumptions;
-          //console.log(newRental);
+        this.selectedUnits.forEach(function(item,index) {
+            //console.log(item);
+            newRental = newRental + item.rentalAssumptions;
+            //console.log(newRental);
+            //console.log(newRental);
         });
-        //console.log(newRental);
         return newRental;
       },
       set: function() {}

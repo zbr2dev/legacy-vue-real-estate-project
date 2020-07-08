@@ -86,7 +86,7 @@
           </span>
           <span class="info-display">
             <span class="font-bold">Avg Unit SF:</span>
-            {{ totalSF / this.deal.unitNumbers.items.length }} sf
+            {{ totalSF / (this.unitCount) }} sf
           </span>
           <span class="info-display">
             <span class="font-bold">Average Rent Per Unit Per Month:</span>
@@ -363,9 +363,16 @@
                   this.$route.params.id
                 )
             "
-            @click="requestAccess()"
+            @click="popupActive = true"
             class="self-center w-full text-lg lg:w-1/2"
           >Request Access</vs-button>
+          <vs-popup class="agree-popup"  title="Request access" :active.sync="popupActive">
+            <p>
+              Do you really want to request access to this deal?
+            </p>
+            <vs-checkbox v-model="agree">I agree</vs-checkbox>
+            <vs-button :disabled="!agree" @click="requestAccess()" color="primary" type="filled">Request Access</vs-button>
+          </vs-popup>
           <span
             class="self-center mt-2 text-lg"
             v-if="
@@ -599,13 +606,13 @@
         </div>
       </div>
     </div>
-
+    <div class="charts-wrapper w-full" :key="pMonths">
     <div class="charts flex flex-wrap w-full justify-between" v-if="investmentType == 1" :key="noi">
       <doughnut-chart :chartdata="chartData"
-                      :options="options" class="w-5/12" :key="chartAppreciation"></doughnut-chart>
-      <stacked-chart :chartdata="lineData" :options="optionsLines" class="w-5/12" :key="lineChart.noi"></stacked-chart>
+                      :options="options" class="w-full lg:w-5/12" :key="chartAppreciation"></doughnut-chart>
+      <stacked-chart :chartdata="lineData" :options="optionsLines" class="w-full lg:w-5/12" :key="lineData.datasets[2].data"></stacked-chart>
     </div>
-
+    </div>
     <div
       :key="docLinks.length"
       class="w-full flex flex-wrap justify-around"
@@ -1219,6 +1226,8 @@ export default {
       personalInvestmentTarget: 0,
       customRent: 0,
       customRentFormatted: 0,
+      popupActive: false,
+      agree: false,
       saleSF: "",
       saleTotal: "",
       lastSale: "",
@@ -1260,6 +1269,22 @@ export default {
             ]
         },
         optionsLines: {
+            tooltips: {
+                callbacks: {
+                    label: function(tooltipItem, data) {
+                        var label = data.datasets[tooltipItem.datasetIndex].label || '';
+
+                        if (label) {
+                            label += ': ';
+                        }
+                        label += tooltipItem.yLabel.toLocaleString("en-US", {
+                            style: "currency",
+                            currency: "USD"
+                        });
+                        return label;
+                    }
+                }
+            },
             responsive: true,
             // Can't just just `stacked: true` like the docs say
             scales: {
@@ -1286,25 +1311,25 @@ export default {
             datasets: [{
                 label: "Discount",
                 fill: true,
-                borderCapStyle: 'butt',
+                borderCapStyle: 'round',
                 data: 1,
                 backgroundColor: 'rgb(0,166,81)',
             }, {
                 label: "Appreciation",
                 fill: true,
-                borderCapStyle: 'butt',
+                borderCapStyle: 'round',
                 data: 1,
                 backgroundColor: 'rgb(0,131,64)',
 
             }, {
                 label: "NOI",
                 fill: true,
-                borderCapStyle: 'butt',
+                borderCapStyle: 'round',
                 data: 1,
 
                 backgroundColor: 'rgb(66,133,244)'
             }],
-            labels: ['Discount', 'Appreciation', 'NOI']
+            labels: ['1', '2', 'NOI']
         },
 
     }
@@ -1330,6 +1355,32 @@ export default {
         this.deal.owner === this.$store.state.userObject.id
       );
     },
+      dynamicSort(property) {
+          var sortOrder = 1;
+          if (property[0] === "-") {
+              sortOrder = -1;
+              property = property.substr(1);
+          }
+          return function(a, b) {
+              /* next line works with strings and numbers,
+               * and you may want to customize it to your needs
+               */
+              var result = 0;
+              if (property != "index")
+                  result =
+                      a[property].toString().toLowerCase() <
+                      b[property].toString().toLowerCase()
+                          ? -1
+                          : a[property].toString().toLowerCase() >
+                          b[property].toString().toLowerCase()
+                          ? 1
+                          : 0;
+              else
+                  result =
+                      a[property] < b[property] ? -1 : a[property] > b[property] ? 1 : 0;
+              return result * sortOrder;
+          };
+      },
     async getDeal() {
       this.$vs.loading({ background: "white" });
         this.holdPeriod = 5;
@@ -1358,9 +1409,15 @@ export default {
       if (this.deal.rentalAssumptions % 1 == 0)
         this.estRentFormatted = this.deal.rentalAssumptions * 1200;
       else this.estRentFormatted = this.deal.rentalAssumptions * 12;
+        this.deal.unitNumbers.items.sort(this.dynamicSort('nickname'));
+        this.deal.units.items.sort(this.dynamicSort('index'));
       this.deal.unitNumbers.items.forEach((item, index) => {
+          for(let i=0; i<this.deal.units.items[index].quantity;i++){
         sf = sf + item.squareFootage;
+              console.log(sf);
+              console.log("I'm counting");
         mp = mp + item.price;
+          }
         if (item.images.length > 0) {
           item.images.forEach(function(item) {
             Storage.get(item).then(result => {
@@ -1402,6 +1459,8 @@ export default {
       this.localDollarValues = this.deal.dollarValues / 100000;
       this.$vs.loading.close();
       this.totalSF = sf;
+      console.log(this.totalSF);
+      console.log("I'm total");
       this.marketPrice = mp;
       //console.log(this.deal.createdDate);
       this.deal.createdDate = this.deal.createdDate.split(".").map(Number);
@@ -1452,6 +1511,7 @@ export default {
       await API.graphql(
         graphqlOperation(createNotification, { input: notificationInput })
       );
+      this.popupActive = false;
     },
     printLinks() {
       //console.log(this.memorandumLink);
@@ -1677,7 +1737,11 @@ export default {
       pMonths: function() {
           this.chartData.datasets[0].data[2] = Math.floor((this.noi / 12) * this.pMonths);
           if(this.loaded === true) this.lineChart.discount = new Array(60).fill(this.deal.discount);
-          console.log(this.lineChart.discount);
+          this.lineData.labels = new Array(this.pMonths);
+          this.lineData.datasets[0].data = new Array(this.pMonths).fill(this.deal.discount)
+          for(let i = 0; i<this.pMonths; i++)
+            this.lineData.labels[i] = i+1;
+          console.log(this.lineData.discount);
       },
       chartAppreciation: function() {
         this.chartData.datasets[0].data[1] = Math.floor(this.chartAppreciation);
@@ -1792,13 +1856,13 @@ export default {
       return this.deal.discount / this.marketPrice;
     },
     moRentUnit() {
-      return this.rentalIncome / this.deal.unitNumbers.items.length / 12;
+      return this.rentalIncome / (this.unitCount) / 12;
     },
     rentPerSF() {
       //console.log(this.moRentUnit);
-      //console.log(this.totalSF / this.deal.unitNumbers.items.length)
+      //console.log(this.totalSF / (this.unitCount))
       return (
-        this.moRentUnit / (this.totalSF / this.deal.unitNumbers.items.length)
+        this.moRentUnit / (this.totalSF / (this.unitCount))
       );
     },
     salePerSF() {
@@ -1875,7 +1939,15 @@ export default {
     },
     chartAppreciation() {
       return (this.marketPrice * (Math.pow((1+ (this.projectedAppreciation / 100)), (this.pMonths / 12)))) - this.marketPrice;
-    }
+    },
+      unitCount() {
+        let counter = 0;
+        this.deal.units.items.forEach( (unit) => {
+            counter += unit.quantity;
+        })
+          console.log(counter);
+        return counter;
+      }
   },
   beforeMount() {
     this.getDeal();
@@ -2311,4 +2383,16 @@ export default {
   margin: 5px;
   margin-left: 0;
 }
+
+  .agree-popup{
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+  }
+  .con-vs-popup .vs-popup--content{
+    height: 150px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
 </style>

@@ -2670,6 +2670,7 @@ export const getUnit = /* GraphQL */ `
         items {
           id
           quantity
+          index
           createdAt
           updatedAt
         }
@@ -3079,6 +3080,7 @@ export const getDeal = /* GraphQL */ `
         items {
           id
           quantity
+          index
           createdAt
           updatedAt
         }
@@ -4102,6 +4104,7 @@ export const getUnitDealQuantity = /* GraphQL */ `
         updatedAt
       }
       quantity
+      index
       createdAt
       updatedAt
     }
@@ -4184,6 +4187,7 @@ export const listUnitDealQuantitys = /* GraphQL */ `
           updatedAt
         }
         quantity
+        index
         createdAt
         updatedAt
       }

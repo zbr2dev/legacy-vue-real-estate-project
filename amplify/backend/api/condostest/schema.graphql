@@ -249,4 +249,5 @@ type UnitDealQuantity @model{
   unit: Unit @connection(name:"UnitDeals")
   deal: Deal @connection(name:"DealUnitsQuantity")
   quantity: Int
+  index: Int
 }

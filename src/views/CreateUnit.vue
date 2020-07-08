@@ -108,7 +108,7 @@
       })}} / SF</span>
           </div>
         <vs-button :disabled="!validateForm" @click="createUnit()" class="sm:w-1/4 mt-2"
-                   v-if="this.$route.params.mode != 'edit'">Create Unit
+                   v-if="this.$route.params.mode != 'edit' || this.dealMode == true">Create Unit
         </vs-button>
         <vs-button :disabled="!validateForm" @click="createUnit()" class="sm:w-1/4 mt-2" v-else>Update Unit</vs-button>
       </div>
@@ -253,7 +253,7 @@
                 //console.log(parseFloat(this.newUnit.price));
             },
             async createUnit() {
-                if (this.$route.params.mode != "edit") {
+                if (this.$route.params.mode != "edit" || this.dealMode == true) {
                     delete this.newUnit.deals; //temp
                     delete this.newUnit.createdAt;
                     delete this.newUnit.updatedAt;

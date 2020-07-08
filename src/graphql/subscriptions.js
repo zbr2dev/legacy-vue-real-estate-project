@@ -5603,6 +5603,7 @@ export const onCreateUnit = /* GraphQL */ `
         items {
           id
           quantity
+          index
           createdAt
           updatedAt
         }
@@ -5890,6 +5891,7 @@ export const onUpdateUnit = /* GraphQL */ `
         items {
           id
           quantity
+          index
           createdAt
           updatedAt
         }
@@ -6177,6 +6179,7 @@ export const onDeleteUnit = /* GraphQL */ `
         items {
           id
           quantity
+          index
           createdAt
           updatedAt
         }
@@ -6449,6 +6452,7 @@ export const onCreateDeal = /* GraphQL */ `
         items {
           id
           quantity
+          index
           createdAt
           updatedAt
         }
@@ -6721,6 +6725,7 @@ export const onUpdateDeal = /* GraphQL */ `
         items {
           id
           quantity
+          index
           createdAt
           updatedAt
         }
@@ -6993,6 +6998,7 @@ export const onDeleteDeal = /* GraphQL */ `
         items {
           id
           quantity
+          index
           createdAt
           updatedAt
         }
@@ -8671,6 +8677,7 @@ export const onCreateUnitDealQuantity = /* GraphQL */ `
         updatedAt
       }
       quantity
+      index
       createdAt
       updatedAt
     }
@@ -8916,6 +8923,7 @@ export const onUpdateUnitDealQuantity = /* GraphQL */ `
         updatedAt
       }
       quantity
+      index
       createdAt
       updatedAt
     }
@@ -9161,6 +9169,7 @@ export const onDeleteUnitDealQuantity = /* GraphQL */ `
         updatedAt
       }
       quantity
+      index
       createdAt
       updatedAt
     }
