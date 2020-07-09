@@ -27,8 +27,8 @@
         <h4 class="text-white text-center mb-4 deal-title">{{ deal.title }}</h4>
         <h5
           class="text-white text-center mb-2 unit-count"
-          v-if="deal.unitNumbers != null"
-        >{{ deal.unitNumbers.items.length }} Units</h5>
+          v-if="deal.units != null"
+        >{{ unitCount }} Units</h5>
         <h4 class="text-white text-center mb-2 unit-count">
           {{
           deal.dollarValues.toLocaleString("en-US", {
@@ -243,9 +243,9 @@ export default {
       if (this.deal.rentalAssumptions % 1 == 0)
         this.estRentFormatted = this.deal.rentalAssumptions * 1200;
       else this.estRentFormatted = this.deal.rentalAssumptions * 12;
-      this.deal.unitNumbers.items.forEach((item, index) => {
-        sf = sf + item.squareFootage;
-        mp = mp + item.price;
+      this.deal.units.items.forEach((item, index) => {
+        sf = sf + (item.unit.squareFootage * item.quantity);
+        mp = mp + (item.unit.price * item.quantity);
       });
       let dv = this.deal.dollarValues;
       this.dollarValuesInitial = dv.toFixed(2);
@@ -304,176 +304,203 @@ export default {
     }
   },
   computed: {
-    totalReturn() {
-      return (
-        this.deal.dollarValues *
-        Math.pow(1 + this.projectedAppreciation / 100, this.holdPeriod).toFixed(
-          2
-        )
-      ).toLocaleString("en-US", {
-        style: "currency",
-        currency: "USD"
-      });
-    },
-    loanAmount() {
-      //console.log((this.deal.dollarValues - this.bidAmount).toLocaleString("en-US", {style: "currency", currency: "USD"}));
-      return 0;
-    },
-    loanTerm() {
-      //console.log(this.term * 12);
-      return this.term * 12;
-    },
-    pMonths() {
-      //console.log(this.holdPeriod * 12);
-      return this.holdPeriod * 12;
-    },
-    monthlyRate() {
-      //console.log(this.interestRate / 12);
-      return this.interestRate / 12;
-    },
-    debtService() {
-      //console.log(this.loanAmount * ((this.monthlyRate * Math.pow((1 + this.monthlyRate), this.loanTerm)) / ((Math.pow((1 + this.monthlyRate), this.loanTerm) - 1) * this.pMonths)))
-      return (
-        this.loanAmount *
-        ((this.monthlyRate * Math.pow(1 + this.monthlyRate, this.loanTerm)) /
-          (Math.pow(1 + this.monthlyRate, this.loanTerm) - 1)) *
-        this.pMonths
-      );
-    },
-    monthlyPayment() {
-      //console.log(this.loanAmount * ((this.monthlyRate * (1 + this.monthlyRate) * this.pMonths) / (((1 + this.monthlyRate) * this.pMonths) - 1)));
-      return (
-        this.loanAmount *
-        ((this.monthlyRate * (1 + this.monthlyRate) * this.pMonths) /
-          ((1 + this.monthlyRate) * this.pMonths - 1))
-      );
-    },
-    balanceAfterN() {
-      //console.log(this.loanAmount * (Math.pow((1 + this.loanAmount), this.loanTerm) - ((Math.pow((1 + this.monthlyRate), this.pMonths)) / ((Math.pow((1 + this.monthlyRate), this.loanTerm)) - 1))))
-      return (
-        (this.loanAmount *
-          (Math.pow(1 + this.monthlyRate, this.loanTerm) -
-            Math.pow(1 + this.monthlyRate, this.pMonths))) /
-        (Math.pow(1 + this.monthlyRate, this.loanTerm) - 1)
-      );
-    },
-    mortgage() {
-      return this.monthlyPayment * 12;
-    },
-    totalOperatingExpenses() {
-      if (this.investmentType === 1)
-        return (
-          this.mortgage +
-          this.repairs +
-          this.management +
-          this.propertyTax +
-          this.insurance
-        );
-      else
-        return (
-          this.mortgage +
-          this.repairs +
-          this.management +
-          this.propertyTax +
-          this.insurance
-        );
-    },
-    rentalIncome() {
-      return this.deal.rentalAssumptions * 12;
-    },
-    noi() {
-      console.log(this.rentalIncome);
-      console.log(this.totalOperatingExpenses);
-      return this.rentalIncome - this.totalOperatingExpenses;
-    },
-    capRate() {
-      return (this.noi + this.mortgage) / this.deal.dollarValues;
-    },
-    purchaseDiscount() {
-      return this.deal.discount / this.marketPrice;
-    },
-    moRentUnit() {
-      return this.rentalIncome / this.deal.unitNumbers.items.length / 12;
-    },
-    rentPerSF() {
-      //console.log(this.moRentUnit);
-      //console.log(this.totalSF / this.deal.unitNumbers.items.length)
-      return (
-        this.moRentUnit / (this.totalSF / this.deal.unitNumbers.items.length)
-      );
-    },
-    salePerSF() {
-      return this.salePrice / this.totalSF;
-    },
-    purchaseSF() {
-      return this.deal.dollarValues / this.totalSF;
-    },
-    salePrice() {
-      return (
-        this.marketPrice *
-        Math.pow(1 + this.projectedAppreciation / 100, this.holdPeriod)
-      );
-    },
-    futureCapRate() {
-      return (this.noi + this.mortgage) / this.salePrice;
-    },
-    yearCashFlow() {
-      return this.noi;
-    },
-    allCashFlow() {
-      return this.noi * this.holdPeriod;
-    },
-    allAppreciation() {
-      return this.salePrice - this.deal.dollarValues;
-    },
-    yearAppreciation() {
-      return this.allAppreciation / this.holdPeriod;
-    },
-    totalReturnOnInvestment() {
-      return this.allAppreciation + this.allCashFlow;
-    },
-    totalReturnWithPrincipal() {
-      return this.totalReturnOnInvestment + this.bidAmount;
-    },
-    cashInvested() {
-      return this.bidAmount;
-    },
-    gainOnSale() {
-      return this.totalReturnOnInvestment;
-    },
-    yield() {
-      return this.gainOnSale / this.cashInvested;
-    },
-    totalAnnualizedIncome() {
-      return (
-        Math.pow(
-          this.totalReturnOnInvestment / this.bidAmount,
-          1 / (this.pMonths / 12)
-        ) - 1
-      );
-    },
-    totalReturnIncomeWithoutNoi() {
-      return this.rentalIncome * this.holdPeriod;
-    },
-    totalReturnPercentage() {
-      return this.gainOnSale / this.bidAmount;
-    },
-    totalAnnualizedReturn() {
-      return (
-        Math.pow(
-          this.totalReturnWithPrincipal / this.bidAmount,
-          1 / (this.pMonths / 12)
-        ) - 1
-      );
-    },
-    expectedRent() {
-      if (this.vacancy != 0)
-        return this.estRent - this.estRent * (this.vacancy / 100);
-      else return this.estRent * 1;
-    },
-    rentPerSfPerYear() {
-      return this.rentalIncome / this.totalSF;
-    }
+      totalReturn() {
+          return (
+              this.deal.dollarValues *
+              Math.pow(1 + this.projectedAppreciation / 100, this.holdPeriod).toFixed(
+                  2
+              )
+          ).toLocaleString("en-US", {
+              style: "currency",
+              currency: "USD"
+          });
+      },
+      loanAmount() {
+          //console.log((this.deal.dollarValues - this.bidAmount).toLocaleString("en-US", {style: "currency", currency: "USD"}));
+          return (this.deal.dollarValues - this.bidAmount).toFixed(2);
+      },
+      loanTerm() {
+          //console.log(this.term * 12);
+          return this.term * 12;
+      },
+      pMonths() {
+          //console.log(this.holdPeriod * 12);
+          return this.holdPeriod * 12;
+      },
+      monthlyRate() {
+          //console.log(this.interestRate / 12);
+          return this.interestRate / 12;
+      },
+      debtService() {
+          //console.log(this.loanAmount * ((this.monthlyRate * Math.pow((1 + this.monthlyRate), this.loanTerm)) / ((Math.pow((1 + this.monthlyRate), this.loanTerm) - 1) * this.pMonths)))
+          return (
+              this.loanAmount *
+              ((this.monthlyRate * Math.pow(1 + this.monthlyRate, this.loanTerm)) /
+                  (Math.pow(1 + this.monthlyRate, this.loanTerm) - 1)) *
+              this.pMonths
+          );
+      },
+      monthlyPayment() {
+          //console.log(this.loanAmount * ((this.monthlyRate * (1 + this.monthlyRate) * this.pMonths) / (((1 + this.monthlyRate) * this.pMonths) - 1)));
+          return (
+              this.loanAmount *
+              ((this.monthlyRate * (1 + this.monthlyRate) * this.pMonths) /
+                  ((1 + this.monthlyRate) * this.pMonths - 1))
+          );
+      },
+      balanceAfterN() {
+          //console.log(this.loanAmount * (Math.pow((1 + this.loanAmount), this.loanTerm) - ((Math.pow((1 + this.monthlyRate), this.pMonths)) / ((Math.pow((1 + this.monthlyRate), this.loanTerm)) - 1))))
+          return (
+              (this.loanAmount *
+                  (Math.pow(1 + this.monthlyRate, this.loanTerm) -
+                      Math.pow(1 + this.monthlyRate, this.pMonths))) /
+              (Math.pow(1 + this.monthlyRate, this.loanTerm) - 1)
+          );
+      },
+      mortgage() {
+          return this.monthlyPayment * 12;
+      },
+      totalOperatingExpenses() {
+          if (this.investmentType === 1)
+              return (
+                  this.mortgage +
+                  this.repairs +
+                  this.management +
+                  this.propertyTax +
+                  this.insurance
+              );
+          else
+              return (
+                  this.mortgage +
+                  this.repairs +
+                  this.management +
+                  this.propertyTax +
+                  this.insurance
+              );
+      },
+      rentalIncome() {
+          if (this.rent != 3) {
+              if (this.expectedRent != this.deal.rentalAssumptions)
+                  if (this.investmentType === 1) return this.expectedRent;
+                  else return 0;
+              else {
+                  if (this.investmentType === 1)
+                      return this.deal.rentalAssumptions * 12;
+                  else return 0;
+              }
+          } else {
+              if (this.investmentType === 1) return this.customRentFormatted * 12;
+              else return 0;
+          }
+      },
+      noi() {
+          console.log(this.rentalIncome);
+          console.log(this.totalOperatingExpenses);
+          return this.rentalIncome - this.totalOperatingExpenses;
+      },
+      capRate() {
+          let capParent = (this.noi + this.mortgage) / this.deal.dollarValues
+          this.$emit('capRate', capParent)
+          return (this.noi + this.mortgage) / this.deal.dollarValues;
+      },
+      purchaseDiscount() {
+          return this.deal.discount / this.marketPrice;
+      },
+      moRentUnit() {
+          return this.rentalIncome / (this.unitCount) / 12;
+      },
+      rentPerSF() {
+          //console.log(this.moRentUnit);
+          //console.log(this.totalSF / (this.unitCount))
+          return (
+              this.moRentUnit / (this.totalSF / (this.unitCount))
+          );
+      },
+      salePerSF() {
+          return this.salePrice / this.totalSF;
+      },
+      purchaseSF() {
+          return this.deal.dollarValues / this.totalSF;
+      },
+      salePrice() {
+          return (
+              this.marketPrice *
+              Math.pow(1 + this.projectedAppreciation / 100, this.holdPeriod)
+          );
+      },
+      futureCapRate() {
+          return (this.noi + this.mortgage) / this.salePrice;
+      },
+      yearCashFlow() {
+          return this.noi;
+      },
+      allCashFlow() {
+          return this.noi * this.holdPeriod;
+      },
+      allAppreciation() {
+          return this.salePrice - this.deal.dollarValues;
+      },
+      yearAppreciation() {
+          return this.allAppreciation / this.holdPeriod;
+      },
+      totalReturnOnInvestment() {
+          let returnParent = this.allAppreciation + this.allCashFlow;
+          this.$emit('totalReturn', returnParent);
+          return this.allAppreciation + this.allCashFlow;
+      },
+      totalReturnWithPrincipal() {
+          return this.totalReturnOnInvestment + this.bidAmount;
+      },
+      cashInvested() {
+          return this.bidAmount;
+      },
+      gainOnSale() {
+          return this.totalReturnOnInvestment;
+      },
+      yield() {
+          return this.gainOnSale / this.cashInvested;
+      },
+      totalAnnualizedIncome() {
+          return (
+              Math.pow(
+                  this.totalReturnOnInvestment / this.bidAmount,
+                  1 / (this.pMonths / 12)
+              ) - 1
+          );
+      },
+      totalReturnIncomeWithoutNoi() {
+          return this.rentalIncome * this.holdPeriod;
+      },
+      totalReturnPercentage() {
+          return this.gainOnSale / this.bidAmount;
+      },
+      totalAnnualizedReturn() {
+          return (
+              Math.pow(
+                  this.totalReturnWithPrincipal / this.bidAmount,
+                  1 / (this.pMonths / 12)
+              ) - 1
+          );
+      },
+      expectedRent() {
+          if (this.vacancy != 0)
+              return this.estRent - this.estRent * (this.vacancy / 100);
+          else return this.estRent * 1;
+      },
+      rentPerSfPerYear() {
+          return this.rentalIncome / this.totalSF;
+      },
+      chartAppreciation() {
+          return (this.marketPrice * (Math.pow((1+ (this.projectedAppreciation / 100)), (this.pMonths / 12)))) - this.marketPrice;
+      },
+      unitCount() {
+          let counter = 0;
+          this.deal.units.items.forEach( (unit) => {
+              counter += unit.quantity;
+          })
+          console.log(counter);
+          return counter;
+      }
   },
   watch: {
     customRent: function() {

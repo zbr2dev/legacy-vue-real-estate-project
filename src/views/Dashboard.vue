@@ -8,7 +8,7 @@
         <div class="sort-options">
           <span>Sort by</span>
           <v-select
-            :options="['Alphabetical', 'Price', 'Most Recent']"
+            :options="['Alphabetical', 'Price', 'Most Recent', 'Cap Rate', 'Total Return']"
             :clearable="false"
             class="border-0 sort-select ml-2 w-9/12"
             placeholder="Alphabetical"
@@ -18,7 +18,7 @@
       </div>
     </div>
     <div class="flex flex-wrap justify-between">
-      <condos-deal-card :deal="deal" :key="deal.id" v-for="deal in featuredDeals"></condos-deal-card>
+      <condos-deal-card :deal="deal" :key="deal.id" v-for="(deal,index) in featuredDeals" @capRate="addCapRateFeatured(index, ...arguments)" @totalReturn="addTotalReturnFeatured(index, ...arguments)"></condos-deal-card>
     </div>
     <div class="flex flex-wrap justify-between w-full">
       <div
@@ -28,7 +28,7 @@
         <div class="sort-options">
           <span>Sort by</span>
           <v-select
-            :options="['Alphabetical', 'Price', 'Most Recent']"
+            :options="['Alphabetical', 'Price', 'Most Recent', 'Cap Rate', 'Total Return']"
             :clearable="false"
             class="border-0 sort-select ml-2 w-9/12"
             placeholder="Alphabetical"
@@ -38,7 +38,7 @@
       </div>
     </div>
     <div class="flex flex-wrap justify-between">
-      <condos-deal-card :deal="deal" :key="deal.id" v-for="deal in deals"></condos-deal-card>
+      <condos-deal-card :deal="deal" :key="deal.id" v-for="(deal,index) in deals" @capRate="addCapRate(index, ...arguments)" @totalReturn="addTotalReturn(index, ...arguments)"></condos-deal-card>
     </div>
     <div
       class="flex sort w-full justify-between lg:justify-between items-center mt-4 md:mt-0 w-full flex-wrap"
@@ -47,7 +47,7 @@
       <div class="sort-options">
         <span>Sort by</span>
         <v-select
-          :options="['Alphabetical', 'Price', 'Most Recent']"
+          :options="['Alphabetical', 'Price', 'Most Recent', 'Cap Rate', 'Total Return']"
           :clearable="false"
           class="border-0 sort-select ml-2 w-9/12"
           placeholder="Alphabetical"
@@ -58,10 +58,12 @@
     <div class="flex flex-wrap justify-between">
       <condos-deal-card
         :deal="favorite"
-        :key="index"
+        :key="favorite.id"
         @unFav="remove(index)"
         class="xl:flex-grow"
         v-for="(favorite, index) in favorites"
+        @capRate="addCapRateFavorites(index, ...arguments)"
+        @totalReturn="addTotalReturnFavorites(index, ...arguments)"
       ></condos-deal-card>
     </div>
     <div
@@ -71,7 +73,7 @@
       <div class="sort-options">
         <span>Sort by</span>
         <v-select
-          :options="['Alphabetical', 'Price', 'Most Recent']"
+          :options="['Alphabetical', 'Price', 'Most Recent', 'Cap Rate', 'Total Return']"
           :clearable="false"
           class="border-0 sort-select ml-2 w-9/12"
           placeholder="Alphabetical"
@@ -82,10 +84,12 @@
     <div class="flex flex-wrap justify-between">
       <condos-deal-card
         :deal="myDeal"
-        :key="index"
+        :key="myDeal.id"
         @unFav="remove(index)"
         class="xl:flex-grow"
         v-for="(myDeal, index) in myDeals"
+        @capRate="addCapRateMy(index, ...arguments)"
+        @totalReturn="addTotalReturnMy(index, ...arguments)"
       ></condos-deal-card>
     </div>
   </div>
@@ -167,8 +171,8 @@ import CondosDealCard from "../layouts/components/CondosDealCard.vue";
 import CondosCard from "../layouts/components/CondosCard.vue";
 import CondosCardBig from "../layouts/components/CondosCardBig.vue";
 import { API, graphqlOperation } from "aws-amplify";
-import { getUnit, listUnits, getDeal } from "../graphql/queries";
-import { listBuildingsDashboard, listDeals } from "../graphql/custom-queries";
+import { getUnit, listUnits } from "../graphql/queries";
+import { listBuildingsDashboard, listDeals, getDealFavorites } from "../graphql/custom-queries";
 import vSelect from "vue-select";
 import pdf from "vue-pdf";
 
@@ -240,6 +244,31 @@ export default {
       );
       this.myDeals = this.myDeals.data.listDeals.items;
     },
+    addCapRate(index, value){
+        this.deals[index].capRate = value;
+        console.log(this.deals);
+    },
+      addCapRateFeatured(index, value){
+        this.featuredDeals[index].capRate = value;
+      },
+      addCapRateFavorites(index, value){
+          this.favorites[index].capRate = value;
+      },
+      addCapRateMy(index, value){
+        this.myDeals[index].capRate = value;
+      },
+      addTotalReturnFeatured(index, value) {
+          this.featured[index].totalReturn = value;
+      },
+      addTotalReturn(index, value) {
+          this.deals[index].totalReturn = value;
+      },
+      addTotalReturnFavorites(index, value) {
+          this.favorites[index].totalReturn = value;
+      },
+      addTotalReturnMy(index, value) {
+          this.myDeals[index].totalReturn = value;
+      },
     async listBuildings() {
       this.units = {};
       this.$vs.loading({ background: "white" });
@@ -267,7 +296,7 @@ export default {
       ) {
         //console.log("LOLOLO");
         let dealObject = await API.graphql(
-          graphqlOperation(getDeal, { id: item })
+          graphqlOperation(getDealFavorites, { id: item })
         );
 
         if (dealObject.data.getDeal != null)
@@ -317,7 +346,7 @@ export default {
          * and you may want to customize it to your needs
          */
         var result = 0;
-        if (property != "dollarValues")
+        if (property != "dollarValues" && property != "capRate")
           result =
             a[property].toString().toLowerCase() <
             b[property].toString().toLowerCase()
@@ -337,37 +366,58 @@ export default {
       console.log("sorted");
     },
     sortPriceFavorites() {
-      this.favorites.sort(this.dynamicSort("dollarValues"));
+      this.favorites.sort(this.dynamicSort("-dollarValues"));
       console.log("sorted");
     },
     sortDateFavorites() {
       this.favorites.sort(this.dynamicSort("-createdAt"));
       console.log("sorted");
     },
+      sortCapFavorites() {
+        this.favorites.sort(this.dynamicSort("-capRate"));
+        console.log("sorted");
+      },
+      sortReturnFavorites() {
+          this.favorites.sort(this.dynamicSort("-totalReturn"));
+      },
     sortAlphaFeatured() {
       this.featuredDeals.sort(this.dynamicSort("title"));
       console.log("sorted");
     },
     sortPriceFeatured() {
-      this.featuredDeals.sort(this.dynamicSort("dollarValues"));
+      this.featuredDeals.sort(this.dynamicSort("-dollarValues"));
       console.log("sorted");
     },
     sortDateFeatured() {
       this.featuredDeals.sort(this.dynamicSort("-createdAt"));
       console.log("sorted");
     },
+      sortCapFeatured() {
+          this.featuredDeals.sort(this.dynamicSort("-capRate"));
+          console.log("sorted");
+      },
+      sortReturnFeatured() {
+          this.featuredDeals.sort(this.dynamicSort("-totalReturn"));
+      },
     sortAlphaMy() {
       this.myDeals.sort(this.dynamicSort("title"));
       console.log("sorted");
     },
     sortPriceMy() {
-      this.myDeals.sort(this.dynamicSort("dollarValues"));
+      this.myDeals.sort(this.dynamicSort("-dollarValues"));
       console.log("sorted");
     },
     sortDateMy() {
       this.myDeals.sort(this.dynamicSort("-createdAt"));
       console.log("sorted");
     },
+      sortCapMy() {
+        this.myDeals.sort(this.dynamicSort("-capRate"));
+        console.log("sorted");
+      },
+      sortReturnMy() {
+          this.myDeals.sort(this.dynamicSort("-totalReturn"));
+      },
     sortAlphaLatest() {
       this.deals.sort(this.dynamicSort("title"));
       console.log("sorted");
@@ -379,7 +429,13 @@ export default {
     sortDateLatest() {
       this.deals.sort(this.dynamicSort("-createdAt"));
       console.log("sorted");
-    }
+    },
+      sortCapLatest() {
+        this.deals.sort(this.dynamicSort("-capRate"));
+      },
+      sortReturnLatest() {
+          this.deals.sort(this.dynamicSort("-totalReturn"));
+      },
   },
   components: {
     HNavMenu,
@@ -402,24 +458,34 @@ export default {
       if (this.sort_featured == "Alphabetical") this.sortAlphaFeatured();
       if (this.sort_featured == "Price") this.sortPriceFeatured();
       if (this.sort_featured == "Most Recent") this.sortDateFeatured();
+      if (this.sort_featured == "Cap Rate") this.sortCapFeatured();
+        if (this.sort_featured == "Total Return") this.sortReturnFeatured();
     },
     sort_my: function() {
       console.log("sorted");
       if (this.sort_my == "Alphabetical") this.sortAlphaMy();
       if (this.sort_my == "Price") this.sortPriceMy();
       if (this.sort_my == "Most Recent") this.sortDateMy();
+        if (this.sort_my == "Cap Rate") this.sortCapMy();
+        if (this.sort_my == "Total Return") this.sortReturnMy();
     },
     sort_favorites: function() {
       console.log("sorted");
       if (this.sort_favorites == "Alphabetical") this.sortAlphaFavorites();
       if (this.sort_favorites == "Price") this.sortPriceFavorites();
       if (this.sort_favorites == "Most Recent") this.sortDateFavorites();
+      if (this.sort_favorites == "Cap Rate") this.sortCapFavorites();
+
+        if (this.sort_favorites == "Total Return") this.sortReturnFavorites();
     },
     sort_latest: function() {
       console.log("sorted");
       if (this.sort_latest == "Alphabetical") this.sortAlphaLatest();
       if (this.sort_latest == "Price") this.sortPriceLatest();
       if (this.sort_latest == "Most Recent") this.sortDateLatest();
+        if (this.sort_latest == "Cap Rate") this.sortCapLatest();
+
+        if (this.sort_my == "Total Return") this.sortReturnLatest();
     },
     loaded: function() {
       this.sortDateLatest();
