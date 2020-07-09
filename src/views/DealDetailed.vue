@@ -276,7 +276,7 @@
           >
             <span>
               <span class="font-bold">Total units in this deal:</span>
-              {{ deal.unitNumbers.items.length }}
+              {{ unitCount }}
             </span>
             <span>
               <span class="font-bold">Total square footage:</span>
@@ -1034,9 +1034,9 @@
       <h1 class="w-full text-center mb-4">Units In This Deal</h1>
       <div class="deal-units w-full flex justify-around flex-wrap">
         <condos-unit-card
-          :unit="unit"
-          :key="unit.id"
-          v-for="(unit,index) in this.deal.unitNumbers.items "
+          :unit="unit.unit"
+          :key="unit.unit.id"
+          v-for="(unit,index) in this.deal.units.items "
         ></condos-unit-card>
       </div>
     </div>
@@ -1133,7 +1133,7 @@
 
 <script>
 import StarRating from "vue-dynamic-star-rating";
-import { getDeal } from "../graphql/queries";
+import { getDealNew } from "../graphql/custom-queries";
 import { API, graphqlOperation, Storage } from "aws-amplify";
 import {
   createAccessRequest,
@@ -1386,7 +1386,7 @@ export default {
         this.holdPeriod = 5;
         console.log(this.lineChart.discount);
       this.deal = await API.graphql(
-        graphqlOperation(getDeal, { id: this.$route.params.id })
+        graphqlOperation(getDealNew, { id: this.$route.params.id })
       );
       //console.log(this.deal);
       this.deal = this.deal.data.getDeal;
@@ -1411,21 +1411,19 @@ export default {
       else this.estRentFormatted = this.deal.rentalAssumptions * 12;
         this.deal.unitNumbers.items.sort(this.dynamicSort('nickname'));
         this.deal.units.items.sort(this.dynamicSort('index'));
-      this.deal.unitNumbers.items.forEach((item, index) => {
-          for(let i=0; i<this.deal.units.items[index].quantity;i++){
-        sf = sf + item.squareFootage;
+      this.deal.units.items.forEach((item, index) => {
+        sf = sf + (item.unit.squareFootage * item.quantity);
               console.log(sf);
               console.log("I'm counting");
-        mp = mp + item.price;
-          }
-        if (item.images.length > 0) {
-          item.images.forEach(function(item) {
+        mp = mp + (item.unit.price * item.quantity);
+        if (item.unit.images.length > 0) {
+          item.unit.images.forEach(function(item) {
             Storage.get(item).then(result => {
               imageLinks.push(result);
             });
           });
-          Storage.get(item.images[0]).then(result => {
-            this.deal.unitNumbers.items[index].images[0] = result;
+          Storage.get(item.unit.images[0]).then(result => {
+            this.deal.units.items[index].unit.images[0] = result;
             this.image_count++;
           });
         }

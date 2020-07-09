@@ -7,7 +7,7 @@
       <template slot="thead">
         <vs-th>Title</vs-th>
         <vs-th>Building</vs-th>
-        <vs-th>Unit Count</vs-th>
+        <vs-th>Unit Types</vs-th>
         <vs-th>Actions</vs-th>
       </template>
       <template slot-scope="{data}">
@@ -15,7 +15,7 @@
           :data="tr"
           :key="indextr"
           v-for="(tr, indextr) in data"
-          v-if="data[indextr].building != null && data[indextr].unitNumbers != null && data[indextr].unitNumbers.items.length > 0"
+          v-if="data[indextr].building != null && data[indextr].unitNumbers != null"
         >
           <vs-td :data="data[indextr]" v-if="data[indextr].title != null">{{data[indextr].title}}</vs-td>
           <vs-td v-else>Deal</vs-td>
@@ -27,7 +27,7 @@
           <vs-td
             :data="data[indextr].unitNumbers"
             v-if="data[indextr].unitNumbers != null"
-          >{{data[indextr].unitNumbers.items.length}}</vs-td>
+          >{{data[indextr].units.items.length}}</vs-td>
 
           <vs-td :data="data[indextr].id">
             <router-link

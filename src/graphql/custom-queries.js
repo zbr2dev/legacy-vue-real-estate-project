@@ -377,6 +377,52 @@ export const listDeals = /* GraphQL */ `
         id
         active
         title
+        units{
+        items{
+        id
+        quantity
+        unit{
+          id
+          address
+          city
+          state
+          zip
+          unitNumber
+          price
+          bed
+          bath
+          squareFootage
+          priceSF
+          views
+          description
+          amenities
+          devIncentive
+          images
+          videos
+          floorPlan
+          marketingCollateral
+          offeringMemorandum
+          nickname
+          userAccess
+          createdDate
+          privacy
+          status
+          owner
+          rentalApproval
+          quantity
+          dealPrice
+          number
+          quantityInDeal
+          rentalAssumptions
+          managementSF
+          propertyTaxSF
+          insuranceSF
+          repairSF
+          createdAt
+          updatedAt
+          }
+        }
+        }
         building {
           id
           community {
@@ -939,8 +985,44 @@ export const editDeal = /* GraphQL */ `
       quantity
       index
       unit{
-      id
-      nickname
+     id
+          address
+          city
+          state
+          zip
+          unitNumber
+          price
+          bed
+          bath
+          squareFootage
+          priceSF
+          views
+          description
+          amenities
+          devIncentive
+          images
+          videos
+          floorPlan
+          marketingCollateral
+          offeringMemorandum
+          nickname
+          userAccess
+          createdDate
+          privacy
+          status
+          owner
+          rentalApproval
+          quantity
+          dealPrice
+          number
+          quantityInDeal
+          rentalAssumptions
+          managementSF
+          propertyTaxSF
+          insuranceSF
+          repairSF
+          createdAt
+          updatedAt
       }
       }
       }
@@ -1583,6 +1665,320 @@ export const getUserNotifications = /* GraphQL */ `
             firstName
             lastName
           }
+        }
+        nextToken
+      }
+      createdAt
+      updatedAt
+    }
+  }
+`;
+
+export const getDealNew = /* GraphQL */ `
+  query GetDeal($id: ID!) {
+    getDeal(id: $id) {
+      id
+      active
+      title
+      building {
+        id
+        community {
+          id
+          name
+          createdAt
+          updatedAt
+        }
+        neighborhood
+        totalSF
+        name
+        city
+        addres
+        state
+        zip
+        priceRange
+        beds
+        baths
+        yearBuilt
+        unitBreakout
+        totalUnits
+        floors
+        views
+        coordinates
+        amenities
+        developer {
+          id
+          name
+          address
+          city
+          state
+          zip
+          webAddress
+          email
+          tel
+          mobile
+          nonCircumvent
+          dealsPosted
+          numberOfProjects
+          yearFormed
+          reservationAssignmentTerms
+          contractFlippingTerms
+          createdAt
+          updatedAt
+        }
+        architect
+        description
+        avgLPrice
+        avgSFPrice
+        avgRPrice
+        avgDOM
+        fhaApproval
+        fnmaApproval
+        rentalApproval
+        deal {
+          id
+          active
+          title
+          buyerRebate
+          devIncentive
+          dollarValues
+          userAccess
+          createdDate
+          privacy
+          owner
+          rentalApproval
+          offeringMemorandum
+          otherDocs
+          publicDesc
+          privateDesc
+          rentalAssumptions
+          discount
+          featured
+          unitQuantity
+          createdAt
+          updatedAt
+        }
+        devIncentive
+        images
+        videos
+        sitePlan
+        floorPlans
+        marketingCollateral
+        offeringMemorandum
+        nickname
+        condoDues
+        units {
+          nextToken
+        }
+        userAccess
+        createdDate
+        privacy
+        status
+        owner
+        accessRequets {
+          nextToken
+        }
+        totalSfForSale
+        totalSfValue
+        lastSaleDate
+        lastSaleAmount
+        lastSaleSF
+        historicalAppreciation
+        createdAt
+        updatedAt
+      }
+      unitNumbers {
+        items {
+          id
+          address
+          city
+          state
+          zip
+          unitNumber
+          price
+          bed
+          bath
+          squareFootage
+          priceSF
+          views
+          description
+          amenities
+          devIncentive
+          images
+          videos
+          floorPlan
+          marketingCollateral
+          offeringMemorandum
+          nickname
+          userAccess
+          createdDate
+          privacy
+          status
+          owner
+          rentalApproval
+          quantity
+          dealPrice
+          number
+          quantityInDeal
+          rentalAssumptions
+          managementSF
+          propertyTaxSF
+          insuranceSF
+          repairSF
+          createdAt
+          updatedAt
+        }
+        nextToken
+      }
+      developer {
+        id
+        name
+        address
+        city
+        state
+        zip
+        webAddress
+        email
+        tel
+        mobile
+        nonCircumvent
+        dealsPosted
+        numberOfProjects
+        yearFormed
+        reservationAssignmentTerms
+        contractFlippingTerms
+        deals {
+          nextToken
+        }
+        buildings {
+          nextToken
+        }
+        user {
+          id
+          firstName
+          lastName
+          username
+          email
+          tel
+          mobile
+          nonCircumvent
+          preApproved
+          accredited
+          newsletter
+          avatar
+          favorites
+          favoriteBuildings
+          favoriteDeals
+          accessRequests
+          notificationRequests
+          notificationGranted
+          notificationDenied
+          notificationNew
+          notificationDigest
+          is_sa
+          configured
+          createdAt
+          updatedAt
+        }
+        createdAt
+        updatedAt
+      }
+      buyerRebate
+      devIncentive
+      dollarValues
+      leads {
+        items {
+          id
+          firstName
+          lastName
+          email
+          phone
+          submissionDT
+          offerAmount
+          createdAt
+          updatedAt
+        }
+        nextToken
+      }
+      userAccess
+      createdDate
+      privacy
+      owner
+      rentalApproval
+      accessRequets {
+        items {
+          id
+          user
+          user_name
+          createdAt
+          updatedAt
+        }
+        nextToken
+      }
+      offeringMemorandum
+      otherDocs
+      publicDesc
+      privateDesc
+      rentalAssumptions
+      discount
+      notifications {
+        items {
+          id
+          type
+          text
+          createdAt
+          updatedAt
+        }
+        nextToken
+      }
+      featured
+      unitQuantity
+      units {
+        items {
+          id
+          quantity
+          index
+          unit{
+          id
+          address
+          city
+          state
+          zip
+          unitNumber
+          price
+          bed
+          bath
+          squareFootage
+          priceSF
+          views
+          description
+          amenities
+          devIncentive
+          images
+          videos
+          floorPlan
+          marketingCollateral
+          offeringMemorandum
+          nickname
+          userAccess
+          createdDate
+          privacy
+          status
+          owner
+          rentalApproval
+          quantity
+          dealPrice
+          number
+          quantityInDeal
+          rentalAssumptions
+          managementSF
+          propertyTaxSF
+          insuranceSF
+          repairSF
+          createdAt
+          updatedAt
+          }
+          createdAt
+          updatedAt
         }
         nextToken
       }

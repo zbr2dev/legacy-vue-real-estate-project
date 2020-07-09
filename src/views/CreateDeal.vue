@@ -412,13 +412,13 @@ export default {
             deleteInput.id = unit.id;
             await API.graphql(graphqlOperation(deleteUnitDealQuantity, {input: deleteInput}));
           });
-        this.compareUnits();
-        if (this.unitsToDelete.length > 0) {
-          this.unitsToDelete.forEach(async function(unit) {
-            unit.unitDealId = null;
-            await API.graphql(graphqlOperation(updateUnit, { input: unit }));
-          });
-        }
+       // this.compareUnits();
+        //if (this.unitsToDelete.length > 0) {
+        //  this.unitsToDelete.forEach(async function(unit) {
+        //    unit.unitDealId = null;
+       //     await API.graphql(graphqlOperation(updateUnit, { input: unit }));
+        //  });
+        //}
         this.$router.push("../../devtools/5/update");
       }
     },
@@ -489,13 +489,18 @@ export default {
                 console.log(this.unitQuantity);
               })
           }
+          console.log(this.unitQuantity);
           this.selectedBuilding = [];
           this.selectedBuilding[0] = {};
           this.selectedBuilding[0].name = this.newDeal.building.name;
           this.selectedBuilding[0].units =
             response.data.getDeal.unitNumbers.items;
-          this.startUnits = response.data.getDeal.unitNumbers.items;
-          this.selectedUnits = response.data.getDeal.unitNumbers.items;
+          //this.startUnits = response.data.getDeal.unitNumbers.items;
+          response.data.getDeal.units.items.forEach((item) => {
+              console.log(item);
+              this.selectedUnits.push(item.unit);
+          })
+            //this.selectedUnits = response.data.getDeal.unitNumbers.items;
           if (response.data.getDeal.discount % 1 == 0)
             this.manualDiscount = response.data.getDeal.discount * 100;
           else this.manualDiscount = response.data.getDeal.discount;
@@ -504,9 +509,15 @@ export default {
           else this.manualPrice = response.data.getDeal.dollarValues;
           let checkUnitPrice = 0;
           let checkDiscount = 0;
-          this.selectedUnits.forEach(item => {
-              checkUnitPrice += item.dealPrice;
-              checkDiscount += (item.price - item.dealPrice)
+          //response.data.getDeal.units.items.forEach((item) => {
+           //   this.unitQuantity.push(item.quantity);
+          //})
+            let unitQuantity = this.unitQuantity;
+          this.selectedUnits.forEach((item,index) => {
+              console.log(item);
+              checkUnitPrice += (item.dealPrice * unitQuantity[index]);
+              checkDiscount += (item.price - item.dealPrice) * unitQuantity[index];
+              console.log(checkDiscount);
           })
           if(this.newDeal.dollarValues != checkUnitPrice){
           this.overridePrice = true;
@@ -514,6 +525,7 @@ export default {
           //console.log(response);
           //console.log(this.manualDiscount);
           //console.log("123456");
+            console.log(this.unitQuantity);
           this.loaded = true;
           console.log(checkDiscount);
           if(this.newDeal.discount != checkDiscount)
@@ -660,9 +672,10 @@ export default {
     rentalAssumptions: {
       get: function() {
         let newRental = 0;
+        let unitQuantity = this.unitQuantity;
         this.selectedUnits.forEach(function(item,index) {
             //console.log(item);
-            newRental = newRental + item.rentalAssumptions;
+            newRental = newRental + (item.rentalAssumptions * unitQuantity[index]);
             //console.log(newRental);
             //console.log(newRental);
         });
@@ -672,6 +685,76 @@ export default {
     }
   },
   watch: {
+      loaded: function() {
+          //console.log("I'm watch");
+          let newSum = 0;
+          //let newPrice = this.manualPrice;
+          let checkFetch = this.doneFetching;
+          let unitQuantity = this.unitQuantity;
+          this.selectedUnits.forEach(function(item,index) {
+              //console.log(item.rentalAssumptions);
+              if (item.rentalAssumptions != null) {
+                  console.log(unitQuantity[index]);
+                  newSum = newSum + (item.rentalAssumptions * unitQuantity[index]);
+                  console.log(newSum);
+                  //if(checkFetch == true) newPrice = newPrice + item.price
+                  //console.log(newSum);
+              }
+          });
+          //console.log(newSum);
+          if (newSum % 1 == 0) this.finalAssumptions = newSum * 100;
+          else this.finalAssumptions = newSum;
+
+          let newPrice = 0;
+          this.selectedUnits.forEach(function(item,index) {
+              //console.log(item);
+              newPrice = newPrice + (item.dealPrice * unitQuantity[index]);
+              //console.log(newPrice);
+          });
+          //console.log(newPrice);
+          if (newPrice % 1 == 0) this.price = newPrice * 100;
+          else this.price = newPrice;
+          //this.manualPrice = newPrice;
+
+          let newDiscount = 0;
+          this.selectedUnits.forEach(function(item,index) {
+              if (item.dealPrice != null) {
+                  //console.log(item);
+                  newDiscount = newDiscount + (item.price * unitQuantity[index]);
+
+                  newDiscount = newDiscount - (item.dealPrice * unitQuantity[index]);
+
+                  //console.log(newDiscount);
+              }
+          });
+          //console.log(this.discount);
+          this.discount = newDiscount.toFixed(2);
+
+          if (this.selectedUnits != null && this.selectedUnits.length > 0) {
+              let newPerUnitPrice = 0;
+              this.selectedUnits.forEach(function(item, index) {
+                  if (item.dealPrice != null) {
+                      newPerUnitPrice = newPerUnitPrice + (item.dealPrice * unitQuantity[index]);
+                  }
+                  //console.log(newPerUnitPrice);
+              });
+              if (this.overridePrice == false)
+                  this.perUnitPrice = (
+                      newPerUnitPrice / this.selectedUnits.length
+                  ).toFixed(2);
+              if (this.overridePrice == true && typeof this.manualPrice == "string")
+                  this.perUnitPrice = (
+                      parseFloat(this.manualPrice.replace(/,/g, "")).toFixed(2) /
+                      this.selectedUnits.length
+                  ).toFixed(2);
+              if (this.overridePrice == true && typeof this.manualPrice != "string")
+                  this.perUnitPrice = (
+                      (parseFloat(this.manualPrice) / 100).toFixed(2) /
+                      this.selectedUnits.length
+                  ).toFixed(2);
+              //console.log(parseFloat(this.manualPrice));
+          }
+      },
       selectedUnitsLength: function() {
     this.selectedUnits.sort(this.dynamicSort('nickname'));
 },
@@ -680,10 +763,13 @@ export default {
       let newSum = 0;
       //let newPrice = this.manualPrice;
       let checkFetch = this.doneFetching;
-      this.selectedUnits.forEach(function(item) {
+      let unitQuantity = this.unitQuantity;
+      this.selectedUnits.forEach(function(item,index) {
         //console.log(item.rentalAssumptions);
         if (item.rentalAssumptions != null) {
-          newSum = newSum + item.rentalAssumptions;
+            console.log(unitQuantity[index]);
+          newSum = newSum + (item.rentalAssumptions * unitQuantity[index]);
+          console.log(newSum);
           //if(checkFetch == true) newPrice = newPrice + item.price
           //console.log(newSum);
         }
@@ -693,9 +779,9 @@ export default {
       else this.finalAssumptions = newSum;
 
       let newPrice = 0;
-      this.selectedUnits.forEach(function(item) {
+      this.selectedUnits.forEach(function(item,index) {
         //console.log(item);
-        newPrice = newPrice + item.dealPrice;
+        newPrice = newPrice + (item.dealPrice * unitQuantity[index]);
         //console.log(newPrice);
       });
       //console.log(newPrice);
@@ -704,12 +790,12 @@ export default {
       //this.manualPrice = newPrice;
 
       let newDiscount = 0;
-      this.selectedUnits.forEach(function(item) {
+      this.selectedUnits.forEach(function(item,index) {
         if (item.dealPrice != null) {
           //console.log(item);
-          newDiscount = newDiscount + item.price;
+          newDiscount = newDiscount + (item.price * unitQuantity[index]);
 
-          newDiscount = newDiscount - item.dealPrice;
+          newDiscount = newDiscount - (item.dealPrice * unitQuantity[index]);
 
           //console.log(newDiscount);
         }
@@ -719,9 +805,9 @@ export default {
 
       if (this.selectedUnits != null && this.selectedUnits.length > 0) {
         let newPerUnitPrice = 0;
-        this.selectedUnits.forEach(function(item) {
+        this.selectedUnits.forEach(function(item, index) {
           if (item.dealPrice != null) {
-            newPerUnitPrice = newPerUnitPrice + item.dealPrice;
+            newPerUnitPrice = newPerUnitPrice + (item.dealPrice * unitQuantity[index]);
           }
           //console.log(newPerUnitPrice);
         });
@@ -742,12 +828,83 @@ export default {
         //console.log(parseFloat(this.manualPrice));
       }
     },
+      unitQuantity: function() {
+          console.log("I'm watch");
+          let newSum = 0;
+          //let newPrice = this.manualPrice;
+          let checkFetch = this.doneFetching;
+          let unitQuantity = this.unitQuantity;
+          this.selectedUnits.forEach(function(item,index) {
+              //console.log(item.rentalAssumptions);
+              if (item.rentalAssumptions != null) {
+                  console.log(unitQuantity[index]);
+                  newSum = newSum + (item.rentalAssumptions * unitQuantity[index]);
+                  console.log(newSum);
+                  //if(checkFetch == true) newPrice = newPrice + item.price
+                  //console.log(newSum);
+              }
+          });
+          //console.log(newSum);
+          if (newSum % 1 == 0) this.finalAssumptions = newSum * 100;
+          else this.finalAssumptions = newSum;
+
+          let newPrice = 0;
+          this.selectedUnits.forEach(function(item,index) {
+              //console.log(item);
+              newPrice = newPrice + (item.dealPrice * unitQuantity[index]);
+              //console.log(newPrice);
+          });
+          //console.log(newPrice);
+          if (newPrice % 1 == 0) this.price = newPrice * 100;
+          else this.price = newPrice;
+          //this.manualPrice = newPrice;
+
+          let newDiscount = 0;
+          this.selectedUnits.forEach(function(item,index) {
+              if (item.dealPrice != null) {
+                  //console.log(item);
+                  newDiscount = newDiscount + (item.price * unitQuantity[index]);
+
+                  newDiscount = newDiscount - (item.dealPrice * unitQuantity[index]);
+
+                  //console.log(newDiscount);
+              }
+          });
+          //console.log(this.discount);
+          this.discount = newDiscount.toFixed(2);
+
+          if (this.selectedUnits != null && this.selectedUnits.length > 0) {
+              let newPerUnitPrice = 0;
+              this.selectedUnits.forEach(function(item, index) {
+                  if (item.dealPrice != null) {
+                      newPerUnitPrice = newPerUnitPrice + (item.dealPrice * unitQuantity[index]);
+                  }
+                  //console.log(newPerUnitPrice);
+              });
+              if (this.overridePrice == false)
+                  this.perUnitPrice = (
+                      newPerUnitPrice / this.selectedUnits.length
+                  ).toFixed(2);
+              if (this.overridePrice == true && typeof this.manualPrice == "string")
+                  this.perUnitPrice = (
+                      parseFloat(this.manualPrice.replace(/,/g, "")).toFixed(2) /
+                      this.selectedUnits.length
+                  ).toFixed(2);
+              if (this.overridePrice == true && typeof this.manualPrice != "string")
+                  this.perUnitPrice = (
+                      (parseFloat(this.manualPrice) / 100).toFixed(2) /
+                      this.selectedUnits.length
+                  ).toFixed(2);
+              //console.log(parseFloat(this.manualPrice));
+          }
+      },
     overridePrice: function() {
       if (this.selectedUnits != null && this.selectedUnits.length > 0) {
         let newPerUnitPrice = 0;
         this.selectedUnits.forEach(function(item) {
           if (item.dealPrice != null) {
             newPerUnitPrice = newPerUnitPrice + item.dealPrice;
+              console.log(newPerUnitPrice);
           }
           console.log(newPerUnitPrice);
         });
