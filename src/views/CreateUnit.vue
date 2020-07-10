@@ -8,32 +8,38 @@
           <vs-input class="w-full" label-placeholder="Unit Nickname" v-model="newUnit.nickname"></vs-input>
         </div>
         <div class="input-container">
-          <vs-input class="w-full" label-placeholder="Unit #" name="Unit #" v-model="newUnit.unitNumber" v-validate="'numeric'">></vs-input>
+          <vs-input class="w-full" label-placeholder="Unit #" name="Unit #" v-model="newUnit.unitNumber">></vs-input>
           <span class="text-danger text-sm" v-show="errors.has('Unit #')">{{ errors.first("Unit #") }}</span>
         </div>
         <div class="input-container">
           <vs-input :key="loaded" class="w-full" label-placeholder="Unit Market Price" name="Unit Market Price" v-model="price"
-                    v-money="money"></vs-input>
+                    v-money="money" v-validate="'required'"></vs-input>
+          <span class="text-danger text-sm" v-show="errors.has('Unit Market Price')">{{ errors.first("Unit Market Price") }}</span>
         </div>
         <div class="input-container">
           <vs-input :key="loaded" class="w-full" label-placeholder="Unit Deal Price" name="Unit Deal Price"
-                    v-model="dealPrice" v-money="money"></vs-input>
+                    v-model="dealPrice" v-money="money"  v-validate="'required'"></vs-input>
+          <span class="text-danger text-sm" v-show="errors.has('Unit Deal Price')">{{ errors.first("Unit Deal Price") }}</span>
         </div>
         <div class="input-container">
           <vs-input :key="loaded" class="w-full" label-placeholder="Management Cost Per SF" name="Management"
-                    v-model="managementFormatted" v-money="money"></vs-input>
+                    v-model="managementFormatted" v-money="money"  v-validate="'required'"></vs-input>
+          <span class="text-danger text-sm" v-show="errors.has('Management')">{{ errors.first("Management") }}</span>
         </div>
         <div class="input-container">
           <vs-input :key="loaded" class="w-full" label-placeholder="Property Tax Cost Per SF" name="Property Tax"
-                    v-model="propertyTaxFormatted" v-money="money"></vs-input>
+                    v-model="propertyTaxFormatted" v-money="money"  v-validate="'required'"></vs-input>
+          <span class="text-danger text-sm" v-show="errors.has('Property Tax')">{{ errors.first("Property Tax") }}</span>
         </div>
         <div class="input-container">
           <vs-input :key="loaded" class="w-full" label-placeholder="Insurance Cost Per SF" name="Insurance"
-                    v-model="insuranceFormatted" v-money="money"></vs-input>
+                    v-model="insuranceFormatted" v-money="money"  v-validate="'required'"></vs-input>
+          <span class="text-danger text-sm" v-show="errors.has('Insurance')">{{ errors.first("Insurance") }}</span>
         </div>
         <div class="input-container">
-          <vs-input :key="loaded" class="w-full" label-placeholder="Repair Cost Per SF" name="Repair"
-                    v-model="repairFormatted" v-money="money"></vs-input>
+          <vs-input :key="loaded" class="w-full" label-placeholder="Repair Cost Per SF" name="Repairs"
+                    v-model="repairFormatted" v-money="money"  v-validate="'required'"></vs-input>
+          <span class="text-danger text-sm" v-show="errors.has('Repairs')">{{ errors.first("Repairs") }}</span>
         </div>
         <div class="input-container">
           <vs-input class="w-full" label-placeholder="Unit Beds Count" name="Bed Count" v-model="newUnit.bed"
@@ -47,7 +53,7 @@
         </div>
         <div class="input-container">
           <vs-input class="w-full" label-placeholder="Unit Square Footage" name="Square Footage"
-                    v-model="newUnit.squareFootage" v-validate="'decimal:2'"></vs-input>
+                    v-model="newUnit.squareFootage" v-validate="'decimal:2|min_value:0'"></vs-input>
           <span class="text-danger text-sm"
                 v-show="errors.has('Square Footage')">{{ errors.first("Square Footage") }}</span>
         </div>
@@ -57,7 +63,7 @@
         </div>
         <div class="input-container">
           <vs-input :key="loaded" class="w-full" label-placeholder="Monthly Rental Price" name="Rental Assumptions"
-                    v-model.lazy="rentalPrice" v-money="money"></vs-input>
+                    v-model.lazy="rentalPrice" v-money="money"  v-validate="'required'"></vs-input>
         </div>
         <vs-textarea class="w-full sm:w-11/12" label="Unit Description" v-model="newUnit.description"></vs-textarea>
         <v-select v-if="buildings != {} "
@@ -243,7 +249,8 @@
             } else return buffer;
           },
            validateForm() {
-                return !this.errors.any() && this.newUnit.nickname && this.newUnit.price && this.newUnit.bed && this.newUnit.bath && this.newUnit.squareFootage && this.selectedBuilding && this.selectedPrivacy && this.price != "0.00" && this.dealPrice != "0.00" && this.rentalPrice != "0.00";
+                return !this.errors.any() && this.newUnit.nickname && this.newUnit.price && this.newUnit.bed && this.newUnit.bath && this.newUnit.squareFootage && this.selectedBuilding && this.selectedPrivacy && this.price != "0.00" && this.dealPrice != "0.00" && this.rentalPrice != "0.00" &&
+                    this.price.charAt(0) != "-" && this.dealPrice.charAt(0) != "-" && this.rentalPrice.charAt(0) != "-" && this.managementFormatted.charAt(0) != "-" && this.propertyTaxFormatted.charAt(0) != "-" && this.insuranceFormatted.charAt(0) != "-" && this.repairFormatted.charAt(0) != "-";
             },
         },
         methods: {

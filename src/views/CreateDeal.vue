@@ -126,7 +126,13 @@
         <div class="input-wrapper md:w-2/5 w-full" v-if="selectedUnits" v-for="(item,index) in selectedUnits">
           <vs-input
               class="w-full"
-              :label-placeholder="'Unit ' + item.nickname + ' quantity'"
+              :label-placeholder="'Unit ' + item.nickname + ' quantity ' + '-' + ' Deal Price ' + ( item.dealPrice / item.squareFootage).toLocaleString('en-US', {
+          style: 'currency',
+          currency: 'USD'
+          }) + '/sf ' + ' - ' + ' Deal discount ' + ((item.price - item.dealPrice) / item.squareFootage).toLocaleString('en-US', {
+          style: 'currency',
+          currency: 'USD'
+          }) + '/sf '"
               name="Unit quantity"
               v-model="unitQuantity[index]"
           ></vs-input>

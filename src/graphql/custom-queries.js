@@ -163,6 +163,7 @@ export const listBuildingsCreate = /* GraphQL */ `
             price
             dealPrice
             rentalAssumptions
+            squareFootage
           }
         }
         userAccess
