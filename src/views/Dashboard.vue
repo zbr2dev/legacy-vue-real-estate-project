@@ -314,12 +314,12 @@ export default {
       this.favorites.splice(index, 1);
     },
     async getMyDeals() {
-      this.myDeals = await API.graphql(
-        graphqlOperation(listDeals, {
-          filter: { owner: { eq: this.$store.state.userObject.id } }
-        })
-      );
-      this.myDeals = this.myDeals.data.listDeals.items;
+      // this.myDeals = await API.graphql(
+      //   graphqlOperation(listDeals, {
+      //     filter: { owner: { eq: this.$store.state.userObject.id } }
+      //   })
+      // );
+      // this.myDeals = this.myDeals.data.listDeals.items;
       //console.log(this.myDeals);
         this.$store.state.userObject.accessRequests.forEach(async (
             item,
