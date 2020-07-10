@@ -1,6 +1,6 @@
 <template>
   <div class="units-wrapper">
-    <vs-table :data="myDeals" search stripe>
+    <vs-table :data="myDeals" search stripe v-if="loaded">
       <template slot="header">
         <h3>My Deals</h3>
       </template>
@@ -8,6 +8,7 @@
         <vs-th>Title</vs-th>
         <vs-th>Building</vs-th>
         <vs-th>Unit Types</vs-th>
+        <vs-th>Unit Count</vs-th>
         <vs-th>Actions</vs-th>
       </template>
       <template slot-scope="{data}">
@@ -28,7 +29,9 @@
             :data="data[indextr].unitNumbers"
             v-if="data[indextr].unitNumbers != null"
           >{{data[indextr].units.items.length}}</vs-td>
-
+          <vs-td
+              :data="data[indextr].unitCount"
+          >{{data[indextr].unitCount}}</vs-td>
           <vs-td :data="data[indextr].id">
             <router-link
               :to="'../../deal-details/' + data[indextr].id"
@@ -63,7 +66,8 @@ export default {
   data() {
     return {
       myDeals: [],
-      selected: []
+      selected: [],
+        loaded: false,
     };
   },
   methods: {
@@ -75,6 +79,14 @@ export default {
         })
       );
       this.myDeals = this.myDeals.data.listDeals.items;
+      this.myDeals.forEach((item,index) => {
+          let counter = 0;
+          item.units.items.forEach((unit,index) => {
+              counter += unit.quantity;
+          })
+          this.myDeals[index].unitCount = counter;
+      })
+        this.loaded = true;
       //console.log(this.myDeals);
     },
     async deleteDeal(id, index) {
