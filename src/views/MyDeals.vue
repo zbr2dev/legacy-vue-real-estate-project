@@ -40,7 +40,7 @@
     <div class="flex flex-wrap justify-between">
       <condos-deal-card :deal="deal" :key="deal.id" v-for="(deal,index) in granted" @capRate="addCapRateGranted(index, ...arguments)" @totalReturn="addTotalReturnGranted(index, ...arguments)"></condos-deal-card>
     </div>
-    <div class="flex sort w-full justify-between lg:justify-between items-center mt-4 md:mt-0 w-full flex-wrap">
+    <!--<div class="flex sort w-full justify-between lg:justify-between items-center mt-4 md:mt-0 w-full flex-wrap">
       <span class="section-header self-start">My Deals For Sale</span>
       <div class="sort-options">
         <span>Sort by</span>
@@ -55,7 +55,7 @@
     </div>
     <div class="flex flex-wrap justify-between">
       <condos-deal-card :deal="item" :key="item.id" v-for="(item, index) in deals"  @capRate="addCapRate(index, ...arguments)" @totalReturn="addTotalReturn(index, ...arguments)"></condos-deal-card>
-    </div>
+    </div>-->
   </div>
 </template>
 
@@ -158,6 +158,8 @@ export default {
       favBuilding: "Downtown Brickell",
       sort: "Alphabetical",
       loaded: 0,
+        granted: [],
+        requested: [],
         sort_requested: "Alphabetical",
         sort_granted: "Alphabetical",
     };
@@ -316,12 +318,9 @@ export default {
           if (this.sort_requested == "Cap Rate") this.sortCapRequested();
           if (this.sort_requested == "Total Return") this.sortReturnRequested();
       },
-    loaded: function() {
-      this.sortAlphabetical();
-    }
   },
   created() {
-    this.getMyDeals();
+    //this.getMyDeals();
     this.getRequested();
   },
   components: {
