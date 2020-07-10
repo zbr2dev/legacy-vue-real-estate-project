@@ -1,6 +1,47 @@
 <template>
-  <div>
-    <div class="flex sort w-full justify-end items-center mt-4 md:mt-0 w-full flex-wrap">
+  <div :key="loaded">
+    <div class="flex flex-wrap justify-between w-full">
+      <div
+          class="flex sort w-full justify-between lg:justify-between items-center mt-4 md:mt-0 w-full flex-wrap"
+      >
+        <span class="section-header self-start">Access Pending</span>
+        <div class="sort-options">
+          <span>Sort by</span>
+          <v-select
+              :options="['Alphabetical', 'Price', 'Most Recent', 'Cap Rate', 'Total Return']"
+              :clearable="false"
+              class="border-0 sort-select ml-2 w-9/12"
+              placeholder="Alphabetical"
+              v-model="sort_requested"
+          ></v-select>
+        </div>
+      </div>
+    </div>
+    <div class="flex flex-wrap justify-between">
+      <condos-deal-card :deal="deal" :key="deal.id" v-for="(deal,index) in requested" @capRate="addCapRateRequested(index, ...arguments)" @totalReturn="addTotalReturnRequested(index, ...arguments)"></condos-deal-card>
+    </div>
+    <div class="flex flex-wrap justify-between w-full">
+      <div
+          class="flex sort w-full justify-between lg:justify-between items-center mt-4 md:mt-0 w-full flex-wrap"
+      >
+        <span class="section-header self-start">Access Granted</span>
+        <div class="sort-options">
+          <span>Sort by</span>
+          <v-select
+              :options="['Alphabetical', 'Price', 'Most Recent', 'Cap Rate', 'Total Return']"
+              :clearable="false"
+              class="border-0 sort-select ml-2 w-9/12"
+              placeholder="Alphabetical"
+              v-model="sort_granted"
+          ></v-select>
+        </div>
+      </div>
+    </div>
+    <div class="flex flex-wrap justify-between">
+      <condos-deal-card :deal="deal" :key="deal.id" v-for="(deal,index) in granted" @capRate="addCapRateGranted(index, ...arguments)" @totalReturn="addTotalReturnGranted(index, ...arguments)"></condos-deal-card>
+    </div>
+    <div class="flex sort w-full justify-between lg:justify-between items-center mt-4 md:mt-0 w-full flex-wrap">
+      <span class="section-header self-start">My Deals For Sale</span>
       <div class="sort-options">
         <span>Sort by</span>
         <v-select
@@ -116,7 +157,9 @@ export default {
       myBuildings: "Boulevard Royale",
       favBuilding: "Downtown Brickell",
       sort: "Alphabetical",
-      loaded: 0
+      loaded: 0,
+        sort_requested: "Alphabetical",
+        sort_granted: "Alphabetical",
     };
   },
   methods: {
@@ -130,20 +173,29 @@ export default {
       //console.log(this.deals);
       this.loaded = this.loaded + 1;
     },
-      getFavorites() {
+      getRequested() {
           let dealIDS = [];
-          this.$store.state.userObject.favorites.forEach(async function(
+          let allowed = [];
+          this.$store.state.userObject.accessRequests.forEach(async (
               item,
               index
-          ) {
+          ) => {
               //console.log("LOLOLO");
               let dealObject = await API.graphql(
                   graphqlOperation(getDeal, { id: item })
               );
-              if (dealObject.data.getDeal != null)
-                  dealIDS.push(dealObject.data.getDeal);
+              if (dealObject.data.getDeal != null){
+                  if(dealObject.data.getDeal.userAccess.includes(
+                      this.$store.state.userObject.id
+                  ))allowed.push(dealObject.data.getDeal);
+                  else dealIDS.push(dealObject.data.getDeal);
+
+              }
           });
-          this.deals = dealIDS;
+          this.requested = dealIDS;
+          this.granted = allowed;
+          console.log(this.granted);
+          console.log(this.requested);
           //console.log(this.deals);
           this.loaded = this.loaded + 1;
       },
@@ -177,24 +229,66 @@ export default {
       addTotalReturn(index, value) {
           this.deals[index].totalReturn = value;
       },
-
+      addTotalReturnGranted(index, value) {
+          this.granted[index].totalReturn = value;
+      },
+      addTotalReturnRequested(index, value) {
+          this.requested[index].totalReturn = value;
+      },
       addCapRate(index, value){
           this.deals[index].capRate = value;
       },
+      addCapRateGranted(index, value){
+          this.granted[index].capRate = value;
+      },
+      addCapRateRequested(index, value){
+          this.requested[index].capRate = value;
+      },
+
     sortAlphabetical() {
       this.deals.sort(this.dynamicSort("title"));
     },
+      sortAlphabeticalGranted() {
+          this.granted.sort(this.dynamicSort("title"));
+      },
+      sortAlphabeticalRequested() {
+          this.requested.sort(this.dynamicSort("title"));
+      },
     sortPrice() {
       this.deals.sort(this.dynamicSort("-dollarValues"));
     },
+      sortPriceGranted() {
+          this.granted.sort(this.dynamicSort("-dollarValues"));
+      },
+      sortPriceRequested() {
+          this.requested.sort(this.dynamicSort("-dollarValues"));
+      },
     sortDate() {
       this.deals.sort(this.dynamicSort("-createdAt"));
     },
+      sortDateGranted() {
+          this.granted.sort(this.dynamicSort("-createdAt"));
+      },
+      sortDateRequested() {
+          this.requested.sort(this.dynamicSort("-createdAt"));
+      },
       sortCap() {
         this.deals.sort(this.dynamicSort("-capRate"));
       },
+      sortCapGranted() {
+          this.granted.sort(this.dynamicSort("-capRate"));
+      },
+      sortCapRequested() {
+          this.requested.sort(this.dynamicSort("-capRate"));
+      },
       sortReturn() {
         this.deals.sort(this.dynamicSort("-totalReturn"));
+      },
+      sortReturnGranted() {
+          this.granted.sort(this.dynamicSort("-totalReturn"));
+      },
+      sortReturnRequested() {
+          this.requested.sort(this.dynamicSort("-totalReturn"));
       },
   },
   watch: {
@@ -206,12 +300,29 @@ export default {
       if (this.sort == "Cap Rate") this.sortCap();
       if (this.sort == "Total Return") this.sortReturn();
     },
+      sort_granted: function() {
+          console.log("sorted");
+          if (this.sort_granted == "Alphabetical") this.sortAlphabeticalGranted();
+          if (this.sort_granted == "Price") this.sortPriceGranted();
+          if (this.sort_granted == "Most Recent") this.sortDateGranted();
+          if (this.sort_granted == "Cap Rate") this.sortCapGranted();
+          if (this.sort_granted == "Total Return") this.sortReturnGranted();
+      },
+      sort_requested: function() {
+          console.log("sorted");
+          if (this.sort_requested == "Alphabetical") this.sortAlphabeticalRequested();
+          if (this.sort_requested == "Price") this.sortPriceRequested();
+          if (this.sort_requested == "Most Recent") this.sortDateRequested();
+          if (this.sort_requested == "Cap Rate") this.sortCapRequested();
+          if (this.sort_requested == "Total Return") this.sortReturnRequested();
+      },
     loaded: function() {
       this.sortAlphabetical();
     }
   },
   created() {
     this.getMyDeals();
+    this.getRequested();
   },
   components: {
     HNavMenu,
