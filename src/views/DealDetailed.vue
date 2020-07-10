@@ -1493,7 +1493,7 @@ export default {
       let updatedUser = {};
       updatedUser.id = this.$store.state.userObject.id;
       updatedUser.accessRequests = this.$store.state.userObject.accessRequests;
-      this.$store.commit("updateUserAccessRequests", this.$route.params.id);
+      //this.$store.commit("updateUserAccessRequests", this.$route.params.id);
       if (updatedUser.accessRequests === null) updatedUser.accessRequests = [];
       updatedUser.accessRequests.push(this.$route.params.id);
       console.log(this.$store.state.userObject.accessRequests);

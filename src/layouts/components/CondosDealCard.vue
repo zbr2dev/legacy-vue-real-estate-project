@@ -213,7 +213,7 @@ export default {
       let updatedUser = {};
       updatedUser.id = this.$store.state.userObject.id;
       updatedUser.accessRequests = this.$store.state.userObject.accessRequests;
-      this.$store.commit("updateUserAccessRequests", id);
+      //this.$store.commit("updateUserAccessRequests", id);
       if (updatedUser.accessRequests == null) updatedUser.accessRequests = [];
       updatedUser.accessRequests.push(id);
       await API.graphql(graphqlOperation(updateUser, { input: updatedUser }));

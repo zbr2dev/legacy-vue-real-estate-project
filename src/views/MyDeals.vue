@@ -100,6 +100,7 @@ import CondosCardBig from "../layouts/components/CondosCardBig.vue";
 import { API, graphqlOperation } from "aws-amplify";
 import { listDeals } from "../graphql/custom-queries";
 import vSelect from "vue-select";
+import {getDeal} from "../graphql/queries";
 
 export default {
   data() {
@@ -129,6 +130,24 @@ export default {
       //console.log(this.deals);
       this.loaded = this.loaded + 1;
     },
+      getFavorites() {
+          let dealIDS = [];
+          this.$store.state.userObject.favorites.forEach(async function(
+              item,
+              index
+          ) {
+              //console.log("LOLOLO");
+              let dealObject = await API.graphql(
+                  graphqlOperation(getDeal, { id: item })
+              );
+              if (dealObject.data.getDeal != null)
+                  dealIDS.push(dealObject.data.getDeal);
+          });
+          this.deals = dealIDS;
+          //console.log(this.deals);
+          this.loaded = this.loaded + 1;
+      },
+
     dynamicSort(property) {
       var sortOrder = 1;
       if (property[0] === "-") {
