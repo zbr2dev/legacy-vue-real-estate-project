@@ -4,7 +4,7 @@
       <div class="sort-options">
         <span>Sort by</span>
         <v-select
-          :options="['Alphabetical', 'Price', 'Most Recent']"
+          :options="['Alphabetical', 'Price', 'Most Recent', 'Cap Rate', 'Total Return']"
           :clearable="false"
           class="border-0 sort-select ml-2 w-9/12"
           placeholder="Alphabetical"
@@ -15,10 +15,12 @@
     <div class="flex flex-wrap justify-between">
       <condos-deal-card
         :deal="item"
-        :key="index"
+        :key="item.id"
         @unFav="remove(index)"
         class="xl:flex-grow"
         v-for="item,index in deals"
+        @capRate="addCapRate(index, ...arguments)"
+        @totalReturn="addTotalReturn(index, ...arguments)"
       ></condos-deal-card>
     </div>
   </div>
@@ -170,6 +172,13 @@ export default {
         return result * sortOrder;
       };
     },
+      addTotalReturn(index, value) {
+          this.deals[index].totalReturn = value;
+      },
+
+      addCapRate(index, value){
+          this.deals[index].capRate = value;
+      },
     sortAlphabetical() {
       this.deals.sort(this.dynamicSort("title"));
     },
@@ -178,7 +187,13 @@ export default {
     },
     sortDate() {
       this.deals.sort(this.dynamicSort("-createdAt"));
-    }
+    },
+      sortCap() {
+          this.deals.sort(this.dynamicSort("-capRate"));
+      },
+      sortReturn() {
+          this.deals.sort(this.dynamicSort("-totalReturn"));
+      },
   },
   watch: {
     sort: function() {
@@ -186,6 +201,8 @@ export default {
       if (this.sort == "Alphabetical") this.sortAlphabetical();
       if (this.sort == "Price") this.sortPrice();
       if (this.sort == "Most Recent") this.sortDate();
+        if (this.sort == "Cap Rate") this.sortCap();
+        if (this.sort == "Total Return") this.sortReturn();
     },
     loaded: function() {
       this.sortAlphabetical();
