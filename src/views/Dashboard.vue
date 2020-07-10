@@ -246,7 +246,7 @@ export default {
     },
     addCapRate(index, value){
         this.deals[index].capRate = value;
-        console.log(this.deals);
+        //console.log(this.deals);
     },
       addCapRateFeatured(index, value){
         this.featuredDeals[index].capRate = value;
@@ -258,15 +258,18 @@ export default {
         this.myDeals[index].capRate = value;
       },
       addTotalReturnFeatured(index, value) {
-          this.featured[index].totalReturn = value;
+          this.featuredDeals[index].totalReturn = value;
       },
       addTotalReturn(index, value) {
+        //console.log(this.deals);
           this.deals[index].totalReturn = value;
       },
       addTotalReturnFavorites(index, value) {
+        //console.log(this.favorites);
           this.favorites[index].totalReturn = value;
       },
       addTotalReturnMy(index, value) {
+       // console.log(this.myDeals);
           this.myDeals[index].totalReturn = value;
       },
     async listBuildings() {
@@ -346,7 +349,7 @@ export default {
          * and you may want to customize it to your needs
          */
         var result = 0;
-        if (property != "dollarValues" && property != "capRate")
+        if (property != "dollarValues" && property != "capRate" && property != "totalReturn")
           result =
             a[property].toString().toLowerCase() <
             b[property].toString().toLowerCase()
@@ -434,7 +437,10 @@ export default {
         this.deals.sort(this.dynamicSort("-capRate"));
       },
       sortReturnLatest() {
+        console.log(this.deals);
           this.deals.sort(this.dynamicSort("-totalReturn"));
+          console.log(this.deals);
+          console.log("sorted");
       },
   },
   components: {
@@ -485,7 +491,7 @@ export default {
       if (this.sort_latest == "Most Recent") this.sortDateLatest();
         if (this.sort_latest == "Cap Rate") this.sortCapLatest();
 
-        if (this.sort_my == "Total Return") this.sortReturnLatest();
+        if (this.sort_latest == "Total Return") this.sortReturnLatest();
     },
     loaded: function() {
       this.sortDateLatest();
