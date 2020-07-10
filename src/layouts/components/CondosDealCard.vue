@@ -201,7 +201,7 @@ export default {
           " " +
           this.$store.state.userObject.lastName;
       else userName = "John Doe";
-      console.log(this.$store.state.userObject.firstName);
+     // console.log(this.$store.state.userObject.firstName);
       let request = {
         user: this.$store.state.userObject.id,
         accessRequestDealId: id,
@@ -244,8 +244,10 @@ export default {
         this.estRentFormatted = this.deal.rentalAssumptions * 1200;
       else this.estRentFormatted = this.deal.rentalAssumptions * 12;
       this.deal.units.items.forEach((item, index) => {
+          if(item.unit != undefined){
         sf = sf + (item.unit.squareFootage * item.quantity);
         mp = mp + (item.unit.price * item.quantity);
+          }
       });
       let dv = this.deal.dollarValues;
       this.dollarValuesInitial = dv.toFixed(2);
@@ -394,8 +396,8 @@ export default {
           }
       },
       noi() {
-          console.log(this.rentalIncome);
-          console.log(this.totalOperatingExpenses);
+         // console.log(this.rentalIncome);
+        //  console.log(this.totalOperatingExpenses);
           return this.rentalIncome - this.totalOperatingExpenses;
       },
       capRate() {
@@ -498,7 +500,7 @@ export default {
           this.deal.units.items.forEach( (unit) => {
               counter += unit.quantity;
           })
-          console.log(counter);
+          //console.log(counter);
           return counter;
       }
   },
