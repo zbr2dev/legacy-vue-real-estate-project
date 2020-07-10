@@ -478,6 +478,29 @@ export const createUser = /* GraphQL */ `
       }
       is_sa
       configured
+      leads {
+        items {
+          id
+          downPayment
+          purchasePrice
+          bidAmount
+          holdPeriod
+          investmentType
+          propertyTax
+          management
+          repairs
+          insurance
+          vacancy
+          customRent
+          manualBid
+          offerAmount
+          userId
+          dealId
+          createdAt
+          updatedAt
+        }
+        nextToken
+      }
       createdAt
       updatedAt
     }
@@ -960,6 +983,29 @@ export const updateUser = /* GraphQL */ `
       }
       is_sa
       configured
+      leads {
+        items {
+          id
+          downPayment
+          purchasePrice
+          bidAmount
+          holdPeriod
+          investmentType
+          propertyTax
+          management
+          repairs
+          insurance
+          vacancy
+          customRent
+          manualBid
+          offerAmount
+          userId
+          dealId
+          createdAt
+          updatedAt
+        }
+        nextToken
+      }
       createdAt
       updatedAt
     }
@@ -1442,6 +1488,29 @@ export const deleteUser = /* GraphQL */ `
       }
       is_sa
       configured
+      leads {
+        items {
+          id
+          downPayment
+          purchasePrice
+          bidAmount
+          holdPeriod
+          investmentType
+          propertyTax
+          management
+          repairs
+          insurance
+          vacancy
+          customRent
+          manualBid
+          offerAmount
+          userId
+          dealId
+          createdAt
+          updatedAt
+        }
+        nextToken
+      }
       createdAt
       updatedAt
     }
@@ -1726,6 +1795,9 @@ export const createNotification = /* GraphQL */ `
         }
         is_sa
         configured
+        leads {
+          nextToken
+        }
         createdAt
         updatedAt
       }
@@ -1891,6 +1963,9 @@ export const createNotification = /* GraphQL */ `
         }
         is_sa
         configured
+        leads {
+          nextToken
+        }
         createdAt
         updatedAt
       }
@@ -2179,6 +2254,9 @@ export const updateNotification = /* GraphQL */ `
         }
         is_sa
         configured
+        leads {
+          nextToken
+        }
         createdAt
         updatedAt
       }
@@ -2344,6 +2422,9 @@ export const updateNotification = /* GraphQL */ `
         }
         is_sa
         configured
+        leads {
+          nextToken
+        }
         createdAt
         updatedAt
       }
@@ -2632,6 +2713,9 @@ export const deleteNotification = /* GraphQL */ `
         }
         is_sa
         configured
+        leads {
+          nextToken
+        }
         createdAt
         updatedAt
       }
@@ -2797,6 +2881,9 @@ export const deleteNotification = /* GraphQL */ `
         }
         is_sa
         configured
+        leads {
+          nextToken
+        }
         createdAt
         updatedAt
       }
@@ -3053,6 +3140,9 @@ export const createTransaction = /* GraphQL */ `
         }
         is_sa
         configured
+        leads {
+          nextToken
+        }
         createdAt
         updatedAt
       }
@@ -3230,6 +3320,9 @@ export const updateTransaction = /* GraphQL */ `
         }
         is_sa
         configured
+        leads {
+          nextToken
+        }
         createdAt
         updatedAt
       }
@@ -3407,6 +3500,9 @@ export const deleteTransaction = /* GraphQL */ `
         }
         is_sa
         configured
+        leads {
+          nextToken
+        }
         createdAt
         updatedAt
       }
@@ -3718,6 +3814,9 @@ export const createDeveloper = /* GraphQL */ `
         }
         is_sa
         configured
+        leads {
+          nextToken
+        }
         createdAt
         updatedAt
       }
@@ -3990,6 +4089,9 @@ export const updateDeveloper = /* GraphQL */ `
         }
         is_sa
         configured
+        leads {
+          nextToken
+        }
         createdAt
         updatedAt
       }
@@ -4262,6 +4364,9 @@ export const deleteDeveloper = /* GraphQL */ `
         }
         is_sa
         configured
+        leads {
+          nextToken
+        }
         createdAt
         updatedAt
       }
@@ -6524,12 +6629,21 @@ export const createDeal = /* GraphQL */ `
       leads {
         items {
           id
-          firstName
-          lastName
-          email
-          phone
-          submissionDT
+          downPayment
+          purchasePrice
+          bidAmount
+          holdPeriod
+          investmentType
+          propertyTax
+          management
+          repairs
+          insurance
+          vacancy
+          customRent
+          manualBid
           offerAmount
+          userId
+          dealId
           createdAt
           updatedAt
         }
@@ -6800,12 +6914,21 @@ export const updateDeal = /* GraphQL */ `
       leads {
         items {
           id
-          firstName
-          lastName
-          email
-          phone
-          submissionDT
+          downPayment
+          purchasePrice
+          bidAmount
+          holdPeriod
+          investmentType
+          propertyTax
+          management
+          repairs
+          insurance
+          vacancy
+          customRent
+          manualBid
           offerAmount
+          userId
+          dealId
           createdAt
           updatedAt
         }
@@ -7076,12 +7199,21 @@ export const deleteDeal = /* GraphQL */ `
       leads {
         items {
           id
-          firstName
-          lastName
-          email
-          phone
-          submissionDT
+          downPayment
+          purchasePrice
+          bidAmount
+          holdPeriod
+          investmentType
+          propertyTax
+          management
+          repairs
+          insurance
+          vacancy
+          customRent
+          manualBid
           offerAmount
+          userId
+          dealId
           createdAt
           updatedAt
         }
@@ -8207,10 +8339,6 @@ export const createLead = /* GraphQL */ `
   ) {
     createLead(input: $input, condition: $condition) {
       id
-      firstName
-      lastName
-      email
-      phone
       deal {
         id
         active
@@ -8320,8 +8448,189 @@ export const createLead = /* GraphQL */ `
         createdAt
         updatedAt
       }
-      submissionDT
+      user {
+        id
+        firstName
+        lastName
+        username
+        email
+        tel
+        mobile
+        developer {
+          id
+          name
+          address
+          city
+          state
+          zip
+          webAddress
+          email
+          tel
+          mobile
+          nonCircumvent
+          dealsPosted
+          numberOfProjects
+          yearFormed
+          reservationAssignmentTerms
+          contractFlippingTerms
+          createdAt
+          updatedAt
+        }
+        nonCircumvent
+        preApproved
+        accredited
+        priorTransactions {
+          nextToken
+        }
+        myOffers {
+          id
+          address
+          city
+          state
+          zip
+          unitNumber
+          price
+          bed
+          bath
+          squareFootage
+          priceSF
+          views
+          description
+          amenities
+          devIncentive
+          images
+          videos
+          floorPlan
+          marketingCollateral
+          offeringMemorandum
+          nickname
+          userAccess
+          createdDate
+          privacy
+          status
+          owner
+          rentalApproval
+          quantity
+          dealPrice
+          number
+          quantityInDeal
+          rentalAssumptions
+          managementSF
+          propertyTaxSF
+          insuranceSF
+          repairSF
+          createdAt
+          updatedAt
+        }
+        myReservations {
+          id
+          address
+          city
+          state
+          zip
+          unitNumber
+          price
+          bed
+          bath
+          squareFootage
+          priceSF
+          views
+          description
+          amenities
+          devIncentive
+          images
+          videos
+          floorPlan
+          marketingCollateral
+          offeringMemorandum
+          nickname
+          userAccess
+          createdDate
+          privacy
+          status
+          owner
+          rentalApproval
+          quantity
+          dealPrice
+          number
+          quantityInDeal
+          rentalAssumptions
+          managementSF
+          propertyTaxSF
+          insuranceSF
+          repairSF
+          createdAt
+          updatedAt
+        }
+        savedDeals {
+          id
+          active
+          title
+          buyerRebate
+          devIncentive
+          dollarValues
+          userAccess
+          createdDate
+          privacy
+          owner
+          rentalApproval
+          offeringMemorandum
+          otherDocs
+          publicDesc
+          privateDesc
+          rentalAssumptions
+          discount
+          featured
+          unitQuantity
+          createdAt
+          updatedAt
+        }
+        alerts {
+          id
+          text
+          createdAt
+          updatedAt
+        }
+        newsletter
+        avatar
+        favorites
+        favoriteBuildings
+        favoriteDeals
+        accessRequests
+        notificationRequests
+        notificationGranted
+        notificationDenied
+        notificationNew
+        notificationDigest
+        notifications {
+          nextToken
+        }
+        sentNotifications {
+          nextToken
+        }
+        is_sa
+        configured
+        leads {
+          nextToken
+        }
+        createdAt
+        updatedAt
+      }
+      downPayment
+      purchasePrice
+      bidAmount
+      holdPeriod
+      investmentType
+      propertyTax
+      management
+      repairs
+      insurance
+      vacancy
+      customRent
+      manualBid
       offerAmount
+      userId
+      dealId
       createdAt
       updatedAt
     }
@@ -8334,10 +8643,6 @@ export const updateLead = /* GraphQL */ `
   ) {
     updateLead(input: $input, condition: $condition) {
       id
-      firstName
-      lastName
-      email
-      phone
       deal {
         id
         active
@@ -8447,8 +8752,189 @@ export const updateLead = /* GraphQL */ `
         createdAt
         updatedAt
       }
-      submissionDT
+      user {
+        id
+        firstName
+        lastName
+        username
+        email
+        tel
+        mobile
+        developer {
+          id
+          name
+          address
+          city
+          state
+          zip
+          webAddress
+          email
+          tel
+          mobile
+          nonCircumvent
+          dealsPosted
+          numberOfProjects
+          yearFormed
+          reservationAssignmentTerms
+          contractFlippingTerms
+          createdAt
+          updatedAt
+        }
+        nonCircumvent
+        preApproved
+        accredited
+        priorTransactions {
+          nextToken
+        }
+        myOffers {
+          id
+          address
+          city
+          state
+          zip
+          unitNumber
+          price
+          bed
+          bath
+          squareFootage
+          priceSF
+          views
+          description
+          amenities
+          devIncentive
+          images
+          videos
+          floorPlan
+          marketingCollateral
+          offeringMemorandum
+          nickname
+          userAccess
+          createdDate
+          privacy
+          status
+          owner
+          rentalApproval
+          quantity
+          dealPrice
+          number
+          quantityInDeal
+          rentalAssumptions
+          managementSF
+          propertyTaxSF
+          insuranceSF
+          repairSF
+          createdAt
+          updatedAt
+        }
+        myReservations {
+          id
+          address
+          city
+          state
+          zip
+          unitNumber
+          price
+          bed
+          bath
+          squareFootage
+          priceSF
+          views
+          description
+          amenities
+          devIncentive
+          images
+          videos
+          floorPlan
+          marketingCollateral
+          offeringMemorandum
+          nickname
+          userAccess
+          createdDate
+          privacy
+          status
+          owner
+          rentalApproval
+          quantity
+          dealPrice
+          number
+          quantityInDeal
+          rentalAssumptions
+          managementSF
+          propertyTaxSF
+          insuranceSF
+          repairSF
+          createdAt
+          updatedAt
+        }
+        savedDeals {
+          id
+          active
+          title
+          buyerRebate
+          devIncentive
+          dollarValues
+          userAccess
+          createdDate
+          privacy
+          owner
+          rentalApproval
+          offeringMemorandum
+          otherDocs
+          publicDesc
+          privateDesc
+          rentalAssumptions
+          discount
+          featured
+          unitQuantity
+          createdAt
+          updatedAt
+        }
+        alerts {
+          id
+          text
+          createdAt
+          updatedAt
+        }
+        newsletter
+        avatar
+        favorites
+        favoriteBuildings
+        favoriteDeals
+        accessRequests
+        notificationRequests
+        notificationGranted
+        notificationDenied
+        notificationNew
+        notificationDigest
+        notifications {
+          nextToken
+        }
+        sentNotifications {
+          nextToken
+        }
+        is_sa
+        configured
+        leads {
+          nextToken
+        }
+        createdAt
+        updatedAt
+      }
+      downPayment
+      purchasePrice
+      bidAmount
+      holdPeriod
+      investmentType
+      propertyTax
+      management
+      repairs
+      insurance
+      vacancy
+      customRent
+      manualBid
       offerAmount
+      userId
+      dealId
       createdAt
       updatedAt
     }
@@ -8461,10 +8947,6 @@ export const deleteLead = /* GraphQL */ `
   ) {
     deleteLead(input: $input, condition: $condition) {
       id
-      firstName
-      lastName
-      email
-      phone
       deal {
         id
         active
@@ -8574,8 +9056,189 @@ export const deleteLead = /* GraphQL */ `
         createdAt
         updatedAt
       }
-      submissionDT
+      user {
+        id
+        firstName
+        lastName
+        username
+        email
+        tel
+        mobile
+        developer {
+          id
+          name
+          address
+          city
+          state
+          zip
+          webAddress
+          email
+          tel
+          mobile
+          nonCircumvent
+          dealsPosted
+          numberOfProjects
+          yearFormed
+          reservationAssignmentTerms
+          contractFlippingTerms
+          createdAt
+          updatedAt
+        }
+        nonCircumvent
+        preApproved
+        accredited
+        priorTransactions {
+          nextToken
+        }
+        myOffers {
+          id
+          address
+          city
+          state
+          zip
+          unitNumber
+          price
+          bed
+          bath
+          squareFootage
+          priceSF
+          views
+          description
+          amenities
+          devIncentive
+          images
+          videos
+          floorPlan
+          marketingCollateral
+          offeringMemorandum
+          nickname
+          userAccess
+          createdDate
+          privacy
+          status
+          owner
+          rentalApproval
+          quantity
+          dealPrice
+          number
+          quantityInDeal
+          rentalAssumptions
+          managementSF
+          propertyTaxSF
+          insuranceSF
+          repairSF
+          createdAt
+          updatedAt
+        }
+        myReservations {
+          id
+          address
+          city
+          state
+          zip
+          unitNumber
+          price
+          bed
+          bath
+          squareFootage
+          priceSF
+          views
+          description
+          amenities
+          devIncentive
+          images
+          videos
+          floorPlan
+          marketingCollateral
+          offeringMemorandum
+          nickname
+          userAccess
+          createdDate
+          privacy
+          status
+          owner
+          rentalApproval
+          quantity
+          dealPrice
+          number
+          quantityInDeal
+          rentalAssumptions
+          managementSF
+          propertyTaxSF
+          insuranceSF
+          repairSF
+          createdAt
+          updatedAt
+        }
+        savedDeals {
+          id
+          active
+          title
+          buyerRebate
+          devIncentive
+          dollarValues
+          userAccess
+          createdDate
+          privacy
+          owner
+          rentalApproval
+          offeringMemorandum
+          otherDocs
+          publicDesc
+          privateDesc
+          rentalAssumptions
+          discount
+          featured
+          unitQuantity
+          createdAt
+          updatedAt
+        }
+        alerts {
+          id
+          text
+          createdAt
+          updatedAt
+        }
+        newsletter
+        avatar
+        favorites
+        favoriteBuildings
+        favoriteDeals
+        accessRequests
+        notificationRequests
+        notificationGranted
+        notificationDenied
+        notificationNew
+        notificationDigest
+        notifications {
+          nextToken
+        }
+        sentNotifications {
+          nextToken
+        }
+        is_sa
+        configured
+        leads {
+          nextToken
+        }
+        createdAt
+        updatedAt
+      }
+      downPayment
+      purchasePrice
+      bidAmount
+      holdPeriod
+      investmentType
+      propertyTax
+      management
+      repairs
+      insurance
+      vacancy
+      customRent
+      manualBid
       offerAmount
+      userId
+      dealId
       createdAt
       updatedAt
     }

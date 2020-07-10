@@ -22,22 +22,22 @@
           <span class="text-danger text-sm" v-show="errors.has('Unit Deal Price')">{{ errors.first("Unit Deal Price") }}</span>
         </div>
         <div class="input-container">
-          <vs-input :key="loaded" class="w-full" label-placeholder="Management Cost Per SF" name="Management"
+          <vs-input :key="loaded" class="w-full" label-placeholder="Management Cost Per SF (Annual)" name="Management"
                     v-model="managementFormatted" v-money="money"  v-validate="'required'"></vs-input>
           <span class="text-danger text-sm" v-show="errors.has('Management')">{{ errors.first("Management") }}</span>
         </div>
         <div class="input-container">
-          <vs-input :key="loaded" class="w-full" label-placeholder="Property Tax Cost Per SF" name="Property Tax"
+          <vs-input :key="loaded" class="w-full" label-placeholder="Property Tax Cost Per SF (Annual)" name="Property Tax"
                     v-model="propertyTaxFormatted" v-money="money"  v-validate="'required'"></vs-input>
           <span class="text-danger text-sm" v-show="errors.has('Property Tax')">{{ errors.first("Property Tax") }}</span>
         </div>
         <div class="input-container">
-          <vs-input :key="loaded" class="w-full" label-placeholder="Insurance Cost Per SF" name="Insurance"
+          <vs-input :key="loaded" class="w-full" label-placeholder="Insurance Cost Per SF (Annual)" name="Insurance"
                     v-model="insuranceFormatted" v-money="money"  v-validate="'required'"></vs-input>
           <span class="text-danger text-sm" v-show="errors.has('Insurance')">{{ errors.first("Insurance") }}</span>
         </div>
         <div class="input-container">
-          <vs-input :key="loaded" class="w-full" label-placeholder="Repair Cost Per SF" name="Repairs"
+          <vs-input :key="loaded" class="w-full" label-placeholder="Repair Cost Per SF (Annual)" name="Repairs"
                     v-model="repairFormatted" v-money="money"  v-validate="'required'"></vs-input>
           <span class="text-danger text-sm" v-show="errors.has('Repairs')">{{ errors.first("Repairs") }}</span>
         </div>
@@ -249,8 +249,10 @@
             } else return buffer;
           },
            validateForm() {
+              if(this.$route.params.mode != 'edit')
                 return !this.errors.any() && this.newUnit.nickname && this.newUnit.price && this.newUnit.bed && this.newUnit.bath && this.newUnit.squareFootage && this.selectedBuilding && this.selectedPrivacy && this.price != "0.00" && this.dealPrice != "0.00" && this.rentalPrice != "0.00" &&
                     this.price.charAt(0) != "-" && this.dealPrice.charAt(0) != "-" && this.rentalPrice.charAt(0) != "-" && this.managementFormatted.charAt(0) != "-" && this.propertyTaxFormatted.charAt(0) != "-" && this.insuranceFormatted.charAt(0) != "-" && this.repairFormatted.charAt(0) != "-";
+           else return !this.errors.any() && this.newUnit.nickname && this.newUnit.price && this.newUnit.bed && this.newUnit.bath && this.newUnit.squareFootage && this.selectedBuilding && this.selectedPrivacy && this.price != "0.00" && this.dealPrice != "0.00" && this.rentalPrice != "0.00";
             },
         },
         methods: {
@@ -392,24 +394,30 @@
                     this.selectedAmenities = buffer.amenities;
                     this.selectedViews = buffer.views;
                     console.log(buffer);
-                    if(buffer.propertyTaxSF % 1 == 0)
-                    this.propertyFormatted = buffer.propertyTaxSF * 100;
+
+                    if(buffer.propertyTaxSF % 1 == 0 || ((buffer.propertyTaxSF * 10) % 1 == 0))
+                    this.propertyTaxFormatted = buffer.propertyTaxSF * 100;
                     else this.propertyTaxFormatted = buffer.propertyTaxSF;
-                    console.log(this.propertyTaxFormatted);
-                    if(buffer.management % 1 == 0)
+                    console.log(buffer.propertyTaxSF);
+
+                    if(buffer.managementSF % 1 == 0 || ((buffer.managementSF * 10) % 1 == 0))
                     this.managementFormatted = buffer.managementSF * 100;
                     else this.managementFormatted = buffer.managementSF;
 
-                    if(buffer.repairSF % 1 == 0)
+                    console.log(buffer.managementSF);
+                    console.log(buffer.managementSF % 1);
+                    console.log((buffer.managementSF * 10) % 1);
+
+                    if(buffer.repairSF % 1 == 0 || ((buffer.repairSF * 10) % 1 == 0))
                     this.repairFormatted = buffer.repairSF * 100;
                     else this.repairFormatted = buffer.repairSF;
 
-                    if(buffer.insuranceSF % 1 == 0)
+                    if(buffer.insuranceSF % 1 == 0 || ((buffer.insuranceSF * 10) % 1 == 0))
                     this.insuranceFormatted = buffer.insuranceSF * 100;
                     else this.insuranceFormatted = buffer.insuranceSF;
 
                     //console.log(buffer);
-                    if(buffer.rentalAssumptions % 1 == 0)
+                    if(buffer.rentalAssumptions % 1 == 0 || ((buffer.rentalAssumptions * 10) % 1 == 0))
                     this.rentalPrice = buffer.rentalAssumptions * 100;
                     else this.rentalPrice = buffer.rentalAssumptions;
                     //console.log(this.rentalPrice);

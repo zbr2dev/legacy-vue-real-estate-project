@@ -30,6 +30,7 @@ type User @model {
   sentNotifications: [Notification] @connection(name: "UserSentNotifications")
   is_sa: Boolean
   configured: Boolean
+  leads: [Lead] @connection(name: "UserLeads")
 }
 
 type Notification @model {
@@ -235,13 +236,23 @@ type AccessRequest @model {
 }
 type Lead @model {
   id: ID!
-  firstName: String!
-  lastName: String!
-  email: String!
-  phone: String!
   deal: Deal! @connection(name: "DealLeads")
-  submissionDT: String!
+  user: User! @connection(name: "UserLeads")
+  downPayment: Float
+  purchasePrice: Float
+  bidAmount: Float
+  holdPeriod: Int
+  investmentType: Int
+  propertyTax: Float
+  management: Float
+  repairs: Float
+  insurance: Float
+  vacancy: Float
+  customRent: Float
+  manualBid: Boolean
   offerAmount: Float
+  userId: String
+  dealId: String
 }
 
 type UnitDealQuantity @model{

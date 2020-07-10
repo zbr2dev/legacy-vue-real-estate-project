@@ -628,14 +628,6 @@ export const listDeals = /* GraphQL */ `
         leads {
           items {
             id
-            firstName
-            lastName
-            email
-            phone
-            submissionDT
-            offerAmount
-            createdAt
-            updatedAt
           }
           nextToken
         }
@@ -1197,12 +1189,6 @@ export const editDeal = /* GraphQL */ `
       leads {
         items {
           id
-          firstName
-          lastName
-          email
-          phone
-          submissionDT
-          offerAmount
         }
         nextToken
       }
@@ -1681,6 +1667,7 @@ export const getDealNew = /* GraphQL */ `
       id
       active
       title
+      updatedAt
       building {
         id
         community {
@@ -1889,14 +1876,6 @@ export const getDealNew = /* GraphQL */ `
       leads {
         items {
           id
-          firstName
-          lastName
-          email
-          phone
-          submissionDT
-          offerAmount
-          createdAt
-          updatedAt
         }
         nextToken
       }
@@ -2245,14 +2224,6 @@ export const getDealFavorites = /* GraphQL */ `
         leads {
           items {
             id
-            firstName
-            lastName
-            email
-            phone
-            submissionDT
-            offerAmount
-            createdAt
-            updatedAt
           }
           nextToken
         }

@@ -513,7 +513,8 @@
                 </vx-input-group>
                 <vs-checkbox class="mb-4" v-model="overrideBid">Manual Bid</vs-checkbox>
                 <div>
-                  <vs-button @click="printLinks()" class="w-full">Review Bid</vs-button>
+                  <vs-button @click="printLinks()" class="w-full mb-2">Review Bid</vs-button>
+                  <vs-button @click="saveAssumptions()" class="w-full mt-4">Save Assumptions</vs-button>
                 </div>
               </div>
             </div>
@@ -757,7 +758,7 @@
               </div>
               <vs-divider></vs-divider>
               <div class="w-full flex justify-between items-center">
-                <span>Expected Rent</span>
+                <span>Expected Expenses</span>
                 <span class="value">
                   {{
                   totalOperatingExpenses.toLocaleString("en-US", {
@@ -1133,12 +1134,14 @@
 
 <script>
 import StarRating from "vue-dynamic-star-rating";
-import { getDealNew } from "../graphql/custom-queries";
+import {getDealNew, listDeals} from "../graphql/custom-queries";
+import {listLeads} from "../graphql/queries";
 import { API, graphqlOperation, Storage } from "aws-amplify";
 import {
   createAccessRequest,
   updateUser,
-  createNotification
+  createNotification,
+    createLead
 } from "../graphql/mutations";
 import VueSlickCarousel from "vue-slick-carousel";
 import "vue-slick-carousel/dist/vue-slick-carousel.css";
@@ -1202,10 +1205,10 @@ export default {
       totalDebtService: 0,
       moPayment: 0,
       balanceAfter: 0,
-      repairs: 6000,
-      management: 18000,
-      propertyTax: 100000,
-      insurance: 9000,
+      repairs: 0,
+      management: 0,
+      propertyTax: 0,
+      insurance: 0,
       repairsFormatted: 0,
       managementFormatted: 0,
       propertyTaxFormatted: 0,
@@ -1242,6 +1245,7 @@ export default {
         lineChartDiscount: [],
         lineChartAppreciation: [],
       estRentBuffer: 0,
+        leadObject: {},
       money: {
         decimal: ".",
         thousands: ",",
@@ -1345,6 +1349,48 @@ export default {
   },
   directives: { money: VMoney },
   methods: {
+      async saveAssumptions() {
+        let leadInput = {}
+        leadInput.leadDealId = this.$route.params.id;
+        leadInput.leadUserId = this.$store.state.userObject.id;
+        leadInput.downPayment = this.downPayment;
+        leadInput.purchasePrice = this.localDollarValues;
+        leadInput.bidAmount = this.bidAmount;
+        leadInput.holdPeriod = this.holdPeriod;
+        leadInput.investmentType = this.investmentType;
+        leadInput.propertyTax = this.propertyTax;
+        leadInput.management = this.management;
+        leadInput.repairs = this.repairs;
+        leadInput.insurance = this.insurance;
+        leadInput.vacancy = this.vacancy;
+        leadInput.customRent = this.customRent;
+        leadInput.manualBid = this.manualBid;
+        leadInput.dealId = this.$route.params.id;
+        leadInput.userId = this.$store.state.userObject.id;
+        await API.graphql(
+            graphqlOperation(createLead, { input: leadInput })
+        );
+      },
+      async checkLeads() {
+          let buffer = await API.graphql(
+              graphqlOperation(listLeads, {
+                  limit: 1000,
+                  filter: {
+                      and: [
+                          { userId: { eq: this.$store.state.userObject.id } },
+                          { dealId: { eq: this.$route.params.id } },
+                      ]
+                  }
+              })
+          );
+          let leadsArray = []
+          if(buffer.data.listLeads.items.length > 0){ leadsArray = buffer.data.listLeads.items;
+          console.log(this.deal.updatedAt);
+          leadsArray.sort(this.dynamicSort("-createdAt"));
+          this.leadObject = leadsArray[0];
+          console.log(leadsArray);
+          }
+      },
     clickOnSlide(index) {
       this.$refs.thumbs.goTo(index);
     },
@@ -1400,18 +1446,25 @@ export default {
       }
       let sf = 0;
       let mp = 0;
+      let taxCalc = 0;
+      let managementCalc = 0;
+      let repairsCalc = 0;
+      let insuranceCalc = 0;
+
       let imageLinks = [];
-      this.insuranceFormatted = this.insurance * 100;
-      this.propertyTaxFormatted = this.propertyTax * 100;
-      this.managementFormatted = this.management * 100;
-      this.repairsFormatted = this.repairs * 100;
+
       this.estRent = this.deal.rentalAssumptions * 12;
-      if (this.deal.rentalAssumptions % 1 == 0)
+      if (this.deal.rentalAssumptions % 1 == 0 || (this.deal.rentalAssumptions * 10) % 1 == 0)
         this.estRentFormatted = this.deal.rentalAssumptions * 1200;
       else this.estRentFormatted = this.deal.rentalAssumptions * 12;
         this.deal.unitNumbers.items.sort(this.dynamicSort('nickname'));
         this.deal.units.items.sort(this.dynamicSort('index'));
       this.deal.units.items.forEach((item, index) => {
+          taxCalc += (item.unit.propertyTaxSF * item.quantity * item.unit.squareFootage);
+          console.log(taxCalc);
+          repairsCalc += (item.unit.repairSF * item.quantity * item.unit.squareFootage);
+          insuranceCalc += (item.unit.insuranceSF * item.quantity * item.unit.squareFootage);
+          managementCalc += (item.unit.managementSF * item.quantity * item.unit.squareFootage);
         sf = sf + (item.unit.squareFootage * item.quantity);
               console.log(sf);
               console.log("I'm counting");
@@ -1428,6 +1481,8 @@ export default {
           });
         }
       });
+      console.log(this.propertyTax);
+
       if (this.deal.offeringMemorandum != null) {
         let getLink = this.deal.offeringMemorandum;
         //console.log(getLink);
@@ -1469,6 +1524,40 @@ export default {
       //console.log(this.from_now);
       this.from_now = Math.round(-this.from_now / 86400000);
       //console.log(this.from_now);
+
+        this.propertyTax = taxCalc;
+        this.repairs = repairsCalc;
+        this.insurance = insuranceCalc;
+        this.management = managementCalc;
+        console.log(this.leadObject);
+        if(this.leadObject != {}){
+            this.propertyTax = this.leadObject.propertyTax;
+            this.repairs = this.leadObject.repairs;
+            this.insurance = this.leadObject.insurance;
+            this.management = this.leadObject.management;
+            this.downPayment = this.leadObject.downPayment;
+            this.localDollarValues = this.leadObject.purchasePrice;
+            this.investmentType = this.leadObject.investmentType;
+            this.holdPeriod = this.leadObject.holdPeriod;
+            this.overrideBid = this.leadObject.manualBid;
+            //this.manualBid = this.leadObject.offerAmount;
+            this.vacancy = this.leadObject.vacancy;
+    //         if(this.leadObject.customRent % 1 == 0 || (this.leadObject.customRent * 10) % 1 == 0){
+    // this.customRentFormatted = this.leadObject.customRent * 100
+    //         } else this.customRentFormatted = this.leadObject.customRent;
+        }
+        if(this.insurance % 1 == 0 || (this.insurance * 10) % 1 == 0){
+        this.insuranceFormatted = this.insurance * 100;
+        } else  this.insuranceFormatted = this.insurance;
+        if(this.propertyTax % 1 == 0 || (this.propertyTax * 10) % 1 == 0) {
+            this.propertyTaxFormatted = this.propertyTax * 100;
+        } else this.propertyTaxFormatted = this.propertyTax;
+        if(this.managementFormatted % 1 == 0 || (this.managementFormatted * 10) % 1 == 0) {
+            this.managementFormatted = this.management * 100;
+        } else this.managementFormatted = this.management;
+        if(this.repairsFormatted % 1 == 0 || (this.repairsFormatted * 10) % 1 == 0) {
+            this.repairsFormatted = this.repairs * 100;
+        } else this.repairsFormatted = this.repairs;
     },
     async requestAccess() {
       let userName = "";
@@ -1948,6 +2037,7 @@ export default {
       }
   },
   beforeMount() {
+      this.checkLeads();
     this.getDeal();
   }
 };
