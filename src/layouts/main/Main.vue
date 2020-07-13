@@ -297,7 +297,24 @@
                         //console.log(currentUser);
                     })
                 }
-
+                if(currentUser.notificationDigest == true) {
+                    let digestNotifications = await API.graphql(
+                        graphqlOperation(listNotifications, {
+                            limit: 1000,
+                            filter: {
+                                type: { eq: 5 }
+                            }
+                        })
+                    );
+                    digestNotifications = digestNotifications.data.listNotifications.items;
+                    digestNotifications.forEach((item) => {
+                        if(this.$store.state.userObject.ignoreDeals == null) this.$store.state.userObject.ignoreDeals = [];
+                        if(!this.$store.state.userObject.ignoreDeals.includes(item.id)){
+                        currentUser.notifications.items.push(item);
+                        }
+                        console.log(currentUser);
+                    })
+                }
                 this.$store.commit("setUserObject", currentUser);
                 console.log(this.$store.state.userObject);
                 if (this.$store.state.userObject.favorites == null)

@@ -32,6 +32,20 @@
             </div>
         </div>
 
+        <h3>Weekly Digest</h3>
+
+        <div :key="notification.id" v-for="(notification, index) in digests" class="notification-card relative" v-if="notification.type == 5">
+            <div class="notification-type absolute">
+                <span>Weekly Digest</span>
+            </div>
+            <div class="notification-text">
+                <span>{{notification.text}}</span>
+            </div>
+            <div class="notification-delete">
+                <vs-icon @click="ignoreNotification(notification, index)" icon="clear" size="small"> </vs-icon>
+            </div>
+        </div>
+
 
     </div>
 </template>
@@ -45,6 +59,7 @@ export default {
         return {
             notifications: [],
             newDeals: [],
+            digests: [],
         }
     },
     methods: {
@@ -57,6 +72,10 @@ export default {
                 if(this.$store.state.userObject.ignoreDeals == null) this.$store.state.userObject.ignoreDeals = [];
                if(item.type == 4 && !this.$store.state.userObject.ignoreDeals.includes(item.id)){
                    this.newDeals.push(item);
+               }
+               if(item.type == 5 && !this.$store.state.userObject.ignoreDeals.includes(item.id)){
+                   this.digests.push(item);
+                   console.log(this.digests);
                }
             });
             console.log(this.newDeals);
@@ -104,7 +123,10 @@ export default {
             let response = await API.graphql(graphqlOperation(updateUser, {input: updateInput}));
             let userObject = await API.graphql(graphqlOperation(getUserNotifications, {id: this.$store.state.currentUserID}));
             this.$store.commit('setUserObject', userObject.data.getUser);
+            if(notification.type==4){
             this.newDeals.splice(index, 1);
+            } else this.digests.splice(index,1)
+
         }
     },
     mounted() {

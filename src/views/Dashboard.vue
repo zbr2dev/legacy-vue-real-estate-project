@@ -521,7 +521,7 @@ export default {
           this.sortAlphaMy();
       }
   },
-  beforeMount() {
+  created() {
     this.listUnits();
     this.getFavorites();
     this.getMyDeals();
