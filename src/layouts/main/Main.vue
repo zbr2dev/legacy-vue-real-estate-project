@@ -290,8 +290,11 @@
                     );
                     newDealNotifications = newDealNotifications.data.listNotifications.items;
                     newDealNotifications.forEach((item) => {
+                        if(this.$store.state.userObject.ignoreDeals == null) this.$store.state.userObject.ignoreDeals = [];
+                        if(!this.$store.state.userObject.ignoreDeals.includes(item.id)){
                         currentUser.notifications.items.push(item);
-                        console.log(currentUser);
+                        }
+                        //console.log(currentUser);
                     })
                 }
 
