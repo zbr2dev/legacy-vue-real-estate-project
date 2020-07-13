@@ -54,6 +54,7 @@ export default {
             //this.$store.commit('setUserObject', userObject.data.getUser);
             this.notifications = this.$store.state.userObject.notifications.items;
             this.notifications.forEach((item, index) => {
+                if(this.$store.state.userObject.ignoreDeals == null) this.$store.state.userObject.ignoreDeals = [];
                if(item.type == 4 && !this.$store.state.userObject.ignoreDeals.includes(item.id)){
                    this.newDeals.push(item);
                }
