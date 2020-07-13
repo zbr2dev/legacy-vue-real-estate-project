@@ -1241,6 +1241,7 @@ export default {
       estRentFormatted: "",
       tradedFor: "",
       moment: "",
+        found: false,
         lineChartNOI: [],
         lineChartDiscount: [],
         lineChartAppreciation: [],
@@ -1351,6 +1352,12 @@ export default {
   methods: {
       async saveAssumptions() {
         let leadInput = {}
+        if(this.overrideBid == true){
+            leadInput.manualBid = this.manualBid;
+        } else {
+            leadInput.downPayment = this.downPayment;
+            leadInput.purchasePrice = this.localDollarValues;
+        }
         leadInput.leadDealId = this.$route.params.id;
         leadInput.leadUserId = this.$store.state.userObject.id;
         leadInput.downPayment = this.downPayment;
@@ -1384,10 +1391,16 @@ export default {
               })
           );
           let leadsArray = []
-          if(buffer.data.listLeads.items.length > 0){ leadsArray = buffer.data.listLeads.items;
+          if(buffer.data.listLeads.items.length > 0){
+              console.log(buffer.data);
+          this.found = true;
+          leadsArray = buffer.data.listLeads.items;
+          console.log("LOL WHAT :)))")
           console.log(this.deal.updatedAt);
           leadsArray.sort(this.dynamicSort("-createdAt"));
+          console.log(this.leadObject);
           this.leadObject = leadsArray[0];
+          console.log(this.leadObject);
           console.log(leadsArray);
           }
       },
@@ -1460,11 +1473,11 @@ export default {
         this.deal.unitNumbers.items.sort(this.dynamicSort('nickname'));
         this.deal.units.items.sort(this.dynamicSort('index'));
       this.deal.units.items.forEach((item, index) => {
-          taxCalc += (item.unit.propertyTaxSF * item.quantity * item.unit.squareFootage);
+          taxCalc += (item.unit.propertyTaxSF * item.quantity);
           console.log(taxCalc);
-          repairsCalc += (item.unit.repairSF * item.quantity * item.unit.squareFootage);
-          insuranceCalc += (item.unit.insuranceSF * item.quantity * item.unit.squareFootage);
-          managementCalc += (item.unit.managementSF * item.quantity * item.unit.squareFootage);
+          repairsCalc += (item.unit.repairSF * item.quantity);
+          insuranceCalc += (item.unit.insuranceSF * item.quantity);
+          managementCalc += (item.unit.managementSF * item.quantity);
         sf = sf + (item.unit.squareFootage * item.quantity);
               console.log(sf);
               console.log("I'm counting");
@@ -1530,22 +1543,25 @@ export default {
         this.insurance = insuranceCalc;
         this.management = managementCalc;
         console.log(this.leadObject);
-        if(this.leadObject != {}){
-            this.propertyTax = this.leadObject.propertyTax;
-            this.repairs = this.leadObject.repairs;
-            this.insurance = this.leadObject.insurance;
-            this.management = this.leadObject.management;
+    if(this.found == true){
+        console.log(this.found);
+             console.log("HAHAHAHHAHA WTF");
+             console.log(this.leadObject);
+             this.propertyTax = this.leadObject.propertyTax;
+             this.repairs = this.leadObject.repairs;
+             this.insurance = this.leadObject.insurance;
+           this.management = this.leadObject.management;
             this.downPayment = this.leadObject.downPayment;
-            this.localDollarValues = this.leadObject.purchasePrice;
-            this.investmentType = this.leadObject.investmentType;
-            this.holdPeriod = this.leadObject.holdPeriod;
-            this.overrideBid = this.leadObject.manualBid;
+             this.localDollarValues = this.leadObject.purchasePrice;
+             this.investmentType = this.leadObject.investmentType;
+             this.holdPeriod = this.leadObject.holdPeriod;
+             this.overrideBid = this.leadObject.manualBid;
             //this.manualBid = this.leadObject.offerAmount;
-            this.vacancy = this.leadObject.vacancy;
-    //         if(this.leadObject.customRent % 1 == 0 || (this.leadObject.customRent * 10) % 1 == 0){
-    // this.customRentFormatted = this.leadObject.customRent * 100
-    //         } else this.customRentFormatted = this.leadObject.customRent;
-        }
+             this.vacancy = this.leadObject.vacancy;
+    //        if(this.leadObject.customRent % 1 == 0 || (this.leadObject.customRent * 10) % 1 == 0){
+    //  this.customRentFormatted = this.leadObject.customRent * 100
+    //          } else this.customRentFormatted = this.leadObject.customRent;
+         }
         if(this.insurance % 1 == 0 || (this.insurance * 10) % 1 == 0){
         this.insuranceFormatted = this.insurance * 100;
         } else  this.insuranceFormatted = this.insurance;
@@ -1711,46 +1727,68 @@ export default {
     customRent: function() {
       //console.log(this.customRent);
       let buffer = this.customRent;
+      if(typeof(buffer) != 'number'){
       buffer = buffer.replace(/,/g, "");
       buffer = buffer.replace(/\$/g, "");
       buffer = parseFloat(buffer);
+      }
       this.customRentFormatted = buffer;
       //console.log(buffer);
     },
     estRentFormatted: function() {
       let buffer = this.estRentFormatted;
-      buffer = buffer.replace(/,/g, "");
-      buffer = buffer.replace(/\$/g, "");
-      buffer = parseFloat(buffer);
+        //if(typeof(buffer) != 'number') {
+            buffer = buffer.replace(/,/g, "");
+            buffer = buffer.replace(/\$/g, "");
+            buffer = parseFloat(buffer);
+        //}
       this.estRent = buffer;
     },
     insuranceFormatted: function() {
       let buffer = this.insuranceFormatted;
-      buffer = buffer.replace(/,/g, "");
-      buffer = buffer.replace(/\$/g, "");
-      buffer = parseFloat(buffer);
+        console.log(buffer);
+       // if(typeof(buffer) != 'number') {
+            buffer = buffer.replace(/,/g, "");
+            buffer = buffer.replace(/\$/g, "");
+            buffer = parseFloat(buffer);
+       // }
       this.insurance = buffer;
+        console.log(this.insurance);
     },
     propertyTaxFormatted: function() {
       let buffer = this.propertyTaxFormatted;
-      buffer = buffer.replace(/,/g, "");
-      buffer = buffer.replace(/\$/g, "");
-      buffer = parseFloat(buffer);
+        console.log(buffer);
+       // if(typeof(buffer) != 'number') {
+            buffer = buffer.replace(/,/g, "");
+            buffer = buffer.replace(/\$/g, "");
+            buffer = parseFloat(buffer);
+       // }
       this.propertyTax = buffer;
+        console.log(this.propertyTax);
     },
     managementFormatted: function() {
       let buffer = this.managementFormatted;
-      buffer = buffer.replace(/,/g, "");
-      buffer = buffer.replace(/\$/g, "");
-      buffer = parseFloat(buffer);
+        console.log(buffer);
+       // if(typeof(buffer) != 'number') {
+            buffer = buffer.replace(/,/g, "");
+            buffer = buffer.replace(/\$/g, "");
+            buffer = parseFloat(buffer);
+       // }
+
       this.management = buffer;
+        console.log(this.management);
     },
     repairsFormatted: function() {
       let buffer = this.repairsFormatted;
-      buffer = buffer.replace(/,/g, "");
-      buffer = buffer.replace(/\$/g, "");
-      buffer = parseFloat(buffer);
+      console.log(buffer);
+      //  if(typeof(buffer) != 'number') {
+            buffer = buffer.replace(/,/g, "");
+            buffer = buffer.replace(/\$/g, "");
+            buffer = parseFloat(buffer);
+      //  }
+
       this.repairs = buffer;
+        console.log(this.repairs);
     },
     downPayment: function() {
       this.deal.dollarValues = this.localDollarValues * 100000;
