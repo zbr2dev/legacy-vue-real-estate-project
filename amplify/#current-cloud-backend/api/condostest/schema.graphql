@@ -248,7 +248,7 @@ type Lead @model {
   repairs: Float
   insurance: Float
   vacancy: Float
-  customRent: Float
+  customRent: String
   manualBid: Boolean
   offerAmount: Float
   userId: String
