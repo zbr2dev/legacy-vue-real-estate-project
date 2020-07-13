@@ -22,23 +22,36 @@
           <li class="flex py-2 px-4 cursor-pointer hover:bg-primary hover:text-white">
             <router-link class="dropdown-link" to="../edit-developer">Profile</router-link>
           </li>
+          <li class="flex py-2 px-4 cursor-pointer hover:bg-primary hover:text-white">
+            <router-link class="dropdown-link" to="../../../my-deals">My Deals</router-link>
+          </li>
+          <li class="flex py-2 px-4 cursor-pointer hover:bg-primary hover:text-white">
+            <router-link class="dropdown-link" to="../../../favorites">My Favorites</router-link>
+          </li>
+          <li class="flex py-2 px-4 cursor-pointer hover:bg-primary hover:text-white">
+            <router-link class="dropdown-link" to="../../../devtools">Seller Tools</router-link>
+          </li>
           <li class="flex py-2 px-4 cursor-pointer hover:bg-primary hover:text-white relative">
-            <router-link class="dropdown-link" to="../notifications">Notifications</router-link>
+            <router-link class="dropdown-link" to="../../../notifications">Notifications</router-link>
             <vs-chip  color="danger" class="absolute notifications-count notification-count--inner">{{this.$store.state.userObject.notifications.items.length}}</vs-chip>
           </li>
+          <li class="flex py-2 px-4 cursor-pointer hover:bg-primary hover:text-white">
+            <router-link class="dropdown-link" to="../../../support">Support</router-link>
+          </li>
+          <li class="flex py-2 px-4 cursor-pointer hover:bg-primary hover:text-white">
+            <router-link class="dropdown-link" to="../../../contact">Contact</router-link>
+          </li>
+          <vs-divider class="m-1"/>
           <li class="flex py-2 px-4 cursor-pointer hover:bg-primary hover:text-white" v-if="this.$store.state.sa">
             <router-link class="dropdown-link" to="../../access-requests">Access Requests</router-link>
           </li>
-          <vs-divider class="m-1"/>
           <li
               class="flex py-2 px-4 cursor-pointer hover:bg-primary hover:text-white"
           >
 
             <router-link class="dropdown-link" to="../../edit-profile/1">Edit Profile</router-link>
           </li>
-          <li class="flex py-2 px-4 cursor-pointer hover:bg-primary hover:text-white">
-            <router-link class="dropdown-link" to="../../devtools">Developer Tools</router-link>
-          </li>
+
           <li
               @click="logout"
               class="flex py-2 px-4 cursor-pointer hover:bg-primary hover:text-white">

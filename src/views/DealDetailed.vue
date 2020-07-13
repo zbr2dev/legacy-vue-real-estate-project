@@ -1272,7 +1272,8 @@ export default {
         },
         chartData: {
             datasets: [{
-                data: [10, 20, 30]
+                data: [10, 20, 30],
+                backgroundColor: ['#4285F4','#00A651','#FBBC04']
             }],
 
             // These labels appear in the legend and in the tooltips when hovering different arcs

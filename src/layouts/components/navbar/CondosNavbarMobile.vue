@@ -21,16 +21,11 @@
 
         <vs-sidebar parent="body" :index="activePage" style="position:absolute; z-index:10000000000;" v-model="active">
           <div class="w-full flex justify-end"><feather-icon @click.stop="active=!active" class="mr-2" icon="XIcon" /></div>
-          <vs-sidebar-item index="0" icon="question_answer" to=""> Live Chat </vs-sidebar-item>
-          <vs-sidebar-item index="1" icon="contact_support" to=""> Support </vs-sidebar-item>
-          <vs-sidebar-item index="2" icon="notifications" to=""> Notifications </vs-sidebar-item>
-          <vs-sidebar-item index="3" icon="person" to=""> Profile </vs-sidebar-item>
-          <vs-divider></vs-divider>
-          <vs-sidebar-item index="4" icon="dashboard" to="../dashboard"> Dashboard </vs-sidebar-item>
-          <vs-sidebar-item index="5" icon="insert_drive_file" to="../deals"> Deals </vs-sidebar-item>
-          <vs-sidebar-item index="6" icon="local_offer" to="../offers"> Offers </vs-sidebar-item>
-          <vs-sidebar-item index="7" icon="star" to="../favorites"> Favorites </vs-sidebar-item>
-          <vs-sidebar-item index="8" icon="folder_shared" to="../my-deals"> My Deals </vs-sidebar-item>
+          <vs-sidebar-item index="0" icon="dashboard" to="../dashboard"> Dashboard </vs-sidebar-item>
+          <vs-sidebar-item index="1" icon="insert_drive_file" to="../deals"> Deals </vs-sidebar-item>
+          <vs-sidebar-item index="2" icon="local_offer" to="../offers"> Offers </vs-sidebar-item>
+          <vs-sidebar-item index="3" icon="star" to="../favorites"> Favorites </vs-sidebar-item>
+          <vs-sidebar-item index="4" icon="folder_shared" to="../my-deals"> My Deals </vs-sidebar-item>
         </vs-sidebar>
         <vs-spacer />
 

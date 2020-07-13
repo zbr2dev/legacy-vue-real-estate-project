@@ -27,8 +27,9 @@
                     color="#707070"
                     label="Username *"
                     name="username"
-                    placeholder="Enter your username"
-                    v-model="username"/>
+                    placeholder="Enter your username(At least 4 symbols)"
+                    v-model="username"
+                    v-validate="'required|min:4'"/>
                 <span class="text-danger text-sm">{{ errmsg }}</span>
 
                 <vs-input
