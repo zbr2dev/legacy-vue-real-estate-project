@@ -58,6 +58,7 @@ export const onCreateUser = /* GraphQL */ `
           notificationDigest
           is_sa
           configured
+          ignoreDeals
           createdAt
           updatedAt
         }
@@ -499,6 +500,7 @@ export const onCreateUser = /* GraphQL */ `
         }
         nextToken
       }
+      ignoreDeals
       createdAt
       updatedAt
     }
@@ -561,6 +563,7 @@ export const onUpdateUser = /* GraphQL */ `
           notificationDigest
           is_sa
           configured
+          ignoreDeals
           createdAt
           updatedAt
         }
@@ -1002,6 +1005,7 @@ export const onUpdateUser = /* GraphQL */ `
         }
         nextToken
       }
+      ignoreDeals
       createdAt
       updatedAt
     }
@@ -1064,6 +1068,7 @@ export const onDeleteUser = /* GraphQL */ `
           notificationDigest
           is_sa
           configured
+          ignoreDeals
           createdAt
           updatedAt
         }
@@ -1505,6 +1510,7 @@ export const onDeleteUser = /* GraphQL */ `
         }
         nextToken
       }
+      ignoreDeals
       createdAt
       updatedAt
     }
@@ -1789,6 +1795,7 @@ export const onCreateNotification = /* GraphQL */ `
         leads {
           nextToken
         }
+        ignoreDeals
         createdAt
         updatedAt
       }
@@ -1957,6 +1964,7 @@ export const onCreateNotification = /* GraphQL */ `
         leads {
           nextToken
         }
+        ignoreDeals
         createdAt
         updatedAt
       }
@@ -2245,6 +2253,7 @@ export const onUpdateNotification = /* GraphQL */ `
         leads {
           nextToken
         }
+        ignoreDeals
         createdAt
         updatedAt
       }
@@ -2413,6 +2422,7 @@ export const onUpdateNotification = /* GraphQL */ `
         leads {
           nextToken
         }
+        ignoreDeals
         createdAt
         updatedAt
       }
@@ -2701,6 +2711,7 @@ export const onDeleteNotification = /* GraphQL */ `
         leads {
           nextToken
         }
+        ignoreDeals
         createdAt
         updatedAt
       }
@@ -2869,6 +2880,7 @@ export const onDeleteNotification = /* GraphQL */ `
         leads {
           nextToken
         }
+        ignoreDeals
         createdAt
         updatedAt
       }
@@ -3107,6 +3119,7 @@ export const onCreateTransaction = /* GraphQL */ `
         leads {
           nextToken
         }
+        ignoreDeals
         createdAt
         updatedAt
       }
@@ -3284,6 +3297,7 @@ export const onUpdateTransaction = /* GraphQL */ `
         leads {
           nextToken
         }
+        ignoreDeals
         createdAt
         updatedAt
       }
@@ -3461,6 +3475,7 @@ export const onDeleteTransaction = /* GraphQL */ `
         leads {
           nextToken
         }
+        ignoreDeals
         createdAt
         updatedAt
       }
@@ -3763,6 +3778,7 @@ export const onCreateDeveloper = /* GraphQL */ `
         leads {
           nextToken
         }
+        ignoreDeals
         createdAt
         updatedAt
       }
@@ -4035,6 +4051,7 @@ export const onUpdateDeveloper = /* GraphQL */ `
         leads {
           nextToken
         }
+        ignoreDeals
         createdAt
         updatedAt
       }
@@ -4307,6 +4324,7 @@ export const onDeleteDeveloper = /* GraphQL */ `
         leads {
           nextToken
         }
+        ignoreDeals
         createdAt
         updatedAt
       }
@@ -4674,6 +4692,7 @@ export const onCreateBuilding = /* GraphQL */ `
           notificationDigest
           is_sa
           configured
+          ignoreDeals
           createdAt
           updatedAt
         }
@@ -4953,6 +4972,7 @@ export const onUpdateBuilding = /* GraphQL */ `
           notificationDigest
           is_sa
           configured
+          ignoreDeals
           createdAt
           updatedAt
         }
@@ -5232,6 +5252,7 @@ export const onDeleteBuilding = /* GraphQL */ `
           notificationDigest
           is_sa
           configured
+          ignoreDeals
           createdAt
           updatedAt
         }
@@ -6500,6 +6521,7 @@ export const onCreateDeal = /* GraphQL */ `
           notificationDigest
           is_sa
           configured
+          ignoreDeals
           createdAt
           updatedAt
         }
@@ -6783,6 +6805,7 @@ export const onUpdateDeal = /* GraphQL */ `
           notificationDigest
           is_sa
           configured
+          ignoreDeals
           createdAt
           updatedAt
         }
@@ -7066,6 +7089,7 @@ export const onDeleteDeal = /* GraphQL */ `
           notificationDigest
           is_sa
           configured
+          ignoreDeals
           createdAt
           updatedAt
         }
@@ -8481,6 +8505,7 @@ export const onCreateLead = /* GraphQL */ `
         leads {
           nextToken
         }
+        ignoreDeals
         createdAt
         updatedAt
       }
@@ -8783,6 +8808,7 @@ export const onUpdateLead = /* GraphQL */ `
         leads {
           nextToken
         }
+        ignoreDeals
         createdAt
         updatedAt
       }
@@ -9085,6 +9111,7 @@ export const onDeleteLead = /* GraphQL */ `
         leads {
           nextToken
         }
+        ignoreDeals
         createdAt
         updatedAt
       }

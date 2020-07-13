@@ -229,7 +229,7 @@
 </template>
 
 <script>
-import { createDeal, updateDeal, updateUnit, createUnitDealQuantity, deleteUnitDealQuantity } from "../graphql/mutations";
+import { createDeal, updateDeal, updateUnit, createUnitDealQuantity, deleteUnitDealQuantity, createNotification } from "../graphql/mutations";
 import { editDeal } from "../graphql/custom-queries";
 import { listBuildingsCreate } from "../graphql/custom-queries";
 import { API, graphqlOperation, Storage } from "aws-amplify";
@@ -309,6 +309,7 @@ export default {
     },
     async createDeal() {
       if (this.$route.params.mode != "edit") {
+          let notificationInput = {};
         this.newDeal.createdDate = moment().format("YYYY.M.DD");
         this.newDeal.owner = this.$store.state.userObject.id;
         this.newDeal.dealBuildingId = this.selectedBuilding.id;
@@ -344,6 +345,10 @@ export default {
         const dealContext = await API.graphql(
           graphqlOperation(createDeal, { input: this.newDeal })
         );
+          notificationInput.notificationDealId = dealContext.data.createDeal.id;
+          notificationInput.notificationSenderId = this.$store.state.userObject.id;
+          notificationInput.type = 4;
+          await API.graphql(graphqlOperation(createNotification, {input: notificationInput}));
           let quantityArray = this.unitQuantity;
         this.selectedUnits.forEach(async function(unit,index){
           unit.unitDealId = dealContext.data.createDeal.id;

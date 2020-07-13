@@ -6,15 +6,15 @@
 
       <div class="flex items-center mb-4">
         <vs-switch v-model="grant" />
-        <span class="ml-4">Email me when someone granted access</span>
+        <span class="ml-4">Notify me when someone granted access</span>
       </div>
       <div class="flex items-center mb-4">
         <vs-switch v-model="deny" />
-        <span class="ml-4">Email me when someone denied access</span>
+        <span class="ml-4">Notify me when someone denied access</span>
       </div>
       <div class="flex items-center mb-4">
         <vs-switch v-model="request" />
-        <span class="ml-4">Email me when someone requested access</span>
+        <span class="ml-4">Notify me when someone requested access</span>
       </div>
       <div class="flex items-center mb-4">
         <vs-switch v-model="newDeal" />

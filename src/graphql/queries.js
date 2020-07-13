@@ -58,6 +58,7 @@ export const getUser = /* GraphQL */ `
           notificationDigest
           is_sa
           configured
+          ignoreDeals
           createdAt
           updatedAt
         }
@@ -499,6 +500,7 @@ export const getUser = /* GraphQL */ `
         }
         nextToken
       }
+      ignoreDeals
       createdAt
       updatedAt
     }
@@ -676,6 +678,7 @@ export const listUsers = /* GraphQL */ `
         leads {
           nextToken
         }
+        ignoreDeals
         createdAt
         updatedAt
       }
@@ -962,6 +965,7 @@ export const getNotification = /* GraphQL */ `
         leads {
           nextToken
         }
+        ignoreDeals
         createdAt
         updatedAt
       }
@@ -1130,6 +1134,7 @@ export const getNotification = /* GraphQL */ `
         leads {
           nextToken
         }
+        ignoreDeals
         createdAt
         updatedAt
       }
@@ -1196,6 +1201,7 @@ export const listNotifications = /* GraphQL */ `
           notificationDigest
           is_sa
           configured
+          ignoreDeals
           createdAt
           updatedAt
         }
@@ -1223,6 +1229,7 @@ export const listNotifications = /* GraphQL */ `
           notificationDigest
           is_sa
           configured
+          ignoreDeals
           createdAt
           updatedAt
         }
@@ -1457,6 +1464,7 @@ export const getTransaction = /* GraphQL */ `
         leads {
           nextToken
         }
+        ignoreDeals
         createdAt
         updatedAt
       }
@@ -1498,6 +1506,7 @@ export const listTransactions = /* GraphQL */ `
           notificationDigest
           is_sa
           configured
+          ignoreDeals
           createdAt
           updatedAt
         }
@@ -1799,6 +1808,7 @@ export const getDeveloper = /* GraphQL */ `
         leads {
           nextToken
         }
+        ignoreDeals
         createdAt
         updatedAt
       }
@@ -1861,6 +1871,7 @@ export const listDevelopers = /* GraphQL */ `
           notificationDigest
           is_sa
           configured
+          ignoreDeals
           createdAt
           updatedAt
         }
@@ -2113,6 +2124,7 @@ export const getBuilding = /* GraphQL */ `
           notificationDigest
           is_sa
           configured
+          ignoreDeals
           createdAt
           updatedAt
         }
@@ -3059,6 +3071,7 @@ export const getDeal = /* GraphQL */ `
           notificationDigest
           is_sa
           configured
+          ignoreDeals
           createdAt
           updatedAt
         }
@@ -4022,6 +4035,7 @@ export const getLead = /* GraphQL */ `
         leads {
           nextToken
         }
+        ignoreDeals
         createdAt
         updatedAt
       }
@@ -4102,6 +4116,7 @@ export const listLeads = /* GraphQL */ `
           notificationDigest
           is_sa
           configured
+          ignoreDeals
           createdAt
           updatedAt
         }

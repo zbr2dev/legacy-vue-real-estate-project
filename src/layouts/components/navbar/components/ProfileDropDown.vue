@@ -9,7 +9,7 @@
              width="40"/>
         <span class="rounded-full shadow-md block flex items-center justify-center" style="width:40px; height:40px;"
               v-else>JD</span>
-              <vs-chip  color="danger" class="absolute notifications-count">{{this.$store.state.userObject.notifications.items.length}}</vs-chip>
+              <vs-chip  v-if="this.$store.state.userObject.notifications.items != null && this.$store.state.userObject.notifications.items.length > 0" color="danger" class="absolute notifications-count">{{this.$store.state.userObject.notifications.items.length}}</vs-chip>
       </div>
 
       <vs-dropdown-menu class="vx-navbar-dropdown">
@@ -33,7 +33,7 @@
           </li>
           <li class="flex py-2 px-4 cursor-pointer hover:bg-primary hover:text-white relative">
             <router-link class="dropdown-link" to="../../../notifications">Notifications</router-link>
-            <vs-chip  color="danger" class="absolute notifications-count notification-count--inner">{{this.$store.state.userObject.notifications.items.length}}</vs-chip>
+            <vs-chip  v-if="this.$store.state.userObject.notifications.items != null && this.$store.state.userObject.notifications.items.length > 0" color="danger" class="absolute notifications-count notification-count--inner">{{this.$store.state.userObject.notifications.items.length}}</vs-chip>
           </li>
           <li class="flex py-2 px-4 cursor-pointer hover:bg-primary hover:text-white">
             <router-link class="dropdown-link" to="../../../support">Support</router-link>

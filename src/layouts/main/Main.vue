@@ -141,7 +141,8 @@
     import themeConfig from "@/../themeConfig.js";
     import {API, graphqlOperation} from "aws-amplify";
     import {getUser} from "../../graphql/queries";
-    import {getUserNotifications} from "../../graphql/custom-queries";
+    import {getUserNotifications, listDeals} from "../../graphql/custom-queries";
+    import {listNotifications} from "../../graphql/queries";
     import {onCreateNotification} from "../../graphql/subscriptions";
 
     export default {
@@ -264,6 +265,36 @@
               console.log(this.$store.state.userObject)
                 let currentUser = await API.graphql(graphqlOperation(getUserNotifications, {id: this.$store.state.currentUserID}));
                 currentUser = currentUser.data.getUser;
+                if(currentUser.notifications.items.length > 0){
+                    currentUser.notifications.items.forEach((notification,index) => {
+                        if(currentUser.notificationDenied != true && notification.type == 3){
+                            currentUser.notifications.items.splice(index,1);
+                        }
+                        if(currentUser.notificationGranted != true && notification.type == 2){
+                            currentUser.notifications.items.splice(index,1);
+                        }
+                        if(currentUser.notificationRequests != true && notification.type == 1){
+                            currentUser.notifications.items.splice(index,1);
+                        }
+                    })
+                }
+
+                if(currentUser.notificationNew == true) {
+                    let newDealNotifications = await API.graphql(
+                        graphqlOperation(listNotifications, {
+                            limit: 1000,
+                            filter: {
+                                type: { eq: 4 }
+                            }
+                        })
+                    );
+                    newDealNotifications = newDealNotifications.data.listNotifications.items;
+                    newDealNotifications.forEach((item) => {
+                        currentUser.notifications.items.push(item);
+                        console.log(currentUser);
+                    })
+                }
+
                 this.$store.commit("setUserObject", currentUser);
                 console.log(this.$store.state.userObject);
                 if (this.$store.state.userObject.favorites == null)
@@ -272,6 +303,7 @@
                     this.$store.commit("updateUserAccessRequests", 1);
                 console.log("I'm here :))")
                 if(this.$store.state.userObject.configured === false) this.$router.push('../../../edit-profile/initial');
+
             },
             async checkNotifications() {
               let notifications = await API.graphql(graphqlOperation(getUserNotifications, {id: this.$store.state.userObject.id}));
@@ -279,7 +311,7 @@
               console.log(this.$store.state.userObject);
             }
         },
-        mounted() {
+        created() {
             this.getUser();
             const color = this.navbarColor == "#fff" && this.isThemeDark ? "#10163a" : this.navbarColor;
             this.updateNavbarColor(color);

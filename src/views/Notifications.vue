@@ -1,8 +1,8 @@
 <template>
     <div class="flex flex-wrap">
 
-        <div :key="notification.id" v-for="(notification, index) in notifications" class="notification-card relative">
-            <div class="notification-type absolute"> 
+        <div :key="notification.id" v-for="(notification, index) in notifications" class="notification-card relative" v-if="notification.type != 4 && notification.type != 5">
+            <div class="notification-type absolute">
                 <span class="mr-2" color="warning">{{index + 1}}</span>
                 <span v-if="notification.type == 1">Access Requested</span>
                 <span v-if="notification.type == 2">Access Granted</span>
@@ -18,6 +18,19 @@
             </div>
         </div>
 
+        <h3>New Deals</h3>
+
+        <div :key="notification.id" v-for="(notification, index) in newDeals" class="notification-card relative" v-if="notification.type == 4">
+            <div class="notification-type absolute">
+                <span>New Deal</span>
+            </div>
+            <div class="notification-text">
+                <span>There is new deal - <span class="deal-link" @click="pushLink(notification.deal.id)">"{{notification.deal.title}}"</span> deal</span>
+            </div>
+            <div class="notification-delete">
+                <vs-icon @click="ignoreNotification(notification, index)" icon="clear" size="small"> </vs-icon>
+            </div>
+        </div>
 
 
     </div>
@@ -26,22 +39,32 @@
 <script>
 import {API, graphqlOperation} from "aws-amplify";
 import {getUserNotifications} from "../graphql/custom-queries";
-import {deleteNotification} from "../graphql/mutations";
+import {deleteNotification, updateUser} from "../graphql/mutations";
 export default {
     data() {
         return {
             notifications: [],
+            newDeals: [],
         }
     },
     methods: {
         async getUserNotifications() {
-            this.$vs.loading({background: "white"});
-            let userObject = await API.graphql(graphqlOperation(getUserNotifications, {id: this.$store.state.currentUserID}));
-            this.$store.commit('setUserObject', userObject.data.getUser);
+            //this.$vs.loading({background: "white"});
+            //let userObject = await API.graphql(graphqlOperation(getUserNotifications, {id: this.$store.state.currentUserID}));
+            //this.$store.commit('setUserObject', userObject.data.getUser);
             this.notifications = this.$store.state.userObject.notifications.items;
-            console.log(userObject);
-            console.log("lol");
-            this.$vs.loading.close();
+            this.notifications.forEach((item, index) => {
+               if(item.type == 4 && !this.$store.state.userObject.ignoreDeals.includes(item.id)){
+                   this.newDeals.push(item);
+               }
+            });
+            console.log(this.newDeals);
+            this.newDeals.sort(this.dynamicSort("createdDate"));
+            console.log(this.newDeals);
+            console.log(this.notifications);
+            //console.log(userObject);
+            //console.log("lol");
+            //this.$vs.loading.close();
         },
         async deleteNotification(target_id, target_index){
             console.log(target_id);
@@ -52,6 +75,35 @@ export default {
         },
         pushLink(id){
             this.$router.push('../deal-details/' + id);
+        },
+        dynamicSort(property) {
+            var sortOrder = 1;
+            if (property[0] === "-") {
+                sortOrder = -1;
+                property = property.substr(1);
+            }
+            return function(a, b) {
+                /* next line works with strings and numbers,
+                 * and you may want to customize it to your needs
+                 */
+                var result = 0;
+
+                    result =
+                        a[property] < b[property] ? -1 : a[property] > b[property] ? 1 : 0;
+                return result * sortOrder;
+            };
+        },
+         async ignoreNotification(notification,index){
+            let updateInput = {};
+            if(this.$store.state.userObject.ignoreDeals != null){
+            updateInput.ignoreDeals = this.$store.state.userObject.ignoreDeals;
+            } else updateInput.ignoreDeals = [];
+            updateInput.ignoreDeals.push(notification.id);
+            updateInput.id = this.$store.state.userObject.id;
+            let response = await API.graphql(graphqlOperation(updateUser, {input: updateInput}));
+            let userObject = await API.graphql(graphqlOperation(getUserNotifications, {id: this.$store.state.currentUserID}));
+            this.$store.commit('setUserObject', userObject.data.getUser);
+            this.newDeals.splice(index, 1);
         }
     },
     mounted() {

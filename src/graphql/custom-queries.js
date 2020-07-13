@@ -1218,6 +1218,7 @@ export const getUserNotifications = /* GraphQL */ `
       tel
       configured
       mobile
+      ignoreDeals
       developer {
         id
         name
