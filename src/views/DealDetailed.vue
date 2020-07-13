@@ -1144,6 +1144,7 @@
 <script>
 import StarRating from "vue-dynamic-star-rating";
 import {getDealNew, listDeals} from "../graphql/custom-queries";
+import {onCreateNotification} from "../graphql/subscriptions";
 import {listLeads} from "../graphql/queries";
 import { API, graphqlOperation, Storage } from "aws-amplify";
 import {
@@ -1162,6 +1163,7 @@ import Datepicker from "vuejs-datepicker";
 import CondosUnitCard from "../layouts/components/CondosUnitCard.vue";
 import DoughnutChart from "../layouts/components/DoughnutChart.vue";
 import StackedChart from "../layouts/components/StackedChart.vue";
+
 export default {
   data() {
     return {
@@ -2110,7 +2112,10 @@ export default {
       this.follow();
       //this.checkLeads();
     //this.getDeal();
-  }
+  },
+    mounted() {
+
+    }
 };
 </script>
 

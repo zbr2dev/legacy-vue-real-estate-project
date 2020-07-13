@@ -142,6 +142,7 @@
     import {API, graphqlOperation} from "aws-amplify";
     import {getUser} from "../../graphql/queries";
     import {getUserNotifications} from "../../graphql/custom-queries";
+    import {onCreateNotification} from "../../graphql/subscriptions";
 
     export default {
         components: {
@@ -284,6 +285,14 @@
             this.updateNavbarColor(color);
             this.setNavMenuVisibility(this.$store.state.mainLayoutType);
             if (!this.$store.state.isLoggedIn) this.pushBack();
+            API.graphql(
+                graphqlOperation(onCreateNotification)
+            ).subscribe({
+                //Push the new items onto our listItems array for dispay
+                next: action => {
+                    this.getUser();
+                }
+            });
         },
         beforeUpdate() {
           this.getUser();
