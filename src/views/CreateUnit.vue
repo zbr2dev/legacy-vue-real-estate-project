@@ -22,22 +22,22 @@
           <span class="text-danger text-sm" v-show="errors.has('Unit Deal Price')">{{ errors.first("Unit Deal Price") }}</span>
         </div>
         <div class="input-container">
-          <vs-input :key="loaded" class="w-full" label-placeholder="Management Cost Per SF (Annual)" name="Management"
+          <vs-input :key="loaded" class="w-full" label-placeholder="Management Cost (Annual)" name="Management"
                     v-model="managementFormatted" v-money="money"  v-validate="'required'"></vs-input>
           <span class="text-danger text-sm" v-show="errors.has('Management')">{{ errors.first("Management") }}</span>
         </div>
         <div class="input-container">
-          <vs-input :key="loaded" class="w-full" label-placeholder="Property Tax Cost Per SF (Annual)" name="Property Tax"
+          <vs-input :key="loaded" class="w-full" label-placeholder="Property Tax Cost (Annual)" name="Property Tax"
                     v-model="propertyTaxFormatted" v-money="money"  v-validate="'required'"></vs-input>
           <span class="text-danger text-sm" v-show="errors.has('Property Tax')">{{ errors.first("Property Tax") }}</span>
         </div>
         <div class="input-container">
-          <vs-input :key="loaded" class="w-full" label-placeholder="Insurance Cost Per SF (Annual)" name="Insurance"
+          <vs-input :key="loaded" class="w-full" label-placeholder="Insurance Cost (Annual)" name="Insurance"
                     v-model="insuranceFormatted" v-money="money"  v-validate="'required'"></vs-input>
           <span class="text-danger text-sm" v-show="errors.has('Insurance')">{{ errors.first("Insurance") }}</span>
         </div>
         <div class="input-container">
-          <vs-input :key="loaded" class="w-full" label-placeholder="Repair Cost Per SF (Annual)" name="Repairs"
+          <vs-input :key="loaded" class="w-full" label-placeholder="Repair Cost (Annual)" name="Repairs"
                     v-model="repairFormatted" v-money="money"  v-validate="'required'"></vs-input>
           <span class="text-danger text-sm" v-show="errors.has('Repairs')">{{ errors.first("Repairs") }}</span>
         </div>

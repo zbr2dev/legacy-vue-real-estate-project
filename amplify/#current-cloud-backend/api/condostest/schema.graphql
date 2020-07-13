@@ -253,6 +253,7 @@ type Lead @model {
   offerAmount: Float
   userId: String
   dealId: String
+  investmentTarget: String
 }
 
 type UnitDealQuantity @model{

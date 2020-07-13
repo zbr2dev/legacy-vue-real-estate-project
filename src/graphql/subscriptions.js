@@ -493,6 +493,7 @@ export const onCreateUser = /* GraphQL */ `
           offerAmount
           userId
           dealId
+          investmentTarget
           createdAt
           updatedAt
         }
@@ -995,6 +996,7 @@ export const onUpdateUser = /* GraphQL */ `
           offerAmount
           userId
           dealId
+          investmentTarget
           createdAt
           updatedAt
         }
@@ -1497,6 +1499,7 @@ export const onDeleteUser = /* GraphQL */ `
           offerAmount
           userId
           dealId
+          investmentTarget
           createdAt
           updatedAt
         }
@@ -6524,6 +6527,7 @@ export const onCreateDeal = /* GraphQL */ `
           offerAmount
           userId
           dealId
+          investmentTarget
           createdAt
           updatedAt
         }
@@ -6806,6 +6810,7 @@ export const onUpdateDeal = /* GraphQL */ `
           offerAmount
           userId
           dealId
+          investmentTarget
           createdAt
           updatedAt
         }
@@ -7088,6 +7093,7 @@ export const onDeleteDeal = /* GraphQL */ `
           offerAmount
           userId
           dealId
+          investmentTarget
           createdAt
           updatedAt
         }
@@ -8493,6 +8499,7 @@ export const onCreateLead = /* GraphQL */ `
       offerAmount
       userId
       dealId
+      investmentTarget
       createdAt
       updatedAt
     }
@@ -8794,6 +8801,7 @@ export const onUpdateLead = /* GraphQL */ `
       offerAmount
       userId
       dealId
+      investmentTarget
       createdAt
       updatedAt
     }
@@ -9095,6 +9103,7 @@ export const onDeleteLead = /* GraphQL */ `
       offerAmount
       userId
       dealId
+      investmentTarget
       createdAt
       updatedAt
     }

@@ -899,31 +899,38 @@
       <div class="card w-10/12 sm:w-1/2 md:w-1/3 xl:w-1/5">
         <div class="card-wrapper">
           <span>Price Last Unit Traded for</span>
-          <vs-input v-money="money" v-model="tradedFor" />
+          <span class="value">{{(deal.building.lastSaleAmount).toLocaleString("en-US", {
+            style: "currency",
+            currency: "USD",
+            })}} Total</span>
         </div>
       </div>
 
       <div class="card w-10/12 sm:w-1/2 md:w-1/3 xl:w-1/5">
         <div class="card-wrapper">
           <span>Last Sale Amount</span>
-          <vs-input v-money="money" label-placeholder="Per SF" v-model="saleSF" class="mb-1" />
-          <vs-input v-money="money" label-placeholder="Total" v-model="saleTotal" />
+          <span class="value">{{(deal.building.lastSaleAmount / deal.building.lastSaleSF).toLocaleString("en-US", {
+            style: "currency",
+            currency: "USD",
+            })}}/sf</span>
+          <span class="value">{{(deal.building.lastSaleAmount).toLocaleString("en-US", {
+            style: "currency",
+            currency: "USD",
+            })}} Total</span>
           <span>Date of sale:</span>
-          <datepicker placeholder="Select Date" v-model="lastSale" class="w-full datepicker"></datepicker>
+          <datepicker placeholder="Select Date" v-model="deal.building.lastSaleDate" class="w-full datepicker"></datepicker>
         </div>
       </div>
 
       <div class="card w-10/12 sm:w-1/2 md:w-1/3 xl:w-1/5">
         <div class="card-wrapper">
           <span>Total sf in building</span>
-          <vs-input
-            :value="buildingSF"
-            @change.native="buildingSF = $event.target.value"
-            placeholder="0"
-          />
+          <span class="value">
+            {{deal.building.totalSfForSale}}
+          </span>
           <span>Total SF Available for sale</span>
           <span class="value">
-            {{ totalSF }} sf = {{ ((totalSF / buildingSF) * 100).toFixed(2) }}%
+            {{ totalSF }} sf = {{ ((totalSF / deal.building.totalSfForSale) * 100).toFixed(2) }}%
             of total building
           </span>
         </div>
@@ -932,7 +939,10 @@
       <div class="card w-10/12 sm:w-1/2 md:w-1/3 xl:w-1/5">
         <div class="card-wrapper">
           <span>Total Value of SF Available for Sale</span>
-          <vs-input v-money="money" v-model="totalValueSF" />
+          <span class="value">{{deal.building.totalSfValue.toLocaleString("en-US", {
+            style: "currency",
+            currency: "USD",
+            })}}</span>
         </div>
       </div>
 
@@ -1374,6 +1384,7 @@ export default {
         leadInput.vacancy = this.vacancy;
         leadInput.dealId = this.$route.params.id;
         leadInput.userId = this.$store.state.userObject.id;
+        leadInput.investmentTarget = this.personalInvestmentTarget;
         await API.graphql(
             graphqlOperation(createLead, { input: leadInput })
         );
@@ -1410,6 +1421,7 @@ export default {
       },
       follow(){
         this.checkLeads().then(() => {this.getDeal()})
+
       },
     clickOnSlide(index) {
       this.$refs.thumbs.goTo(index);
@@ -1454,7 +1466,7 @@ export default {
       this.deal = await API.graphql(
         graphqlOperation(getDealNew, { id: this.$route.params.id })
       );
-      ////console.log(this.deal);
+      console.log(this.deal);
       this.deal = this.deal.data.getDeal;
       this.loaded = true;
 
@@ -1566,6 +1578,7 @@ export default {
               //this.overrideBid = this.leadObject.manualBid;
             // //this.manualBid = this.leadObject.offerAmount;
              this.vacancy = this.leadObject.vacancy;
+        this.personalInvestmentTarget = this.leadObject.investmentTarget;
          if(this.leadObject.customRent != null && this.investmentType == 1){
              this.rent = 3;
              this.customRent = this.leadObject.customRent;

@@ -493,6 +493,7 @@ export const getUser = /* GraphQL */ `
           offerAmount
           userId
           dealId
+          investmentTarget
           createdAt
           updatedAt
         }
@@ -3085,6 +3086,7 @@ export const getDeal = /* GraphQL */ `
           offerAmount
           userId
           dealId
+          investmentTarget
           createdAt
           updatedAt
         }
@@ -4038,6 +4040,7 @@ export const getLead = /* GraphQL */ `
       offerAmount
       userId
       dealId
+      investmentTarget
       createdAt
       updatedAt
     }
@@ -4117,6 +4120,7 @@ export const listLeads = /* GraphQL */ `
         offerAmount
         userId
         dealId
+        investmentTarget
         createdAt
         updatedAt
       }
