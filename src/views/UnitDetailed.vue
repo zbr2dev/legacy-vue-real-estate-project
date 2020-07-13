@@ -291,11 +291,11 @@
                 let marketingCollateralLink = "";
                 if (this.unit.marketingCollateral != null) {
                     marketingCollateral = this.unit.marketingCollateral;
-                    //console.log(marketingCollateral);
+                    ////console.log(marketingCollateral);
                     Storage.get(marketingCollateral).then(result => this.pdfLink = result);
                 }
                 Promise.all(unitAssets).then(result => (this.unit.images = [...result]));
-                //console.log(this.pdfLink);
+                ////console.log(this.pdfLink);
                 this.query_loaded = true;
                 this.images_loaded = true;
             },
@@ -304,7 +304,7 @@
                 if(this.$store.state.userObject.firstName && this.$store.state.userObject.lastName)
                 userName = this.$store.state.userObject.firstName + " " + this.$store.state.userObject.lastName;
                 else userName = "John Doe" 
-                console.log (this.$store.state.userObject.firstName);
+                //console.log (this.$store.state.userObject.firstName);
                 let request = {
                     user: this.$store.state.userObject.id,
                     accessRequestUnitId: this.$route.params.id,
@@ -319,8 +319,8 @@
                 this.$store.commit("updateUserAccessRequests", this.$route.params.id);
                 if (updatedUser.accessRequests == null) updatedUser.accessRequests = [];
                 updatedUser.accessRequests.push(this.$route.params.id);
-                //console.log(this.$store.state.userObject.accessRequests);
-                //console.log(updatedUser);
+                ////console.log(this.$store.state.userObject.accessRequests);
+                ////console.log(updatedUser);
 
                 await API.graphql(graphqlOperation(updateUser, {input: updatedUser}));
             },
@@ -330,7 +330,7 @@
         },
         created() {
             this.getUnits();
-            //this.console.log("Hi!");
+            //this.//console.log("Hi!");
         }
     };
 </script>

@@ -488,13 +488,13 @@
                 this.$refs.thumbs.goTo(index);
             },
             async getBuilding() {
-                //console.log(this.$store.state.userObject.accessRequests);
+                ////console.log(this.$store.state.userObject.accessRequests);
                 this.building = await API.graphql(
                     graphqlOperation(getBuilding, {id: this.$route.params.id})
                 );
                 this.building = this.building.data.getBuilding;
-                //console.log(this.building);
-                //console.log("Check here");
+                ////console.log(this.building);
+                ////console.log("Check here");
                 let buildingAssets = [
                     ...this.building.images.map(item => ({link: item}))
                 ].concat(
@@ -513,15 +513,15 @@
                 if (this.building.floorPlans != null) {
                     let brochureLink = this.building.floorPlans;
                     Storage.get(brochureLink).then(result => this.pdfLink = result);
-                    //console.log(this.pdfLink);
+                    ////console.log(this.pdfLink);
                 }
                 if (this.building.units.items) {
                     this.building.units.items.forEach((unit, index) => {
                         this.sf = this.sf + unit.squareFootage;
                         if (unit.images.length > 0) {
                             Storage.get(unit.images[0]).then(result => {
-                                //console.log(result);
-                                //console.log("I'm result");
+                                ////console.log(result);
+                                ////console.log("I'm result");
                                 this.building.units.items[index].images[0] = result;
                                 this.image_count++;
 
@@ -554,7 +554,7 @@
                     id: this.$store.state.currentUserID,
                     favorites: [...currentFavorites.favorites]
                 };
-                //console.log(updateFavorites.favorites.includes(id));
+                ////console.log(updateFavorites.favorites.includes(id));
                 if (updateFavorites.favorites.includes(id) == false) {
                     updateFavorites.favorites.push(id);
                     this.$store.commit("updateUserFav", id);
@@ -576,7 +576,7 @@
                 if(this.$store.state.userObject.firstName && this.$store.state.userObject.lastName)
                 userName = this.$store.state.userObject.firstName + " " + this.$store.state.userObject.lastName;
                 else userName = "John Doe" 
-                console.log (this.$store.state.userObject.firstName);
+                //console.log (this.$store.state.userObject.firstName);
                 let request = {
                     user: this.$store.state.userObject.id,
                     accessRequestBuildingId: this.$route.params.id,
@@ -591,11 +591,11 @@
                 this.$store.commit("updateUserAccessRequests", this.$route.params.id);
                 if (updatedUser.accessRequests == null) updatedUser.accessRequests = [];
                 updatedUser.accessRequests.push(this.$route.params.id);
-                //console.log(this.$store.state.userObject.accessRequests);
-                //console.log(updatedUser);
+                ////console.log(this.$store.state.userObject.accessRequests);
+                ////console.log(updatedUser);
 
                 await API.graphql(graphqlOperation(updateUser, {input: updatedUser}));
-                //console.log(check);
+                ////console.log(check);
             },
             viewBrochure() {
                 window.open(this.pdfLink);
@@ -607,9 +607,9 @@
             // let resultLink = 0;
             //     Storage.get(imgLink).then(result => {
             //         resultLink = result;
-            //console.log(imgLink);
+            ////console.log(imgLink);
             //  })
-            // console.log(resultLink[0]);
+            // //console.log(resultLink[0]);
             // }
 
             // }

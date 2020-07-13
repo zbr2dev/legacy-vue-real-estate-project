@@ -49,7 +49,7 @@ export default {
   },
   methods: {
       getUserSettings() {
-          console.log(this.$store.state.userObject);
+          //console.log(this.$store.state.userObject);
           this.grant = this.$store.state.userObject.notificationGranted;
           this.deny = this.$store.state.userObject.notificationDenied;
           this.request = this.$store.state.userObject.notificationRequests;
@@ -71,7 +71,7 @@ export default {
           request.notificationNew = this.newDeal;
           request.notificationDigest = this.digest;
           let newUserObject = await API.graphql(graphqlOperation(updateUser, {input: request}));
-          console.log(newUserObject);
+          //console.log(newUserObject);
           this.$store.commit('setUserObject', newUserObject.data.updateUser);
           this.getUserSettings();
           this.$vs.loading.close();

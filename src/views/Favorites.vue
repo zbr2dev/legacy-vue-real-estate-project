@@ -197,7 +197,7 @@ export default {
   },
   watch: {
     sort: function() {
-      console.log("sorted");
+      //console.log("sorted");
       if (this.sort == "Alphabetical") this.sortAlphabetical();
       if (this.sort == "Price") this.sortPrice();
       if (this.sort == "Most Recent") this.sortDate();

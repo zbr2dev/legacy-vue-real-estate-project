@@ -62,6 +62,9 @@ const mutations = {
   sa(state, val){
     state.sa = val;
   },
+  updateUserIgnore(state,val){
+    state.userObject.ignoreDeals = val;
+  },
 
 
   // VxAutoSuggest

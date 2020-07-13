@@ -206,7 +206,7 @@
             buffer = this.totalValueSfFormatted.replace(/,/g, "");
             buffer = parseFloat(buffer);
             this.newBuilding.totalSfValue = buffer;
-            console.log(this.newBuilding.totalSfValue);
+            //console.log(this.newBuilding.totalSfValue);
           },
           lastSaleAmountFormatted: function(){
             let buffer
@@ -214,7 +214,7 @@
             buffer = this.lastSaleAmountFormatted.replace(/,/g, "");
             buffer = parseFloat(buffer);
             this.newBuilding.lastSaleAmount = buffer;
-            console.log(this.newBuilding.lastSaleAmount);
+            //console.log(this.newBuilding.lastSaleAmount);
           },
         },
         methods: {
@@ -258,7 +258,7 @@
                     delete buildingInput.owner;
                     delete buildingInput.community;
                     delete buildingInput.developer;
-                    //console.log(buildingInput);
+                    ////console.log(buildingInput);
                     let transform = this.dues;
                     transform = transform.replace(/,/g, "");
                     transform = parseFloat(transform);
@@ -275,8 +275,8 @@
             moment1() {
                 this.moment = moment().format("YYYY.M.DD");
                 this.moment = this.moment.split(".").map(Number);
-                //console.log(moment(this.old_moment))
-                //console.log(moment(this.moment))
+                ////console.log(moment(this.old_moment))
+                ////console.log(moment(this.moment))
                 this.from_now = moment(this.old_moment).diff(moment(this.moment));
                 this.from_now = Math.round(-this.from_now / 86400000);
                 if (this.from_now == 0) {
@@ -296,7 +296,7 @@
                     })
                         .catch(err => console.log(err));
                 });
-                //console.log(unitImagesArray);
+                ////console.log(unitImagesArray);
                 this.createNewBuilding.images = unitImagesArray;
             },
             storagePutBuildingImageAdd() {
@@ -310,7 +310,7 @@
                     })
                         .catch(err => console.log(err));
                 });
-                //console.log(unitImagesArray);
+                ////console.log(unitImagesArray);
                 if (this.newBuilding.images == null) this.newBuilding.images = [];
                 this.newBuilding.images = this.newBuilding.images.concat(unitImagesArray);
             },
@@ -325,7 +325,7 @@
                     })
                         .catch(err => console.log(err));
                 });
-                //console.log(unitVideosArray)
+                ////console.log(unitVideosArray)
                 this.createNewBuilding.videos = unitVideosArray;
             },
             storagePutBuildingVideoAdd() {
@@ -339,13 +339,13 @@
                     })
                         .catch(err => console.log(err));
                 });
-                //console.log(unitVideosArray)
+                ////console.log(unitVideosArray)
                 if (this.newBuilding.videos == null) this.newBuilding.videos = [];
                 this.newBuilding.videos = this.newBuilding.videos.concat(unitVideosArray);
             },
             storagePutBuildingBrochure() {
                 const selectedBrochure = document.getElementById("uploadBuildingBrochure").files;
-                //console.log(selectedBrochure);
+                ////console.log(selectedBrochure);
                 let uuidBrochureName = this.uuid;
                 let buildingBrochureArray = [];
                 selectedBrochure.forEach(function (item) {
@@ -356,11 +356,11 @@
                         .catch(err => console.log(err));
                 });
                 this.createNewBuilding.floorPlans = buildingBrochureArray[0];
-                //console.log(this.createNewUnit);
+                ////console.log(this.createNewUnit);
             },
             storagePutBuildingBrochureAdd() {
                 const selectedBrochure = document.getElementById("uploadBuildingBrochure").files;
-                //console.log(selectedBrochure);
+                ////console.log(selectedBrochure);
                 let uuidBrochureName = this.uuid;
                 let buildingBrochureArray = [];
                 selectedBrochure.forEach(function (item) {
@@ -385,7 +385,7 @@
                 let newAmenities = [];
                 this.amenities.forEach(function (item) {
                     newAmenities.push(item.name);
-                    //console.log(newAmenities);
+                    ////console.log(newAmenities);
                 });
                 this.amenities = newAmenities;
             },
@@ -395,13 +395,13 @@
                 let newViews = [];
                 this.views.forEach(function (item) {
                     newViews.push(item.name);
-                    //console.log(newViews);
+                    ////console.log(newViews);
                 });
                 this.views = newViews;
             },
             async listBuildings() {
                 this.buildings = await API.graphql(graphqlOperation(listBuildings));
-                //console.log(this.buildings);
+                ////console.log(this.buildings);
             },
             deleteImage(index) {
                 this.imageLinks.splice(index, 1);
@@ -414,35 +414,35 @@
             deleteFloorPlans() {
                 this.pdfLink = "";
                 this.newBuilding.floorPlans = null;
-                //console.log(this.newBuilding.floorPlans);
-                //console.log("I'm deleted")
+                ////console.log(this.newBuilding.floorPlans);
+                ////console.log("I'm deleted")
             },
              async getBuilding() {
                 if (this.$route.params.mode == "edit") {
                     let buffer = await API.graphql(graphqlOperation(getBuilding, {id: this.$route.params.id}));
-                    console.log(buffer);
-                     console.log(buffer.data.getBuilding.lastSaleAmount);
+                    //console.log(buffer);
+                     //console.log(buffer.data.getBuilding.lastSaleAmount);
 
                       if (buffer.data.getBuilding.totalSfValue % 1 == 0)
                     this.totalValueSfFormatted = buffer.data.getBuilding.totalSfValue * 100
                     else this.totalValueSfFormatted = buffer.data.getBuilding.totalSfValue;
-                    console.log(this.totalValueSfFormatted)
+                    //console.log(this.totalValueSfFormatted)
                     if (buffer.data.getBuilding.lastSaleAmount % 1 == 0)
                     this.lastSaleAmountFormatted = buffer.data.getBuilding.lastSaleAmount * 100
                     else this.lastSaleAmountFormatted = buffer.data.getBuilding.lastSaleAmount;
 
-                     console.log(this.lastSaleAmountFormatted);
+                     //console.log(this.lastSaleAmountFormatted);
                     buffer = buffer.data.getBuilding;
                     this.newBuilding = buffer;
                     delete this.newBuilding.createdAt;
                     delete this.newBuilding.updatedAt;
-                    //console.log(buffer.condoDues);
+                    ////console.log(buffer.condoDues);
                     this.dues = this.newBuilding.condoDues;
                     this.loaded = true;
-                    //console.log(this.dues);
+                    ////console.log(this.dues);
                     this.selectedPrivacy = buffer.privacy;
                     this.selectedViews = buffer.views;
-                    console.log(buffer);
+                    //console.log(buffer);
                     this.selectedAmenities = buffer.amenities;
                     if (this.newBuilding.images != null && this.newBuilding.images.length > 0) {
                         let imagesArray = [];
@@ -460,7 +460,7 @@
                     }
                     if (this.newBuilding.floorPlans != null) {
                         Storage.get(this.newBuilding.floorPlans).then(result => this.pdfLink = result);
-                        //console.log(this.pdfLink);
+                        ////console.log(this.pdfLink);
                     }
                     //this.selectedBuilding = buffer.buildingName;
                     //this.selectedPrivacy = buffer.privacy;

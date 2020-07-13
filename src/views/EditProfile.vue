@@ -116,7 +116,7 @@
                         this.userImage = result;
                     });
                 }
-                console.log(this.validateForm);
+                //console.log(this.validateForm);
             },
             async updateUser() {
                 this.$vs.loading({background: "white"});
@@ -129,23 +129,23 @@
                 updatedUser.tel = this.user.tel;
                 updatedUser.newsletter = this.user.newsletter;
                 if(this.$store.state.userObject.configured === false && updatedUser.firstName && updatedUser.lastName && updatedUser.tel) updatedUser.configured = true;
-                //console.log(updatedUser.newsletter);
+                ////console.log(updatedUser.newsletter);
                 let selectedFile = document.getElementById("uploadAvatar").files;
-                //console.log(selectedFile[0]);
+                ////console.log(selectedFile[0]);
                 if (selectedFile[0]) {
                     updatedUser.avatar = updatedUser.id + selectedFile[0].name;
-                    //console.log(updatedUser.avatar);
+                    ////console.log(updatedUser.avatar);
                     Storage.put(updatedUser.avatar, selectedFile[0], {
                         contentType: selectedFile[0].type
                     });
                 }
-                //console.log(updatedUser);
+                ////console.log(updatedUser);
                 this.user = await API.graphql(graphqlOperation(updateUser, {input: updatedUser}));
                 this.user = this.user.data.updateUser;
                 let mergeUser = {...this.$store.state.userObject, ...this.user};
-                //console.log(mergeUser);
+                ////console.log(mergeUser);
                 this.$store.commit("setUserObject", mergeUser);
-                console.log(this.$store.state.userObject);
+                //console.log(this.$store.state.userObject);
                 if (selectedFile[0]) {
                     setTimeout(this.waitUpload, 10000);
                     this.$router.push('../../../dashboard')
@@ -159,7 +159,7 @@
             }
         },
         mounted() {
-            //setTimeout((console.log(this.birthdate)), 3000);
+            //setTimeout((//console.log(this.birthdate)), 3000);
             this.getCurrentUser();
             this.$vs.loading.close();
         },
@@ -173,7 +173,7 @@
         },
         watch: {
             user: function() {
-                console.log(this.validateForm);
+                //console.log(this.validateForm);
             }
         }
     };

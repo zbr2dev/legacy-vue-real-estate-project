@@ -87,7 +87,7 @@ export default {
           this.myDeals[index].unitCount = counter;
       })
         this.loaded = true;
-      //console.log(this.myDeals);
+      ////console.log(this.myDeals);
     },
     async deleteDeal(id, index) {
       let deleteInput = {};

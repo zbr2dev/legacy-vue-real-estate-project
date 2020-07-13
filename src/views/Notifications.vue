@@ -75,19 +75,19 @@ export default {
                }
                if(item.type == 5 && !this.$store.state.userObject.ignoreDeals.includes(item.id)){
                    this.digests.push(item);
-                   console.log(this.digests);
+                   //console.log(this.digests);
                }
             });
-            console.log(this.newDeals);
+            //console.log(this.newDeals);
             this.newDeals.sort(this.dynamicSort("createdDate"));
-            console.log(this.newDeals);
-            console.log(this.notifications);
-            //console.log(userObject);
-            //console.log("lol");
+            //console.log(this.newDeals);
+            //console.log(this.notifications);
+            ////console.log(userObject);
+            ////console.log("lol");
             //this.$vs.loading.close();
         },
         async deleteNotification(target_id, target_index){
-            console.log(target_id);
+            //console.log(target_id);
             let deleteInput = {};
             deleteInput.id = target_id;
             await API.graphql(graphqlOperation(deleteNotification, {input:deleteInput}))

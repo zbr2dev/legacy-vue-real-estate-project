@@ -1,5 +1,5 @@
 <template>
-  <vx-card class="overlay-card card-alignment overflow-hidden flex-grow">
+  <vx-card class="overlay-card card-alignment overflow-hidden flex-grow" v-if="this.$store.state.userObject.favorites">
     <template slot="no-body">
       <img
         alt="user-profile-cover"

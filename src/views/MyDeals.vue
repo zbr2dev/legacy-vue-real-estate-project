@@ -172,7 +172,7 @@ export default {
         })
       );
       this.deals = this.deals.data.listDeals.items;
-      //console.log(this.deals);
+      ////console.log(this.deals);
       this.loaded = this.loaded + 1;
     },
       getRequested() {
@@ -182,7 +182,7 @@ export default {
               item,
               index
           ) => {
-              //console.log("LOLOLO");
+              ////console.log("LOLOLO");
               let dealObject = await API.graphql(
                   graphqlOperation(getDeal, { id: item })
               );
@@ -196,9 +196,9 @@ export default {
           });
           this.requested = dealIDS;
           this.granted = allowed;
-          console.log(this.granted);
-          console.log(this.requested);
-          //console.log(this.deals);
+          //console.log(this.granted);
+          //console.log(this.requested);
+          ////console.log(this.deals);
           this.loaded = this.loaded + 1;
       },
 
@@ -295,7 +295,7 @@ export default {
   },
   watch: {
     sort: function() {
-      console.log("sorted");
+      //console.log("sorted");
       if (this.sort == "Alphabetical") this.sortAlphabetical();
       if (this.sort == "Price") this.sortPrice();
       if (this.sort == "Most Recent") this.sortDate();
@@ -303,7 +303,7 @@ export default {
       if (this.sort == "Total Return") this.sortReturn();
     },
       sort_granted: function() {
-          console.log("sorted");
+          //console.log("sorted");
           if (this.sort_granted == "Alphabetical") this.sortAlphabeticalGranted();
           if (this.sort_granted == "Price") this.sortPriceGranted();
           if (this.sort_granted == "Most Recent") this.sortDateGranted();
@@ -311,7 +311,7 @@ export default {
           if (this.sort_granted == "Total Return") this.sortReturnGranted();
       },
       sort_requested: function() {
-          console.log("sorted");
+          //console.log("sorted");
           if (this.sort_requested == "Alphabetical") this.sortAlphabeticalRequested();
           if (this.sort_requested == "Price") this.sortPriceRequested();
           if (this.sort_requested == "Most Recent") this.sortDateRequested();

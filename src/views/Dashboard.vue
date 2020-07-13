@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div v-if="this.deals.length">
     <div class="flex flex-wrap justify-between w-full">
       <div
         class="flex sort w-full justify-between lg:justify-between items-center mt-4 md:mt-0 w-full flex-wrap"
@@ -247,7 +247,7 @@ export default {
     },
     addCapRate(index, value){
         this.deals[index].capRate = value;
-        //console.log(this.deals);
+        ////console.log(this.deals);
     },
       addCapRateFeatured(index, value){
         this.featuredDeals[index].capRate = value;
@@ -262,15 +262,15 @@ export default {
           this.featuredDeals[index].totalReturn = value;
       },
       addTotalReturn(index, value) {
-        //console.log(this.deals);
+        ////console.log(this.deals);
           this.deals[index].totalReturn = value;
       },
       addTotalReturnFavorites(index, value) {
-        //console.log(this.favorites);
+        ////console.log(this.favorites);
           this.favorites[index].totalReturn = value;
       },
       addTotalReturnMy(index, value) {
-       // console.log(this.myDeals);
+       // //console.log(this.myDeals);
           this.myDeals[index].totalReturn = value;
       },
     async listBuildings() {
@@ -294,11 +294,12 @@ export default {
     },
     getFavorites() {
       let dealIDS = [];
+      if(this.$store.state.userObject.favorites)
       this.$store.state.userObject.favorites.forEach(async function(
         item,
         index
       ) {
-        //console.log("LOLOLO");
+        ////console.log("LOLOLO");
         let dealObject = await API.graphql(
           graphqlOperation(getDealFavorites, { id: item })
         );
@@ -307,7 +308,7 @@ export default {
           dealIDS.push(dealObject.data.getDeal);
       });
       this.favorites = dealIDS;
-      //console.log(this.favorites);
+      ////console.log(this.favorites);
       this.loaded = this.loaded + 1;
     },
     remove(index) {
@@ -320,13 +321,14 @@ export default {
       //   })
       // );
       // this.myDeals = this.myDeals.data.listDeals.items;
-      //console.log(this.myDeals);
+      ////console.log(this.myDeals);
+      if(this.$store.state.userObject.accessRequests)
         this.$store.state.userObject.accessRequests.forEach(async (
             item,
             index
         ) => {
-            //console.log("LOLOLO");
-            //console.log(index);
+            ////console.log("LOLOLO");
+            ////console.log(index);
             let dealObject = await API.graphql(
                 graphqlOperation(getDeal, { id: item })
             );
@@ -335,7 +337,7 @@ export default {
 
             }
         });
-      //console.log(this.deals);
+      ////console.log(this.deals);
 
         this.myDealsLoaded = true;
       this.loaded = this.loaded + 1;
@@ -384,82 +386,93 @@ export default {
     },
     sortAlphaFavorites() {
       this.favorites.sort(this.dynamicSort("title"));
-      //console.log("sorted");
+      ////console.log("sorted");
     },
     sortPriceFavorites() {
       this.favorites.sort(this.dynamicSort("-dollarValues"));
-     // console.log("sorted");
+     // //console.log("sorted");
     },
     sortDateFavorites() {
       this.favorites.sort(this.dynamicSort("-createdAt"));
-      //console.log("sorted");
+      ////console.log("sorted");
     },
       sortCapFavorites() {
         this.favorites.sort(this.dynamicSort("-capRate"));
-        //console.log("sorted");
+        ////console.log("sorted");
       },
       sortReturnFavorites() {
           this.favorites.sort(this.dynamicSort("-totalReturn"));
       },
     sortAlphaFeatured() {
       this.featuredDeals.sort(this.dynamicSort("title"));
-      //console.log("sorted");
+      ////console.log("sorted");
     },
     sortPriceFeatured() {
       this.featuredDeals.sort(this.dynamicSort("-dollarValues"));
-    //  console.log("sorted");
+    //  //console.log("sorted");
     },
     sortDateFeatured() {
       this.featuredDeals.sort(this.dynamicSort("-createdAt"));
-      //console.log("sorted");
+      ////console.log("sorted");
     },
       sortCapFeatured() {
           this.featuredDeals.sort(this.dynamicSort("-capRate"));
-          //console.log("sorted");
+          ////console.log("sorted");
       },
       sortReturnFeatured() {
           this.featuredDeals.sort(this.dynamicSort("-totalReturn"));
       },
     sortAlphaMy() {
       this.myDeals.sort(this.dynamicSort("title"));
-     // console.log("sorted");
+     // //console.log("sorted");
     },
     sortPriceMy() {
       this.myDeals.sort(this.dynamicSort("-dollarValues"));
-      //console.log("sorted");
+      ////console.log("sorted");
     },
     sortDateMy() {
       this.myDeals.sort(this.dynamicSort("-createdAt"));
-      //console.log("sorted");
+      ////console.log("sorted");
     },
       sortCapMy() {
         this.myDeals.sort(this.dynamicSort("-capRate"));
-       // console.log("sorted");
+       // //console.log("sorted");
       },
       sortReturnMy() {
           this.myDeals.sort(this.dynamicSort("-totalReturn"));
       },
     sortAlphaLatest() {
       this.deals.sort(this.dynamicSort("title"));
-     // console.log("sorted");
+     // //console.log("sorted");
     },
     sortPriceLatest() {
       this.deals.sort(this.dynamicSort("dollarValues"));
-      //console.log("sorted");
+      ////console.log("sorted");
     },
     sortDateLatest() {
       this.deals.sort(this.dynamicSort("-createdAt"));
-      //console.log("sorted");
+      ////console.log("sorted");
     },
       sortCapLatest() {
         this.deals.sort(this.dynamicSort("-capRate"));
       },
       sortReturnLatest() {
-        //console.log(this.deals);
+        ////console.log(this.deals);
           this.deals.sort(this.dynamicSort("-totalReturn"));
-          //console.log(this.deals);
-         // console.log("sorted");
+          ////console.log(this.deals);
+         // //console.log("sorted");
       },
+      order() {
+          this.listUnits();
+    this.getFavorites();
+    this.getMyDeals();
+    this.getFeaturedDeals();
+    this.listAllDeals();
+    this.sortDateLatest();
+    this.sortAlphaMy();
+    this.sortAlphaFavorites();
+    this.sortAlphaFeatured();
+        }
   },
   components: {
     HNavMenu,
@@ -478,7 +491,7 @@ export default {
       if (this.type == 4) this.active = "city";
     },
     sort_featured: function() {
-      //console.log("sorted");
+      ////console.log("sorted");
       if (this.sort_featured == "Alphabetical") this.sortAlphaFeatured();
       if (this.sort_featured == "Price") this.sortPriceFeatured();
       if (this.sort_featured == "Most Recent") this.sortDateFeatured();
@@ -486,7 +499,7 @@ export default {
         if (this.sort_featured == "Total Return") this.sortReturnFeatured();
     },
     sort_my: function() {
-      //console.log("sorted");
+      ////console.log("sorted");
       if (this.sort_my == "Alphabetical") this.sortAlphaMy();
       if (this.sort_my == "Price") this.sortPriceMy();
       if (this.sort_my == "Most Recent") this.sortDateMy();
@@ -494,7 +507,7 @@ export default {
         if (this.sort_my == "Total Return") this.sortReturnMy();
     },
     sort_favorites: function() {
-     // console.log("sorted");
+     // //console.log("sorted");
       if (this.sort_favorites == "Alphabetical") this.sortAlphaFavorites();
       if (this.sort_favorites == "Price") this.sortPriceFavorites();
       if (this.sort_favorites == "Most Recent") this.sortDateFavorites();
@@ -503,7 +516,7 @@ export default {
         if (this.sort_favorites == "Total Return") this.sortReturnFavorites();
     },
     sort_latest: function() {
-      //console.log("sorted");
+      ////console.log("sorted");
       if (this.sort_latest == "Alphabetical") this.sortAlphaLatest();
       if (this.sort_latest == "Price") this.sortPriceLatest();
       if (this.sort_latest == "Most Recent") this.sortDateLatest();
@@ -522,15 +535,7 @@ export default {
       }
   },
   created() {
-    this.listUnits();
-    this.getFavorites();
-    this.getMyDeals();
-    this.getFeaturedDeals();
-    this.listAllDeals();
-    this.sortDateLatest();
-    this.sortAlphaMy();
-    this.sortAlphaFavorites();
-    this.sortAlphaFeatured();
+    this.order();
   }
 };
 </script>

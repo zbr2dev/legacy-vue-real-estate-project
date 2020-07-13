@@ -157,21 +157,24 @@ export default {
   methods: {
     async listMyUnits() {
       this.myUnits = await API.graphql(
-        graphqlOperation(listMyUnits)
+        graphqlOperation(listMyUnits),
+        {limit: 1000}
       );
       this.myUnits = this.myUnits.data.listUnits.items;
       console.log(this.myUnits);
     },
     async listMyBuildings() {
       this.myBuildings = await API.graphql(
-        graphqlOperation(listMyBuildings)
+        graphqlOperation(listMyBuildings),
+        {limit: 1000}
       );
       this.myBuildings = this.myBuildings.data.listBuildings.items;
       console.log(this.myBuildings);
     },
     async listMyDeals() {
       this.myDeals = await API.graphql(
-        graphqlOperation(listMyDeals)
+        graphqlOperation(listMyDeals),
+        {limit: 1000}
       );
       this.myDeals = this.myDeals.data.listDeals.items;
       console.log(this.myDeals);

@@ -120,7 +120,7 @@ export default {
   },
   methods: {
     async listDeals() {
-      console.log(this.$store.state.userObject.id);
+      //console.log(this.$store.state.userObject.id);
       this.deals = await API.graphql(
         graphqlOperation(listDeals, {
           limit: 1000,
@@ -134,8 +134,8 @@ export default {
         })
       );
       this.deals = this.deals.data.listDeals.items;
-      //console.log(this.deals[0]);
-      //console.log(12);
+      ////console.log(this.deals[0]);
+      ////console.log(12);
       this.loaded = this.loaded + 1;
     },
     dynamicSort(property) {
@@ -189,7 +189,7 @@ export default {
   },
   watch: {
     sort: function() {
-      console.log("sorted");
+      //console.log("sorted");
       if (this.sort == "Alphabetical") this.sortAlphabetical();
       if (this.sort == "Price") this.sortPrice();
       if (this.sort == "Most Recent") this.sortDate();

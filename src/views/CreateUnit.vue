@@ -197,7 +197,7 @@
               }
               buffer = parseFloat(buffer);
               this.management = buffer;
-              console.log(this.management);
+              //console.log(this.management);
           },
                 insuranceFormatted: function(){
                     let buffer = this.insuranceFormatted
@@ -206,7 +206,7 @@
                     }
               buffer = parseFloat(buffer);
               this.insurance = buffer;
-              console.log(this.insurance);
+              //console.log(this.insurance);
           },
                 repairFormatted: function(){
                     let buffer = this.repairFormatted
@@ -215,7 +215,7 @@
                     }
               buffer = parseFloat(buffer);
               this.repair = buffer;
-              console.log(this.repair);
+              //console.log(this.repair);
           },
                 propertyTaxFormatted: function(){
                     let buffer = this.propertyTaxFormatted
@@ -224,7 +224,7 @@
                          buffer = parseFloat(buffer);
                     }
               this.property = buffer;
-              console.log(this.property);
+              //console.log(this.property);
           },
           price: function(){
               let buffer = this.price
@@ -233,8 +233,8 @@
               }
               buffer = parseFloat(buffer);
               this.newUnit.price = buffer;
-              console.log(this.price);
-              console.log(this.newUnit.price);
+              //console.log(this.price);
+              //console.log(this.newUnit.price);
           },
         },
         computed: {
@@ -259,7 +259,7 @@
             cl() {
                 this.newUnit.price = this.newUnit.price.replace(/,/g, "");
                 this.newUnit.price = this.newUnit.price.replace(/$/g, "");
-                //console.log(parseFloat(this.newUnit.price));
+                ////console.log(parseFloat(this.newUnit.price));
             },
             async createUnit() {
                 if (this.$route.params.mode != "edit" || this.dealMode == true) {
@@ -293,10 +293,10 @@
                     this.storagePutUnitVideo();
                     this.storagePutUnitBrochure();
                     this.createNewUnit.marketingCollateral = this.newUnit.marketingCollateral;
-                    console.log(this.createNewUnit.price);
-                    console.log(this.createNewUnit);
+                    //console.log(this.createNewUnit.price);
+                    //console.log(this.createNewUnit);
                     this.createdUnit = await API.graphql(graphqlOperation(createUnit, {input: this.createNewUnit}));
-                    //console.log(this.createdUnit);
+                    ////console.log(this.createdUnit);
                     let parentProp = {};
                     parentProp.id = this.createdUnit.data.createUnit.id;
                     parentProp.nickname = this.createdUnit.data.createUnit.nickname;
@@ -327,11 +327,11 @@
                     unitInput.propertyTaxSF = this.property;
                     unitInput.insuranceSF = this.insurance;
                     unitInput.repairSF = this.repair;
-                    //console.log(this.newUnit.marketingCollateral);
-                    //console.log("ama collateral");
+                    ////console.log(this.newUnit.marketingCollateral);
+                    ////console.log("ama collateral");
                     unitInput.marketingCollateral = this.newUnit.marketingCollateral;
-                    //console.log(unitInput.marketingCollateral);
-                    //console.log("I'm collateral");
+                    ////console.log(unitInput.marketingCollateral);
+                    ////console.log("I'm collateral");
                     this.storagePutUnitVideoAdd();
                     unitInput.videos = this.newUnit.videos;
                     if (unitInput.videos == undefined) unitInput.videos = null;
@@ -349,9 +349,9 @@
                     unitInput.rentalAssumptions = this.rentalPrice.replace(/,/g, "");
                     let transformRental = parseFloat(unitInput.rentalAssumptions);
                     unitInput.rentalAssumptions = transformRental;
+                    ////console.log(unitInput);
+                    ////console.log("ama input");
                     //console.log(unitInput);
-                    //console.log("ama input");
-                    console.log(unitInput);
                     this.createdUnit = await API.graphql(graphqlOperation(updateUnit, {input: unitInput}));
                     this.$router.push("../../devtools/3/update");
                 }
@@ -359,8 +359,8 @@
             deleteCollateral() {
                 this.pdfLink = "";
                 this.newUnit.marketingCollateral = null;
-                //console.log(this.newUnit.marketingCollateral);
-                //console.log("I'm deleted");
+                ////console.log(this.newUnit.marketingCollateral);
+                ////console.log("I'm deleted");
             },
             deleteImage(index) {
                 this.imageLinks.splice(index, 1);
@@ -372,15 +372,15 @@
             },
             fixBuilding() {
                 if (this.building != "") {
-                    //console.log(this.building);
-                    //console.log("I'm somewhere here")
+                    ////console.log(this.building);
+                    ////console.log("I'm somewhere here")
                     this.selectedBuilding = this.building;
                 }
             },
             async getUnit() {
                 if (this.$route.params.mode == "edit" && this.dealMode == false) {
                     let buffer = await API.graphql(graphqlOperation(getUnit, {id: this.$route.params.id}));
-                    console.log(buffer);
+                    //console.log(buffer);
                     buffer = buffer.data.getUnit;
                     this.newUnit = buffer;
                     if(this.newUnit.price % 1 == 0)
@@ -393,20 +393,20 @@
                     this.selectedPrivacy = buffer.privacy;
                     this.selectedAmenities = buffer.amenities;
                     this.selectedViews = buffer.views;
-                    console.log(buffer);
+                    //console.log(buffer);
 
                     if(buffer.propertyTaxSF % 1 == 0 || ((buffer.propertyTaxSF * 10) % 1 == 0))
                     this.propertyTaxFormatted = buffer.propertyTaxSF * 100;
                     else this.propertyTaxFormatted = buffer.propertyTaxSF;
-                    console.log(buffer.propertyTaxSF);
+                    //console.log(buffer.propertyTaxSF);
 
                     if(buffer.managementSF % 1 == 0 || ((buffer.managementSF * 10) % 1 == 0))
                     this.managementFormatted = buffer.managementSF * 100;
                     else this.managementFormatted = buffer.managementSF;
 
-                    console.log(buffer.managementSF);
-                    console.log(buffer.managementSF % 1);
-                    console.log((buffer.managementSF * 10) % 1);
+                    //console.log(buffer.managementSF);
+                    //console.log(buffer.managementSF % 1);
+                    //console.log((buffer.managementSF * 10) % 1);
 
                     if(buffer.repairSF % 1 == 0 || ((buffer.repairSF * 10) % 1 == 0))
                     this.repairFormatted = buffer.repairSF * 100;
@@ -416,15 +416,15 @@
                     this.insuranceFormatted = buffer.insuranceSF * 100;
                     else this.insuranceFormatted = buffer.insuranceSF;
 
-                    //console.log(buffer);
+                    ////console.log(buffer);
                     if(buffer.rentalAssumptions % 1 == 0 || ((buffer.rentalAssumptions * 10) % 1 == 0))
                     this.rentalPrice = buffer.rentalAssumptions * 100;
                     else this.rentalPrice = buffer.rentalAssumptions;
-                    //console.log(this.rentalPrice);
+                    ////console.log(this.rentalPrice);
                     if (this.newUnit.marketingCollateral != null) {
                         Storage.get(this.newUnit.marketingCollateral).then(result => this.pdfLink = result);
-                        //console.log(this.pdfLink);
-                        //console.log("I'm link");
+                        ////console.log(this.pdfLink);
+                        ////console.log("I'm link");
                     }
                 }
                 if (this.newUnit.images != null && this.newUnit.images.length > 0) {
@@ -435,7 +435,7 @@
                     this.imageLinks = imagesArray;
                 }
                 this.loaded = true;
-                //console.log(this.newUnit);
+                ////console.log(this.newUnit);
                 if (this.newUnit.videos != null && this.newUnit.videos.length > 0) {
                     let videosArray = [];
                     this.newUnit.videos.forEach(function (item) {
@@ -450,7 +450,7 @@
                 let newAmenities = [];
                 this.amenities.forEach(function (item) {
                     newAmenities.push(item.name);
-                    //console.log(newAmenities);
+                    ////console.log(newAmenities);
                 });
                 this.amenities = newAmenities;
             },
@@ -459,12 +459,12 @@
                   limit: 1000,
           filter: { owner: { eq: this.$store.state.userObject.id } }
         }));
-                //console.log(this.buildings);
+                ////console.log(this.buildings);
             },
             async listCommunities() {
                 this.communities = await API.graphql(graphqlOperation(listCommunitys));
-                console.log(this.errors);
-                //console.log(this.communities);
+                //console.log(this.errors);
+                ////console.log(this.communities);
             },
             async listViews() {
                 let buffer = await API.graphql(graphqlOperation(listViews));
@@ -472,14 +472,14 @@
                 let newViews = [];
                 this.views.forEach(function (item) {
                     newViews.push(item.name);
-                    //console.log(newViews);
+                    ////console.log(newViews);
                 });
                 this.views = newViews;
             },
             storagePutUnitBrochure() {
                 if (document.getElementById("uploadUnitBrochure") != null && document.getElementById("uploadUnitBrochure").files.length > 0) {
                     const selectedBrochure = document.getElementById("uploadUnitBrochure").files;
-                    ////console.log(selectedBrochure);
+                    //////console.log(selectedBrochure);
                     let uuidBrochureName = this.uuid;
                     let unitBrochureArray = [];
                     selectedBrochure.forEach(function (item) {
@@ -489,11 +489,11 @@
                         })
                             .catch(err => console.log(err));
                     });
-                    // //console.log(uuidBrochureName)
-                    //console.log(this.newUnit.marketingCollateral);
+                    // ////console.log(uuidBrochureName)
+                    ////console.log(this.newUnit.marketingCollateral);
                     this.newUnit.marketingCollateral = unitBrochureArray[0];
-                    //console.log(this.newUnit.marketingCollateral);
-                    //console.log("WEAREHERE");
+                    ////console.log(this.newUnit.marketingCollateral);
+                    ////console.log("WEAREHERE");
                 }
             },
             storagePutUnitImage() {
@@ -510,7 +510,7 @@
                         .catch(err => console.log(err));
 
                 });
-                //console.log(unitImagesArray);
+                ////console.log(unitImagesArray);
                 this.createNewUnit.images = unitImagesArray;
             },
             storagePutUnitImageAdd() {
@@ -527,11 +527,11 @@
                             .catch(err => console.log(err));
 
                     });
-                    //console.log(this.newUnit.images);
+                    ////console.log(this.newUnit.images);
 
                     if (this.newUnit.images == null) this.newUnit.images = [];
                     this.newUnit.images = this.newUnit.images.concat(unitImagesArray);
-                    //console.log(this.newUnit.images);
+                    ////console.log(this.newUnit.images);
                 }
             },
             storagePutUnitVideo() {
@@ -545,9 +545,9 @@
                     })
                         .catch(err => console.log(err));
                 });
-                //console.log(this.createNewUnit.videos);
+                ////console.log(this.createNewUnit.videos);
                 this.createNewUnit.videos = unitVideosArray;
-                //console.log(this.createNewUnit.videos);
+                ////console.log(this.createNewUnit.videos);
 
             },
             storagePutUnitVideoAdd() {
@@ -562,7 +562,7 @@
                         })
                             .catch(err => console.log(err));
                     });
-                    //console.log(unitVideosArray)
+                    ////console.log(unitVideosArray)
                     if (this.newUnit.videos == null) this.newUnit.videos = [];
                     this.newUnit.videos = this.newUnit.videos.concat(unitVideosArray);
                 }

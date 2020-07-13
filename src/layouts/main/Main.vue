@@ -258,11 +258,11 @@
                 }
             },
             pushBack() {
-                //console.log(this.$store.state.isLoggedIn);
+                ////console.log(this.$store.state.isLoggedIn);
                 this.$router.push("/login");
             },
             async getUser() {
-              console.log(this.$store.state.userObject)
+              //console.log(this.$store.state.userObject)
                 let currentUser = await API.graphql(graphqlOperation(getUserNotifications, {id: this.$store.state.currentUserID}));
                 currentUser = currentUser.data.getUser;
                 if(currentUser.notifications.items.length > 0){
@@ -290,11 +290,11 @@
                     );
                     newDealNotifications = newDealNotifications.data.listNotifications.items;
                     newDealNotifications.forEach((item) => {
-                        if(this.$store.state.userObject.ignoreDeals == null) this.$store.state.userObject.ignoreDeals = [];
+                        if(this.$store.state.userObject.ignoreDeals == null) this.$store.commit('updateUserIgnore',[]);
                         if(!this.$store.state.userObject.ignoreDeals.includes(item.id)){
                         currentUser.notifications.items.push(item);
                         }
-                        //console.log(currentUser);
+                        ////console.log(currentUser);
                     })
                 }
                 if(currentUser.notificationDigest == true) {
@@ -308,27 +308,27 @@
                     );
                     digestNotifications = digestNotifications.data.listNotifications.items;
                     digestNotifications.forEach((item) => {
-                        if(this.$store.state.userObject.ignoreDeals == null) this.$store.state.userObject.ignoreDeals = [];
+                        if(this.$store.state.userObject.ignoreDeals == null) this.$store.commit('updateUserIgnore',[]);
                         if(!this.$store.state.userObject.ignoreDeals.includes(item.id)){
                         currentUser.notifications.items.push(item);
                         }
-                        console.log(currentUser);
+                        ////console.log(currentUser);
                     })
                 }
                 this.$store.commit("setUserObject", currentUser);
-                console.log(this.$store.state.userObject);
+                ////console.log(this.$store.state.userObject);
                 if (this.$store.state.userObject.favorites == null)
                     this.$store.commit("updateUserFav", 1);
                 if (this.$store.state.userObject.accessRequests == null)
                     this.$store.commit("updateUserAccessRequests", 1);
-                console.log("I'm here :))")
+                ////console.log("I'm here :))")
                 if(this.$store.state.userObject.configured === false) this.$router.push('../../../edit-profile/initial');
 
             },
             async checkNotifications() {
               let notifications = await API.graphql(graphqlOperation(getUserNotifications, {id: this.$store.state.userObject.id}));
               this.$store.commit('setUserObject', notifications.data.getUser);
-              console.log(this.$store.state.userObject);
+              //console.log(this.$store.state.userObject);
             }
         },
         created() {
