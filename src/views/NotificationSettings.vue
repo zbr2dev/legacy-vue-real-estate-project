@@ -12,7 +12,7 @@
         <vs-switch v-model="deny" />
         <span class="ml-4">Notify me when someone denied access</span>
       </div>
-      <div class="flex items-center mb-4">
+      <div class="flex items-center mb-4" v-if="this.$store.state.sa">
         <vs-switch v-model="request" />
         <span class="ml-4">Notify me when someone requested access</span>
       </div>

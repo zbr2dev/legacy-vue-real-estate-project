@@ -27,12 +27,13 @@
       ></condos-deal-card>
     </div>
 
-<!--    <div class="flex flex-wrap justify-between" :key="counter">-->
+    <div class="flex flex-wrap justify-between" :key="counter">
+      <stacked-chart :chartdata="lineData" :options="optionsLines" class="w-full lg:w-5/12" :key="lineData.datasets[2].data"></stacked-chart>
 <!--      <doughnut-chart :chartdata="chartData"-->
 <!--                      :options="options" class="w-full lg:w-5/12" ></doughnut-chart>-->
 <!--      <doughnut-chart :chartdata="chartDataBaths"-->
 <!--                      :options="options" class="w-full lg:w-5/12"></doughnut-chart>-->
-<!--    </div>-->
+   </div>
   </div>
 </template>
 
@@ -117,6 +118,7 @@ import { getDealGraph } from "../graphql/custom-queries";
 import { API, graphqlOperation } from "aws-amplify";
 import vSelect from "vue-select";
 import DoughnutChart from "../layouts/components/DoughnutChart.vue";
+import StackedChart from "../layouts/components/StackedChart.vue";
 
 export default {
   data() {
@@ -136,6 +138,8 @@ export default {
         discount: 0,
         noiArray: [],
         appreciationArray: [],
+        labelsArray: [],
+        discountArray: [],
       loaded: 0,
         counter: 0,
         options: {
@@ -144,6 +148,64 @@ export default {
             animation: {
                 animateRotate: false
             }
+        },
+        optionsLines: {
+            tooltips: {
+                callbacks: {
+                    label: function(tooltipItem, data) {
+                        var label = data.datasets[tooltipItem.datasetIndex].label || '';
+
+                        if (label) {
+                            label += ': ';
+                        }
+                        label += tooltipItem.yLabel.toLocaleString("en-US", {
+                            style: "currency",
+                            currency: "USD"
+                        });
+                        return label;
+                    }
+                }
+            },
+            responsive: true,
+            // Can't just just `stacked: true` like the docs say
+            scales: {
+                yAxes: [{
+                    stacked: true,
+                }],
+                xAxes: [{
+                    ticks: {
+                        suggestedMin: 0,
+                        suggestedMax: 60,
+                    }
+                }]
+            },
+            animation: {
+                duration: 750,
+            },
+        },
+        lineData: {
+            datasets: [{
+                label: "Discount",
+                fill: true,
+                borderCapStyle: 'round',
+                data: 1,
+                backgroundColor: 'rgb(0,166,81)',
+            }, {
+                label: "Appreciation",
+                fill: true,
+                borderCapStyle: 'round',
+                data: 1,
+                backgroundColor: 'rgb(0,131,64)',
+
+            }, {
+                label: "NOI",
+                fill: true,
+                borderCapStyle: 'round',
+                data: 1,
+
+                backgroundColor: 'rgb(66,133,244)'
+            }],
+            labels: ['1', '2', 'NOI']
         },
     };
   },
@@ -169,6 +231,12 @@ export default {
         this.appreciationArray = new Array(60);
         this.noiArray.fill(0);
         this.appreciationArray.fill(0);
+        this.labelsArray = new Array(60);
+        this.discountArray = new Array(60);
+        for(let i=0; i<60; i++){
+            this.labelsArray[i] = i+1;
+        }
+        this.lineData.labels = this.labelsArray;
     },
       randomColor() {
         return "#"+((1<<24)*Math.random()|0).toString(16)
@@ -233,21 +301,25 @@ export default {
           this.deals[index].noi = value;
           this.noiArray = this.noiArray.map((a, i) => a + value[i]);
 
-          console.log(this.noiArray);
+          this.lineData.datasets[2].data = this.noiArray;
+          //console.log(this.noiArray);
       },
 
       addDiscount(index, value){
           this.deals[index].discount = value;
 
           this.discount += value;
-          console.log(this.discount)
+          this.discountArray.fill(this.discount);
+          this.lineData.datasets[0].data = this.discountArray;
+          //console.log(this.discount)
       },
 
       addAppreciation(index, value){
           //console.log(this.appreciationArray);
           this.deals[index].appreciation = value;
           this.appreciationArray = this.appreciationArray.map((a, i) => a + value[i]);
-          console.log(this.appreciationArray);
+          this.lineData.datasets[1].data = this.appreciationArray;
+          //console.log(this.appreciationArray);
       },
     sortAlphabetical() {
       this.deals.sort(this.dynamicSort("title"));
@@ -281,7 +353,8 @@ export default {
   components: {
     CondosDealCard,
     vSelect,
-      DoughnutChart
+      DoughnutChart,
+      StackedChart,
   },
   created() {
     this.getFavorites();
