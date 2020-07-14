@@ -488,6 +488,7 @@
                 <div class="btn-group flex justify-center" v-if="investmentType === 1">
                   <vs-button
                     :color="rent === 1 ? '#FBBF81' : '#FDDFC0'"
+                    :disabled="this.investmentType === 1"
                     @click="rent = 1"
                     class="left-btn w-1/2"
                   >Est. Market</vs-button>
@@ -510,7 +511,7 @@
                     v-else
                   ></vs-input>
                 </vx-input-group>
-                <vs-checkbox class="mb-4" v-model="overrideBid">Manual Bid</vs-checkbox>
+                <vs-checkbox :disabled="this.investmentType === 1" class="mb-4" v-model="overrideBid">Manual Bid</vs-checkbox>
                 <div>
                   <vs-button @click="printLinks()" class="w-full mb-2">Review Bid</vs-button>
                   <vs-button @click="assumptionsWait()" class="w-full mt-4">Save Assumptions</vs-button>
@@ -1768,67 +1769,73 @@ export default {
     customRent: function() {
       //////console.log(this.customRent);
       let buffer = this.customRent;
-      //if(typeof(buffer) != 'number'){
+      if(typeof(buffer) != 'number'){
       buffer = buffer.replace(/,/g, "");
       buffer = buffer.replace(/\$/g, "");
       buffer = parseFloat(buffer);
-      //}
+      
       this.customRentFormatted = buffer;
+      }
       //////console.log(buffer);
     },
     estRentFormatted: function() {
       let buffer = this.estRentFormatted;
-      //  if(typeof(buffer) != 'number') {
+       if(typeof(buffer) != 'number') {
             buffer = buffer.replace(/,/g, "");
             buffer = buffer.replace(/\$/g, "");
             buffer = parseFloat(buffer);
-       // }
+       
       this.estRent = buffer;
+      }
     },
     insuranceFormatted: function() {
       let buffer = this.insuranceFormatted;
         ////console.log(buffer);
-        //if(typeof(buffer) != 'number') {
+        if(typeof(buffer) != 'number') {
             buffer = buffer.replace(/,/g, "");
             buffer = buffer.replace(/\$/g, "");
             buffer = parseFloat(buffer);
-      //  }
+       
       this.insurance = buffer;
+      }
         ////console.log(this.insurance);
     },
     propertyTaxFormatted: function() {
       let buffer = this.propertyTaxFormatted;
         ////console.log(buffer);
-       // if(typeof(buffer) != 'number') {
+        if(typeof(buffer) != 'number') {
             buffer = buffer.replace(/,/g, "");
             buffer = buffer.replace(/\$/g, "");
             buffer = parseFloat(buffer);
-      //  }
+        
       this.propertyTax = buffer;
+      }
         ////console.log(this.propertyTax);
     },
     managementFormatted: function() {
       let buffer = this.managementFormatted;
         ////console.log(buffer);
-        //if(typeof(buffer) != 'number') {
+        if(typeof(buffer) != 'number') {
             buffer = buffer.replace(/,/g, "");
             buffer = buffer.replace(/\$/g, "");
             buffer = parseFloat(buffer);
-        //}
+        
 
       this.management = buffer;
+      }
         ////console.log(this.management);
     },
     repairsFormatted: function() {
       let buffer = this.repairsFormatted;
       ////console.log(buffer);
-      //  if(typeof(buffer) != 'number') {
+        if(typeof(buffer) != 'number') {
             buffer = buffer.replace(/,/g, "");
             buffer = buffer.replace(/\$/g, "");
             buffer = parseFloat(buffer);
-      // }
+       
 
       this.repairs = buffer;
+      }
         ////console.log(this.repairs);
     },
     downPayment: function() {
@@ -1877,6 +1884,10 @@ export default {
     },
     investmentType: function() {
       if (this.investmentType === 2) this.rent = 1;
+      if (this.investmentType === 1) {
+        this.rent = 3;
+        this.overrideBid = true;
+        }
     },
     bidAmount: function() {
       this.loanAmount;
