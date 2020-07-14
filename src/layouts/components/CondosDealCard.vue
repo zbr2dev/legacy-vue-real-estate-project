@@ -210,7 +210,7 @@ export default {
           " " +
           this.$store.state.userObject.lastName;
       else userName = "John Doe";
-     // console.log(this.$store.state.userObject.firstName);
+     // //console.log(this.$store.state.userObject.firstName);
       let request = {
         user: this.$store.state.userObject.id,
         accessRequestDealId: id,
@@ -257,24 +257,24 @@ export default {
           if(item.unit != undefined){
         sf = sf + (item.unit.squareFootage * item.quantity);
         mp = mp + (item.unit.price * item.quantity);
-        console.log(mp);
-        console.log(item);
+        //console.log(mp);
+        //console.log(item);
           }
       });
       let dv = this.deal.dollarValues;
       this.dollarValuesInitial = dv.toFixed(2);
-      //console.log(typeof(this.dollarValuesInitial))
+      ////console.log(typeof(this.dollarValuesInitial))
       this.localDollarValues = this.deal.dollarValues / 100000;
       this.totalSF = sf;
       this.marketPrice = mp;
-      console.log(mp);
-      //console.log(this.deal.createdDate);
+      //console.log(mp);
+      ////console.log(this.deal.createdDate);
       this.estRent = this.deal.rentalAssumptions * 12;
       if (this.deal.userAccess == null) {
         this.deal.userAccess = [1];
       }
-      //console.log(this.deal);
-      //console.log("I'm deal");
+      ////console.log(this.deal);
+      ////console.log("I'm deal");
     },
     async addToFavorites(id) {
       let currentFavorites = this.$store.state.userObject;
@@ -306,12 +306,12 @@ export default {
         this.deal.unitNumbers.items.length > 0
       ) {
         let dealImages = this.deal.unitNumbers.items;
-        //console.log(dealImages);
+        ////console.log(dealImages);
         for (let i = 0; i < dealImages.length; i++) {
           if (dealImages[i].images.length > 0) {
             Storage.get(dealImages[i].images[0]).then(result => {
               this.titleImage = result;
-              //console.log(this.titleImage);
+              ////console.log(this.titleImage);
             });
           }
         }
@@ -333,11 +333,11 @@ export default {
       graphValuesAppreciation() {
           let lineChartAppreciation = [];
           for(let i=0;i<this.pMonths;i++){
-              //console.log(this.marketPrice);
+              ////console.log(this.marketPrice);
               lineChartAppreciation.push(Math.floor((this.marketPrice * (Math.pow((1+ (this.projectedAppreciation / 100)), ((i+1) / 12)))) - this.marketPrice))
-             // console.log(lineChartAppreciation);
+             // //console.log(lineChartAppreciation);
           }
-          ////console.log(this.lineChart.appreciation);
+          //////console.log(this.lineChart.appreciation);
           this.$emit('appreciation',lineChartAppreciation);
           return lineChartAppreciation;
       }
@@ -355,23 +355,23 @@ export default {
           });
       },
       loanAmount() {
-          //console.log((this.deal.dollarValues - this.bidAmount).toLocaleString("en-US", {style: "currency", currency: "USD"}));
+          ////console.log((this.deal.dollarValues - this.bidAmount).toLocaleString("en-US", {style: "currency", currency: "USD"}));
           return (this.deal.dollarValues - this.bidAmount).toFixed(2);
       },
       loanTerm() {
-          //console.log(this.term * 12);
+          ////console.log(this.term * 12);
           return this.term * 12;
       },
       pMonths() {
-          //console.log(this.holdPeriod * 12);
+          ////console.log(this.holdPeriod * 12);
           return this.holdPeriod * 12;
       },
       monthlyRate() {
-          //console.log(this.interestRate / 12);
+          ////console.log(this.interestRate / 12);
           return this.interestRate / 12;
       },
       debtService() {
-          //console.log(this.loanAmount * ((this.monthlyRate * Math.pow((1 + this.monthlyRate), this.loanTerm)) / ((Math.pow((1 + this.monthlyRate), this.loanTerm) - 1) * this.pMonths)))
+          ////console.log(this.loanAmount * ((this.monthlyRate * Math.pow((1 + this.monthlyRate), this.loanTerm)) / ((Math.pow((1 + this.monthlyRate), this.loanTerm) - 1) * this.pMonths)))
           return (
               this.loanAmount *
               ((this.monthlyRate * Math.pow(1 + this.monthlyRate, this.loanTerm)) /
@@ -380,7 +380,7 @@ export default {
           );
       },
       monthlyPayment() {
-          //console.log(this.loanAmount * ((this.monthlyRate * (1 + this.monthlyRate) * this.pMonths) / (((1 + this.monthlyRate) * this.pMonths) - 1)));
+          ////console.log(this.loanAmount * ((this.monthlyRate * (1 + this.monthlyRate) * this.pMonths) / (((1 + this.monthlyRate) * this.pMonths) - 1)));
           return (
               this.loanAmount *
               ((this.monthlyRate * (1 + this.monthlyRate) * this.pMonths) /
@@ -388,7 +388,7 @@ export default {
           );
       },
       balanceAfterN() {
-          //console.log(this.loanAmount * (Math.pow((1 + this.loanAmount), this.loanTerm) - ((Math.pow((1 + this.monthlyRate), this.pMonths)) / ((Math.pow((1 + this.monthlyRate), this.loanTerm)) - 1))))
+          ////console.log(this.loanAmount * (Math.pow((1 + this.loanAmount), this.loanTerm) - ((Math.pow((1 + this.monthlyRate), this.pMonths)) / ((Math.pow((1 + this.monthlyRate), this.loanTerm)) - 1))))
           return (
               (this.loanAmount *
                   (Math.pow(1 + this.monthlyRate, this.loanTerm) -
@@ -433,8 +433,8 @@ export default {
           }
       },
       noi() {
-         // console.log(this.rentalIncome);
-        //  console.log(this.totalOperatingExpenses);
+         // //console.log(this.rentalIncome);
+        //  //console.log(this.totalOperatingExpenses);
           return this.rentalIncome - this.totalOperatingExpenses;
       },
       capRate() {
@@ -449,8 +449,8 @@ export default {
           return this.rentalIncome / (this.unitCount) / 12;
       },
       rentPerSF() {
-          //console.log(this.moRentUnit);
-          //console.log(this.totalSF / (this.unitCount))
+          ////console.log(this.moRentUnit);
+          ////console.log(this.totalSF / (this.unitCount))
           return (
               this.moRentUnit / (this.totalSF / (this.unitCount))
           );
@@ -537,19 +537,19 @@ export default {
           this.deal.units.items.forEach( (unit) => {
               counter += unit.quantity;
           })
-          //console.log(counter);
+          ////console.log(counter);
           return counter;
       }
   },
   watch: {
     customRent: function() {
-      //console.log(this.customRent);
+      ////console.log(this.customRent);
       let buffer = this.customRent;
       buffer = buffer.replace(/,/g, "");
       buffer = buffer.replace(/\$/g, "");
       buffer = parseFloat(buffer);
       this.customRentFormatted = buffer;
-      //console.log(buffer);
+      ////console.log(buffer);
     },
     downPayment: function() {
       this.deal.dollarValues = this.localDollarValues * 100000;

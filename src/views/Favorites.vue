@@ -27,8 +27,9 @@
       ></condos-deal-card>
     </div>
 
-    <div class="flex flex-wrap justify-between" :key="counter">
-      <stacked-chart :chartdata="lineData" :options="optionsLines" class="w-full lg:w-5/12" :key="lineData.datasets[2].data"></stacked-chart>
+    <div class="flex flex-wrap justify-between mt-8" :key="counter" v-if="counter != 0">
+      <stacked-chart :chartdata="lineData" :options="optionsLines" class="w-full lg:w-5/12"></stacked-chart>
+      <doughnut-chart :chartdata="chartDataAll" :options="options" class="w-full lg:w-5/12" ></doughnut-chart>
 <!--      <doughnut-chart :chartdata="chartData"-->
 <!--                      :options="options" class="w-full lg:w-5/12" ></doughnut-chart>-->
 <!--      <doughnut-chart :chartdata="chartDataBaths"-->
@@ -207,10 +208,22 @@ export default {
             }],
             labels: ['1', '2', 'NOI']
         },
+        chartDataAll: {
+            datasets: [{
+                data: [10, 20, 30],
+                backgroundColor: ['#4285F4','#00A651','#FBBC04']
+            }],
+            labels: [
+                'Discount',
+                'Appreciation',
+                'NOI'
+            ]
+        },
     };
   },
   methods: {
     getFavorites() {
+        //console.log(this.options.tooltips.callbacks)
       let dealIDS = [];
       this.$store.state.userObject.favorites.forEach(async function(
         item,
@@ -255,7 +268,7 @@ export default {
         //             this.chartData.datasets[0].backgroundColor[item.unit.bed - 1] = this.randomColor();
         //             this.chartDataBaths.datasets[0].data[item.unit.bath - 1] += 1 * item.quantity;
         //             this.chartDataBaths.datasets[0].backgroundColor[item.unit.bed - 1] = this.randomColor();
-        //             this.counter++;
+        //
         //         }
         //     })
         // })
@@ -302,6 +315,7 @@ export default {
           this.noiArray = this.noiArray.map((a, i) => a + value[i]);
 
           this.lineData.datasets[2].data = this.noiArray;
+          this.chartDataAll.datasets[0].data[2] = this.noiArray[59];
           //console.log(this.noiArray);
       },
 
@@ -311,6 +325,7 @@ export default {
           this.discount += value;
           this.discountArray.fill(this.discount);
           this.lineData.datasets[0].data = this.discountArray;
+          this.chartDataAll.datasets[0].data[0] = this.discount;
           //console.log(this.discount)
       },
 
@@ -319,6 +334,8 @@ export default {
           this.deals[index].appreciation = value;
           this.appreciationArray = this.appreciationArray.map((a, i) => a + value[i]);
           this.lineData.datasets[1].data = this.appreciationArray;
+          this.chartDataAll.datasets[0].data[1] = this.appreciationArray[59];
+          this.counter++;
           //console.log(this.appreciationArray);
       },
     sortAlphabetical() {
@@ -361,8 +378,5 @@ export default {
 
       this.graphCalc();
   },
-    mounted() {
-      this.sumGraph();
-    }
 };
 </script>
