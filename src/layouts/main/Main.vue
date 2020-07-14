@@ -291,7 +291,7 @@
                     newDealNotifications = newDealNotifications.data.listNotifications.items;
                     newDealNotifications.forEach((item) => {
                         if(this.$store.state.userObject.ignoreDeals == null) this.$store.commit('updateUserIgnore',[]);
-                        if(!this.$store.state.userObject.ignoreDeals.includes(item.id)){
+                        if(!this.$store.state.userObject.ignoreDeals.includes(item.id) && item.deal != null){
                         currentUser.notifications.items.push(item);
                         }
                         ////console.log(currentUser);

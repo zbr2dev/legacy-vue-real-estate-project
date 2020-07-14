@@ -21,6 +21,9 @@
         v-for="item,index in deals"
         @capRate="addCapRate(index, ...arguments)"
         @totalReturn="addTotalReturn(index, ...arguments)"
+        @noi="addNoi(index, ...arguments)"
+        @discount="addDiscount(index, ...arguments)"
+        @appreciation="addAppreciation(index, ...arguments)"
       ></condos-deal-card>
     </div>
 
@@ -218,6 +221,18 @@ export default {
 
       addCapRate(index, value){
           this.deals[index].capRate = value;
+      },
+      addNoi(index, value) {
+          this.deals[index].noi = value;
+      },
+
+      addDiscount(index, value){
+          this.deals[index].discount = value;
+      },
+
+      addAppreciation(index, value){
+          this.deals[index].appreciation = value;
+          console.log(this.deals);
       },
     sortAlphabetical() {
       this.deals.sort(this.dynamicSort("title"));

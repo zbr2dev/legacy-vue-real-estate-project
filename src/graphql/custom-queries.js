@@ -2545,6 +2545,8 @@ export const getDealGraph = /* GraphQL */ `
           id
           bed
           bath
+          price
+          squareFootage
           }
         }
         nextToken

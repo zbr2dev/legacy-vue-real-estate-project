@@ -1,7 +1,7 @@
 <template>
     <div class="flex flex-wrap">
 
-        <div :key="notification.id" v-for="(notification, index) in notifications" class="notification-card relative" v-if="notification.type != 4 && notification.type != 5">
+        <div :key="notification.id" v-for="(notification, index) in notifications" class="notification-card relative" v-if="notification.type != 4 && notification.type != 5 && notification.deal != null">
             <div class="notification-type absolute">
                 <span class="mr-2" color="warning">{{index + 1}}</span>
                 <span v-if="notification.type == 1">Access Requested</span>
@@ -20,7 +20,7 @@
 
         <h3>New Deals</h3>
 
-        <div :key="notification.id" v-for="(notification, index) in newDeals" class="notification-card relative" v-if="notification.type == 4">
+        <div :key="notification.id" v-for="(notification, index) in newDeals" class="notification-card relative" v-if="notification.type == 4 && notification.deal != null">
             <div class="notification-type absolute">
                 <span>New Deal</span>
             </div>
@@ -81,7 +81,7 @@ export default {
             //console.log(this.newDeals);
             this.newDeals.sort(this.dynamicSort("createdDate"));
             //console.log(this.newDeals);
-            //console.log(this.notifications);
+            console.log(this.notifications);
             ////console.log(userObject);
             ////console.log("lol");
             //this.$vs.loading.close();

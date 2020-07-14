@@ -257,6 +257,8 @@ export default {
           if(item.unit != undefined){
         sf = sf + (item.unit.squareFootage * item.quantity);
         mp = mp + (item.unit.price * item.quantity);
+        console.log(mp);
+        console.log(item);
           }
       });
       let dv = this.deal.dollarValues;
@@ -265,6 +267,7 @@ export default {
       this.localDollarValues = this.deal.dollarValues / 100000;
       this.totalSF = sf;
       this.marketPrice = mp;
+      console.log(mp);
       //console.log(this.deal.createdDate);
       this.estRent = this.deal.rentalAssumptions * 12;
       if (this.deal.userAccess == null) {
@@ -313,7 +316,31 @@ export default {
           }
         }
       }
-    }
+    },
+      graphValuesNoi() {
+        let lineChartNoi = [];
+          lineChartNoi[0] = this.noi / 12;
+          for(let i=1;i<this.pMonths;i++){
+              lineChartNoi.push(Math.floor((this.noi / 12) + lineChartNoi[i-1]));
+          }
+          this.$emit('noi',lineChartNoi);
+          return lineChartNoi;
+      },
+      graphValuesDiscount() {
+        this.$emit('discount',this.deal.discount);
+          return this.deal.discount;
+      },
+      graphValuesAppreciation() {
+          let lineChartAppreciation = [];
+          for(let i=0;i<this.pMonths;i++){
+              //console.log(this.marketPrice);
+              lineChartAppreciation.push(Math.floor((this.marketPrice * (Math.pow((1+ (this.projectedAppreciation / 100)), ((i+1) / 12)))) - this.marketPrice))
+             // console.log(lineChartAppreciation);
+          }
+          ////console.log(this.lineChart.appreciation);
+          this.$emit('appreciation',lineChartAppreciation);
+          return lineChartAppreciation;
+      }
   },
   computed: {
       totalReturn() {
@@ -584,7 +611,12 @@ export default {
   beforeMount() {
     this.cl();
     this.findImage();
-  }
+  },
+    beforeUpdate() {
+        this.graphValuesDiscount();
+        this.graphValuesAppreciation();
+        this.graphValuesNoi();
+    }
 };
 </script>
 
