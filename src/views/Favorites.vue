@@ -133,6 +133,9 @@ export default {
       myBuildings: "Boulevard Royale",
       favBuilding: "Downtown Brickell",
       sort: "Alphabetical",
+        discount: 0,
+        noiArray: [],
+        appreciationArray: [],
       loaded: 0,
         counter: 0,
         options: {
@@ -162,6 +165,10 @@ export default {
       //console.log(this.deals);
       this.loaded = this.loaded + 1;
       setTimeout(this.graphCalc, 2000)
+        this.noiArray = new Array(60)
+        this.appreciationArray = new Array(60);
+        this.noiArray.fill(0);
+        this.appreciationArray.fill(0);
     },
       randomColor() {
         return "#"+((1<<24)*Math.random()|0).toString(16)
@@ -224,15 +231,23 @@ export default {
       },
       addNoi(index, value) {
           this.deals[index].noi = value;
+          this.noiArray = this.noiArray.map((a, i) => a + value[i]);
+
+          console.log(this.noiArray);
       },
 
       addDiscount(index, value){
           this.deals[index].discount = value;
+
+          this.discount += value;
+          console.log(this.discount)
       },
 
       addAppreciation(index, value){
+          //console.log(this.appreciationArray);
           this.deals[index].appreciation = value;
-          console.log(this.deals);
+          this.appreciationArray = this.appreciationArray.map((a, i) => a + value[i]);
+          console.log(this.appreciationArray);
       },
     sortAlphabetical() {
       this.deals.sort(this.dynamicSort("title"));
@@ -272,6 +287,9 @@ export default {
     this.getFavorites();
 
       this.graphCalc();
-  }
+  },
+    mounted() {
+      this.sumGraph();
+    }
 };
 </script>
