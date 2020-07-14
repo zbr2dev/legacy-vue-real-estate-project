@@ -267,6 +267,9 @@
                 currentUser = currentUser.data.getUser;
                 if(currentUser.notifications.items.length > 0){
                     currentUser.notifications.items.forEach((notification,index) => {
+                        if(notification.deal == null){
+                            currentUser.notifications.items.splice(index,1);
+                        }
                         if(currentUser.notificationDenied != true && notification.type == 3){
                             currentUser.notifications.items.splice(index,1);
                         }

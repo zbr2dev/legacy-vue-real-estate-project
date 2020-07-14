@@ -70,7 +70,7 @@
                     :key="loaded" v-money="money" v-model="lastSaleAmountFormatted"></vs-input>
           <span class="text-danger text-sm" v-show="errors.has('Last Unit Sale Amount')">{{ errors.first("Last Unit Sale Amount") }}</span>
         </div>
-        
+
         <div class="input-wrapper md:w-2/5 w-full">
           <vs-input class="w-full" label-placeholder="Last Unit Sale SF" name="Last Unit Sale SF"
                     v-model="newBuilding.lastSaleSF"></vs-input>
@@ -99,7 +99,7 @@
           <v-select :options="this.views" class="w-full" multiple placeholder="Select Views"
                     v-model="selectedViews"></v-select>
         </div>
-        <div class="input-wrapper md:w-2/5 w-full">
+        <div v-if="this.amenities != []" class="input-wrapper md:w-2/5 w-full">
           <v-select :options="this.amenities" class="w-full" multiple placeholder="Select Amenities"
                     v-model="selectedAmenities"></v-select>
         </div>
@@ -174,7 +174,7 @@
                 from_now: "",
                 uuid: "",
                 selectedPrivacy: "",
-                amenitites: [],
+                amenities: [],
                 views: [],
                 rentalAllowed: false,
                 dues: 0,
@@ -271,7 +271,7 @@
                     this.$router.push("../../devtools/4");
                 }
             },
-           
+
             moment1() {
                 this.moment = moment().format("YYYY.M.DD");
                 this.moment = this.moment.split(".").map(Number);
@@ -487,7 +487,7 @@
 </script>
 
 <style>
-  
+
 
   .input-wrapper {
     display: flex;
