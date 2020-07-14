@@ -46,7 +46,7 @@
           color="#FFFFFF"
         >View Details</vs-button>
         <vs-button
-          @click="requestAccess(deal.id)"
+          @click="popupActive = true"
           class="request-btn text-white self-center"
           color="#FFFFFF"
           type="flat"
@@ -58,6 +58,13 @@
               !this.$store.state.userObject.accessRequests.includes(deal.id)
           "
         >Request Access</vs-button>
+        <vs-popup class="agree-popup"  title="Request access" :active.sync="popupActive">
+          <p>
+            Do you really want to request access to this deal?
+          </p>
+          <vs-checkbox v-model="agree">I agree</vs-checkbox>
+          <vs-button :disabled="!agree" @click="requestAccess(deal.id)" color="primary" type="filled">Request Access</vs-button>
+        </vs-popup>
       </div>
     </template>
     <template slot="footer">
@@ -177,7 +184,9 @@ export default {
       estRentFormatted: "",
       tradedFor: "",
       moment: "",
-      estRentBuffer: 0
+      estRentBuffer: 0,
+        popupActive: false,
+        agree: false,
     };
   },
   name: "dealCard",
@@ -230,6 +239,7 @@ export default {
       await API.graphql(
         graphqlOperation(createNotification, { input: notificationInput })
       );
+        this.popupActive = false;
     },
     cl() {
       let sf = 0;
@@ -667,5 +677,17 @@ export default {
   right: 2%;
   top: 2%;
   z-index: 1;
+}
+
+.agree-popup{
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+}
+.con-vs-popup .vs-popup--content{
+  height: 150px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
 }
 </style>
