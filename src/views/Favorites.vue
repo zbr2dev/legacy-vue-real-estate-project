@@ -23,6 +23,13 @@
         @totalReturn="addTotalReturn(index, ...arguments)"
       ></condos-deal-card>
     </div>
+
+<!--    <div class="flex flex-wrap justify-between" :key="counter">-->
+<!--      <doughnut-chart :chartdata="chartData"-->
+<!--                      :options="options" class="w-full lg:w-5/12" ></doughnut-chart>-->
+<!--      <doughnut-chart :chartdata="chartDataBaths"-->
+<!--                      :options="options" class="w-full lg:w-5/12"></doughnut-chart>-->
+<!--    </div>-->
   </div>
 </template>
 
@@ -103,9 +110,10 @@ body {
 
 <script>
 import CondosDealCard from "../layouts/components/CondosDealCard.vue";
-import { getDeal } from "../graphql/queries";
+import { getDealGraph } from "../graphql/custom-queries";
 import { API, graphqlOperation } from "aws-amplify";
 import vSelect from "vue-select";
+import DoughnutChart from "../layouts/components/DoughnutChart.vue";
 
 export default {
   data() {
@@ -122,7 +130,15 @@ export default {
       myBuildings: "Boulevard Royale",
       favBuilding: "Downtown Brickell",
       sort: "Alphabetical",
-      loaded: 0
+      loaded: 0,
+        counter: 0,
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            animation: {
+                animateRotate: false
+            }
+        },
     };
   },
   methods: {
@@ -134,7 +150,7 @@ export default {
       ) {
         //console.log("LOLOLO");
         let dealObject = await API.graphql(
-          graphqlOperation(getDeal, { id: item })
+          graphqlOperation(getDealGraph, { id: item })
         );
         if (dealObject.data.getDeal != null)
           dealIDS.push(dealObject.data.getDeal);
@@ -142,7 +158,31 @@ export default {
       this.deals = dealIDS;
       //console.log(this.deals);
       this.loaded = this.loaded + 1;
+      setTimeout(this.graphCalc, 2000)
     },
+      randomColor() {
+        return "#"+((1<<24)*Math.random()|0).toString(16)
+      },
+      graphCalc(){
+        // if(this.deals.length > 0){
+        // let buffer = this.deals;
+        // console.log(buffer);
+        // this.deals.forEach((deal) => {
+        //     deal.units.items.forEach((item) => {
+        //         console.log(item.unit.bed);
+        //         if(item.unit.bed <= 100 && item.unit.bath <= 100)
+        //         this.chartData.labels[item.unit.bed - 1] = item.unit.bed + 'bd';
+        //         this.chartDataBaths.labels[item.unit.bath - 1] = item.unit.bath + 'bth';
+        //             this.chartData.datasets[0].data[item.unit.bed - 1] += 1 * item.quantity;
+        //             this.chartData.datasets[0].backgroundColor[item.unit.bed - 1] = this.randomColor();
+        //             this.chartDataBaths.datasets[0].data[item.unit.bath - 1] += 1 * item.quantity;
+        //             this.chartDataBaths.datasets[0].backgroundColor[item.unit.bed - 1] = this.randomColor();
+        //             this.counter++;
+        //         }
+        //     })
+        // })
+        // }
+      },
     remove(index) {
       this.deals.splice(index, 1);
     },
@@ -210,10 +250,13 @@ export default {
   },
   components: {
     CondosDealCard,
-    vSelect
+    vSelect,
+      DoughnutChart
   },
   created() {
     this.getFavorites();
+
+      this.graphCalc();
   }
 };
 </script>
