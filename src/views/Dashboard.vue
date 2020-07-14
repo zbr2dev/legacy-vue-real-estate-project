@@ -463,6 +463,7 @@ export default {
          // //console.log("sorted");
       },
       order() {
+          this.$vs.loading();
           this.listUnits();
     this.getFavorites();
     this.getMyDeals();
@@ -472,6 +473,7 @@ export default {
     this.sortAlphaMy();
     this.sortAlphaFavorites();
     this.sortAlphaFeatured();
+          this.$vs.loading.close()
         }
   },
   components: {
@@ -535,6 +537,7 @@ export default {
       }
   },
   created() {
+
     this.order();
   }
 };

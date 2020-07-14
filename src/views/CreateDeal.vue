@@ -112,7 +112,7 @@
             v-validate="'required'"
           ></v-select>
            <v-select
-            v-if="this.$route.params.mode != 'edit' && newDeal.building != undefined"
+            v-if="this.$route.params.mode == 'edit' && newDeal.building != undefined"
             :options="newDeal.building.units.items"
             class="w-full md:w-2/5"
             label="nickname"

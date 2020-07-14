@@ -1,5 +1,7 @@
 <template>
   <div class="flex flex-wrap justify-between edit-profile">
+    <vs-tabs>
+      <vs-tab label="Personal Info">
     <h2 class="ml-3 mb-2 sm:mb-0">Profile picture</h2>
     <div class="sm:flex items-center w-full flex-shrink-0 justify-start profile mt-2">
       <img :src="userImage" alt="user-img" class="user-img shadow-md rounded-lg block ml-3" v-if="this.user.avatar!=null">
@@ -70,6 +72,11 @@
         Save
       </vs-button>
     </div>
+      </vs-tab>
+      <vs-tab label="Notification Settings">
+        <notification-settings></notification-settings>
+      </vs-tab>
+    </vs-tabs>
   </div>
 </template>
 
@@ -78,6 +85,7 @@
     import vSelect from "vue-select";
     import {API, graphqlOperation, Storage} from "aws-amplify";
     import {updateUser} from "../graphql/mutations";
+    import notificationSettings from "./NotificationSettings"
 
     export default {
         data() {
@@ -164,7 +172,7 @@
             this.$vs.loading.close();
         },
         components: {
-            Datepicker, vSelect
+            Datepicker, vSelect, notificationSettings
         },
         computed: {
             validateForm() {
