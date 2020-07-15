@@ -229,6 +229,11 @@ const router = new Router({
                     component: () => import('@/views/pages/Landing.vue')
                 },
                 {
+                    path: 'sellers',
+                    name: 'page-sellers',
+                    component: () => import('@/views/pages/Sellers.vue')
+                },
+                {
                 path: 'login',
                 name: 'page-login',
                 component: () => import('@/views/pages/Login.vue')
