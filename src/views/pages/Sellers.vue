@@ -84,6 +84,113 @@
       <h2 class="analyze">Help Investors Analyze Your Deal</h2>
       <img src="../../../public/demo.png" class="demo-img">
     </div>
+
+    <div class="flow">
+      <div class="flow-inner">
+        <h1>Easily Post Your Deals</h1>
+      </div>
+      <div class="flow__lower">
+        <div class="flow__lower-card">
+            <span class="text-upper">
+              STEP 1
+            </span>
+          <span class="text-lower">
+              REGISTER & GET VERIFIED
+            </span>
+        </div>
+        <div class="flow__lower-card">
+            <span class="text-upper">
+              STEP 2
+            </span>
+          <span class="text-lower">
+              POST YOUR DEAL
+            </span>
+        </div>
+        <div class="flow__lower-card">
+            <span class="text-upper">
+              STEP 3
+            </span>
+          <span class="text-lower">
+              SELECT PRIVACY SETTINGS
+            </span>
+        </div>
+        <div class="flow__lower-card">
+            <span class="text-upper">
+              STEP 4
+            </span>
+          <span class="text-lower">
+              NEGOTIATE INVESTOR OFFERS
+            </span>
+        </div>
+      </div>
+    </div>
+
+    <div class="ensure">
+      <h1>Ensure Smooth Closings</h1>
+      <h3>with Condos.com Seller Services</h3>
+      <div class="ensure__pros">
+        <div class="ensure__pros-pro">
+          <img src="../../../public/find.png" class="pro-img find">
+          <span class="pro-txt">Investor Prequalification</span>
+        </div>
+        <div class="ensure__pros-pro">
+          <img src="../../../public/like.png" class="pro-img">
+          <span class="pro-txt">Deal Access Approval</span>
+        </div>
+        <div class="ensure__pros-pro">
+          <img src="../../../public/map.png" class="pro-img">
+          <span class="pro-txt">Transaction Management</span>
+        </div>
+      </div>
+
+      <div class="c-progress">
+        <div class="c-progress__bar"></div>
+      </div>
+    </div>
+
+    <div class="faq">
+      <div class="faq-inner">
+        <div class="faq__header">
+          <h2>Frequently Asked Questions</h2>
+          <div class="flex">
+          <span>Have more questions?</span>
+          <a href="google.com">Click to Chat</a>
+          </div>
+        </div>
+        <div class="faq__qas">
+          <div class="faq__qas-qa">
+            <span class="faq__qas-qa__question">How are investors qualified?</span>
+            <span class="faq__qas-qa__answer">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Quis ipsum suspendisse ultrices gravida. Risus commodo viverra maecenas accumsan lacus vel facilisis. </span>
+          </div>
+          <div class="faq__qas-qa">
+            <span class="faq__qas-qa__question">How long is the tail on investors you introduce us to?</span>
+            <span class="faq__qas-qa__answer">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Quis ipsum suspendisse ultrices gravida. Risus commodo viverra maecenas accumsan lacus vel facilisis. </span>
+          </div>
+          <div class="faq__qas-qa">
+            <span class="faq__qas-qa__question">What marketing services are provided?</span>
+            <span class="faq__qas-qa__answer">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Quis ipsum suspendisse ultrices gravida. Risus commodo viverra maecenas accumsan lacus vel facilisis. </span>
+          </div>
+          <div class="faq__qas-qa">
+            <span class="faq__qas-qa__question">What if we have already been speaking with an investor on the site?</span>
+            <span class="faq__qas-qa__answer">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Quis ipsum suspendisse ultrices gravida. Risus commodo viverra maecenas accumsan lacus vel facilisis. </span>
+          </div>
+          <div class="faq__qas-qa">
+            <span class="faq__qas-qa__question">Are there placement or marketing fees?</span>
+            <span class="faq__qas-qa__answer">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Quis ipsum suspendisse ultrices gravida. Risus commodo viverra maecenas accumsan lacus vel facilisis. </span>
+          </div>
+          <div class="faq__qas-qa">
+            <span class="faq__qas-qa__question">Is there a minimum posting period?</span>
+            <span class="faq__qas-qa__answer">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Quis ipsum suspendisse ultrices gravida. Risus commodo viverra maecenas accumsan lacus vel facilisis. </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="browse">
+      <h1>Ready to browse our private deal inventory?</h1>
+      <vs-button color="#FFFFFF" text-color="#000000">Get Started</vs-button>
+    </div>
+
   </div>
 </template>
 
@@ -244,7 +351,7 @@
   .demo{
 
     margin-top: 100px;
-    padding-bottom: 100px;
+
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -265,5 +372,234 @@
       width: 70%;
     }
     }
+
+  .flow{
+    width: 100%;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    margin-bottom: 30px;
+    .flow-inner{
+      margin-top: 40px;
+      width: 58%;
+      position: relative;
+      border-top: 3px #00A551 solid;
+
+      h1{
+        line-height: 200px;
+        border-left: 3px #00A551 solid;
+        text-align: center;
+      }
+    }
+    .flow-inner:before{
+      content: '';
+      width: 0;
+      height: 20px;
+      position: absolute;
+      border-right: 3px #00A551 solid;
+      top: -23px;
+      right: 0;
+    }
+    .flow__lower{
+      display: flex;
+      justify-content: space-between;
+      width: 72%;
+      margin-top: 20px;
+      .flow__lower-card{
+        display: flex;
+        position: relative;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+        border-radius: 5px;
+        background-color: rgb(255, 255, 255);
+        box-shadow: 2.939px 4.045px 1px 0px rgba(0, 0, 0, 0.04);
+        padding: 20px 20px;
+        width: 20%;
+
+        .text-upper{
+          text-align: center;
+          margin-bottom: 15px;
+        }
+        .text-lower{
+            text-align: center;
+            font-size: 20.726px;
+            font-family: "Khmer MN";
+            line-height: 1.1;
+            color: rgb(60, 60, 60);
+            text-transform: uppercase;
+            width: 40%;
+        }
+      }
+      .flow__lower-card:after{
+        content: '';
+        position: absolute;
+        width: 0;
+        height: 40%;
+        right: -17%;
+        top: 30%;
+        border-right: 3px #00A551 solid;
+        transform: rotate(90deg);
+      }
+
+      .flow__lower-card:nth-child(4n):after{
+        content: '';
+        position: absolute;
+        width: 0;
+        height: 0;
+        right: -17%;
+        top: 30%;
+        border-right: 3px #00A551 solid;
+        transform: rotate(90deg);
+      }
+
+    }
+  }
+
+  .ensure{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    background-color: #FFFFFF;
+    padding-top: 100px;
+
+    h1{
+      margin-bottom: 5px;
+        font-size: 47px;
+        font-family: "Khmer MN";
+        color: rgb(16, 16, 16);
+        line-height: 0.8;
+        text-align: center;
+    }
+
+    h3{
+        font-size: 24px;
+        font-family: "Helvetica Neue";
+        color: rgb(129, 124, 124);
+        text-align: center;
+        font-weight: 300;
+    }
+
+    .ensure__pros{
+      display: flex;
+      justify-content: space-around;
+      width: 85%;
+      margin-top: 150px;
+      .ensure__pros-pro{
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        align-items: center;
+        width: 15%;
+        .pro-txt{
+            font-size: 19.553px;
+            font-family: "Helvetica Neue";
+            color: rgb(74, 74, 74);
+            line-height: 1.2;
+            text-align: center;
+          width: 50%;
+        }
+        .pro-img{
+          width: 30%;
+          height: auto;
+          margin-bottom: 50px;
+        }
+        .find{
+          margin-left: 5%;
+        }
+      }
+
+    }
+    .c-progress {
+      margin-top: 100px;
+      transform: skewX(-45deg);
+      transform-origin: bottom;
+      position: relative;
+      width: 80%;
+      height: 50px;
+      background-color: #FFFFFF;
+        box-shadow: 0 14px 28px rgba(0,0,0,0.25), 0 10px 10px rgba(0,0,0,0.22);
+
+      &__bar {
+        position: absolute;
+        top: 0;
+        padding: 5px 10px;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: #00A551;
+        background-clip: content-box;
+      }
+    }
+
+  }
+  .faq{
+    padding-top: 100px;
+    background-color: #FFFFFF;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+
+
+    .faq-inner{
+      width: 80%;
+      .faq__header{
+        display: flex;
+        justify-content: space-between;
+      }
+      .faq__qas{
+        display: flex;
+        justify-content: space-around;
+        flex-wrap: wrap;
+          .faq__qas-qa{
+            width: 40%;
+            display: flex;
+            flex-direction: column;
+            margin-top: 20px;
+            margin-bottom: 20px;
+            .faq__qas-qa__question{
+                font-size: 15px;
+                font-family: "Helvetica Neue";
+                color: rgb(51, 51, 51);
+                text-align: left;
+              margin-bottom: 12px;
+            }
+            .faq__qas-qa__answer{
+                font-size: 12px;
+                font-family: "Helvetica Neue";
+                color: rgb(8, 8, 8);
+            }
+
+          }
+      }
+    }
+  }
+
+  .browse{
+    width: 100%;
+    background-color: #01b143;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-bottom: 100px;
+
+    h1{
+      margin-top: 100px;
+      margin-bottom: 80px;
+      color: #FFFFFF;
+      width: 25%;
+      text-align: center;
+        font-size: 47px;
+        font-family: "Khmer MN";
+        color: rgb(255, 255, 255);
+    }
+    .vs-button{
+      width: 10%;
+        font-size: 25px;
+        font-family: "Helvetica Neue";
+        color: rgb(54, 55, 54);
+    }
+  }
 
 </style>
