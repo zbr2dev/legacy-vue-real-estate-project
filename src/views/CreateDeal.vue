@@ -147,9 +147,15 @@
           style: 'currency',
           currency: 'USD'
           }) + '/sf '"
-              name="Unit quantity"
+              :name="item.nickname + ' quantity'"
               v-model="unitQuantity[index]"
+              v-validate="'required|min_value:1'"
           ></vs-input>
+          <span class="text-danger text-sm" v-show="errors.has(item.nickname + ' quantity')">
+            {{
+            errors.first(item.nickname + ' quantity')
+            }}
+          </span>
         </div>
         <div
           class="input-wrapper md:w-2/5 w-full"
@@ -293,7 +299,7 @@ export default {
       price: "",
       discount: "",
       perUnitPrice: "",
-      unitQuantity: [],
+      unitQuantity: [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
     };
   },
   components: {
@@ -323,6 +329,7 @@ export default {
     },
     async createDeal() {
       if (this.$route.params.mode != "edit") {
+          this.$vs.loading({ background: "white" });
           let notificationInput = {};
         this.newDeal.createdDate = moment().format("YYYY.M.DD");
         this.newDeal.owner = this.$store.state.userObject.id;
@@ -359,10 +366,12 @@ export default {
         const dealContext = await API.graphql(
           graphqlOperation(createDeal, { input: this.newDeal })
         );
+        if(this.newDeal.privacy != 'Hidden'){
           notificationInput.notificationDealId = dealContext.data.createDeal.id;
           notificationInput.notificationSenderId = this.$store.state.userObject.id;
           notificationInput.type = 4;
           await API.graphql(graphqlOperation(createNotification, {input: notificationInput}));
+        }
           let quantityArray = this.unitQuantity;
         this.selectedUnits.forEach(async function(unit,index){
           unit.unitDealId = dealContext.data.createDeal.id;
@@ -374,8 +383,12 @@ export default {
           quantityInput.index = index;
           await API.graphql(graphqlOperation(createUnitDealQuantity, {input: quantityInput}))
         });
-        this.$router.push("../../devtools/5/create");
+          setTimeout(() => {
+              this.$vs.loading.close();
+              this.$router.push("../../devtools/5/create");
+          }, 5000)
       } else {
+          this.$vs.loading({ background: "white" });
         let updateInput = {};
         updateInput.id = this.newDeal.id;
         updateInput.title = this.newDeal.title;
@@ -424,13 +437,13 @@ export default {
         let quantityArray = this.unitQuantity;
         this.selectedUnits.forEach(async function(unit,index) {
           unit.unitDealId = dealContext.data.updateDeal.id;
-          await API.graphql(graphqlOperation(updateUnit, { input: unit }));
+          // await API.graphql(graphqlOperation(updateUnit, { input: unit }));
             let quantityInput = {};
             quantityInput.unitDealQuantityUnitId = unit.id;
             quantityInput.unitDealQuantityDealId = unit.unitDealId;
             quantityInput.quantity = quantityArray[index];
             quantityInput.index = index;
-            await API.graphql(graphqlOperation(createUnitDealQuantity, {input: quantityInput}))
+            console.log(await API.graphql(graphqlOperation(createUnitDealQuantity, {input: quantityInput})));
         });
         this.newDeal.units.items.forEach(async function(unit, index){
             let deleteInput = {};
@@ -444,7 +457,11 @@ export default {
        //     await API.graphql(graphqlOperation(updateUnit, { input: unit }));
         //  });
         //}
-        this.$router.push("../../devtools/5/update");
+          setTimeout(() => {
+              this.$vs.loading.close();
+              this.$router.push("../../devtools/5/update");
+              }, 5000)
+
       }
     },
     addUnitToDeal() {
@@ -489,12 +506,14 @@ export default {
           };
       },
     async getEditDeal() {
+
       if (this.$route.params) {
         if (
           this.$route.params.id != "new" &&
           this.$route.params.mode == "edit" &&
           !this.$route.params.id.includes("_")
         ) {
+            this.$vs.loading({ background: "white" });
           let getDealInput = {};
           getDealInput.id = this.$route.params.id;
           ////console.log(getDealInput);
@@ -552,6 +571,7 @@ export default {
           ////console.log("123456");
             //console.log(this.unitQuantity);
           this.loaded = true;
+          this.$vs.loading.close();
           //console.log(checkDiscount);
           if(this.newDeal.discount != checkDiscount)
           this.overrideDiscount = true;
@@ -584,7 +604,9 @@ export default {
           ////console.log("We're here!!!");
           //this.newDeal = await API.graphql(graphqlOperation(getDeal, {input: this.$route.params.id}));
         }
+          //this.$vs.loading.close();
       }
+
     },
     uuidv4() {
       this.uuid = ([1e7] + -1e3 + -4e3 + -8e3 + -1e11).replace(/[018]/g, c =>

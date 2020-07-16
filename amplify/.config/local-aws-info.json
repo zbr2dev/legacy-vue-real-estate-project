@@ -3,5 +3,15 @@
         "configLevel": "project",
         "useProfile": true,
         "profileName": "default"
+    },
+    "eauth": {
+        "configLevel": "project",
+        "useProfile": true,
+        "profileName": "default"
+    },
+    "cndsfix": {
+        "configLevel": "project",
+        "useProfile": true,
+        "profileName": "default"
     }
 }
