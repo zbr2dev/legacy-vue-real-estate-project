@@ -1,12 +1,13 @@
 <template>
   <div class="sellers">
+    <login-nav-new :activeItem="1"></login-nav-new>
     <div class="hero">
       <img class="hero__img" src="../../../public/ipad.png">
       <div class="hero__cta hero__text">
         <h1>Confidentially Post<br>Deals to Our Global <br>Investor Network</h1>
         <h3>Anonymous selling keeps deals private</h3>
         <div class="cta__buttons">
-          <vs-button color="#01b143">Get Started</vs-button>
+          <vs-button color="#01b143" to="../register">Get Started</vs-button>
           <vs-button color="#ffffff" text-color="#9c9c9c">Learn More</vs-button>
         </div>
       </div>
@@ -33,15 +34,15 @@
             pricing. Deep discounting is not for every seller, but if you need the cash or releases fast, price
             appropriately for our investor audience and we’ll deliver results.</p>
         </div>
-        <div class="row--right flex items-end">
-          <img src="../../../public/bars.png" class="row__img">
+        <div class="row--right flex items-end justify-center">
+          <img class="row__img bars" src="../../../public/bars.png">
         </div>
       </div>
-      <div class="about__row">
-        <div class="row--left">
-          <img src="../../../public/buildings.png" class="row__img buildings">
+      <div class="about__row justify-start">
+        <div class="row--left w-1/2">
+          <img class="row__img buildings" src="../../../public/buildings.png">
         </div>
-        <div class="row--right flex flex-col justify-end items-end">
+        <div class="row--right flex flex-col justify-end items-center">
           <p class="row-text--upper">Maintain Retail Pricing & Protect Your Brand</p>
           <p class="row-text--lower">Unlike with other listing sites or brokerage firms, deals on Condos.com can be
             posted confidentially to avoid discounted pricing from becoming public. Confidential pricing allows sellers
@@ -49,7 +50,7 @@
             project or sponsor.</p>
         </div>
       </div>
-      <div class="about__row items-start">
+      <div class="about__row items-start justify-end">
         <div class="row--left">
           <p class="row-text--upper">Save Big with Reduced Success-Based Fees</p>
           <p class="row-text--lower">Selling condo inventory in bulk or by the unit will save you money. We heard time
@@ -58,15 +59,15 @@
             lower overhead compared to traditional brokerage firms and will save you several points on every deal. And
             we only get paid when you close.</p>
         </div>
-        <div class="row--right flex justify-end">
-          <img src="../../../public/visualise.png" class="row__img visualise">
+        <div class="row--right flex justify-end w-1/2">
+          <img class="row__img visualise" src="../../../public/visualise.png">
         </div>
       </div>
       <div class="about__row items-center">
         <div class="row--left">
-          <img src="../../../public/circle.png" class="row__img circle">
+          <img class="row__img circle" src="../../../public/circle.png">
         </div>
-        <div class="row--right flex flex-col items-end">
+        <div class="row--right flex flex-col items-center">
           <p class="row-text--upper">Access Our Vetted Global Investor Network</p>
           <p class="row-text--lower">Our team has a combined 50+ years experience with equity investors and lenders in
             the luxury condo niche. Relationships with hundreds of potential investors from the leading financial
@@ -78,11 +79,10 @@
     </div>
 
 
-
     <div class="demo">
       <span>Interactive Financial Tools to</span>
       <h2 class="analyze">Help Investors Analyze Your Deal</h2>
-      <img src="../../../public/demo.png" class="demo-img">
+      <img class="demo-img" src="../../../public/demo.png">
     </div>
 
     <div class="flow">
@@ -130,15 +130,15 @@
       <h3>with Condos.com Seller Services</h3>
       <div class="ensure__pros">
         <div class="ensure__pros-pro">
-          <img src="../../../public/find.png" class="pro-img find">
+          <img class="pro-img find" src="../../../public/find.png">
           <span class="pro-txt">Investor Prequalification</span>
         </div>
         <div class="ensure__pros-pro">
-          <img src="../../../public/like.png" class="pro-img">
+          <img class="pro-img" src="../../../public/like.png">
           <span class="pro-txt">Deal Access Approval</span>
         </div>
         <div class="ensure__pros-pro">
-          <img src="../../../public/map.png" class="pro-img">
+          <img class="pro-img" src="../../../public/map.png">
           <span class="pro-txt">Transaction Management</span>
         </div>
       </div>
@@ -153,8 +153,8 @@
         <div class="faq__header">
           <h2>Frequently Asked Questions</h2>
           <div class="flex">
-          <span>Have more questions?</span>
-          <a href="google.com">Click to Chat</a>
+            <span>Have more questions?</span>
+            <a class="link" href="google.com"> Click to Chat</a>
           </div>
         </div>
         <div class="faq__qas">
@@ -171,7 +171,8 @@
             <span class="faq__qas-qa__answer">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Quis ipsum suspendisse ultrices gravida. Risus commodo viverra maecenas accumsan lacus vel facilisis. </span>
           </div>
           <div class="faq__qas-qa">
-            <span class="faq__qas-qa__question">What if we have already been speaking with an investor on the site?</span>
+            <span
+                class="faq__qas-qa__question">What if we have already been speaking with an investor on the site?</span>
             <span class="faq__qas-qa__answer">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Quis ipsum suspendisse ultrices gravida. Risus commodo viverra maecenas accumsan lacus vel facilisis. </span>
           </div>
           <div class="faq__qas-qa">
@@ -188,20 +189,31 @@
 
     <div class="browse">
       <h1>Ready to browse our private deal inventory?</h1>
-      <vs-button color="#FFFFFF" text-color="#000000">Get Started</vs-button>
+      <vs-button color="#FFFFFF" text-color="#000000" to="../register">Get Started</vs-button>
     </div>
-
+    <login-nav-lower :activeItem="1"></login-nav-lower>
   </div>
 </template>
 
 <script>
+    import LoginNavNew from "../../layouts/condos-navbars/LoginNavNew";
+    import LoginNavLower from "../../layouts/condos-navbars/LoginNavLower";
 
+    export default {
+        data() {
+            return {};
+        },
+        components: {
+            LoginNavNew, LoginNavLower
+        },
+    };
 </script>
 
 <style lang="scss" scoped>
-  .sellers{
+  .sellers {
     background-color: #f4f4f4;
   }
+
   .hero {
     width: 100%;
     display: flex;
@@ -252,7 +264,7 @@
     margin-bottom: 300px;
 
     .banner__card {
-      width: 75%;
+      width: 80%;
       border-radius: 14px;
       background-color: rgb(255, 255, 255);
       box-shadow: 2.939px 4.045px 1px 0px rgba(0, 0, 0, 0.04);
@@ -286,9 +298,10 @@
   .about {
     .about__row {
       display: flex;
-      justify-content: space-between;
-      margin-top: 200px;
-      margin-bottom: 200px;
+      justify-content: center;
+      margin-top: 250px;
+      margin-bottom: 150px;
+
       .row--left {
         width: 45%;
 
@@ -299,22 +312,26 @@
           line-height: 1.1;
           margin-left: 20%;
         }
-        .row-text--lower{
+
+        .row-text--lower {
           font-size: 17px;
           font-family: "Helvetica Neue";
           line-height: 1.5;
           margin-left: 20%;
           width: 58%;
         }
-        .row__img{
+
+        .row__img {
           max-width: 100%;
         }
-        .circle{
+
+        .circle {
           height: 400px;
           width: auto;
           margin-left: 20%;
         }
-        .buildings{
+
+        .buildings {
           height: 500px;
           width: auto;
         }
@@ -330,68 +347,80 @@
           line-height: 1.1;
           margin-right: 20%;
         }
-        .row-text--lower{
+
+        .row-text--lower {
           font-size: 17px;
           font-family: "Helvetica Neue";
           line-height: 1.5;
           margin-right: 20%;
           width: 58%;
         }
-        .row__img{
+
+        .row__img {
           max-width: 100%;
         }
-        .visualise{
+
+        .visualise {
           height: 450px;
           width: auto;
+        }
+
+        .bars {
+          max-height: 350px;
+          width: 80%;
         }
       }
     }
   }
 
-  .demo{
+  .demo {
 
     margin-top: 100px;
 
     display: flex;
     flex-direction: column;
     align-items: center;
-    span{
 
-        font-size: 25px;
-        font-family: "Helvetica Neue";
-        margin-bottom: 15px;
+    span {
+
+      font-size: 25px;
+      font-family: "Helvetica Neue";
+      margin-bottom: 15px;
     }
 
-      h2{
-          margin-bottom: 80px;
-          font-size: 60px;
-          font-family: "Khmer MN";
-      }
+    h2 {
+      margin-bottom: 80px;
+      font-size: 60px;
+      font-family: "Khmer MN";
+    }
 
-    .demo-img{
+    .demo-img {
       width: 70%;
     }
-    }
+  }
 
-  .flow{
+  .flow {
     width: 100%;
     display: flex;
     align-items: center;
     flex-direction: column;
     margin-bottom: 30px;
-    .flow-inner{
+
+    .flow-inner {
       margin-top: 40px;
       width: 58%;
       position: relative;
       border-top: 3px #00A551 solid;
 
-      h1{
-        line-height: 200px;
+      h1 {
+        font-size: 40px;
+        line-height: 300px;
         border-left: 3px #00A551 solid;
         text-align: center;
       }
     }
-    .flow-inner:before{
+
+    .flow-inner:before {
       content: '';
       width: 0;
       height: 20px;
@@ -400,12 +429,14 @@
       top: -23px;
       right: 0;
     }
-    .flow__lower{
+
+    .flow__lower {
       display: flex;
       justify-content: space-between;
       width: 72%;
       margin-top: 20px;
-      .flow__lower-card{
+
+      .flow__lower-card {
         display: flex;
         position: relative;
         flex-direction: column;
@@ -417,21 +448,23 @@
         padding: 20px 20px;
         width: 20%;
 
-        .text-upper{
+        .text-upper {
           text-align: center;
           margin-bottom: 15px;
         }
-        .text-lower{
-            text-align: center;
-            font-size: 20.726px;
-            font-family: "Khmer MN";
-            line-height: 1.1;
-            color: rgb(60, 60, 60);
-            text-transform: uppercase;
-            width: 40%;
+
+        .text-lower {
+          text-align: center;
+          font-size: 20.726px;
+          font-family: "Khmer MN";
+          line-height: 1.1;
+          color: rgb(60, 60, 60);
+          text-transform: uppercase;
+          width: 40%;
         }
       }
-      .flow__lower-card:after{
+
+      .flow__lower-card:after {
         content: '';
         position: absolute;
         width: 0;
@@ -442,7 +475,7 @@
         transform: rotate(90deg);
       }
 
-      .flow__lower-card:nth-child(4n):after{
+      .flow__lower-card:nth-child(4n):after {
         content: '';
         position: absolute;
         width: 0;
@@ -456,7 +489,7 @@
     }
   }
 
-  .ensure{
+  .ensure {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -464,53 +497,58 @@
     background-color: #FFFFFF;
     padding-top: 100px;
 
-    h1{
+    h1 {
       margin-bottom: 5px;
-        font-size: 47px;
-        font-family: "Khmer MN";
-        color: rgb(16, 16, 16);
-        line-height: 0.8;
-        text-align: center;
+      font-size: 60px;
+      font-family: "Khmer MN";
+      color: rgb(16, 16, 16);
+      line-height: 0.8;
+      text-align: center;
     }
 
-    h3{
-        font-size: 24px;
-        font-family: "Helvetica Neue";
-        color: rgb(129, 124, 124);
-        text-align: center;
-        font-weight: 300;
+    h3 {
+      font-size: 24px;
+      font-family: "Helvetica Neue";
+      color: rgb(129, 124, 124);
+      text-align: center;
+      font-weight: 300;
     }
 
-    .ensure__pros{
+    .ensure__pros {
       display: flex;
       justify-content: space-around;
       width: 85%;
       margin-top: 150px;
-      .ensure__pros-pro{
+
+      .ensure__pros-pro {
         display: flex;
         flex-direction: column;
         justify-content: space-between;
         align-items: center;
         width: 15%;
-        .pro-txt{
-            font-size: 19.553px;
-            font-family: "Helvetica Neue";
-            color: rgb(74, 74, 74);
-            line-height: 1.2;
-            text-align: center;
+
+        .pro-txt {
+          font-size: 19.553px;
+          font-family: "Helvetica Neue";
+          color: rgb(74, 74, 74);
+          line-height: 1.2;
+          text-align: center;
           width: 50%;
         }
-        .pro-img{
+
+        .pro-img {
           width: 30%;
           height: auto;
           margin-bottom: 50px;
         }
-        .find{
+
+        .find {
           margin-left: 5%;
         }
       }
 
     }
+
     .c-progress {
       margin-top: 100px;
       transform: skewX(-45deg);
@@ -519,7 +557,7 @@
       width: 80%;
       height: 50px;
       background-color: #FFFFFF;
-        box-shadow: 0 14px 28px rgba(0,0,0,0.25), 0 10px 10px rgba(0,0,0,0.22);
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.25), 0 10px 10px rgba(0, 0, 0, 0.22);
 
       &__bar {
         position: absolute;
@@ -534,49 +572,61 @@
     }
 
   }
-  .faq{
+
+  .faq {
     padding-top: 100px;
     background-color: #FFFFFF;
     width: 100%;
     display: flex;
     justify-content: center;
 
+    .link {
+      color: #000000;
+      text-decoration: underline;
+      margin-left: 5px;
+    }
 
-    .faq-inner{
+    .faq-inner {
       width: 80%;
-      .faq__header{
+
+      .faq__header {
         display: flex;
         justify-content: space-between;
+        margin-bottom: 100px;
       }
-      .faq__qas{
+
+      .faq__qas {
         display: flex;
         justify-content: space-around;
         flex-wrap: wrap;
-          .faq__qas-qa{
-            width: 40%;
-            display: flex;
-            flex-direction: column;
-            margin-top: 20px;
-            margin-bottom: 20px;
-            .faq__qas-qa__question{
-                font-size: 15px;
-                font-family: "Helvetica Neue";
-                color: rgb(51, 51, 51);
-                text-align: left;
-              margin-bottom: 12px;
-            }
-            .faq__qas-qa__answer{
-                font-size: 12px;
-                font-family: "Helvetica Neue";
-                color: rgb(8, 8, 8);
-            }
+        margin-bottom: 40px;
 
+        .faq__qas-qa {
+          width: 40%;
+          display: flex;
+          flex-direction: column;
+          margin-bottom: 60px;
+
+          .faq__qas-qa__question {
+            font-size: 15px;
+            font-family: "Helvetica Neue";
+            color: rgb(51, 51, 51);
+            text-align: left;
+            margin-bottom: 12px;
           }
+
+          .faq__qas-qa__answer {
+            font-size: 12px;
+            font-family: "Helvetica Neue";
+            color: rgb(8, 8, 8);
+          }
+
+        }
       }
     }
   }
 
-  .browse{
+  .browse {
     width: 100%;
     background-color: #01b143;
     display: flex;
@@ -584,21 +634,22 @@
     align-items: center;
     padding-bottom: 100px;
 
-    h1{
+    h1 {
       margin-top: 100px;
-      margin-bottom: 80px;
+      margin-bottom: 60px;
       color: #FFFFFF;
       width: 25%;
       text-align: center;
-        font-size: 47px;
-        font-family: "Khmer MN";
-        color: rgb(255, 255, 255);
+      font-size: 60px;
+      font-family: "Khmer MN";
+      color: rgb(255, 255, 255);
     }
-    .vs-button{
+
+    .vs-button {
       width: 10%;
-        font-size: 25px;
-        font-family: "Helvetica Neue";
-        color: rgb(54, 55, 54);
+      font-size: 25px;
+      font-family: "Helvetica Neue";
+      color: rgb(54, 55, 54);
     }
   }
 
