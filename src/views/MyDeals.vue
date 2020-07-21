@@ -17,8 +17,8 @@
         </div>
       </div>
     </div>
-    <div class="flex flex-wrap justify-between">
-      <condos-deal-card :deal="deal" :key="deal.id" v-for="(deal,index) in requested" @capRate="addCapRateRequested(index, ...arguments)" @totalReturn="addTotalReturnRequested(index, ...arguments)"></condos-deal-card>
+    <div class="flex flex-wrap justify-around">
+      <deal-card-new :deal="deal" :key="deal.id" v-for="(deal,index) in requested" @capRate="addCapRateRequested(index, ...arguments)" @totalReturn="addTotalReturnRequested(index, ...arguments)"></deal-card-new>
     </div>
     <div class="flex flex-wrap justify-between w-full">
       <div
@@ -37,8 +37,8 @@
         </div>
       </div>
     </div>
-    <div class="flex flex-wrap justify-between">
-      <condos-deal-card :deal="deal" :key="deal.id" v-for="(deal,index) in granted" @capRate="addCapRateGranted(index, ...arguments)" @totalReturn="addTotalReturnGranted(index, ...arguments)"></condos-deal-card>
+    <div class="flex flex-wrap justify-around">
+      <deal-card-new :deal="deal" :key="deal.id" v-for="(deal,index) in granted" @capRate="addCapRateGranted(index, ...arguments)" @totalReturn="addTotalReturnGranted(index, ...arguments)"></deal-card-new>
     </div>
     <!--<div class="flex sort w-full justify-between lg:justify-between items-center mt-4 md:mt-0 w-full flex-wrap">
       <span class="section-header self-start">My Deals For Sale</span>
@@ -63,7 +63,9 @@
 app {
   background-color: #ffffff !important;
 }
-
+.content-wrapper{
+  background-color: #f6f6f6;
+}
 body {
   background-color: #ffffff !important;
 }
@@ -136,12 +138,10 @@ body {
 
 <script>
 import HNavMenu from "@/layouts/components/horizontal-nav-menu/HorizontalNavMenu.vue";
-import CondosDealCard from "../layouts/components/CondosDealCard.vue";
-import CondosCardBig from "../layouts/components/CondosCardBig.vue";
+import DealCardNew from "../layouts/components/DealCardNew.vue";
 import { API, graphqlOperation } from "aws-amplify";
-import { listDeals } from "../graphql/custom-queries";
+import { listDeals, getDealMyDeals } from "../graphql/custom-queries";
 import vSelect from "vue-select";
-import {getDeal} from "../graphql/queries";
 
 export default {
   data() {
@@ -184,7 +184,7 @@ export default {
           ) => {
               ////console.log("LOLOLO");
               let dealObject = await API.graphql(
-                  graphqlOperation(getDeal, { id: item })
+                  graphqlOperation(getDealMyDeals, { id: item })
               );
               if (dealObject.data.getDeal != null){
                   if(dealObject.data.getDeal.userAccess.includes(
@@ -325,8 +325,7 @@ export default {
   },
   components: {
     HNavMenu,
-    CondosDealCard,
-    CondosCardBig,
+      DealCardNew,
     vSelect
   }
 };

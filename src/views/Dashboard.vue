@@ -17,8 +17,8 @@
         </div>
       </div>
     </div>
-    <div class="flex flex-wrap justify-between">
-      <condos-deal-card :deal="deal" :key="deal.id" v-for="(deal,index) in featuredDeals" @capRate="addCapRateFeatured(index, ...arguments)" @totalReturn="addTotalReturnFeatured(index, ...arguments)"></condos-deal-card>
+    <div class="flex flex-wrap justify-around">
+      <deal-card-new :deal="deal" :key="deal.id" v-for="(deal,index) in featuredDeals" @capRate="addCapRateFeatured(index, ...arguments)" @totalReturn="addTotalReturnFeatured(index, ...arguments)"></deal-card-new>
     </div>
     <div class="flex flex-wrap justify-between w-full">
       <div
@@ -37,8 +37,8 @@
         </div>
       </div>
     </div>
-    <div class="flex flex-wrap justify-between">
-      <condos-deal-card :deal="deal" :key="deal.id" v-for="(deal,index) in deals" @capRate="addCapRate(index, ...arguments)" @totalReturn="addTotalReturn(index, ...arguments)"></condos-deal-card>
+    <div class="flex flex-wrap justify-around">
+      <deal-card-new :deal="deal" :key="deal.id" v-for="(deal,index) in deals" @capRate="addCapRate(index, ...arguments)" @totalReturn="addTotalReturn(index, ...arguments)"></deal-card-new>
     </div>
     <div
       class="flex sort w-full justify-between lg:justify-between items-center mt-4 md:mt-0 w-full flex-wrap"
@@ -55,16 +55,15 @@
         ></v-select>
       </div>
     </div>
-    <div class="flex flex-wrap justify-between">
-      <condos-deal-card
+    <div class="flex flex-wrap justify-around">
+      <deal-card-new
         :deal="favorite"
         :key="favorite.id"
         @unFav="remove(index)"
-        class="xl:flex-grow"
         v-for="(favorite, index) in favorites"
         @capRate="addCapRateFavorites(index, ...arguments)"
         @totalReturn="addTotalReturnFavorites(index, ...arguments)"
-      ></condos-deal-card>
+      ></deal-card-new>
     </div>
     <div
       class="flex sort w-full justify-between lg:justify-between items-center mt-4 md:mt-0 w-full flex-wrap"
@@ -81,25 +80,26 @@
         ></v-select>
       </div>
     </div>
-    <div class="flex flex-wrap justify-between">
-      <condos-deal-card
+    <div class="flex flex-wrap justify-around">
+      <deal-card-new
         :deal="myDeal"
         :key="myDeal.id"
         @unFav="remove(index)"
-        class="xl:flex-grow"
         v-for="(myDeal, index) in myDeals"
         @capRate="addCapRateMy(index, ...arguments)"
         @totalReturn="addTotalReturnMy(index, ...arguments)"
-      ></condos-deal-card>
+      ></deal-card-new>
     </div>
   </div>
 </template>
 
-<style lang="scss" scoped>
+<style lang="scss">
 app {
   background-color: #ffffff;
 }
-
+.content-wrapper{
+  background-color: #f6f6f6;
+}
 body {
   background-color: #ffffff !important;
 }
@@ -166,10 +166,7 @@ body {
 
 <script>
 import HNavMenu from "@/layouts/components/horizontal-nav-menu/HorizontalNavMenu.vue";
-import CondosUnitCard from "../layouts/components/CondosUnitCard.vue";
-import CondosDealCard from "../layouts/components/CondosDealCard.vue";
-import CondosCard from "../layouts/components/CondosCard.vue";
-import CondosCardBig from "../layouts/components/CondosCardBig.vue";
+import DealCardNew from "../layouts/components/DealCardNew.vue";
 import { API, graphqlOperation } from "aws-amplify";
 import {getDeal, getUnit, listUnits} from "../graphql/queries";
 import { listBuildingsDashboard, listDeals, getDealFavorites } from "../graphql/custom-queries";
@@ -478,10 +475,7 @@ export default {
   },
   components: {
     HNavMenu,
-    CondosCard,
-    CondosCardBig,
-    CondosUnitCard,
-    CondosDealCard,
+    DealCardNew,
     vSelect,
     pdf
   },

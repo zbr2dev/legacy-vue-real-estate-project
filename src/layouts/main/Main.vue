@@ -237,6 +237,7 @@
                 return this.$store.state.verticalNavMenuWidth;
             },
             windowWidth() {
+                console.log(this.$store.state.windowWidth);
                 return this.$store.state.windowWidth;
             }
         },
@@ -411,7 +412,6 @@
     color: #707070;
     font-weight: 300;
   }
-
   @media (min-width: 1024px) {
     .content-wrapper .router-view .router-content {
 

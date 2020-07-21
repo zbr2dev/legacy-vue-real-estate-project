@@ -488,7 +488,7 @@
                 <div class="btn-group flex justify-center" v-if="investmentType === 1">
                   <vs-button
                     :color="rent === 1 ? '#FBBF81' : '#FDDFC0'"
-                    :disabled="this.investmentType === 1"
+
                     @click="rent = 1"
                     class="left-btn w-1/2"
                   >Est. Market</vs-button>
@@ -1051,11 +1051,11 @@
     <div class="w-full" v-if="hasAccess()">
       <h1 class="w-full text-center mb-4">Units In This Deal</h1>
       <div class="deal-units w-full flex justify-around flex-wrap">
-        <condos-unit-card
-          :unit="unit.unit"
-          :key="unit.unit.id"
-          v-for="(unit,index) in this.deal.units.items "
-        ></condos-unit-card>
+<!--        <condos-unit-card-->
+<!--          :unit="unit.unit"-->
+<!--          :key="unit.unit.id"-->
+<!--          v-for="(unit,index) in this.deal.units.items "-->
+<!--        ></condos-unit-card>-->
       </div>
     </div>
     <div class="about-section w-full">
@@ -1168,7 +1168,6 @@ import moment from "moment";
 import pdf from "vue-pdf";
 import { VMoney } from "v-money";
 import Datepicker from "vuejs-datepicker";
-import CondosUnitCard from "../layouts/components/CondosUnitCard.vue";
 import DoughnutChart from "../layouts/components/DoughnutChart.vue";
 import StackedChart from "../layouts/components/StackedChart.vue";
 
@@ -1364,7 +1363,6 @@ export default {
     VueSlickCarousel,
     pdf,
     Datepicker,
-    CondosUnitCard,
       DoughnutChart,
       StackedChart,
   },
@@ -1773,7 +1771,7 @@ export default {
       buffer = buffer.replace(/,/g, "");
       buffer = buffer.replace(/\$/g, "");
       buffer = parseFloat(buffer);
-      
+
       this.customRentFormatted = buffer;
       }
       //////console.log(buffer);
@@ -1784,7 +1782,7 @@ export default {
             buffer = buffer.replace(/,/g, "");
             buffer = buffer.replace(/\$/g, "");
             buffer = parseFloat(buffer);
-       
+
       this.estRent = buffer;
       }
     },
@@ -1795,7 +1793,7 @@ export default {
             buffer = buffer.replace(/,/g, "");
             buffer = buffer.replace(/\$/g, "");
             buffer = parseFloat(buffer);
-       
+
       this.insurance = buffer;
       }
         ////console.log(this.insurance);
@@ -1807,7 +1805,7 @@ export default {
             buffer = buffer.replace(/,/g, "");
             buffer = buffer.replace(/\$/g, "");
             buffer = parseFloat(buffer);
-        
+
       this.propertyTax = buffer;
       }
         ////console.log(this.propertyTax);
@@ -1819,7 +1817,7 @@ export default {
             buffer = buffer.replace(/,/g, "");
             buffer = buffer.replace(/\$/g, "");
             buffer = parseFloat(buffer);
-        
+
 
       this.management = buffer;
       }
@@ -1832,7 +1830,7 @@ export default {
             buffer = buffer.replace(/,/g, "");
             buffer = buffer.replace(/\$/g, "");
             buffer = parseFloat(buffer);
-       
+
 
       this.repairs = buffer;
       }

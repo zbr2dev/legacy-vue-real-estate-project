@@ -12,19 +12,18 @@
         ></v-select>
       </div>
     </div>
-    <div class="flex flex-wrap justify-between">
-      <condos-deal-card
+    <div class="flex flex-wrap justify-around">
+      <deal-card-new
         :deal="item"
         :key="item.id"
         @unFav="remove(index)"
-        class="xl:flex-grow"
         v-for="item,index in deals"
         @capRate="addCapRate(index, ...arguments)"
         @totalReturn="addTotalReturn(index, ...arguments)"
         @noi="addNoi(index, ...arguments)"
         @discount="addDiscount(index, ...arguments)"
         @appreciation="addAppreciation(index, ...arguments)"
-      ></condos-deal-card>
+      ></deal-card-new>
     </div>
 
     <div class="flex flex-wrap justify-between mt-8" :key="counter" v-if="counter != 0">
@@ -46,7 +45,9 @@ app {
 body {
   background-color: #ffffff !important;
 }
-
+.content-wrapper{
+  background-color: #f6f6f6;
+}
 .tab-nav a {
   margin-right: 3.7rem;
   color: #707070;
@@ -114,7 +115,7 @@ body {
 </style>
 
 <script>
-import CondosDealCard from "../layouts/components/CondosDealCard.vue";
+import DealCardNew from "../layouts/components/DealCardNew.vue";
 import { getDealGraph } from "../graphql/custom-queries";
 import { API, graphqlOperation } from "aws-amplify";
 import vSelect from "vue-select";
@@ -239,7 +240,7 @@ export default {
       this.deals = dealIDS;
       //console.log(this.deals);
       this.loaded = this.loaded + 1;
-      setTimeout(this.graphCalc, 2000)
+      //setTimeout(this.graphCalc, 2000)
         this.noiArray = new Array(60)
         this.appreciationArray = new Array(60);
         this.noiArray.fill(0);
@@ -312,10 +313,12 @@ export default {
       },
       addNoi(index, value) {
           this.deals[index].noi = value;
+          console.log(value);
           this.noiArray = this.noiArray.map((a, i) => a + value[i]);
 
           this.lineData.datasets[2].data = this.noiArray;
           this.chartDataAll.datasets[0].data[2] = this.noiArray[59];
+          //console.log(this.noiArray);
           //console.log(this.noiArray);
       },
 
@@ -336,6 +339,8 @@ export default {
           this.lineData.datasets[1].data = this.appreciationArray;
           this.chartDataAll.datasets[0].data[1] = this.appreciationArray[59];
           this.counter++;
+          console.log(this.counter);
+          //console.log(this.counter);
           //console.log(this.appreciationArray);
       },
     sortAlphabetical() {
@@ -368,7 +373,7 @@ export default {
     }
   },
   components: {
-    CondosDealCard,
+    DealCardNew,
     vSelect,
       DoughnutChart,
       StackedChart,

@@ -211,6 +211,14 @@ const router = new Router({
                         nav: true,
                     }
                 },
+                {
+                    path: '/deal-card',
+                    name: 'deal-card',
+                    component: () => import('./layouts/components/DealCardNew'),
+                    meta: {
+                        nav: true,
+                    }
+                },
             ],
         },
     // =============================================================================

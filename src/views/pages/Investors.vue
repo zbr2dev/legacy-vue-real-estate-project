@@ -4,8 +4,8 @@
     <div class="hero">
       <img class="hero__img" src="../../../public/ipad.png">
       <div class="hero__cta hero__text">
-        <h1>Confidentially Post<br>Deals to Our Global <br>Investor Network</h1>
-        <h3>Anonymous selling keeps deals private</h3>
+        <h1>Access exclusive &<br>private deals on new<br>construction condos</h1>
+        <h3>Investor discounts of up to 50% or more.</h3>
         <div class="cta__buttons">
           <vs-button color="#01b143" to="../register">Get Started</vs-button>
           <vs-button color="#ffffff" text-color="#9c9c9c">Learn More</vs-button>
@@ -26,44 +26,45 @@
     </div>
 
     <div class="about">
-      <div class="about__row">
-        <div class="row--left">
-          <p class="row-text--upper">Kickstart Your Gains from Day 1</p>
-          <p class="row-text--lower">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Quis ipsum suspendisse ultrices gravida. Risus commodo viverra maecenas accumsan lacus vel facilisis. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore.</p>
+      <div class="about__row justify-end">
+        <div class="row--left flex flex-col justify-center order-2 xl:order-1 row--text">
+          <p class="row-text--upper">Kickstart Your Gains from Day 1</p>
+          <p class="row-text--lower">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor
+            incididunt ut labore et dolore magna aliqua. Quis ipsum suspendisse ultrices gravida. Risus commodo viverra
+            maecenas accumsan lacus vel facilisis. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
+            eiusmod tempor incididunt ut labore et dolore.</p>
         </div>
-        <div class="row--right flex items-end justify-center">
-          <img class="row__img bars" src="../../../public/bars.png">
-        </div>
-      </div>
-      <div class="about__row justify-start">
-        <div class="row--left w-1/2">
-          <img class="row__img buildings" src="../../../public/buildings.png">
-        </div>
-        <div class="row--right flex flex-col justify-end items-center">
-          <p class="row-text--upper">Maintain Retail Pricing & Protect Your Brand</p>
-          <p class="row-text--lower">Unlike with other listing sites or brokerage firms, deals on Condos.com can be
-            posted confidentially to avoid discounted pricing from becoming public. Confidential pricing allows sellers
-            to continue selling to end-users with full retail prices and eliminates the perception of a distressed
-            project or sponsor.</p>
+        <div class="row--right flex items-center justify-end w-full xl:w-1/2">
+          <img class="row__img" src="../../../public/savings.png">
         </div>
       </div>
-      <div class="about__row items-start justify-end">
-        <div class="row--left">
-          <p class="row-text--upper">Access Deals Not Available Anywhere Else</p>
-          <p class="row-text--lower">Our team of investment professionals has sourced deals from a wide range of sellers looking to sell fast in exchange for a discount. Since deals can be posted confidentially, there are many deals not available on other listing or brokerage websites.</p>
+      <div class="about__row items-center justify-end card-row-wrapper">
+        <div class="row--left flex justify-center card-row">
+          <div class="row__card">
+            <span>Developers</span>
+            <span>Banks</span>
+            <span>Mezzanine Lenders</span>
+            <span>Servicers</span>
+            <span>Private Sellers</span>
+          </div>
         </div>
-        <div class="row--right flex justify-end w-1/2">
-          <img class="row__img visualise" src="../../../public/visualise.png">
+        <div class="row--right flex flex-col justify-end items-start w-full xl:w-1/2 ">
+          <p class="row-text--upper access">Access Deals Not Available Anywhere Else</p>
+          <p class="row-text--lower access">Our team of investment professionals has sourced deals from a wide range of
+            sellers looking to sell fast in exchange for a discount. Since deals can be posted confidentially, there are
+            many deals not available on other listing or brokerage websites.</p>
         </div>
       </div>
-      <div class="about__row items-center">
-        <div class="row--left">
-          <img class="row__img circle" src="../../../public/circle.png">
-        </div>
-        <div class="row--right flex flex-col items-center">
-          <p class="row-text--upper">Project Investment   Performance With Easy To Use Tools</p>
-          <p class="row-text--lower">Quickly simulate investment returns by adjusting deposit, rental income and appreciation assumptions.  All deals are displayed through an investor lens helping you quickly ascertain minimum performance thresholds for underwriting.
+      <div class="about__row ">
+        <div class="row--left order-2 xl:order-1 row--text">
+          <p class="row-text--upper">Project Investment Performance With Easy To Use Tools</p>
+          <p class="row-text--lower">Quickly simulate investment returns by adjusting deposit, rental income and
+            appreciation assumptions. All deals are displayed through an investor lens helping you quickly ascertain
+            minimum performance thresholds for underwriting.
           </p>
+        </div>
+        <div class="row--right flex items-center justify-center xl:justify-start assumptions-row">
+          <img class="row__img assumptions" src="../../../public/assumptions.png">
         </div>
       </div>
     </div>
@@ -82,22 +83,22 @@
       <div class="flow__lower">
         <div class="flow__lower-card">
           <span class="text-lower">
-              REGISTER<br>& GET VERIFIED
+              REGISTER<br class="text-lower__br"> & GET VERIFIED
             </span>
         </div>
         <div class="flow__lower-card">
           <span class="text-lower">
-              ANALYZE<br>INVESTMENTS
+              ANALYZE<br class="text-lower__br"> INVESTMENTS
             </span>
         </div>
         <div class="flow__lower-card">
           <span class="text-lower">
-              ACCESS<br>PRIVATE DATA
+              ACCESS<br class="text-lower__br"> PRIVATE DATA
             </span>
         </div>
         <div class="flow__lower-card">
           <span class="text-lower">
-              NEGOTIATE<br>ACQUISITION
+              NEGOTIATE<br class="text-lower__br"> ACQUISITION
             </span>
         </div>
       </div>
@@ -118,25 +119,31 @@
     </div>
 
     <div class="ensure">
-      <h1>Ensure Smooth Closings</h1>
-      <h3>with Condos.com Seller Services</h3>
-      <div class="ensure__pros">
-        <div class="ensure__pros-pro">
-          <img class="pro-img find" src="../../../public/find.png">
-          <span class="pro-txt">Investor Prequalification</span>
+      <img src="../../../public/landing-overlaid.png">
+      <div class="ensure__inner">
+        <h1>Pre & Post Closing<br>Investor Services</h1>
+        <div class="ensure__pros">
+          <div class="ensure__pros-pro">
+            <img class="pro-img" src="../../../public/map-white.png">
+            <span class="pro-txt">Transaction Management</span>
+          </div>
+          <div class="ensure__pros-pro">
+            <img class="pro-img" src="../../../public/financing.png">
+            <span class="pro-txt">Financing</span>
+          </div>
+          <div class="ensure__pros-pro">
+            <img class="pro-img" src="../../../public/legal.png">
+            <span class="pro-txt">Legal & Title</span>
+          </div>
+          <div class="ensure__pros-pro">
+            <img class="pro-img" src="../../../public/management.png">
+            <span class="pro-txt">Property Management</span>
+          </div>
+          <div class="ensure__pros-pro">
+            <img class="pro-img" src="../../../public/resales.png">
+            <span class="pro-txt">Resales</span>
+          </div>
         </div>
-        <div class="ensure__pros-pro">
-          <img class="pro-img" src="../../../public/like.png">
-          <span class="pro-txt">Deal Access Approval</span>
-        </div>
-        <div class="ensure__pros-pro">
-          <img class="pro-img" src="../../../public/map.png">
-          <span class="pro-txt">Transaction Management</span>
-        </div>
-      </div>
-
-      <div class="c-progress">
-        <div class="c-progress__bar"></div>
       </div>
     </div>
 
@@ -144,7 +151,7 @@
       <div class="faq-inner">
         <div class="faq__header">
           <h2>Frequently Asked Questions</h2>
-          <div class="flex">
+          <div class="flex flex-col lg:flex-row items">
             <span>Have more questions?</span>
             <a class="link" href="google.com"> Click to Chat</a>
           </div>
@@ -180,7 +187,7 @@
     </div>
 
     <div class="browse">
-      <h1>Ready to browse our private deal inventory?</h1>
+      <h1>Ready to browse our<br>private deal inventory?</h1>
       <vs-button color="#FFFFFF" text-color="#000000" to="../register">Get Started</vs-button>
     </div>
     <login-nav-lower :activeItem="1"></login-nav-lower>
@@ -212,17 +219,26 @@
     align-items: center;
     height: 80vh;
     justify-content: flex-end;
+    @media(max-width: 650px){
+     height: 300px;
+    }
   }
 
   .hero__img {
     width: 100%;
     position: absolute;
     left: -35%;
+    @media(max-width: 650px){
+      display: none;
+    }
   }
 
   .hero__cta {
     width: 50%;
     z-index: 2;
+    @media(max-width: 650px){
+      width: 90%;
+    }
   }
 
   .hero__text {
@@ -231,14 +247,18 @@
 
     h1 {
       font-size: 50px;
-
       font-family: "Khmer MN";
+      @media(max-width: 900px) {
+        font-size: 35px;
+      }
     }
 
     h3 {
       font-size: 24.633px;
       font-family: "Helvetica Neue";
-
+      @media(max-width: 900px) {
+        font-size: 15px;
+      }
     }
 
     .vs-button {
@@ -254,6 +274,13 @@
     justify-content: center;
     margin-top: 100px;
     margin-bottom: 300px;
+    @media(max-width: 900px) {
+      margin-top: 0;
+      margin-bottom: 200px;
+    }
+    @media(max-width: 600px){
+      margin-bottom: 100px;
+    }
 
     .banner__card {
       width: 80%;
@@ -281,6 +308,53 @@
           width: 40%;
           font-size: 16px;
         }
+
+        @media(max-width: 1800px) {
+          h1 {
+            font-size: 24px;
+          }
+          h3 {
+            font-size: 13px;
+          }
+        }
+        @media(max-width: 1400px) {
+          h1 {
+            font-size: 22px;
+          }
+          h3 {
+            font-size: 12px;
+          }
+        }
+        @media(max-width: 1100px) {
+          flex-direction: column;
+          h1 {
+            width: 80%;
+            text-align: center;
+            margin-bottom: 30px;
+          }
+          h3 {
+            margin-top: 30px;
+            width: 80%;
+            text-align: center;
+          }
+          img {
+            width: 17%;
+          }
+        }
+        @media(max-width: 900px) {
+          img {
+            width: 23%;
+          }
+        }
+        @media(max-width: 600px) {
+          padding: 30px;
+          img {
+            width: 35%;
+          }
+          h1{
+            font-size: 17px;
+          }
+        }
       }
 
     }
@@ -291,11 +365,44 @@
     .about__row {
       display: flex;
       justify-content: center;
+      flex-wrap: wrap;
       margin-top: 250px;
       margin-bottom: 150px;
 
+      @media(max-width: 1200px) {
+        padding: 0 15%;
+        margin-top: 100px;
+        margin-bottom: 75px;
+      }
+      @media(max-width: 768px) {
+        padding: 0 8%;
+      }
+
       .row--left {
         width: 45%;
+
+        .row__card {
+          display: flex;
+          flex-direction: column;
+          justify-content: space-around;
+          width: 58%;
+          padding: 45px;
+          border-radius: 14px;
+          background-color: rgb(255, 255, 255);
+          box-shadow: 2.939px 4.045px 1px 0px rgba(0, 0, 0, 0.04);
+          @media(max-width: 768px) {
+            width: 70%;
+          }
+
+          span {
+            font-size: 24px;
+            font-family: "Helvetica Neue";
+            color: rgb(129, 124, 124);
+            text-align: left;
+            margin-bottom: 5px;
+          }
+
+        }
 
         .row-text--upper {
           font-size: 47px;
@@ -303,6 +410,9 @@
           width: 58%;
           line-height: 1.1;
           margin-left: 20%;
+          @media(max-width: 900px){
+            font-size: 30px;
+          }
         }
 
         .row-text--lower {
@@ -311,6 +421,26 @@
           line-height: 1.5;
           margin-left: 20%;
           width: 58%;
+        }
+
+        @media(max-width: 1440px) {
+          .row-text--upper {
+            font-size: 40px;
+          }
+          .row-text--lower {
+            font-size: 14px;
+          }
+        }
+        @media(max-width: 1200px) {
+
+          .row-text--upper {
+            width: 100%;
+            margin-left: 0;
+          }
+          .row-text--lower {
+            width: 100%;
+            margin-left: 0;
+          }
         }
 
         .row__img {
@@ -328,7 +458,11 @@
           width: auto;
         }
       }
-
+      .card-row-wrapper{
+        @media(max-width:1200px){
+          margin-top: 75px;
+        }
+      }
       .row--right {
         width: 45%;
 
@@ -338,6 +472,9 @@
           width: 58%;
           line-height: 1.1;
           margin-right: 20%;
+          @media(max-width: 900px){
+            font-size: 30px;
+          }
         }
 
         .row-text--lower {
@@ -347,6 +484,20 @@
           margin-right: 20%;
           width: 58%;
         }
+
+        @media(max-width: 1440px) {
+          .row-text--upper {
+            font-size: 40px;
+          }
+          .row-text--lower {
+            font-size: 14px;
+          }
+        }
+
+        .access {
+          width: 62%;
+        }
+
 
         .row__img {
           max-width: 100%;
@@ -360,6 +511,55 @@
         .bars {
           max-height: 350px;
           width: 80%;
+        }
+
+        .assumptions {
+          width: 65%;
+          margin-right: 20%;
+        }
+
+        @media(max-width: 1200px) {
+
+          .row-text--upper {
+            width: 100%;
+          }
+          .row-text--lower {
+            width: 100%;
+          }
+          .assumptions {
+            margin-right: 0;
+          }
+        }
+      }
+
+      @media(max-width: 1200px) {
+        .assumptions-row {
+          width: 100%;
+        }
+        .row--text {
+          width: 100% !important;
+        }
+        .row-text--upper {
+          width: 100%;
+          margin: 0;
+        }
+        .row-text--lower {
+          width: 100%;
+          margin: 0;
+        }
+        .card-row {
+          width: 100%;
+        }
+        .access {
+          width: 100%;
+        }
+        .row--left {
+          margin-bottom: 30px;
+          margin-top: 30px;
+        }
+        .row--right{
+          margin-bottom: 30px;
+          margin-top: 30px;
         }
       }
     }
@@ -378,16 +578,26 @@
       font-size: 25px;
       font-family: "Helvetica Neue";
       margin-bottom: 15px;
+      @media(max-width: 900px){
+        font-size: 15px;
+      }
     }
 
     h2 {
       margin-bottom: 80px;
       font-size: 60px;
       font-family: "Khmer MN";
+      @media(max-width: 900px){
+        font-size: 35px;
+      }
     }
 
     .demo-img {
       width: 70%;
+    }
+
+    .analyze {
+      text-align: center;
     }
   }
 
@@ -397,6 +607,7 @@
     align-items: center;
     flex-direction: column;
     margin-bottom: 30px;
+    position: relative;
 
     .flow-inner {
       margin-top: 40px;
@@ -410,7 +621,24 @@
         border-left: 3px #00A551 solid;
         text-align: center;
       }
+
+      @media(max-width: 1600px) {
+        h1 {
+          font-size: 30px;
+          padding-top: 110px;
+          padding-bottom: 110px;
+          padding-left: 20px;
+          padding-right: 20px;
+          line-height: unset;
+        }
+      }
+      @media(max-width: 680px) {
+        h1 {
+          font-size: 23px;
+        }
+      }
     }
+
 
     .flow-inner:before {
       content: '';
@@ -477,21 +705,75 @@
         transform: rotate(90deg);
       }
 
+      @media(max-width: 1200px) {
+        .flow__lower-card:after {
+          height: 20%;
+          top: 40%;
+        }
+      }
+      @media(max-width: 1024px) {
+        flex-direction: column;
+        .flow__lower-card {
+          width: 75%;
+          margin-bottom: 35px;
+          margin-top: 35px;
+
+          .text-lower__br {
+            display: none;
+          }
+        }
+        .flow__lower-card:after {
+          transform: unset;
+          right: unset;
+          left: 13%;
+          top: 115%;
+          height: 40%;
+        }
+      }
+      @media(max-width:620px){
+        .flow__lower-card{
+        width: 100%;
+        }
+        .flow__lower-card:after {
+          left: 10%;
+        }
+      }
     }
-    .flow__lower-text{
+
+    .flow__lower-text {
       display: flex;
       justify-content: space-between;
       width: 77%;
       margin-top: 30px;
       margin-bottom: 80px;
 
-      span{
+      span {
         width: 25%;
         text-align: center;
-          font-size: 15px;
-          font-family: "Helvetica Neue";
-          color: rgb(62, 62, 62);
-          line-height: 1.34;
+        font-size: 15px;
+        font-family: "Helvetica Neue";
+        color: rgb(62, 62, 62);
+        line-height: 1.34;
+      }
+
+      @media(max-width: 1024px) {
+        flex-direction: column;
+        position: absolute;
+        align-items: flex-end;
+        height: 54%;
+        top: 38%;
+        width: 100%;
+        span {
+          width: 33%;
+          margin-left: 20px;
+        }
+      }
+      @media(max-width: 680px) {
+        height: 56%;
+        top: 36%;
+      }
+      @media(max-width:620px){
+        display: none;
       }
     }
   }
@@ -502,58 +784,73 @@
     align-items: center;
     width: 100%;
     background-color: #FFFFFF;
-    padding-top: 100px;
+    position: relative;
 
-    h1 {
-      margin-bottom: 5px;
-      font-size: 60px;
-      font-family: "Khmer MN";
-      color: rgb(16, 16, 16);
-      line-height: 0.8;
-      text-align: center;
+    img {
+      max-width: 100%;
     }
 
-    h3 {
-      font-size: 24px;
-      font-family: "Helvetica Neue";
-      color: rgb(129, 124, 124);
-      text-align: center;
-      font-weight: 300;
-    }
-
-    .ensure__pros {
+    .ensure__inner {
       display: flex;
-      justify-content: space-around;
-      width: 85%;
-      margin-top: 150px;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      position: absolute;
+      z-index: 5;
+      top: 100px;
 
-      .ensure__pros-pro {
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        align-items: center;
-        width: 15%;
-
-        .pro-txt {
-          font-size: 19.553px;
-          font-family: "Helvetica Neue";
-          color: rgb(74, 74, 74);
-          line-height: 1.2;
-          text-align: center;
-          width: 50%;
-        }
-
-        .pro-img {
-          width: 30%;
-          height: auto;
-          margin-bottom: 50px;
-        }
-
-        .find {
-          margin-left: 5%;
+      h1 {
+        margin-bottom: 5px;
+        font-size: 60px;
+        font-family: "Khmer MN";
+        color: #FFFFFF;
+        line-height: 0.8;
+        text-align: center;
+        @media(max-width: 1024px){
+          font-size: 45px;
         }
       }
 
+      h3 {
+        font-size: 24px;
+        font-family: "Helvetica Neue";
+        color: #FFFFFF;
+        text-align: center;
+        font-weight: 300;
+      }
+
+      .ensure__pros {
+        display: flex;
+        justify-content: space-between;
+        width: 83%;
+        margin-top: 150px;
+
+        .ensure__pros-pro {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          width: 20%;
+
+          .pro-txt {
+            font-size: 19.553px;
+            font-family: "Helvetica Neue";
+            color: #FFFFFF;
+            line-height: 1;
+            text-align: center;
+            width: 50%;
+          }
+
+          .pro-img {
+            width: auto;
+            height: 80px;
+            margin-bottom: 50px;
+          }
+
+          .find {
+            margin-left: 5%;
+          }
+        }
+      }
     }
 
     .c-progress {
@@ -578,6 +875,59 @@
       }
     }
 
+    @media(max-width: 1250px) {
+      overflow: hidden;
+      height: 900px;
+      width: 100%;
+      img:not(.pro-img) {
+        height: 100%;
+        width: auto;
+        position: absolute;
+        max-width: unset;
+      }
+      .ensure__inner {
+        position: relative;
+        height: 100%;
+        top: 0;
+        padding-top: 100px;
+
+        .ensure__pros {
+          flex-wrap: wrap;
+
+          .ensure__pros-pro {
+            width: 30%;
+            margin-top: 25px;
+            margin-bottom: 25px;
+
+            .pro-img {
+              margin-bottom: 30px;
+            }
+          }
+        }
+      }
+    }
+    @media(max-width: 700px) {
+      height: 1100px;
+      .ensure__inner {
+        .ensure__pros {
+          .ensure__pros-pro {
+            width: 45%;
+          }
+        }
+      }
+    }
+    @media(max-width: 640px) {
+      height: 1350px;
+      .ensure__inner {
+        .ensure__pros {
+          margin-top: 50px;
+
+          .ensure__pros-pro {
+            width: 100%;
+          }
+        }
+      }
+    }
   }
 
   .faq {
@@ -591,6 +941,11 @@
       color: #000000;
       text-decoration: underline;
       margin-left: 5px;
+      text-align: end;
+      @media(max-width: 700px) {
+        text-align: start;
+        margin-left: 0;
+      }
     }
 
     .faq-inner {
@@ -600,6 +955,9 @@
         display: flex;
         justify-content: space-between;
         margin-bottom: 100px;
+        @media(max-width: 700px) {
+          flex-direction: column;
+        }
       }
 
       .faq__qas {
@@ -613,6 +971,9 @@
           display: flex;
           flex-direction: column;
           margin-bottom: 60px;
+          @media(max-width: 700px) {
+            width: 100%;
+          }
 
           .faq__qas-qa__question {
             font-size: 15px;
@@ -645,15 +1006,20 @@
       margin-top: 100px;
       margin-bottom: 60px;
       color: #FFFFFF;
-      width: 25%;
       text-align: center;
       font-size: 60px;
       font-family: "Khmer MN";
       color: rgb(255, 255, 255);
     }
+    @media(max-width: 650px){
+      h1{
+        font-size: 33px;
+      }
+    }
+    @media(max-width: 1650px) {
+    }
 
     .vs-button {
-      width: 10%;
       font-size: 25px;
       font-family: "Helvetica Neue";
       color: rgb(54, 55, 54);

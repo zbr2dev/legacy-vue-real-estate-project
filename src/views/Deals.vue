@@ -13,7 +13,7 @@
       </div>
     </div>
     <div class="flex flex-wrap justify-center sm:justify-around">
-      <condos-deal-card :deal="item" :key="item.id" v-for="(item, index) in deals"  @capRate="addCapRate(index, ...arguments)" @totalReturn="addTotalReturn(index, ...arguments)"></condos-deal-card>
+      <deal-card-new :deal="item" :key="item.id" v-for="(item, index) in deals"  @capRate="addCapRate(index, ...arguments)" @totalReturn="addTotalReturn(index, ...arguments)"></deal-card-new>
     </div>
   </div>
 </template>
@@ -22,7 +22,9 @@
 app {
   background-color: #ffffff !important;
 }
-
+.content-wrapper{
+  background-color: #f6f6f6;
+}
 body {
   background-color: #ffffff !important;
 }
@@ -95,7 +97,7 @@ body {
 
 <script>
 import HNavMenu from "@/layouts/components/horizontal-nav-menu/HorizontalNavMenu.vue";
-import CondosDealCard from "../layouts/components/CondosDealCard.vue";
+import DealCardNew from "../layouts/components/DealCardNew.vue";
 import { API, graphqlOperation } from "aws-amplify";
 import { listDeals } from "../graphql/custom-queries";
 import vSelect from "vue-select";
@@ -205,7 +207,7 @@ export default {
   },
   components: {
     HNavMenu,
-    CondosDealCard,
+    DealCardNew,
     vSelect
   }
 };
