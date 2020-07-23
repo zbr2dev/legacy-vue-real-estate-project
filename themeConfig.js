@@ -9,7 +9,7 @@
 
 // MAIN COLORS - VUESAX THEME COLORS
 let colors = {
-  primary : '#fbbf81',
+  primary : '#49A25A',
   success : '#28C76F',
   danger  : '#EA5455',
   warning : '#FF9F43',

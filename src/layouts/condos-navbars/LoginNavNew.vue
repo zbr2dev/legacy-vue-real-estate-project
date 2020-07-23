@@ -14,10 +14,10 @@
       </vs-navbar-title>
     </div>
     <vs-navbar-item index="0">
-      <router-link to="./faq">Investors</router-link>
+      <router-link to="./investors">Investors</router-link>
     </vs-navbar-item>
     <vs-navbar-item index="1">
-      <router-link to="./devs">Sellers</router-link>
+      <router-link to="./sellers">Sellers</router-link>
     </vs-navbar-item>
     <vs-navbar-item index="2">
       <router-link to="./support">Company</router-link>
@@ -70,6 +70,10 @@
   }
   .vs-navbar--item:last-child{
     margin-left: 10px;
+    @media(max-width: 800px){
+      margin-left: 0;
+      margin-top: 10px;
+    }
   }
   .vs-con-items{
 

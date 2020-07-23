@@ -1,6 +1,6 @@
 <template>
   <div>
-<!--    <img src="https://maps.googleapis.com/maps/api/staticmap?center=Miami+Beach,Miami,FL&zoom=14&size=400x400&key=AIzaSyAnWJGsQaK0z0tQyLPKeuWHifPTmhR8zcI">-->
+<!--<img src="https://maps.googleapis.com/maps/api/staticmap?center=12+Main+St,NY,NY&zoom=14&size=400x400&key=AIzaSyAnWJGsQaK0z0tQyLPKeuWHifPTmhR8zcI" :key="activePeriod">-->
     <div class="chart-section">
       <div class="chart-left">
         <div class="chart-header">
@@ -260,7 +260,7 @@
   .chart-section {
     width: 100%;
     display: flex;
-    borderr-radius: 15px;
+    border-radius: 15px;
     overflow: hidden;
     @media(max-width: 1260px){
       flex-direction: column;

@@ -126,10 +126,19 @@ const router = new Router({
                         nav: true,
                     }
                 },
+                // {
+                //     path: '/deal-details/:id',
+                //     name: 'deal-details',
+                //     component: () => import('./views/DealDetailed'),
+                //     meta: {
+                //         nav: true,
+                //     }
+                // },
+
                 {
                     path: '/deal-details/:id',
                     name: 'deal-details',
-                    component: () => import('./views/DealDetailed'),
+                    component: () => import('./views/DealDetailsNew'),
                     meta: {
                         nav: true,
                     }

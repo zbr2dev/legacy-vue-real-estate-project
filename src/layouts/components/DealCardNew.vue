@@ -1,8 +1,12 @@
 <template>
     <div class="deal-card" @mouseover="hover = true" @mouseleave="hover = false">
-      <div class="card-top relative cursor-pointer">
-        <img src="../../../public/unit-2.jpeg" alt="" v-if="this.titleImage == ''"  @click="viewDetails(deal.id)">
-        <img :src="this.titleImage" alt="" v-else  @click="viewDetails(deal.id)">
+      <div class="card-top relative cursor-pointer" :key="mapUrl">
+<!--        -->
+        <img :src="mapUrl" alt="" @click="viewDetails(deal.id)" :key="mapUrl" v-if="deal.privacy != 'Public' &&
+              !deal.userAccess.includes(this.$store.state.userObject.id) &&
+              deal.owner != this.$store.state.userObject.id">
+        <img v-else-if="this.titleImage != ''" :src="titleImage" @click="viewDetails(deal.id)">
+        <img src="../../../public/unit-2.jpeg" alt="" v-else  @click="viewDetails(deal.id)">
         <vs-icon
             :icon="
           this.$store.state.userObject.favorites.includes(deal.id)
@@ -42,11 +46,11 @@
       </vs-popup>
       <div class="card-bottom">
         <div class="title">
-          <span>{{deal.building.name}}</span>
+          <span v-if="deal.privacy == 'Public' || deal.userAccess.includes(this.$store.state.userObject.id)">{{deal.building.name}}</span>
         </div>
         <div class="location">
           <span class="address">{{deal.building.city}}, {{deal.building.state}}</span>
-          <span class="deal-number">{{deal.title}}</span>
+          <span class="deal-number">CNDS-1301</span>
         </div>
         <vs-divider></vs-divider>
         <div class="deal-info">
@@ -229,6 +233,8 @@
                 found: false,
                 leadObject: {},
                 loaded: false,
+                mapUrl: "",
+                urlFormed: false,
             };
         },
         name: "dealCard",
@@ -238,7 +244,23 @@
             }
         },
         methods: {
-
+            formUrl(){
+              let buffer_address = this.deal.building.addres;
+              let buffer_city = this.deal.building.city;
+              let buffer_state = this.deal.building.state;
+              buffer_address = buffer_address.replace(/ /g,"+");
+                buffer_address = buffer_address.replace(/\./g,"");
+                buffer_city = buffer_city.replace(/ /g,"+");
+                buffer_state = buffer_state.replace(/ /g,"+");
+              console.log(buffer_address);
+              console.log(buffer_city);
+              console.log(buffer_state);
+              this.mapUrl += "https://maps.googleapis.com/maps/api/staticmap?center=";
+              this.mapUrl += (buffer_address + ',' + buffer_city + ',' + buffer_state);
+              this.mapUrl += "&zoom=14&size=400x400&key=AIzaSyAnWJGsQaK0z0tQyLPKeuWHifPTmhR8zcI";
+              this.urlFormed = true;
+              console.log(this.mapUrl);
+            },
             async checkLeads() {
                 let buffer = await API.graphql(
                     graphqlOperation(listLeads, {
@@ -337,9 +359,6 @@
                 );
                 this.popupActive = false;
             },
-            follow() {
-                this.checkLeads().then(() => {this.cl()})
-            },
             cl() {
                 let sf = 0;
                 let mp = 0;
@@ -415,6 +434,10 @@
                 ////console.log("I'm deal");
                 this.loaded = true;
             },
+        follow() {
+            this.checkLeads().then(() => {this.cl(); return 0;});
+            this.formUrl();
+        },
             async addToFavorites(id) {
                 let currentFavorites = this.$store.state.userObject;
                 if (currentFavorites.favorites == null) currentFavorites.favorites = [];

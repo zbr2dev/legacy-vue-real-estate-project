@@ -95,7 +95,7 @@
               STEP 1
             </span>
           <span class="text-lower">
-              REGISTER & GET VERIFIED
+              REGISTER <br>& GET <br>VERIFIED
             </span>
         </div>
         <div class="flow__lower-card">
@@ -103,7 +103,7 @@
               STEP 2
             </span>
           <span class="text-lower">
-              POST YOUR DEAL
+              POST <br>YOUR <br>DEAL
             </span>
         </div>
         <div class="flow__lower-card">
@@ -111,7 +111,7 @@
               STEP 3
             </span>
           <span class="text-lower">
-              SELECT PRIVACY SETTINGS
+              SELECT <br>PRIVACY <br>SETTINGS
             </span>
         </div>
         <div class="flow__lower-card">
@@ -119,7 +119,7 @@
               STEP 4
             </span>
           <span class="text-lower">
-              NEGOTIATE INVESTOR OFFERS
+              NEGOTIATE <br>INVESTOR <br>OFFERS
             </span>
         </div>
       </div>
@@ -152,7 +152,7 @@
       <div class="faq-inner">
         <div class="faq__header">
           <h2>Frequently Asked Questions</h2>
-          <div class="flex">
+          <div class="flex flex-col lg:flex-row items">
             <span>Have more questions?</span>
             <a class="link" href="google.com"> Click to Chat</a>
           </div>
@@ -275,7 +275,7 @@
     justify-content: center;
     margin-top: 100px;
     margin-bottom: 300px;
-    @media(max-width: 900px) {
+    @media(max-width: 1200px) {
       margin-top: 0;
       margin-bottom: 200px;
     }
@@ -363,6 +363,47 @@
 
 
   .about {
+    @media(max-width: 1200px){
+      .about__row:nth-of-type(2n+1) .row--left{
+        width: 100%;
+        order: 2;
+        padding: 0 15%;
+      }
+      .about__row:nth-of-type(2n+1) .row--right{
+        width: 100%;
+        order: 1;
+        padding: 0 15%;
+      }
+      .about__row:nth-of-type(2n) .row--left{
+        width: 100%;
+        order: 1;
+        padding: 0 15%;
+      }
+      .about__row:nth-of-type(2n) .row--right{
+        width: 100%;
+        order: 2;
+        padding: 0 15%;
+      }
+      .about__row:nth-of-type(2) .row--left{
+        padding: 0;
+      }
+      .about__row:nth-of-type(3) .row--right{
+        padding: 0;
+      }
+      .about__row:nth-of-type(2n) .row--right{
+        align-items: normal !important;
+      }
+      .about__row:nth-of-type(4) {
+
+          .row--left {
+            display: flex;
+            justify-content: center;
+            img{
+              margin-left: 0;
+            }
+          }
+        }
+    }
     .about__row {
       display: flex;
       justify-content: center;
@@ -371,12 +412,8 @@
       margin-bottom: 150px;
 
       @media(max-width: 1200px) {
-        padding: 0 15%;
         margin-top: 100px;
         margin-bottom: 75px;
-      }
-      @media(max-width: 768px) {
-        padding: 0 8%;
       }
 
       .row--left {
@@ -452,11 +489,18 @@
           height: 400px;
           width: auto;
           margin-left: 20%;
+          @media(max-width: 680px){
+            height: auto;
+          }
         }
 
         .buildings {
           height: 500px;
           width: auto;
+          @media(max-width: 730px){
+            height: auto;
+            padding-right: 10px;
+          }
         }
       }
       .card-row-wrapper{
@@ -507,11 +551,19 @@
         .visualise {
           height: 450px;
           width: auto;
+          @media(max-width: 650px){
+            height: auto;
+            padding-left: 10px;
+          }
         }
 
         .bars {
           max-height: 350px;
           width: 80%;
+          @media(max-width: 800px){
+            max-height: unset;
+            width: 100%;
+          }
         }
 
         .assumptions {
@@ -656,7 +708,9 @@
       justify-content: space-between;
       width: 72%;
       margin-top: 20px;
-
+      @media(max-width: 1024px){
+        margin-top: 0;
+      }
       .flow__lower-card {
         display: flex;
         position: relative;
@@ -667,6 +721,9 @@
         background-color: rgb(255, 255, 255);
         box-shadow: 2.939px 4.045px 1px 0px rgba(0, 0, 0, 0.04);
         padding: 40px 20px;
+        @media(max-width: 380px){
+          padding: 40px 10px;
+        }
         width: 20%;
 
         .text-upper {
@@ -681,6 +738,11 @@
           line-height: 1.1;
           color: rgb(60, 60, 60);
           text-transform: uppercase;
+          @media(max-width: 1024px){
+            br{
+              display: none;
+            }
+          }
         }
       }
 
@@ -688,11 +750,15 @@
         content: '';
         position: absolute;
         width: 0;
-        height: 40%;
+        height: 30%;
         right: -17%;
-        top: 30%;
+        top: 37%;
         border-right: 3px #00A551 solid;
         transform: rotate(90deg);
+        @media(max-width: 1500px){
+          height: 20%;
+          top: 40%;
+        }
       }
 
       .flow__lower-card:nth-child(4n):after {
@@ -715,7 +781,7 @@
       @media(max-width: 1024px) {
         flex-direction: column;
         .flow__lower-card {
-          width: 75%;
+          width: 100%;
           margin-bottom: 35px;
           margin-top: 35px;
 
@@ -726,9 +792,9 @@
         .flow__lower-card:after {
           transform: unset;
           right: unset;
-          left: 13%;
-          top: 115%;
-          height: 40%;
+          left: 10%;
+          top: 110%;
+          height: 30%;
         }
       }
       @media(max-width:620px){
@@ -779,81 +845,72 @@
     }
   }
 
-  .ensure {
+  .ensure{
     display: flex;
     flex-direction: column;
     align-items: center;
     width: 100%;
     background-color: #FFFFFF;
-    position: relative;
-
-    img {
-      max-width: 100%;
+    padding-top: 100px;
+    h1{
+      margin-bottom: 5px;
+      font-size: 47px;
+      font-family: "Khmer MN";
+      color: rgb(16, 16, 16);
+      line-height: 0.8;
+      text-align: center;
     }
-
-    .ensure__inner {
+    h3{
+      font-size: 24px;
+      font-family: "Helvetica Neue";
+      color: rgb(129, 124, 124);
+      text-align: center;
+      font-weight: 300;
+    }
+    .ensure__pros{
       display: flex;
-      flex-direction: column;
-      align-items: center;
-      width: 100%;
-      position: absolute;
-      z-index: 5;
-      top: 100px;
-
-      h1 {
-        margin-bottom: 5px;
-        font-size: 60px;
-        font-family: "Khmer MN";
-        color: #FFFFFF;
-        line-height: 0.8;
-        text-align: center;
-        @media(max-width: 1024px){
-          font-size: 45px;
-        }
+      justify-content: space-around;
+      width: 85%;
+      margin-top: 150px;
+      flex-wrap: wrap;
+      @media(max-width: 900px){
+        margin-top: 75px;
       }
-
-      h3 {
-        font-size: 24px;
-        font-family: "Helvetica Neue";
-        color: #FFFFFF;
-        text-align: center;
-        font-weight: 300;
-      }
-
-      .ensure__pros {
+      .ensure__pros-pro{
         display: flex;
+        flex-direction: column;
         justify-content: space-between;
-        width: 83%;
-        margin-top: 150px;
+        align-items: center;
 
-        .ensure__pros-pro {
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-          width: 20%;
-
-          .pro-txt {
-            font-size: 19.553px;
-            font-family: "Helvetica Neue";
-            color: #FFFFFF;
-            line-height: 1;
-            text-align: center;
-            width: 50%;
-          }
-
-          .pro-img {
-            width: auto;
-            height: 80px;
-            margin-bottom: 50px;
-          }
-
-          .find {
-            margin-left: 5%;
-          }
+        width: 22%;
+        @media(max-width: 1200px){
+          width: 30%;
+        }
+        @media(max-width: 900px){
+          width: 51%;
+          margin: 25px 0;
+        }
+        @media(max-width: 600px){
+          width: 90%;
+        }
+        .pro-txt{
+          font-size: 19.553px;
+          font-family: "Helvetica Neue";
+          color: rgb(74, 74, 74);
+          line-height: 1.2;
+          text-align: center;
+          width: 50%;
+        }
+        .pro-img{
+          max-height: 70px;
+          width: auto;
+          margin-bottom: 30px;
+        }
+        .find{
+          margin-left: 5%;
         }
       }
     }
-
     .c-progress {
       margin-top: 100px;
       transform: skewX(-45deg);
@@ -862,8 +919,10 @@
       width: 80%;
       height: 50px;
       background-color: #FFFFFF;
-      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.25), 0 10px 10px rgba(0, 0, 0, 0.22);
-
+      box-shadow: 0 14px 28px rgba(0,0,0,0.25), 0 10px 10px rgba(0,0,0,0.22);
+      @media(max-width: 600px){
+        height: 30px;
+      }
       &__bar {
         position: absolute;
         top: 0;
@@ -876,39 +935,7 @@
       }
     }
 
-    @media(max-width: 1250px) {
-      overflow: hidden;
-      height: 900px;
-      width: 100%;
-      img:not(.pro-img) {
-        height: 100%;
-        width: auto;
-        position: absolute;
-        max-width: unset;
-      }
-      .ensure__inner {
-        position: relative;
-        height: 100%;
-        top: 0;
-        padding-top: 100px;
-
-        .ensure__pros {
-          flex-wrap: wrap;
-
-          .ensure__pros-pro {
-            width: 30%;
-            margin-top: 25px;
-            margin-bottom: 25px;
-
-            .pro-img {
-              margin-bottom: 30px;
-            }
-          }
-        }
-      }
-    }
     @media(max-width: 700px) {
-      height: 1100px;
       .ensure__inner {
         .ensure__pros {
           .ensure__pros-pro {
@@ -918,7 +945,6 @@
       }
     }
     @media(max-width: 640px) {
-      height: 1350px;
       .ensure__inner {
         .ensure__pros {
           margin-top: 50px;

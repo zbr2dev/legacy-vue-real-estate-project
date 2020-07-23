@@ -5,7 +5,8 @@
       v-model="activeItem"
       color="#FFFFFF"
       text-color="#707070"
-      active-text-color="#000000">
+      active-text-color="#000000"
+  class="navbar-lower">
     <div slot="title">
       <vs-navbar-title>
         <router-link to="./sellers">
@@ -14,10 +15,10 @@
       </vs-navbar-title>
     </div>
     <vs-navbar-item index="0">
-      <router-link to="./faq">Investors</router-link>
+      <router-link to="./investors">Investors</router-link>
     </vs-navbar-item>
     <vs-navbar-item index="1">
-      <router-link to="./devs">Sellers</router-link>
+      <router-link to="./sellers">Sellers</router-link>
     </vs-navbar-item>
     <vs-navbar-item index="2">
       <router-link to="./support">Company</router-link>
@@ -45,17 +46,17 @@
   }
 </script>
 
-<style lang="scss" scoped>
-  .vs-navbar{
+<style lang="scss">
+  .navbar-lower{
     padding-left: 10%;
     padding-right: 10%;
     padding-top: 20px;
     padding-bottom: 20px;
   }
-  .vs-navbar a{
+  .navbar-lower a{
     color: inherit;
   }
-  .vs-navbar a:hover{
+  .navbar-lower a:hover{
     color: inherit;
   }
   .vs-navbar--title{
@@ -82,13 +83,13 @@
     font-weight: 300;
   }
   @media(max-width:1400px){
-    .vs-navbar{
+    .navbar-lower{
       padding-left: 5%;
       padding-right: 5%;
     }
   }
   @media(max-width:1250px){
-    .vs-navbar{
+    .navbar-lower{
       padding-left: 2%;
       padding-right: 2%;
     }
@@ -102,7 +103,7 @@
     }
   }
   @media(max-width:1150px){
-    .vs-navbar{
+    .navbar-lower{
       padding-left: 1%;
       padding-right: 1%;
     }
@@ -117,7 +118,7 @@
     }
   }
   @media(max-width: 1024px){
-    .vs-navbar{
+    .navbar-lower{
       padding-left: 2%;
       padding-right: 2%;
     }
@@ -134,7 +135,15 @@
       padding: 10px 8px;
     }
   }
-
+  .navbar-lower{
+  .vs-navbar--header{
+  @media (max-width: 800px){
+    .vs-navbar--btn-responsive{
+      visibility: hidden;
+    }
+  }
+  }
+  }
   .logo{
     width: 100%;
     height: auto;

@@ -1614,6 +1614,9 @@ export default {
         if(this.repairsFormatted % 1 == 0 || (this.repairsFormatted * 10) % 1 == 0) {
             this.repairsFormatted = this.repairs * 100;
         } else this.repairsFormatted = this.repairs;
+        console.log(this.deal.building.city);
+        console.log(this.deal.building.state);
+        console.log(this.deal.building.addres);
     },
     async requestAccess() {
       let userName = "";

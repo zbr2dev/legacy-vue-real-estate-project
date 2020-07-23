@@ -1,6 +1,6 @@
 <template>
   <div class="sellers">
-    <login-nav-new :activeItem="1"></login-nav-new>
+    <login-nav-new :activeItem="0"></login-nav-new>
     <div class="hero">
       <img class="hero__img" src="../../../public/ipad.png">
       <div class="hero__cta hero__text">
@@ -27,7 +27,7 @@
 
     <div class="about">
       <div class="about__row justify-end">
-        <div class="row--left flex flex-col justify-center order-2 xl:order-1 row--text">
+        <div class="row--left flex flex-col justify-center order-2 xl:order-first row--text">
           <p class="row-text--upper">Kickstart Your Gains from Day 1</p>
           <p class="row-text--lower">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor
             incididunt ut labore et dolore magna aliqua. Quis ipsum suspendisse ultrices gravida. Risus commodo viverra
@@ -56,7 +56,7 @@
         </div>
       </div>
       <div class="about__row ">
-        <div class="row--left order-2 xl:order-1 row--text">
+        <div class="row--left order-2 xl:order-first row--text">
           <p class="row-text--upper">Project Investment Performance With Easy To Use Tools</p>
           <p class="row-text--lower">Quickly simulate investment returns by adjusting deposit, rental income and
             appreciation assumptions. All deals are displayed through an investor lens helping you quickly ascertain
@@ -655,7 +655,9 @@
       justify-content: space-between;
       width: 72%;
       margin-top: 20px;
-
+      @media(max-width: 1024px){
+        margin-top: 0;
+      }
       .flow__lower-card {
         display: flex;
         position: relative;
@@ -823,8 +825,10 @@
         display: flex;
         justify-content: space-between;
         width: 83%;
-        margin-top: 150px;
-
+        margin-top: 15%;
+        @media(max-width: 1400px){
+        margin-top: 10%;
+      }
         .ensure__pros-pro {
           display: flex;
           flex-direction: column;
