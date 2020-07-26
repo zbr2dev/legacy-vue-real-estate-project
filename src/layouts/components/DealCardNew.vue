@@ -164,7 +164,7 @@
                 dollarValuesInitial: 0,
                 localDollarValues: 0,
                 downPayment: 100,
-                holdPeriod: 5,
+                holdPeriod: 30,
                 vacancy: 0,
                 starStyle: {
                     fullStarColor: "#ed8a19",
@@ -252,14 +252,14 @@
                 buffer_address = buffer_address.replace(/\./g,"");
                 buffer_city = buffer_city.replace(/ /g,"+");
                 buffer_state = buffer_state.replace(/ /g,"+");
-              console.log(buffer_address);
-              console.log(buffer_city);
-              console.log(buffer_state);
+              // ////console.log(buffer_address);
+              // ////console.log(buffer_city);
+              // ////console.log(buffer_state);
               this.mapUrl += "https://maps.googleapis.com/maps/api/staticmap?center=";
               this.mapUrl += (buffer_address + ',' + buffer_city + ',' + buffer_state);
               this.mapUrl += "&zoom=14&size=400x400&key=AIzaSyAnWJGsQaK0z0tQyLPKeuWHifPTmhR8zcI";
               this.urlFormed = true;
-              console.log(this.mapUrl);
+              // ////console.log(this.mapUrl);
             },
             async checkLeads() {
                 let buffer = await API.graphql(
@@ -274,18 +274,18 @@
                     })
                 );
                 let leadsArray = []
-                //console.log(buffer);
+                //////console.log(buffer);
                 if(buffer.data.listLeads.items.length > 0){
-                    ////console.log(buffer.data);
+                    ////////console.log(buffer.data);
                     this.found = true;
                     leadsArray = buffer.data.listLeads.items;
-                    //console.log("LOL WHAT :)))")
-                    ////console.log(this.deal.updatedAt);
+                    //////console.log("LOL WHAT :)))")
+                    ////////console.log(this.deal.updatedAt);
                     leadsArray.sort(this.dynamicSort("-createdAt"));
-                    ////console.log(this.leadObject);
+                    ////////console.log(this.leadObject);
                     this.leadObject = leadsArray[0];
-                    ////console.log(this.leadObject);
-                    ////console.log(leadsArray);
+                    ////////console.log(this.leadObject);
+                    ////////console.log(leadsArray);
                 }
             },
         dynamicSort(property) {
@@ -328,7 +328,7 @@
                         " " +
                         this.$store.state.userObject.lastName;
                 else userName = "John Doe";
-                // //console.log(this.$store.state.userObject.firstName);
+                // //////console.log(this.$store.state.userObject.firstName);
                 let request = {
                     user: this.$store.state.userObject.id,
                     accessRequestDealId: id,
@@ -371,35 +371,35 @@
                     if(item.unit != undefined){
                         sf = sf + (item.unit.squareFootage * item.quantity);
                         mp = mp + (item.unit.price * item.quantity);
-                        //console.log(mp);
-                        //console.log(item);
+                        //////console.log(mp);
+                        //////console.log(item);
                     }
                 });
                 let dv = this.deal.dollarValues;
                 this.dollarValuesInitial = dv.toFixed(2);
-                ////console.log(typeof(this.dollarValuesInitial))
+                ////////console.log(typeof(this.dollarValuesInitial))
                 this.localDollarValues = this.deal.dollarValues / 100000;
                 this.totalSF = sf;
                 this.marketPrice = mp;
-                //console.log(mp);
-                ////console.log(this.deal.createdDate);
+                //////console.log(mp);
+                ////////console.log(this.deal.createdDate);
                 this.estRent = this.deal.rentalAssumptions * 12;
                 if (this.deal.userAccess == null) {
                     this.deal.userAccess = [1];
                 }
                 if(this.found == true){
-                    //console.log(this.found);
-                    //console.log("HAHAHAHHAHA WTF");
-                    //console.log(this.leadObject);
+                    //////console.log(this.found);
+                    //////console.log("HAHAHAHHAHA WTF");
+                    //////console.log(this.leadObject);
                     this.propertyTax = this.leadObject.propertyTax;
                     this.repairs = this.leadObject.repairs;
                     this.insurance = this.leadObject.insurance;
                     this.management = this.leadObject.management;
-                    //console.log("LOLOLOLOLOLOLOLOLOLOLOLOLOLOLOLO")
+                    //////console.log("LOLOLOLOLOLOLOLOLOLOLOLOLOLOLOLO")
                     this.downPayment = this.leadObject.downPayment;
                     this.localDollarValues = this.leadObject.purchasePrice;
                     this.investmentType = this.leadObject.investmentType;
-                    this.holdPeriod = this.leadObject.holdPeriod;
+                    // this.holdPeriod = this.leadObject.holdPeriod;
                     //this.overrideBid = this.leadObject.manualBid;
                     // //this.manualBid = this.leadObject.offerAmount;
                     this.vacancy = this.leadObject.vacancy;
@@ -414,7 +414,7 @@
                     if(this.leadObject.manualBid == true){
                         this.overrideBid = true;
                         this.manualBid = this.leadObject.bidAmount;
-                        //console.log(this.manualBid);
+                        //////console.log(this.manualBid);
                     }
 
                 }
@@ -430,8 +430,8 @@
                 if(this.repairsFormatted % 1 == 0 || (this.repairsFormatted * 10) % 1 == 0) {
                     this.repairsFormatted = this.repairs * 100;
                 } else this.repairsFormatted = this.repairs;
-                ////console.log(this.deal);
-                ////console.log("I'm deal");
+                ////////console.log(this.deal);
+                ////////console.log("I'm deal");
                 this.loaded = true;
             },
         follow() {
@@ -451,12 +451,81 @@
                     await API.graphql(
                         graphqlOperation(updateUser, { input: updateFavorites })
                     );
+                    let discountedPrice = this.$store.state.favoritesDealPrice + this.deal.dollarValues;
+                    let marketPriceModify = this.$store.state.favoritesMarketPrice + (this.marketPrice);
+                    let favoritesQuantity = this.$store.state.favoritesUnitQuantity  + this.unitCount;
+                    let squareFootageModify = this.$store.state.favoritesSquareFootage + this.totalSF;
+                    this.$store.commit('setFavoritesDealPrice', discountedPrice);
+                    this.$store.commit('setFavoritesMarketPrice', marketPriceModify);
+                    this.$store.commit('setFavoritesQuantity', favoritesQuantity);
+                    this.$store.commit('setFavoritesSquareFootage', squareFootageModify);
+                    let lineChartAppreciationAddToGraph = [];
+                    for(let i=0;i<this.pMonths;i++){
+                        ////////console.log(this.marketPrice);
+                        lineChartAppreciationAddToGraph.push(Math.floor((this.marketPrice * (Math.pow((1+ (this.projectedAppreciation / 100)), ((i+1) / 12)))) - this.marketPrice))
+                        // //////console.log(lineChartAppreciation);
+                        if(i == this.pMonths - 1){
+                            let appreciationArray = this.$store.state.lineDataAppreciation;
+                            appreciationArray = appreciationArray.map((a, i) => {a + lineChartAppreciationAddToGraph[i]});
+                            this.$store.commit('setLineDataAppreciation', [0]);
+                            this.$store.commit('setLineDataAppreciation', appreciationArray);
+                        }
+                    }
+
+
+                    //this.$store.commit('setLineDataAppreciation', [0]);
+                    //console.log(this.$store.state.lineDataAppreciation);
+                    //console.log(this.$store.state);
+                    //this.$store.commit('setLineDataAppreciation', appreciationArray);
+                    //console.log(this.$store.state.lineDataAppreciation);
                 } else {
                     updateFavorites.favorites = updateFavorites.favorites.filter(
                         item => item !== id
                     );
                     this.$store.commit("deleteUserFav", id);
+                    let lineChartAppreciation = [];
+                    for(let i=0;i<this.pMonths;i++){
+                        ////////console.log(this.marketPrice);
+                        lineChartAppreciation.push(-Math.floor((this.marketPrice * (Math.pow((1+ (this.projectedAppreciation / 100)), ((i+1) / 12)))) - this.marketPrice))
+                        // //////console.log(lineChartAppreciation);
+                    }
+                    //////////console.log(this.lineChart.appreciation);
+                    this.$emit('appreciation',lineChartAppreciation);
+                    let lineChartNoi = [];
+                    lineChartNoi[0] = this.noi / 12;
+                    let counter = 1;
+                    for(let i=1;i<this.pMonths;i++){
+                        lineChartNoi.push(Math.floor((this.noi / 12) + lineChartNoi[i-1]));
+                        // console.log(lineChartNoi);
+                        counter++;
+                        if(counter == this.pMonths - 1){
+                            for(let j=0;j<this.pMonths;j++){
+                                lineChartNoi[j] = 0 - lineChartNoi[j];
+                                console.log(j);
+                                console.log(this.pMonths);
+                                if(j == this.pMonths - 1){
+                                    this.$emit('noi',lineChartNoi);
+                                    console.log("dss");
+                                }
+                                // console.log(lineChartNoi);
+                            }
+                        }
+                    }
+
+                    ////console.log(lineChartNoi)
+                    this.$emit('discount',-this.deal.discount);
+                    let discountedPrice = this.$store.state.favoritesDealPrice - this.deal.dollarValues;
+                    let marketPriceModify = this.$store.state.favoritesMarketPrice - (this.marketPrice);
+                    let favoritesQuantity = this.$store.state.favoritesUnitQuantity  - this.unitCount;
+                    let squareFootageModify = this.$store.state.favoritesSquareFootage - this.totalSF;
+                    this.$store.commit('setFavoritesDealPrice', discountedPrice);
+                    this.$store.commit('setFavoritesMarketPrice', marketPriceModify);
+                    this.$store.commit('setFavoritesQuantity', favoritesQuantity);
+                    this.$store.commit('setFavoritesSquareFootage', squareFootageModify);
+                    // let returnParent = -(this.allAppreciation + this.allCashFlow);
+                    // this.$emit('totalReturn', returnParent);
                     this.$emit("unFav");
+
                     await API.graphql(
                         graphqlOperation(updateUser, { input: updateFavorites })
                     );
@@ -468,12 +537,12 @@
                 //     this.deal.unitNumbers.items.length > 0
                 // ) {
                 //     let dealImages = this.deal.unitNumbers.items;
-                //     ////console.log(dealImages);
+                //     ////////console.log(dealImages);
                 //     for (let i = 0; i < dealImages.length; i++) {
                 //         if (dealImages[i].images.length > 0) {
                 //             Storage.get(dealImages[i].images[0]).then(result => {
                 //                 this.titleImage = result;
-                //                 ////console.log(this.titleImage);
+                //                 ////////console.log(this.titleImage);
                 //             });
                 //         }
                 //     }
@@ -481,7 +550,7 @@
                 if(this.deal.building.images != null && this.deal.building.images.length > 0){
                     Storage.get(this.deal.building.images[0]).then(result => {
                         this.titleImage = result;
-                        console.log(result);
+                        ////console.log(result);
                     })
                 }
             },
@@ -492,6 +561,7 @@
                     lineChartNoi.push(Math.floor((this.noi / 12) + lineChartNoi[i-1]));
                 }
                 this.$emit('noi',lineChartNoi);
+                ////console.log(lineChartNoi)
                 return lineChartNoi;
             },
             graphValuesDiscount() {
@@ -501,19 +571,23 @@
             graphValuesAppreciation() {
                 let lineChartAppreciation = [];
                 for(let i=0;i<this.pMonths;i++){
-                    ////console.log(this.marketPrice);
+                    ////////console.log(this.marketPrice);
                     lineChartAppreciation.push(Math.floor((this.marketPrice * (Math.pow((1+ (this.projectedAppreciation / 100)), ((i+1) / 12)))) - this.marketPrice))
-                    // //console.log(lineChartAppreciation);
+                    // //////console.log(lineChartAppreciation);
                 }
-                //////console.log(this.lineChart.appreciation);
+                //////////console.log(this.lineChart.appreciation);
                 this.$emit('appreciation',lineChartAppreciation);
+                // let appreciationArray = this.$store.state.lineDataAppreciation;
+                // appreciationArray = appreciationArray.map((a, i) => a + lineChartAppreciation[i]);
+                // this.$store.commit('setLineDataAppreciation', this.appreciationArray);
+                //this.$store.commit('setDoughnutDataAppreciation', this.appreciationArray[59]);
                 return lineChartAppreciation;
             }
         },
         computed: {
 
         windowWidth() {
-            console.log(this.$store.state.windowWidth);
+            ////console.log(this.$store.state.windowWidth);
             return this.$store.state.windowWidth;
         },
             totalReturn() {
@@ -522,23 +596,23 @@
                     Math.pow(1 + this.projectedAppreciation / 100, this.holdPeriod))
             },
             loanAmount() {
-                ////console.log((this.deal.dollarValues - this.bidAmount).toLocaleString("en-US", {style: "currency", currency: "USD"}));
+                ////////console.log((this.deal.dollarValues - this.bidAmount).toLocaleString("en-US", {style: "currency", currency: "USD"}));
                 return (this.deal.dollarValues - this.bidAmount).toFixed(2);
             },
             loanTerm() {
-                ////console.log(this.term * 12);
+                ////////console.log(this.term * 12);
                 return this.term * 12;
             },
             pMonths() {
-                ////console.log(this.holdPeriod * 12);
+                ////////console.log(this.holdPeriod * 12);
                 return this.holdPeriod * 12;
             },
             monthlyRate() {
-                ////console.log(this.interestRate / 12);
+                ////////console.log(this.interestRate / 12);
                 return this.interestRate / 12;
             },
             debtService() {
-                ////console.log(this.loanAmount * ((this.monthlyRate * Math.pow((1 + this.monthlyRate), this.loanTerm)) / ((Math.pow((1 + this.monthlyRate), this.loanTerm) - 1) * this.pMonths)))
+                ////////console.log(this.loanAmount * ((this.monthlyRate * Math.pow((1 + this.monthlyRate), this.loanTerm)) / ((Math.pow((1 + this.monthlyRate), this.loanTerm) - 1) * this.pMonths)))
                 return (
                     this.loanAmount *
                     ((this.monthlyRate * Math.pow(1 + this.monthlyRate, this.loanTerm)) /
@@ -547,7 +621,7 @@
                 );
             },
             monthlyPayment() {
-                ////console.log(this.loanAmount * ((this.monthlyRate * (1 + this.monthlyRate) * this.pMonths) / (((1 + this.monthlyRate) * this.pMonths) - 1)));
+                ////////console.log(this.loanAmount * ((this.monthlyRate * (1 + this.monthlyRate) * this.pMonths) / (((1 + this.monthlyRate) * this.pMonths) - 1)));
                 return (
                     this.loanAmount *
                     ((this.monthlyRate * (1 + this.monthlyRate) * this.pMonths) /
@@ -555,7 +629,7 @@
                 );
             },
             balanceAfterN() {
-                ////console.log(this.loanAmount * (Math.pow((1 + this.loanAmount), this.loanTerm) - ((Math.pow((1 + this.monthlyRate), this.pMonths)) / ((Math.pow((1 + this.monthlyRate), this.loanTerm)) - 1))))
+                ////////console.log(this.loanAmount * (Math.pow((1 + this.loanAmount), this.loanTerm) - ((Math.pow((1 + this.monthlyRate), this.pMonths)) / ((Math.pow((1 + this.monthlyRate), this.loanTerm)) - 1))))
                 return (
                     (this.loanAmount *
                         (Math.pow(1 + this.monthlyRate, this.loanTerm) -
@@ -600,8 +674,8 @@
                 }
             },
             noi() {
-                // //console.log(this.rentalIncome);
-                //  //console.log(this.totalOperatingExpenses);
+                // //////console.log(this.rentalIncome);
+                //  //////console.log(this.totalOperatingExpenses);
                 return this.rentalIncome - this.totalOperatingExpenses;
             },
             capRate() {
@@ -616,8 +690,8 @@
                 return this.rentalIncome / (this.unitCount) / 12;
             },
             rentPerSF() {
-                ////console.log(this.moRentUnit);
-                ////console.log(this.totalSF / (this.unitCount))
+                ////////console.log(this.moRentUnit);
+                ////////console.log(this.totalSF / (this.unitCount))
                 return (
                     this.moRentUnit / (this.totalSF / (this.unitCount))
                 );
@@ -641,6 +715,7 @@
                 return this.noi;
             },
             allCashFlow() {
+            ////console.log(this.holdPeriod);
                 return this.noi * this.holdPeriod;
             },
             allAppreciation() {
@@ -704,7 +779,7 @@
                 this.deal.units.items.forEach( (unit) => {
                     counter += unit.quantity;
                 })
-                ////console.log(counter);
+                ////////console.log(counter);
                 return counter;
             }
         },
@@ -718,13 +793,13 @@
               }
             },
             customRent: function() {
-                ////console.log(this.customRent);
+                ////////console.log(this.customRent);
                 let buffer = this.customRent;
                 buffer = buffer.replace(/,/g, "");
                 buffer = buffer.replace(/\$/g, "");
                 buffer = parseFloat(buffer);
                 this.customRentFormatted = buffer;
-                ////console.log(buffer);
+                ////////console.log(buffer);
             },
             downPayment: function() {
                 this.deal.dollarValues = this.localDollarValues * 100000;

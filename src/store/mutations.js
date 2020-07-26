@@ -65,6 +65,39 @@ const mutations = {
   updateUserIgnore(state,val){
     state.userObject.ignoreDeals = val;
   },
+  setLineDataDiscount(state, val){
+    state.lineDataDiscount = val;
+  },
+  setLineDataNoi(state, val){
+    state.lineDataNoi = val;
+  },
+  setLineDataLabels(state, val){
+    state.lineDataLabels = val;
+  },
+  setLineDataAppreciation(state, val){
+    state.lineDataAppreciation = val;
+  },
+  setDoughnutDataDiscount(state, val){
+    state.doughnutDataDiscount = val;
+  },
+  setDoughnutDataNoi(state, val){
+    state.doughnutDataNoi = val;
+  },
+  setDoughnutDataAppreciation(state, val){
+    state.doughnutDataAppreciation = val;
+  },
+  setFavoritesSquareFootage(state, val){
+    state.favoritesSquareFootage = val;
+  },
+  setFavoritesQuantity(state, val){
+    state.favoritesUnitQuantity = val;
+  },
+  setFavoritesMarketPrice(state, val){
+    state.favoritesMarketPrice = val;
+  },
+  setFavoritesDealPrice(state, val){
+    state.favoritesDealPrice = val;
+  },
 
 
   // VxAutoSuggest

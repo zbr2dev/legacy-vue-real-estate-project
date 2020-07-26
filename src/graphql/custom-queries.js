@@ -2547,6 +2547,7 @@ export const getDealGraph = /* GraphQL */ `
           bath
           price
           squareFootage
+          dealPrice
           }
         }
         nextToken

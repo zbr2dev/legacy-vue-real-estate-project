@@ -41,27 +41,27 @@
             :navbarColor="navbarColor"/>
       </template>
       <!-- /Navbar -->
-<!--      <div class="main-nav" v-if="mainNav && windowWidth >= 1024">-->
-<!--        <div class="nav-section items-center">-->
-<!--          <router-link :to="{name: 'dashboard'}" v-bind:class="{ active: isDashboard }" v-show="!detailedView">-->
-<!--            Dashboard-->
-<!--          </router-link>-->
-<!--          <vs-dropdown class="ml-4" v-show="detailedView" vs-trigger-click>-->
-<!--            <feather-icon class="cursor-pointer" icon="MenuIcon" v-show="detailedView"/>-->
-<!--            <vs-dropdown-menu class="back">-->
-<!--              <vs-dropdown-item>-->
-<!--                <router-link :to="{name: 'dashboard'}">Dashboard</router-link>-->
-<!--              </vs-dropdown-item>-->
-<!--            </vs-dropdown-menu>-->
-<!--          </vs-dropdown>-->
-<!--          <router-link :to="{name: 'deals'}" v-bind:class="{active: isDeals}">Deals</router-link>-->
-<!--          <span class="text-2xl" v-show="detailedView">CND-4201</span>-->
-<!--        </div>-->
-<!--        <div class="nav-section">-->
-<!--          <router-link :to="{name: 'favorites'}" v-bind:class="{active: isFavorites}">Favorites</router-link>-->
-<!--          <router-link :to="{name: 'my-deals'}" v-bind:class="{active: isMyDeals}">My Deals</router-link>-->
-<!--        </div>-->
-<!--      </div>-->
+      <!--      <div class="main-nav" v-if="mainNav && windowWidth >= 1024">-->
+      <!--        <div class="nav-section items-center">-->
+      <!--          <router-link :to="{name: 'dashboard'}" v-bind:class="{ active: isDashboard }" v-show="!detailedView">-->
+      <!--            Dashboard-->
+      <!--          </router-link>-->
+      <!--          <vs-dropdown class="ml-4" v-show="detailedView" vs-trigger-click>-->
+      <!--            <feather-icon class="cursor-pointer" icon="MenuIcon" v-show="detailedView"/>-->
+      <!--            <vs-dropdown-menu class="back">-->
+      <!--              <vs-dropdown-item>-->
+      <!--                <router-link :to="{name: 'dashboard'}">Dashboard</router-link>-->
+      <!--              </vs-dropdown-item>-->
+      <!--            </vs-dropdown-menu>-->
+      <!--          </vs-dropdown>-->
+      <!--          <router-link :to="{name: 'deals'}" v-bind:class="{active: isDeals}">Deals</router-link>-->
+      <!--          <span class="text-2xl" v-show="detailedView">CND-4201</span>-->
+      <!--        </div>-->
+      <!--        <div class="nav-section">-->
+      <!--          <router-link :to="{name: 'favorites'}" v-bind:class="{active: isFavorites}">Favorites</router-link>-->
+      <!--          <router-link :to="{name: 'my-deals'}" v-bind:class="{active: isMyDeals}">My Deals</router-link>-->
+      <!--        </div>-->
+      <!--      </div>-->
       <div class="content-wrapper">
 
         <div class="router-view">
@@ -112,7 +112,197 @@
             </transition>
 
             <div class="content-area__content">
+              <div class="chart-section" v-if="(isDashboard || isFavorites || isMyDeals) && this.$store.state.lineDataNoi[0] != 0">
+                <div class="chart-left">
+                  <div class="chart-header">
+                    <div class="chart-tabs">
+                      <span>All</span>
+                      <span>Favorites</span>
+                      <span>My Deals</span>
+                    </div>
+                    <div class="chart-appreciation-switch">
+                      <div class="appreciation-text-wrapper">
+                        <span class="appreciation-text">{{activePeriod}} Year Appreciation</span>
+                      </div>
+                      <div class="buttons">
+                        <vs-button :color="activePeriod == 5 ? '#FFFFFF' : '#009245'" :text-color="activePeriod == 5 ? '#000000' : '#FFFFFF' "
+                                   @click="setLabelsLength(5)">5 Yrs
+                        </vs-button>
+                        <vs-button :color="activePeriod == 10 ? '#FFFFFF' : '#009245'" :text-color="activePeriod == 10 ? '#000000' : '#FFFFFF' "
+                                   @click="setLabelsLength(10)">10 Yrs
+                        </vs-button>
+                        <vs-button :color="activePeriod == 20 ? '#FFFFFF' : '#009245'" :text-color="activePeriod == 20 ? '#000000' : '#FFFFFF' "
+                                   @click="setLabelsLength(20)">20 Yrs
+                        </vs-button>
+                        <vs-button :color="activePeriod == 30 ? '#FFFFFF' : '#009245'" :text-color="activePeriod == 30 ? '#000000' : '#FFFFFF' "
+                                   @click="setLabelsLength(30)">30 Yrs
+                        </vs-button>
+                      </div>
+                    </div>
+                    <div class="chart-return-distribution">
+                      <span>Return Distribution</span>
+                    </div>
+                  </div>
+                  <div class="chart-calculations">
 
+
+                    <div class="values">
+                      <div class="key-value">
+              <span class="key">
+                TOTAL SQ. FT.
+              </span>
+                        <span class="value">
+                {{$store.state.favoritesSquareFootage.toLocaleString("en")}}
+              </span>
+                      </div>
+                      <div class="key-value">
+              <span class="key">
+                #OF UNITS
+              </span>
+                        <span class="value">
+                {{$store.state.favoritesUnitQuantity.toLocaleString("en")}}
+              </span>
+                      </div>
+                      <div class="key-value">
+              <span class="key">
+                MARKET PRICE
+              </span>
+                        <span class="value">
+                {{$store.state.favoritesMarketPrice.toLocaleString("en-US", {
+          style: "currency",
+          currency: "USD",
+              minimumFractionDigits: 0,
+    maximumFractionDigits: 0,
+          })}}
+              </span>
+                      </div>
+                      <div class="key-value">
+              <span class="key">
+                MARKET PRICE (SQ. FT.)
+              </span>
+                        <span class="value">
+                {{($store.state.favoritesMarketPrice / $store.state.favoritesSquareFootage).toLocaleString("en-US", {
+          style: "currency",
+          currency: "USD",
+              minimumFractionDigits: 0,
+    maximumFractionDigits: 2,
+          })}}/sq.ft.
+              </span>
+                      </div>
+                      <div class="key-value">
+              <span class="key">
+                DEAL PRICE
+              </span>
+                        <span class="value">
+                {{$store.state.favoritesDealPrice.toLocaleString("en-US", {
+          style: "currency",
+          currency: "USD",
+              minimumFractionDigits: 0,
+    maximumFractionDigits: 0,
+          })}}
+              </span>
+                      </div>
+                      <div class="key-value">
+              <span class="key">
+                DEAL PRICE (SQ. FT.)
+              </span>
+                        <span class="value">
+                {{($store.state.favoritesDealPrice / $store.state.favoritesSquareFootage).toLocaleString("en-US", {
+          style: "currency",
+          currency: "USD",
+              minimumFractionDigits: 0,
+    maximumFractionDigits: 2,
+          })}}/sq.ft.
+              </span>
+                      </div>
+                      <vs-divider></vs-divider>
+                      <div class="key-value">
+              <span class="key">
+                {{activePeriod}} YR SELLING PRICE
+              </span>
+                        <span class="value">
+                $4,070,830
+              </span>
+                      </div>
+                      <div class="key-value">
+              <span class="key">
+                {{activePeriod}} YR SELLING PRICE
+              </span>
+                        <span class="value">
+                $1,200/sq.ft.
+              </span>
+                      </div>
+                    </div>
+                    <div class="line-chart flex items-center justify-center" :key="counter">
+                      <stacked-chart :chartdata="lineData" :options="optionsLines"
+                                     class="h-full w-full" :key="this.$store.state.lineDataLabels.length"></stacked-chart>
+                    </div>
+                    <div class="doughnut-chart flex items-center justify-center">
+                      <doughnut-chart :chartdata="chartDataAll" :options="options" class="w-full" :key="this.$store.state.lineDataLabels.length"></doughnut-chart>
+                    </div>
+                  </div>
+                </div>
+                <div class="chart-right">
+                  <div class="right-header">
+                    <span>Investment Returns</span>
+                  </div>
+                  <div class="values">
+                    <div class="key-value border-left border-left-yellow">
+          <span class="key">
+            DAY 1 GAIN DUE TO DISCOUNT
+          </span>
+                      <span class="value">
+            {{$store.state.lineDataDiscount[(activePeriod * 12) - 1].toLocaleString("en-US", {
+          style: "currency",
+          currency: "USD",
+              minimumFractionDigits: 0,
+    maximumFractionDigits: 0,
+          })}}
+          </span>
+                    </div>
+                    <div class="key-value border-left border-left-blue">
+          <span class="key">
+            {{activePeriod}} YR APPRECIATION FROM MARKET
+          </span>
+                      <span class="value">
+            {{$store.state.lineDataAppreciation[(activePeriod * 12) - 1].toLocaleString("en-US", {
+          style: "currency",
+          currency: "USD",
+              minimumFractionDigits: 0,
+    maximumFractionDigits: 0,
+          })}}
+          </span>
+                    </div>
+                    <div class="key-value border-left border-left-green" v-if="this.$store.state.lineDataNoi[0] != 0">
+          <span class="key">
+            {{activePeriod}} YR RENTAL CASHFLOW (NOI)
+          </span>
+                      <span class="value">
+            {{$store.state.lineDataNoi[(activePeriod * 12) - 1].toLocaleString("en-US", {
+          style: "currency",
+          currency: "USD",
+              minimumFractionDigits: 0,
+    maximumFractionDigits: 0,
+          })}}
+          </span>
+                    </div>
+                    <vs-divider></vs-divider>
+                    <div class="key-value" v-if="this.$store.state.lineDataNoi[0] != 0">
+          <span class="key">
+            TOTAL RETURN
+          </span>
+                      <span class="value">
+            {{($store.state.lineDataNoi[(activePeriod * 12) - 1] + $store.state.lineDataAppreciation[(activePeriod * 12) - 1] + $store.state.lineDataDiscount[(activePeriod * 12) - 1]).toLocaleString("en-US", {
+          style: "currency",
+          currency: "USD",
+              minimumFractionDigits: 0,
+    maximumFractionDigits: 0,
+          })}}
+          </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
               <back-to-top :right="$vs.rtl ? 'calc(100% - 2.2rem - 38px)' : '30px'" bottom="5%" v-if="!hideScrollToTop"
                            visibleoffset="500">
                 <vs-button class="shadow-lg btn-back-to-top" icon="icon-arrow-up" icon-pack="feather"/>
@@ -140,10 +330,11 @@
     import TheFooter from "@/layouts/components/CondosFooter.vue";
     import themeConfig from "@/../themeConfig.js";
     import {API, graphqlOperation} from "aws-amplify";
-    import {getUser} from "../../graphql/queries";
-    import {getUserNotifications, listDeals} from "../../graphql/custom-queries";
     import {listNotifications} from "../../graphql/queries";
+    import {getUserNotifications} from "../../graphql/custom-queries";
     import {onCreateNotification} from "../../graphql/subscriptions";
+    import DoughnutChart from "../../layouts/components/DoughnutChart.vue";
+    import StackedChart from "../../layouts/components/StackedChart.vue";
 
     export default {
         components: {
@@ -151,6 +342,8 @@
             TheFooter,
             TheNavbarHorizontal,
             TheNavbarVertical,
+            DoughnutChart,
+            StackedChart,
         },
         data() {
             return {
@@ -171,6 +364,110 @@
                 mainNav: this.$route.meta.nav,
                 detailedView: this.$route.meta.detailedView,
                 itemID: this.$route.meta.ID,
+                counter: 0,
+                options: {
+                    tooltips: {
+                        mode: 'label',
+                        callbacks: {
+                            label: function(tooltipItem, data) {
+                                var indice = tooltipItem.index;
+                                return  data.labels[indice] +': '+data.datasets[0].data[indice].toLocaleString("en-US", {
+                                    style: "currency",
+                                    currency: "USD"
+                                });;
+                            }
+                        }
+                    },
+                elements: {
+                    arc: {
+                        borderWidth: 0, // <-- Set this to zero
+                        borderColor:'#333'
+                    }
+                },
+                    legend: {
+                        display: false,
+                    },
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    animation: {
+                        animateRotate: false
+                    }
+                },
+                optionsLines: {
+                    legend: {
+                        display: false,
+                    },
+                    tooltips: {
+                        callbacks: {
+                            label: function (tooltipItem, data) {
+                                var label = data.datasets[tooltipItem.datasetIndex].label || "";
+
+                                if (label) {
+                                    label += ": ";
+                                }
+                                label += tooltipItem.yLabel.toLocaleString("en-US", {
+                                    style: "currency",
+                                    currency: "USD"
+                                });
+                                return label;
+                            }
+                        }
+                    },
+                    responsive: true,
+
+                    maintainAspectRatio: false,
+                    // Can't just just `stacked: true` like the docs say
+                    scales: {
+                        yAxes: [{
+                            stacked: true,
+                        }],
+                        xAxes: [{
+                            ticks: {
+                                suggestedMin: 0,
+                                suggestedMax: 60,
+                            }
+                        }]
+                    },
+                    animation: {
+                        duration: 750,
+                    },
+                },
+                lineData: {
+                    datasets: [{
+                        label: "Discount",
+                        fill: true,
+                        borderCapStyle: "round",
+                        data: this.$store.state.lineDataDiscount.slice(0,60),
+                        backgroundColor: "#00ff00",
+                    }, {
+                        label: "Appreciation",
+                        fill: true,
+                        borderCapStyle: "round",
+                        data: this.$store.state.lineDataAppreciation.slice(0,60),
+                        backgroundColor: "#006f35",
+
+                    }, {
+                        label: "NOI",
+                        fill: true,
+                        borderCapStyle: "round",
+                        data: this.$store.state.lineDataNoi.slice(0,60),
+
+                        backgroundColor: "#fbed20"
+                    }],
+                    labels: this.$store.state.lineDataLabels.slice(0,60),
+                },
+                chartDataAll: {
+                    datasets: [{
+                        data: [10, 20, 30],
+                        backgroundColor: ["#00ff00", "#006f35", "#fbed20"]
+                    }],
+                    labels: [
+                        "Discount",
+                        "Appreciation",
+                        "NOI"
+                    ]
+                },
+                activePeriod: 5,
             };
         },
         watch: {
@@ -185,6 +482,9 @@
                 this.detailedView = this.$route.meta.detailedView;
                 this.itemID = this.$route.meta.ID;
             },
+            "$store.state.lineDataLabels"() {
+              this.counter++;
+            },
             isThemeDark(val) {
                 const color = this.navbarColor == "#fff" && val ? "#10163a" : "#fff";
                 this.updateNavbarColor(color);
@@ -194,6 +494,11 @@
             }
         },
         computed: {
+            setDoughnut() {
+              this.chartDataAll.datasets[0].data[0] = this.$store.state.lineDataDiscount[(this.activePeriod * 12) - 1];
+              this.chartDataAll.datasets[0].data[1] = this.$store.state.lineDataAppreciation[(this.activePeriod * 12) - 1];
+              this.chartDataAll.datasets[0].data[2] = this.$store.state.lineDataNoi[(this.activePeriod * 12) - 1];
+            },
             bodyOverlay() {
                 return this.$store.state.bodyOverlay;
             },
@@ -242,6 +547,35 @@
             }
         },
         methods: {
+            setLabelsLength(holdPeriod){
+                this.activePeriod = holdPeriod;
+                let newArray = new Array(holdPeriod * 12);
+                this.$store.commit('setLineDataLabels', newArray);
+                for (let i = 0; i < (holdPeriod * 12); i++) {
+                    newArray[i] = i + 1;
+                }
+                console.log(newArray);
+                this.$store.commit('setLineDataLabels', newArray);
+                let newObject = this.lineData;
+                newObject.labels = newArray;
+                let newDatasetNoi = this.$store.state.lineDataNoi.slice(0,(holdPeriod * 12));
+                let newDatasetAppreciation = this.$store.state.lineDataAppreciation.slice(0,(holdPeriod * 12));
+                let newDatasetDiscount = this.$store.state.lineDataDiscount.slice(0,(holdPeriod * 12));
+                console.log(newDatasetNoi);
+                newObject.datasets[0].data = newDatasetDiscount;
+                newObject.datasets[1].data = newDatasetAppreciation;
+                newObject.datasets[2].data = newDatasetNoi;
+                this.lineData = {};
+                this.lineData = newObject;
+                // console.log(this.$store.state.lineDataLabels);
+
+                let newDoughnutData = this.chartDataAll;
+                newDoughnutData.datasets[0].data[0] = newObject.datasets[0].data[(holdPeriod * 12) - 1];
+                newDoughnutData.datasets[0].data[1] = newObject.datasets[1].data[(holdPeriod * 12) - 1];
+                newDoughnutData.datasets[0].data[2] = newObject.datasets[2].data[(holdPeriod * 12) - 1];
+                this.chartDataAll = {};
+                this.chartDataAll = newDoughnutData;
+            },
             changeRouteTitle(title) {
                 this.routeTitle = title;
             },
@@ -263,61 +597,61 @@
                 this.$router.push("/login");
             },
             async getUser() {
-              //console.log(this.$store.state.userObject)
+                console.log(this.$store.state.userObject)
                 let currentUser = await API.graphql(graphqlOperation(getUserNotifications, {id: this.$store.state.currentUserID}));
                 currentUser = currentUser.data.getUser;
-                if(currentUser.notifications.items.length > 0){
-                    currentUser.notifications.items.forEach((notification,index) => {
-                        if(notification.deal == null){
-                            currentUser.notifications.items.splice(index,1);
+                if (currentUser.notifications.items.length > 0) {
+                    currentUser.notifications.items.forEach((notification, index) => {
+                        if (notification.deal == null) {
+                            currentUser.notifications.items.splice(index, 1);
                         }
-                        if(currentUser.notificationDenied != true && notification.type == 3){
-                            currentUser.notifications.items.splice(index,1);
+                        if (currentUser.notificationDenied != true && notification.type == 3) {
+                            currentUser.notifications.items.splice(index, 1);
                         }
-                        if(currentUser.notificationGranted != true && notification.type == 2){
-                            currentUser.notifications.items.splice(index,1);
+                        if (currentUser.notificationGranted != true && notification.type == 2) {
+                            currentUser.notifications.items.splice(index, 1);
                         }
-                        if(currentUser.notificationRequests != true && notification.type == 1){
-                            currentUser.notifications.items.splice(index,1);
+                        if (currentUser.notificationRequests != true && notification.type == 1) {
+                            currentUser.notifications.items.splice(index, 1);
                         }
-                    })
+                    });
                 }
 
-                if(currentUser.notificationNew == true) {
+                if (currentUser.notificationNew == true) {
                     let newDealNotifications = await API.graphql(
                         graphqlOperation(listNotifications, {
                             limit: 1000,
                             filter: {
-                                type: { eq: 4 }
+                                type: {eq: 4}
                             }
                         })
                     );
                     newDealNotifications = newDealNotifications.data.listNotifications.items;
                     newDealNotifications.forEach((item) => {
-                        if(this.$store.state.userObject.ignoreDeals == null) this.$store.commit('updateUserIgnore',[]);
-                        if(!this.$store.state.userObject.ignoreDeals.includes(item.id) && item.deal != null){
-                        currentUser.notifications.items.push(item);
+                        if (this.$store.state.userObject.ignoreDeals == null) this.$store.commit("updateUserIgnore", []);
+                        if (!this.$store.state.userObject.ignoreDeals.includes(item.id) && item.deal != null) {
+                            currentUser.notifications.items.push(item);
                         }
                         ////console.log(currentUser);
-                    })
+                    });
                 }
-                if(currentUser.notificationDigest == true) {
+                if (currentUser.notificationDigest == true) {
                     let digestNotifications = await API.graphql(
                         graphqlOperation(listNotifications, {
                             limit: 1000,
                             filter: {
-                                type: { eq: 5 }
+                                type: {eq: 5}
                             }
                         })
                     );
                     digestNotifications = digestNotifications.data.listNotifications.items;
                     digestNotifications.forEach((item) => {
-                        if(this.$store.state.userObject.ignoreDeals == null) this.$store.commit('updateUserIgnore',[]);
-                        if(!this.$store.state.userObject.ignoreDeals.includes(item.id)){
-                        currentUser.notifications.items.push(item);
+                        if (this.$store.state.userObject.ignoreDeals == null) this.$store.commit("updateUserIgnore", []);
+                        if (!this.$store.state.userObject.ignoreDeals.includes(item.id)) {
+                            currentUser.notifications.items.push(item);
                         }
                         ////console.log(currentUser);
-                    })
+                    });
                 }
                 this.$store.commit("setUserObject", currentUser);
                 ////console.log(this.$store.state.userObject);
@@ -326,13 +660,13 @@
                 if (this.$store.state.userObject.accessRequests == null)
                     this.$store.commit("updateUserAccessRequests", 1);
                 ////console.log("I'm here :))")
-                if(this.$store.state.userObject.configured === false) this.$router.push('../../../edit-profile/initial');
+                if (this.$store.state.userObject.configured === false) this.$router.push("../../../edit-profile/initial");
 
             },
             async checkNotifications() {
-              let notifications = await API.graphql(graphqlOperation(getUserNotifications, {id: this.$store.state.userObject.id}));
-              this.$store.commit('setUserObject', notifications.data.getUser);
-              //console.log(this.$store.state.userObject);
+                let notifications = await API.graphql(graphqlOperation(getUserNotifications, {id: this.$store.state.userObject.id}));
+                this.$store.commit("setUserObject", notifications.data.getUser);
+                //console.log(this.$store.state.userObject);
             }
         },
         created() {
@@ -349,15 +683,17 @@
                     this.getUser();
                 }
             });
+            this.setLabelsLength(this.activePeriod);
         },
         beforeUpdate() {
-          this.getUser();
+            this.getUser();
+            // this.setLabelsLength(this.activePeriod);
         },
     };
 
 </script>
 
-<style>
+<style lang="scss">
   #app {
     background-color: #FFFFFF;
   }
@@ -411,6 +747,7 @@
     color: #707070;
     font-weight: 300;
   }
+
   @media (min-width: 1024px) {
     .content-wrapper .router-view .router-content {
 
@@ -434,5 +771,299 @@
   .vs-component .vs-dropdown--item a {
     font-size: 20px;
     color: #707070;
+  }
+  .chart-section {
+    width: 100%;
+    display: flex;
+    border-radius: 15px;
+    overflow: hidden;
+  @media(max-width: 1260px){
+    flex-direction: column;
+  }
+  .chart-left {
+    width: 85%;
+    background-color: #009b3a;
+    padding: 15px;
+  @media(max-width: 1260px){
+    width: 100%
+  }
+
+  .chart-header {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  .chart-tabs {
+    width: 25%;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+  @media(max-width: 1024px){
+    width: 40%;
+  }
+  @media(max-width: 700px){
+    width: 100%;
+  }
+  @media(max-width: 400px){
+    justify-content: space-around;
+    margin-bottom: 10px;
+  }
+  span{
+    margin-right: 5%;
+    font-size: 22px;
+    color: #006225;
+  @media(max-width: 1370px){
+    font-size: 18px;
+  }
+  @media(max-width: 400px){
+    margin-right: 0;
+  }
+  }
+  }
+
+  .chart-appreciation-switch {
+    width: 45%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  @media(max-width: 1024px){
+    width: 60%;
+  }
+  @media(max-width: 700px){
+    width: 100%;
+  }
+  @media(max-width: 400px){
+    flex-wrap: wrap;
+  }
+  }
+  @media(max-width: 400px){
+    .appreciation-text-wrapper{
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+  }
+  .appreciation-text{
+    font-size: 22px;
+    color: #FFFFFF;
+  @media(max-width: 1370px){
+    font-size: 18px;
+  }
+
+  @media(max-width: 550px){
+    font-size: 13px;
+  }
+  }
+  .chart-return-distribution {
+    width: 25%;
+    display: flex;
+    align-items: center;
+  @media(max-width: 1024px){
+    display: none;
+    width: unset;
+  }
+  span{
+    font-size: 22px;
+    color: #FFFFFF;
+  @media(max-width: 1370px){
+    font-size: 18px;
+  }
+  }
+  }
+  div {
+  .vs-button{
+    margin-left: 10px;
+  }
+  }
+  .buttons{
+  @media(max-width: 1790px){
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    width: 50%;
+    .vs-button{
+      width: 40%;
+      margin: 5px;
+    }
+    .vs-button:not(.vs-radius):not(.includeIconOnly):not(.small):not(.large){
+      padding: .75rem 1rem;
+    }
+  }
+  @media(max-width: 550px){
+    width: 60%;
+  }
+  @media(max-width: 400px){
+    width: 100%;
+    justify-content: space-around;
+  }
+  }
+  }
+
+  .chart-calculations {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  .values {
+    width: 25%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: space-around;
+  @media(max-width: 1024px){
+    width: 40%;
+  }
+  @media(max-width: 700px){
+    width: 100%;
+  }
+  .vs-divider{
+    margin: 7px 0;
+  }
+  .key-value{
+    width: 45%;
+    min-width: 140px;
+    display: flex;
+    flex-direction: column;
+    margin-top: 5px;
+    margin-bottom: 5px;
+
+  .key{
+    color: #FFFFFF;
+    font-size: 11px;
+  }
+  .value{
+    color: #FFFFFF;
+    font-size: 23px;
+    font-family : Helvetica Neue;
+    font-weight : bold;
+  }
+  }
+  }
+
+  .line-chart {
+    width: 45%;
+  @media(max-width: 1024px){
+    width: 60%;
+  }
+  @media(max-width: 700px){
+    width: 100%;
+  }
+  }
+
+  .doughnut-chart {
+    width: 25%;
+  @media(max-width: 1024px){
+    width: 100%;
+    padding: 0 15% 0 15%;
+    margin: 20px 0 20px 0;
+  }
+  }
+  }
+  }
+
+  .chart-right {
+    padding: 15px;
+    width: 15%;
+    background-color: #008938;
+  @media(max-width: 1260px){
+    width: 100%
+  }
+  .right-header{
+    width: 100%;
+    display: flex;
+    margin-bottom: 20px;
+  span{
+    font-size: 22px;
+    color: #FFFFFF;
+  @media(max-width: 1370px){
+    font-size: 18px;
+  }
+  }
+  }
+  .values{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: normal;
+    height: 100%;
+  .border-left {
+    position: relative;
+    padding-left: 12px;
+  }
+  .border-left::before {
+    content: "";
+    position: absolute;
+    height: 57%;
+    width: 2px;
+    border: 1px solid #000;
+    background: #000;
+    border-radius: 12px;
+    left: 0;
+  }
+
+  .border-left-yellow::before {
+    border: 1px solid #006f35;
+    background: #006f35;
+  }
+  .border-left-blue:before {
+    border: 1px solid #00ff00;
+    background: #00ff00;
+  }
+  .border-left-green:before {
+    border: 1px solid #fbed20;
+    background: #fbed20;
+  }
+  .key-value{
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+  @media(max-width: 1260px){
+    width: 25%
+  }
+  @media(max-width: 1024px){
+    width: 45%;
+    margin-bottom: 15px;
+  }
+  @media(max-width:768px){
+    width: 100%;
+    margin-bottom: 7px;
+  }
+  .key{
+    color: #FFFFFF;
+    font-family : Helvetica Neue;
+    font-size: 11px;
+  }
+  .value{
+    color: #FFFFFF;
+    font-size: 23px;
+    font-family : Helvetica Neue;
+    font-weight : bold;
+  }
+  }
+  .key-value:nth-child(5n){
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    margin-bottom: 45px;
+  @media(max-width: 1260px){
+    margin-bottom: 0;
+  }
+  .key{
+    color: #FFFFFF;
+    font-family : Helvetica Neue;
+    font-size: 15px;
+  }
+  .value{
+    color: #FFFFFF;
+    font-size: 30px;
+    font-family : Helvetica Neue;
+    font-weight : bold;
+  }
+  }
+  }
+  }
   }
 </style>

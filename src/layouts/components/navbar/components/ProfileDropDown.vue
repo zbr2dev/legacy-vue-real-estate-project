@@ -88,6 +88,13 @@
                     .then(data => console.log(data));
                 this.$store.commit("setCurrentUser", this.username);
                 this.$store.commit("setUserObject", {});
+                this.$store.commit('setDoughnutDataAppreciation', 0);
+                this.$store.commit('setDoughnutDataNoi', 0);
+                this.$store.commit('setDoughnutDataDiscount', 0);
+                this.$store.commit('setLineDataAppreciation', [0]);
+                this.$store.commit('setLineDataNoi', [0]);
+                this.$store.commit('setLineDataDiscount', [0]);
+                localStorage.clear();
                 this.$router.push("/login").catch(() => {
                 });
             },

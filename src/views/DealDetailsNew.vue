@@ -904,7 +904,7 @@
                 console.log(buffer_state);
                 this.mapUrl += "https://maps.googleapis.com/maps/api/staticmap?center=";
                 this.mapUrl += (buffer_address + ',' + buffer_city + ',' + buffer_state);
-                this.mapUrl += "&zoom=14&size=650x450&scale=2&key=AIzaSyAnWJGsQaK0z0tQyLPKeuWHifPTmhR8zcI";
+                this.mapUrl += "&zoom=12&size=650x450&scale=2&key=AIzaSyAnWJGsQaK0z0tQyLPKeuWHifPTmhR8zcI";
                 //this.urlFormed = true;
                 console.log("haha");
                 console.log(this.mapUrl);
@@ -1982,7 +1982,7 @@
 
   .map {
     width: 49%;
-    height: 400px;
+    height: 423px;
     border-radius: 8px;
     background: #fafafa;
     display: flex;
