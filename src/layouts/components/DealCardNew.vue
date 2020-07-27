@@ -1,5 +1,5 @@
 <template>
-  <div @mouseleave="hover = false" @mouseover="hover = true" class="deal-card">
+  <div @mouseleave="hover = false" @mouseover="hover = true" class="deal-card" :key="purchaseDiscount">
     <div :key="mapUrl" @mouseleave="hovered = false" @mouseover="hovered = true"
          class="card-top relative cursor-pointer">
       <!--        -->

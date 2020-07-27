@@ -5,6 +5,11 @@ export default {
     props: ['chartdata', 'options'],
     mounted () {
         this.renderChart(this.chartdata, this.options)
+    },
+    watch: {
+        chartdata() {
+            this.$data._chart.update()
+        }
     }
 }
 </script>
