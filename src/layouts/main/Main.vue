@@ -244,6 +244,7 @@
         methods: {
             changeRouteTitle(title) {
                 this.routeTitle = title;
+                console.log(this.routeTitle)
             },
             updateNavbarColor(val) {
                 this.navbarColor = val;

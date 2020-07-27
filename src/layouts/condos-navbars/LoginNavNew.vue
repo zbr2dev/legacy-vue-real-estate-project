@@ -2,13 +2,13 @@
   <vs-navbar
       id="login-nav"
       type="flat"
-      v-model="activeItem"
+      v-model="routeMeta"
       color="#FFFFFF"
       text-color="#707070"
-      active-text-color="#000000">
+      active-text-color="#49A25A">
     <div slot="title">
       <vs-navbar-title>
-       <router-link to="./sellers">
+       <router-link :to="{name:'page-landing'}">
          <img src="../../../public/logo-new.png" class="logo">
        </router-link>
       </vs-navbar-title>
@@ -20,10 +20,10 @@
       <router-link to="./sellers">Sellers</router-link>
     </vs-navbar-item>
     <vs-navbar-item index="2">
-      <router-link to="./support">Company</router-link>
+      <router-link to="./company">Company</router-link>
     </vs-navbar-item>
     <vs-navbar-item index="3">
-      <router-link to="./contact">Support</router-link>
+      <router-link to="./support">Support</router-link>
     </vs-navbar-item>
     <vs-navbar-item index="4">
       <router-link to="./contact">Contact</router-link>
@@ -39,8 +39,18 @@
 
 <script>
   export default {
+      data(){
+          return {
+              routeMeta: 0,
+          }
+      },
       props:{
           activeItem: Number,
+      },
+      watch: {
+          "$route.meta.index": function(){
+              this.routeMeta = this.$route.meta.index;
+          }
       }
   }
 </script>

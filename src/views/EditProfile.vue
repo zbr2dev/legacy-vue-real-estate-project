@@ -68,7 +68,7 @@
       <vs-textarea v-model="user.newsletter"/>
     </div>
     <div class="w-full flex justify-center mt-8">
-      <vs-button :disabled="!validateForm" @click="updateUser()" class="float-right rounded-full sign-in-button" color="#fbbf81" size="large">
+      <vs-button :disabled="!validateForm" @click="updateUser()" class="float-right rounded-full sign-in-button" color="#49A25A" size="large">
         Save
       </vs-button>
     </div>

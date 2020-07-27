@@ -287,7 +287,7 @@ export default {
         cursor: pointer;
     }
     .deal-link{
-        color: #FBBF81;
+        color: #49A25A;
         cursor: pointer;
     }
 </style>

@@ -1,6 +1,6 @@
 <template>
   <div class="sellers">
-    <login-nav-new :activeItem="1"></login-nav-new>
+<!--    <login-nav-new :activeItem="1"></login-nav-new>-->
     <div class="hero">
       <img class="hero__img" src="../../../public/ipad.png">
       <div class="hero__cta hero__text">
@@ -188,10 +188,10 @@
     </div>
 
     <div class="browse">
-      <h1>Ready to browse our private deal inventory?</h1>
+      <h1>Ready to post your<br>deal confidentially?</h1>
       <vs-button color="#FFFFFF" text-color="#000000" to="../register">Get Started</vs-button>
     </div>
-    <login-nav-lower :activeItem="1"></login-nav-lower>
+<!--    <login-nav-lower :activeItem="1"></login-nav-lower>-->
   </div>
 </template>
 

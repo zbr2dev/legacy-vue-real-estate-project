@@ -1,6 +1,6 @@
 <template>
   <div class="w-full h-screen" id="page-landing">
-    <login-nav></login-nav>
+<!--    <login-nav></login-nav>-->
     <div class="flex-col justify-center content">
       <h1>ACCESS Off-market private deals On new & pre-construction condoS</h1>
       <h2>

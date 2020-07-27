@@ -50,7 +50,7 @@
               class="rounded-full"/>
 
         <div class="req-button">
-          <vs-button color="#fbbf81"  size="normal" class="rounded-full sign-in-button w-full">Sign Up</vs-button>
+          <vs-button color="#49A25A"  size="normal" class="rounded-full sign-in-button w-full">Sign Up</vs-button>
         </div>
         </div>
       </div>
@@ -124,7 +124,7 @@ export default {
       color: #000000;
     }
     .footer-link:hover{
-      color: #fbbf81;
+      color: #49A25A;
     }
     @media(min-width: 1600px){
       ul{

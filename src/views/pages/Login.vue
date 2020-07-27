@@ -1,6 +1,6 @@
 <template>
   <div class="h-screen flex w-full bg-img vx-row no-gutter items-center justify-center" id="page-login">
-    <login-nav :activeItem="activeItem"></login-nav>
+<!--    <login-nav :activeItem="activeItem"></login-nav>-->
     <div class="vx-col w-full h-full sm:m-0 m-4">
 
       <div class="full-page-bg-color h-screen w-full" slot="no-body">
@@ -47,7 +47,7 @@
                   <span>No account? <router-link class="font-bold login-link" color="#707070" to="./register">Create account</router-link></span>
                   <vs-button :disabled="!validateForm" @click="loginUser"
                              class="float-right rounded-full sign-in-button"
-                             color="#fbbf81">{{ login_btn }}
+                             color="#49A25A">{{ login_btn }}
                   </vs-button>
                 </div>
               </div>
@@ -212,7 +212,7 @@
 
     .login-left {
       background-image: url('https://i.pinimg.com/474x/70/d3/55/70d3551d3a4270163e985f7cd5d15ce6.jpg');
-      color: #FBBF81;
+      color: #49A25A;
       background-repeat: no-repeat;
       background-size: cover;
     }
@@ -225,7 +225,7 @@
     }
 
     .login-link {
-      color: #fbbf81;
+      color: #49A25A;
     }
 
     @media(max-width: 767px) {

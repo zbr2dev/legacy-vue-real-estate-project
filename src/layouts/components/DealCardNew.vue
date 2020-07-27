@@ -6,7 +6,7 @@
               !deal.userAccess.includes(this.$store.state.userObject.id) &&
               deal.owner != this.$store.state.userObject.id">
         <img v-else-if="this.titleImage != ''" :src="titleImage" @click="viewDetails(deal.id)">
-        <img src="../../../public/unit-2.jpeg" alt="" v-else  @click="viewDetails(deal.id)">
+        <img :src="mapUrl" alt="" @click="viewDetails(deal.id)" :key="mapUrl" v-else>
         <vs-icon
             :icon="
           this.$store.state.userObject.favorites.includes(deal.id)

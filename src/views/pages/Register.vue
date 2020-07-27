@@ -1,7 +1,7 @@
 <template>
   <div class="h-full screen flex w-full bg-img vx-row no-gutter items-center justify-center"
        id="page-register" v-bind:class="{ 'h-screen': confirm }">
-    <login-nav :activeItem="activeItem"></login-nav>
+<!--    <login-nav :activeItem="activeItem"></login-nav>-->
     <div class="vx-col w-full h-full sm:m-0 m-4">
 
       <div class="full-page-bg-color h-full w-full" slot="no-body">
@@ -67,7 +67,7 @@
                 <div class="flex items-center justify-between py-12">
                   <span>Have an account? <br class="sm:hidden"><router-link class="font-bold login-link" to="./login">Login</router-link></span>
                   <vs-button :disabled="!validateForm" @click="registerUser" class="float-right sign-in-button rounded-full"
-                             color="#fbbf81">{{register_btn}}
+                             color="#49A25A">{{register_btn}}
                   </vs-button>
                 </div>
               </form>
@@ -94,7 +94,7 @@
                 <div class="flex items-center justify-between py-12">
                   <router-link class="font-bold login-link" color="#707070" to="./login">Back to Sign In</router-link>
                   <vs-button :disabled="!validateConfirm" @click="confirmSignUp"
-                             class="float-right sign-in-button rounded-full" color="#fbbf81">{{confirm_btn}}
+                             class="float-right sign-in-button rounded-full" color="#49A25A">{{confirm_btn}}
                   </vs-button>
                 </div>
               </form>
@@ -338,7 +338,7 @@
 
     .login-left {
       background-image: url('https://i.pinimg.com/474x/70/d3/55/70d3551d3a4270163e985f7cd5d15ce6.jpg');
-      color: #FBBF81;
+      color: #49A25A;
       background-repeat: no-repeat;
       background-size: cover;
       height: 120vh !important;
@@ -352,7 +352,7 @@
     }
 
     .login-link {
-      color: #fbbf81;
+      color: #49A25A;
     }
 
     @media(min-width: 1400px) {

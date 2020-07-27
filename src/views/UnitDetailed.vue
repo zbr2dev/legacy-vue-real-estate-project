@@ -140,20 +140,20 @@
             </div>
             <div class="flex flex-col sm:flex-row">
               <div class="buttons flex flex-col w-full sm:w-5/12 lg:w-1/3 pr-5">
-                <vs-button class="float-right options-btn w-full" color="#fbbf81">Open House</vs-button>
+                <vs-button class="float-right options-btn w-full" color="#49A25A">Open House</vs-button>
                 <vs-button
                     class="float-right options-btn w-full"
-                    color="#fbbf81"
+                    color="#49A25A"
                 >Inspection Contingency
                 </vs-button>
                 <vs-button
                     class="float-right options-btn w-full"
-                    color="#fbbf81"
+                    color="#49A25A"
                 >Roofstock Exclusive
                 </vs-button>
                 <vs-button
                     class="float-right options-btn w-full"
-                    color="#fbbf81"
+                    color="#49A25A"
                 >Roofstock Guarantee
                 </vs-button>
               </div>
@@ -189,7 +189,7 @@
             </div>
             <vs-button
                 class="float-right options-btn w-1/2"
-                color="#fbbf81"
+                color="#49A25A"
                 type="border"
             >View Options
             </vs-button>
@@ -303,7 +303,7 @@
                 let userName = "";
                 if(this.$store.state.userObject.firstName && this.$store.state.userObject.lastName)
                 userName = this.$store.state.userObject.firstName + " " + this.$store.state.userObject.lastName;
-                else userName = "John Doe" 
+                else userName = "John Doe"
                 //console.log (this.$store.state.userObject.firstName);
                 let request = {
                     user: this.$store.state.userObject.id,
@@ -363,7 +363,7 @@
   }
 
   .rental {
-    background: #fbbf81;
+    background: #49A25A;
     height: fit-content;
   }
 
@@ -372,7 +372,7 @@
   }
 
   .per-sf:hover {
-    background: #fbbf81;
+    background: #49A25A;
   }
 
   .rental p {
@@ -487,7 +487,7 @@
   }
 
   .view:hover {
-    color: #fbbf81 !important;
+    color: #49A25A !important;
   }
 
   .management {

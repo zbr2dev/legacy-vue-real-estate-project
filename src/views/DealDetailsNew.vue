@@ -28,7 +28,7 @@
                 this.$store.state.userObject.accessRequests.includes(
                   this.$route.params.id
                 )
-            ">Request Access</button>
+            " v-text="(this.$store.state.userObject.accessRequests != null && this.$store.state.userObject.accessRequests.includes(this.$route.params.id)) ? 'Access Requested' : 'Request Access'"></button>
       </div>
     </div>
     <div class="section-map-and-cards br-12 d-flex justify-between mtop-1 flex-wrap">
@@ -75,8 +75,8 @@
         </div>
         <vs-slider :max="100" :min="20" v-model="downPayment" text-fixed="%"></vs-slider>
         <div class="text-uppercase fs-085 fw-500 text-light mt-075">Adjust Offer Amount</div>
-        <vs-slider :max="Math.round((dollarValuesInitial * 2) / 100000)"
-                   :min="Math.round(dollarValuesInitial / 100000)"
+        <vs-slider :max="Math.round((dollarValuesInitial * 1.5) / 100000)"
+                   :min="Math.round((dollarValuesInitial * 0.5) / 100000)"
                    text-fixed="00000"
                    v-model="localDollarValues"></vs-slider>
         <div class="w-100 d-flex justify-between mtop-1">
@@ -630,8 +630,7 @@
                 this.$store.state.userObject.accessRequests.includes(
                   this.$route.params.id
                 )
-            ">
-        Request Access
+            " v-text="(this.$store.state.userObject.accessRequests != null && this.$store.state.userObject.accessRequests.includes(this.$route.params.id)) ? 'Access Requested' : 'Request Access'">
       </button>
     </div>
       <vs-popup class="agree-popup"  title="Request access" :active.sync="popupActive">
@@ -683,7 +682,7 @@
                 discount: "5000$",
                 dollarValuesInitial: 0,
                 localDollarValues: 0,
-                downPayment: 50,
+                downPayment: 60,
                 holdPeriod: 0,
                 vacancy: 0,
                 loaded: false,
@@ -840,7 +839,7 @@
                 chartData: {
                     datasets: [{
                         data: [10, 20, 30],
-                        backgroundColor: ["#6299CE", "#49A258", "#EFBC45"]
+                        backgroundColor: ["#49A258", "#6299CE", "#EFBC45"]
                     }],
 
                     // These labels appear in the legend and in the tooltips when hovering different arcs
@@ -860,12 +859,12 @@
                         label: "Discount",
                         fill: true,
                         data: 1,
-                        backgroundColor: "#6299CE",
+                        backgroundColor: "#49A258",
                     }, {
                         label: "Appreciation",
                         fill: true,
                         data: 1,
-                        backgroundColor: "#49A258",
+                        backgroundColor: "#6299CE",
 
                     }, {
                         label: "NOI",

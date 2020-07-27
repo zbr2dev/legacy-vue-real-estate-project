@@ -242,13 +242,19 @@ const router = new Router({
         // =============================================================================
                 {
                     path: '',
-                    name: 'page-login',
-                    component: () => import('@/views/pages/Landing.vue')
+                    name: 'page-landing',
+                    component: () => import('@/views/pages/Investors.vue'),
+                    meta: {
+                        index: 0,
+                    }
                 },
                 {
                     path: 'sellers',
                     name: 'page-sellers',
-                    component: () => import('@/views/pages/Sellers.vue')
+                    component: () => import('@/views/pages/Sellers.vue'),
+                    meta: {
+                        index: 1,
+                    }
                 },
                 {
                     path: 'investors',
@@ -281,9 +287,9 @@ const router = new Router({
                     component: () => import('@/views/pages/Developers.vue')
                 },
                 {
-                    path: 'faq',
-                    name: 'page-faq',
-                    component: () => import('@/views/pages/HowItWorks.vue')
+                    path: 'company',
+                    name: 'page-company',
+                    component: () => import('@/views/pages/Company.vue')
                 },
                 {
                     path: 'contact',
