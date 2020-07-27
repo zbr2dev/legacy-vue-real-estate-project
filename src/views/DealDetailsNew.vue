@@ -45,7 +45,10 @@
         <div class="w-100 d-flex justify-between mtop-1">
           <div class="w-49">
             <div class="text-uppercase fs-085 fw-500 text-semilight">Deal Price</div>
-            <div class="fs-2 fw-600 text-semidark">$5,000,000</div>
+            <div class="fs-2 fw-600 text-semidark">{{Math.floor(deal.dollarValues).toLocaleString("en-US", {
+              style: "currency",
+              currency: "USD",
+              minimumFractionDigits: 0, maximumFractionDigits:0})}}</div>
           </div>
           <div class="w-49 d-flex flex-column align-end">
             <div class="text-semilight fs-125">{{totalSF}} sq.ft.</div>
@@ -123,7 +126,7 @@
         <div class="w-100 d-flex justify-between investment-type">
           <button class="btn mt-075 text-semidark active text-uppercase fw-600">Appreciation</button>
           <button :class="investmentType == 1 ? 'active' : ''"
-                  @click="investmentType == 1 ? investmentType = 2 : investmentType = 1"
+                  @click="investmentType == 1 ? disableRental() : enableRental()"
                   class="btn mt-075 text-semidark text-uppercase fw-600">+ Rental
           </button>
         </div>
@@ -173,10 +176,12 @@
         <stacked-chart :chartdata="lineData" :key="lineData.datasets[2].data" :options="optionsLines"
                        class="w-full"></stacked-chart>
       </div>
-      <div class="donut-chart">
+      <div class="donut-chart" :key="lineData.datasets[2].data">
         <div class="title text-ultralight fs-125 fw-500">Return Distribution</div>
         <doughnut-chart :chartdata="chartData"
-                        :key="chartAppreciation" :options="options" class="w-full"></doughnut-chart>
+                        :key="chartAppreciation" :options="options" class="w-full" v-if="investmentType == 1"></doughnut-chart>
+        <doughnut-chart :chartdata="chartDataCut"
+                        :key="chartAppreciation" :options="options" class="w-full" v-else></doughnut-chart>
       </div>
       <div class="investments-returns">
         <div class="title text-ultralight fs-125 fw-500">Investments Returns</div>
@@ -884,6 +889,18 @@
                         "NOI"
                     ]
                 },
+                chartDataCut: {
+                    datasets: [{
+                        data: [10, 20],
+                        backgroundColor: ["#49A258", "#6299CE"]
+                    }],
+
+                    // These labels appear in the legend and in the tooltips when hovering different arcs
+                    labels: [
+                        "Discount",
+                        "Appreciation"
+                    ]
+                },
                 lineChart: {
                     discount: [],
                     noi: [],
@@ -905,7 +922,6 @@
                         label: "NOI",
                         fill: true,
                         data: 1,
-
                         backgroundColor: "#EFBC45"
                     }],
                     labels: ["1", "2", "NOI"]
@@ -925,6 +941,14 @@
         },
         directives: {money: VMoney},
         methods: {
+            disableRental(){
+                this.investmentType = 2;
+                this.lineData.datasets[2].hidden = true;
+            },
+            enableRental() {
+                this.investmentType = 1;
+                this.lineData.datasets[2].hidden = false;
+            },
             formUrl() {
                 let buffer_address = this.deal.building.addres;
                 let buffer_city = this.deal.building.city;
@@ -1219,6 +1243,8 @@
                 console.log(this.deal.building.state);
                 console.log(this.deal.building.addres);
                 this.formUrl();
+                if(this.investmentType == 2)
+                this.lineData.datasets[2].hidden = true;
             },
             async requestAccess() {
                 let userName = "";
@@ -1474,6 +1500,7 @@
             noi: function () {
                 this.chartData.datasets[0].data[2] = Math.floor((this.noi / 12) * this.pMonths);
                 this.chartData.datasets[0].data[0] = Math.floor(this.deal.discount);
+                this.chartDataCut.datasets[0].data[0] = Math.floor(this.deal.discount);
                 this.lineChart.noi = [];
                 this.lineChart.noi[0] = this.noi / 12;
                 //////console.log(this.lineChart.noi[0]);
@@ -1495,6 +1522,7 @@
             },
             chartAppreciation: function () {
                 this.chartData.datasets[0].data[1] = Math.floor(this.chartAppreciation);
+                this.chartDataCut.datasets[0].data[1] = Math.floor(this.chartAppreciation);
                 this.lineChart.appreciation = [];
                 for (let i = 0; i < this.pMonths; i++) {
                     this.lineChart.appreciation.push(Math.floor((this.marketPrice * (Math.pow((1 + (this.projectedAppreciation / 100)), ((i + 1) / 12)))) - this.marketPrice));
