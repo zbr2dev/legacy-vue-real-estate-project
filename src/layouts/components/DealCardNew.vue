@@ -1,66 +1,90 @@
 <template>
-    <div class="deal-card" @mouseover="hover = true" @mouseleave="hover = false">
-      <div class="card-top relative cursor-pointer" :key="mapUrl">
-<!--        -->
-        <img :src="mapUrl" alt="" @click="viewDetails(deal.id)" :key="mapUrl" v-if="deal.privacy != 'Public' &&
+  <div @mouseleave="hover = false" @mouseover="hover = true" class="deal-card">
+    <div :key="mapUrl" @mouseleave="hovered = false" @mouseover="hovered = true"
+         class="card-top relative cursor-pointer">
+      <!--        -->
+      <img :key="mapUrl" :src="mapUrl" @click="viewDetails(deal.id)" alt="" v-if="deal.privacy != 'Public' &&
               !deal.userAccess.includes(this.$store.state.userObject.id) &&
               deal.owner != this.$store.state.userObject.id">
-        <img v-else-if="this.titleImage != ''" :src="titleImage" @click="viewDetails(deal.id)">
-        <img :src="mapUrl" alt="" @click="viewDetails(deal.id)" :key="mapUrl" v-else>
-        <vs-icon
-            :icon="
+      <img :src="titleImage" @click="viewDetails(deal.id)" v-else-if="this.titleImage != ''">
+      <img :key="mapUrl" :src="mapUrl" @click="viewDetails(deal.id)" alt="" v-else>
+      <vs-icon
+          :icon="
           this.$store.state.userObject.favorites.includes(deal.id)
             ? 'favorite'
             : 'favorite_border'
         "
-            @click.stop="addToFavorites(deal.id)"
-            class="save cursor-pointer"
-            color="#fbbf81"
-            size="medium"
-            v-if="hover || windowWidth < 1025"
-        ></vs-icon>
-        <span class="privacy absolute private cursor-pointer" @mouseover="privateText = 'REQUEST ACCESS'" @mouseleave="privateText = 'PRIVATE'" @click="popupActive = true" v-if="
+          @click.stop="addToFavorites(deal.id)"
+          class="save cursor-pointer"
+          color="#fbbf81"
+          size="medium"
+          v-if="hover || windowWidth < 1025"
+      ></vs-icon>
+      <span class="privacy absolute private cursor-pointer" v-if="
             deal.privacy != 'Public' &&
               !deal.userAccess.includes(this.$store.state.userObject.id) &&
               deal.owner != this.$store.state.userObject.id &&
               this.$store.state.userObject.accessRequests != null &&
               !this.$store.state.userObject.accessRequests.includes(deal.id)
           ">{{privateText}}</span>
-        <span class="privacy absolute requested" v-if="
+      <span class="privacy absolute requested" v-if="
             deal.privacy != 'Public' &&
               !deal.userAccess.includes(this.$store.state.userObject.id) &&
               deal.owner != this.$store.state.userObject.id &&
               this.$store.state.userObject.accessRequests != null &&
               this.$store.state.userObject.accessRequests.includes(deal.id)
           ">REQUESTED</span>
-        <span class="privacy absolute granted" v-if="deal.userAccess.includes(this.$store.state.userObject.id)">GRANTED</span>
-        <span class="privacy absolute granted" v-if="deal.privacy == 'Public'">PUBLIC</span>
-        <span class="privacy absolute private cursor-pointer" v-if="deal.privacy == 'Hidden'">HIDDEN</span>
+      <span class="privacy absolute granted"
+            v-if="deal.userAccess.includes(this.$store.state.userObject.id)">GRANTED</span>
+      <span class="privacy absolute granted" v-if="deal.privacy == 'Public'">PUBLIC</span>
+      <span class="privacy absolute private cursor-pointer" v-if="deal.privacy == 'Hidden'">HIDDEN</span>
+      <div class="overlay absolute w-full h-full" v-bind:class="hovered ? '' : 'vs-hidden'">
+        <vs-button
+            @click="viewDetails(deal.id)"
+            class="view-btn text-black self-center mb-2"
+            color="#FFFFFF"
+        >View Details
+        </vs-button>
+        <vs-button
+            @click="popupActive = true"
+            class="request-btn text-black self-center"
+            color="#FFFFFF"
+            v-if="
+            deal.privacy != 'Public' &&
+              !deal.userAccess.includes(this.$store.state.userObject.id) &&
+              deal.owner != this.$store.state.userObject.id &&
+              this.$store.state.userObject.accessRequests != null &&
+              !this.$store.state.userObject.accessRequests.includes(deal.id)
+          "
+        >Request Access
+        </vs-button>
       </div>
-      <vs-popup class="agree-popup"  title="Request access" :active.sync="popupActive">
-        <p>
-          Do you really want to request access to this deal?
-        </p>
-        <vs-checkbox v-model="agree">I agree</vs-checkbox>
-        <vs-button :disabled="!agree" @click="requestAccess(deal.id)" color="primary" type="filled">Request Access</vs-button>
-      </vs-popup>
-      <div class="card-bottom">
-        <div class="title">
-          <span v-if="deal.privacy == 'Public' || deal.userAccess.includes(this.$store.state.userObject.id)">{{deal.building.name}}</span>
+    </div>
+    <vs-popup :active.sync="popupActive" class="agree-popup" title="Request access">
+      <p>
+        Do you really want to request access to this deal?
+      </p>
+      <vs-checkbox v-model="agree">I agree</vs-checkbox>
+      <vs-button :disabled="!agree" @click="requestAccess(deal.id)" color="primary" type="filled">Request Access
+      </vs-button>
+    </vs-popup>
+    <div class="card-bottom">
+      <div class="title">
+        <span v-if="deal.privacy == 'Public' || deal.userAccess.includes(this.$store.state.userObject.id)">{{deal.building.name}}</span>
+      </div>
+      <div class="location">
+        <span class="address">{{deal.building.city}}, {{deal.building.state}}</span>
+        <span class="deal-number">CNDS-1301</span>
+      </div>
+      <vs-divider></vs-divider>
+      <div class="deal-info">
+        <div class="units">
+          <span class="key"># OF UNITS</span>
+          <span class="value">{{ unitCount }}</span>
         </div>
-        <div class="location">
-          <span class="address">{{deal.building.city}}, {{deal.building.state}}</span>
-          <span class="deal-number">CNDS-1301</span>
-        </div>
-        <vs-divider></vs-divider>
-        <div class="deal-info">
-          <div class="units">
-            <span class="key"># OF UNITS</span>
-            <span class="value">{{ unitCount }}</span>
-          </div>
-          <div class="price">
-            <span class="key">PRICE</span>
-            <span class="value">{{
+        <div class="price">
+          <span class="key">PRICE</span>
+          <span class="value">{{
           Math.floor(deal.dollarValues).toLocaleString("en-US", {
           style: "currency",
           currency: "USD",
@@ -68,46 +92,46 @@
     maximumFractionDigits: 0,
           })
           }}</span>
-          </div>
-          <div class="savings">
-            <span class="key">DEAL SAVINGS</span>
-            <span class="value">{{(purchaseDiscount * 100).toFixed(0)}}%</span>
-          </div>
         </div>
-        <div class="calculations">
-          <div class="stripe">
+        <div class="savings">
+          <span class="key">DEAL SAVINGS</span>
+          <span class="value">{{(purchaseDiscount * 100).toFixed(0)}}%</span>
+        </div>
+      </div>
+      <div class="calculations">
+        <div class="stripe">
             <span class="key-cap">
               CAP RATE
             </span>
-            <span class="key-noi">
+          <span class="key-noi">
               DEAL NOI
             </span>
-            <span class="key-roi">
+          <span class="key-roi">
               DEAL ROI
             </span>
-            <span class="key-return">
+          <span class="key-return">
               TOTAL RETURN
           </span>
-          </div>
-          <div class="values">
+        </div>
+        <div class="values">
             <span v-if="capRate > 0">
              {{ (capRate * 100).toFixed(2) }}%
             </span>
-            <span v-else>
+          <span v-else>
              N/A
             </span>
-            <span v-if="noi<1000000 && noi>0">
+          <span v-if="noi<1000000 && noi>0">
               ${{ (noi / 1000).toFixed(0) }}k
             </span>
-            <span v-else-if="noi>=1000000 && noi>0">
+          <span v-else-if="noi>=1000000 && noi>0">
               ${{ (noi / 1000000).toFixed(2) }}m
             </span>
-            <span v-else>N/A</span>
-            <span v-if="(totalReturnOnInvestment / bidAmount) > 0">
+          <span v-else>N/A</span>
+          <span v-if="(totalReturnOnInvestment / bidAmount) > 0">
               {{((totalReturnOnInvestment / bidAmount) * 100).toFixed(2)}}%
             </span>
-            <span v-else>N/A</span>
-            <span v-if="totalReturn<1000000 && totalReturn>0">
+          <span v-else>N/A</span>
+          <span v-if="totalReturn<1000000 && totalReturn>0">
               {{(totalReturn / 1000).toLocaleString("en-US", {
                     style: "currency",
                     currency: "USD",
@@ -115,31 +139,28 @@
                     maximumFractionDigits: 0,
                 })}}k
           </span>
-            <span v-else-if="totalReturn>=1000000 && totalReturn>0">
+          <span v-else-if="totalReturn>=1000000 && totalReturn>0">
               {{(totalReturn / 1000000).toLocaleString("en-US", {
                     style: "currency",
                     currency: "USD",
                 })}}m
           </span>
-            <span v-else>N/A</span>
-          </div>
+          <span v-else>N/A</span>
         </div>
       </div>
     </div>
+  </div>
 </template>
 
 <script>
-    import { API, graphqlOperation, Storage } from "aws-amplify";
-    import {
-        createAccessRequest,
-        updateUser,
-        createNotification
-    } from "../../graphql/mutations";
+    import {API, graphqlOperation, Storage} from "aws-amplify";
+    import {createAccessRequest, createNotification, updateUser} from "../../graphql/mutations";
     import {listLeads} from "../../graphql/queries";
 
     export default {
         data() {
             return {
+                hovered: false,
                 hover: false,
                 title: {},
                 moment: {},
@@ -229,7 +250,7 @@
                 estRentBuffer: 0,
                 popupActive: false,
                 agree: false,
-                privateText: 'PRIVATE',
+                privateText: "PRIVATE",
                 found: false,
                 leadObject: {},
                 loaded: false,
@@ -244,22 +265,22 @@
             }
         },
         methods: {
-            formUrl(){
-              let buffer_address = this.deal.building.addres;
-              let buffer_city = this.deal.building.city;
-              let buffer_state = this.deal.building.state;
-              buffer_address = buffer_address.replace(/ /g,"+");
-                buffer_address = buffer_address.replace(/\./g,"");
-                buffer_city = buffer_city.replace(/ /g,"+");
-                buffer_state = buffer_state.replace(/ /g,"+");
-              console.log(buffer_address);
-              console.log(buffer_city);
-              console.log(buffer_state);
-              this.mapUrl += "https://maps.googleapis.com/maps/api/staticmap?center=";
-              this.mapUrl += (buffer_address + ',' + buffer_city + ',' + buffer_state);
-              this.mapUrl += "&zoom=14&size=400x400&key=AIzaSyAnWJGsQaK0z0tQyLPKeuWHifPTmhR8zcI";
-              this.urlFormed = true;
-              console.log(this.mapUrl);
+            formUrl() {
+                let buffer_address = this.deal.building.addres;
+                let buffer_city = this.deal.building.city;
+                let buffer_state = this.deal.building.state;
+                buffer_address = buffer_address.replace(/ /g, "+");
+                buffer_address = buffer_address.replace(/\./g, "");
+                buffer_city = buffer_city.replace(/ /g, "+");
+                buffer_state = buffer_state.replace(/ /g, "+");
+                console.log(buffer_address);
+                console.log(buffer_city);
+                console.log(buffer_state);
+                this.mapUrl += "https://maps.googleapis.com/maps/api/staticmap?center=";
+                this.mapUrl += (buffer_address + "," + buffer_city + "," + buffer_state);
+                this.mapUrl += "&zoom=14&size=400x400&key=AIzaSyAnWJGsQaK0z0tQyLPKeuWHifPTmhR8zcI";
+                this.urlFormed = true;
+                console.log(this.mapUrl);
             },
             async checkLeads() {
                 let buffer = await API.graphql(
@@ -267,15 +288,15 @@
                         limit: 1000,
                         filter: {
                             and: [
-                                { userId: { eq: this.$store.state.userObject.id } },
-                                { dealId: { eq: this.deal.id } },
+                                {userId: {eq: this.$store.state.userObject.id}},
+                                {dealId: {eq: this.deal.id}},
                             ]
                         }
                     })
                 );
-                let leadsArray = []
+                let leadsArray = [];
                 //console.log(buffer);
-                if(buffer.data.listLeads.items.length > 0){
+                if (buffer.data.listLeads.items.length > 0) {
                     ////console.log(buffer.data);
                     this.found = true;
                     leadsArray = buffer.data.listLeads.items;
@@ -288,32 +309,32 @@
                     ////console.log(leadsArray);
                 }
             },
-        dynamicSort(property) {
-            var sortOrder = 1;
-            if (property[0] === "-") {
-                sortOrder = -1;
-                property = property.substr(1);
-            }
-            return function(a, b) {
-                /* next line works with strings and numbers,
-                 * and you may want to customize it to your needs
-                 */
-                var result = 0;
-                if (property != "index")
-                    result =
-                        a[property].toString().toLowerCase() <
-                        b[property].toString().toLowerCase()
-                            ? -1
-                            : a[property].toString().toLowerCase() >
+            dynamicSort(property) {
+                var sortOrder = 1;
+                if (property[0] === "-") {
+                    sortOrder = -1;
+                    property = property.substr(1);
+                }
+                return function (a, b) {
+                    /* next line works with strings and numbers,
+                     * and you may want to customize it to your needs
+                     */
+                    var result = 0;
+                    if (property != "index")
+                        result =
+                            a[property].toString().toLowerCase() <
                             b[property].toString().toLowerCase()
-                            ? 1
-                            : 0;
-                else
-                    result =
-                        a[property] < b[property] ? -1 : a[property] > b[property] ? 1 : 0;
-                return result * sortOrder;
-            };
-        },
+                                ? -1
+                                : a[property].toString().toLowerCase() >
+                                b[property].toString().toLowerCase()
+                                ? 1
+                                : 0;
+                    else
+                        result =
+                            a[property] < b[property] ? -1 : a[property] > b[property] ? 1 : 0;
+                    return result * sortOrder;
+                };
+            },
             viewDetails(id) {
                 this.$router.push("../deal-details/" + id);
             },
@@ -335,7 +356,7 @@
                     user_name: userName
                 };
                 let check = await API.graphql(
-                    graphqlOperation(createAccessRequest, { input: request })
+                    graphqlOperation(createAccessRequest, {input: request})
                 );
                 let updatedUser = {};
                 updatedUser.id = this.$store.state.userObject.id;
@@ -343,7 +364,7 @@
                 //this.$store.commit("updateUserAccessRequests", id);
                 if (updatedUser.accessRequests == null) updatedUser.accessRequests = [];
                 updatedUser.accessRequests.push(id);
-                await API.graphql(graphqlOperation(updateUser, { input: updatedUser }));
+                await API.graphql(graphqlOperation(updateUser, {input: updatedUser}));
                 this.$vs.notify({
                     color: "success",
                     title: "Access Requested",
@@ -355,7 +376,7 @@
                 notificationInput.notificationUserId = this.deal.owner;
                 notificationInput.type = 1;
                 await API.graphql(
-                    graphqlOperation(createNotification, { input: notificationInput })
+                    graphqlOperation(createNotification, {input: notificationInput})
                 );
                 this.popupActive = false;
             },
@@ -368,7 +389,7 @@
                     this.estRentFormatted = this.deal.rentalAssumptions * 1200;
                 else this.estRentFormatted = this.deal.rentalAssumptions * 12;
                 this.deal.units.items.forEach((item, index) => {
-                    if(item.unit != undefined){
+                    if (item.unit != undefined) {
                         sf = sf + (item.unit.squareFootage * item.quantity);
                         mp = mp + (item.unit.price * item.quantity);
                         //console.log(mp);
@@ -387,7 +408,7 @@
                 if (this.deal.userAccess == null) {
                     this.deal.userAccess = [1];
                 }
-                if(this.found == true){
+                if (this.found == true) {
                     //console.log(this.found);
                     //console.log("HAHAHAHHAHA WTF");
                     //console.log(this.leadObject);
@@ -404,40 +425,43 @@
                     // //this.manualBid = this.leadObject.offerAmount;
                     this.vacancy = this.leadObject.vacancy;
                     this.personalInvestmentTarget = this.leadObject.investmentTarget;
-                    if(this.leadObject.customRent != null && this.investmentType == 1){
+                    if (this.leadObject.customRent != null && this.investmentType == 1) {
                         this.rent = 3;
                         this.customRent = this.leadObject.customRent;
                         //     //if(this.leadObject.customRent % 1 == 0 || (this.leadObject.customRent * 10) % 1 == 0){
                         //    //     this.customRentFormatted = this.leadObject.customRent * 100
                         //    // } else this.customRentFormatted = this.leadObject.customRent;
                     }
-                    if(this.leadObject.manualBid == true){
+                    if (this.leadObject.manualBid == true) {
                         this.overrideBid = true;
                         this.manualBid = this.leadObject.bidAmount;
                         //console.log(this.manualBid);
                     }
 
                 }
-                if(this.insurance % 1 == 0 || (this.insurance * 10) % 1 == 0){
+                if (this.insurance % 1 == 0 || (this.insurance * 10) % 1 == 0) {
                     this.insuranceFormatted = this.insurance * 100;
-                } else  this.insuranceFormatted = this.insurance;
-                if(this.propertyTax % 1 == 0 || (this.propertyTax * 10) % 1 == 0) {
+                } else this.insuranceFormatted = this.insurance;
+                if (this.propertyTax % 1 == 0 || (this.propertyTax * 10) % 1 == 0) {
                     this.propertyTaxFormatted = this.propertyTax * 100;
                 } else this.propertyTaxFormatted = this.propertyTax;
-                if(this.managementFormatted % 1 == 0 || (this.managementFormatted * 10) % 1 == 0) {
+                if (this.managementFormatted % 1 == 0 || (this.managementFormatted * 10) % 1 == 0) {
                     this.managementFormatted = this.management * 100;
                 } else this.managementFormatted = this.management;
-                if(this.repairsFormatted % 1 == 0 || (this.repairsFormatted * 10) % 1 == 0) {
+                if (this.repairsFormatted % 1 == 0 || (this.repairsFormatted * 10) % 1 == 0) {
                     this.repairsFormatted = this.repairs * 100;
                 } else this.repairsFormatted = this.repairs;
                 ////console.log(this.deal);
                 ////console.log("I'm deal");
                 this.loaded = true;
             },
-        follow() {
-            this.checkLeads().then(() => {this.cl(); return 0;});
-            this.formUrl();
-        },
+            follow() {
+                this.checkLeads().then(() => {
+                    this.cl();
+                    return 0;
+                });
+                this.formUrl();
+            },
             async addToFavorites(id) {
                 let currentFavorites = this.$store.state.userObject;
                 if (currentFavorites.favorites == null) currentFavorites.favorites = [];
@@ -449,7 +473,7 @@
                     updateFavorites.favorites.push(id);
                     this.$store.commit("updateUserFav", id);
                     await API.graphql(
-                        graphqlOperation(updateUser, { input: updateFavorites })
+                        graphqlOperation(updateUser, {input: updateFavorites})
                     );
                 } else {
                     updateFavorites.favorites = updateFavorites.favorites.filter(
@@ -458,7 +482,7 @@
                     this.$store.commit("deleteUserFav", id);
                     this.$emit("unFav");
                     await API.graphql(
-                        graphqlOperation(updateUser, { input: updateFavorites })
+                        graphqlOperation(updateUser, {input: updateFavorites})
                     );
                 }
             },
@@ -478,48 +502,48 @@
                 //         }
                 //     }
                 // }
-                if(this.deal.building.images != null && this.deal.building.images.length > 0){
+                if (this.deal.building.images != null && this.deal.building.images.length > 0) {
                     Storage.get(this.deal.building.images[0]).then(result => {
                         this.titleImage = result;
                         console.log(result);
-                    })
+                    });
                 }
             },
             graphValuesNoi() {
                 let lineChartNoi = [];
                 lineChartNoi[0] = this.noi / 12;
-                for(let i=1;i<this.pMonths;i++){
-                    lineChartNoi.push(Math.floor((this.noi / 12) + lineChartNoi[i-1]));
+                for (let i = 1; i < this.pMonths; i++) {
+                    lineChartNoi.push(Math.floor((this.noi / 12) + lineChartNoi[i - 1]));
                 }
-                this.$emit('noi',lineChartNoi);
+                this.$emit("noi", lineChartNoi);
                 return lineChartNoi;
             },
             graphValuesDiscount() {
-                this.$emit('discount',this.deal.discount);
+                this.$emit("discount", this.deal.discount);
                 return this.deal.discount;
             },
             graphValuesAppreciation() {
                 let lineChartAppreciation = [];
-                for(let i=0;i<this.pMonths;i++){
+                for (let i = 0; i < this.pMonths; i++) {
                     ////console.log(this.marketPrice);
-                    lineChartAppreciation.push(Math.floor((this.marketPrice * (Math.pow((1+ (this.projectedAppreciation / 100)), ((i+1) / 12)))) - this.marketPrice))
+                    lineChartAppreciation.push(Math.floor((this.marketPrice * (Math.pow((1 + (this.projectedAppreciation / 100)), ((i + 1) / 12)))) - this.marketPrice));
                     // //console.log(lineChartAppreciation);
                 }
                 //////console.log(this.lineChart.appreciation);
-                this.$emit('appreciation',lineChartAppreciation);
+                this.$emit("appreciation", lineChartAppreciation);
                 return lineChartAppreciation;
             }
         },
         computed: {
 
-        windowWidth() {
-            console.log(this.$store.state.windowWidth);
-            return this.$store.state.windowWidth;
-        },
+            windowWidth() {
+                console.log(this.$store.state.windowWidth);
+                return this.$store.state.windowWidth;
+            },
             totalReturn() {
                 return (
                     this.deal.dollarValues *
-                    Math.pow(1 + this.projectedAppreciation / 100, this.holdPeriod))
+                    Math.pow(1 + this.projectedAppreciation / 100, this.holdPeriod));
             },
             loanAmount() {
                 ////console.log((this.deal.dollarValues - this.bidAmount).toLocaleString("en-US", {style: "currency", currency: "USD"}));
@@ -605,8 +629,8 @@
                 return this.rentalIncome - this.totalOperatingExpenses;
             },
             capRate() {
-                let capParent = (this.noi + this.mortgage) / this.deal.dollarValues
-                this.$emit('capRate', capParent)
+                let capParent = (this.noi + this.mortgage) / this.deal.dollarValues;
+                this.$emit("capRate", capParent);
                 return (this.noi + this.mortgage) / this.deal.dollarValues;
             },
             purchaseDiscount() {
@@ -651,7 +675,7 @@
             },
             totalReturnOnInvestment() {
                 let returnParent = this.allAppreciation + this.allCashFlow;
-                this.$emit('totalReturn', returnParent);
+                this.$emit("totalReturn", returnParent);
                 return this.allAppreciation + this.allCashFlow;
             },
             totalReturnWithPrincipal() {
@@ -697,27 +721,27 @@
                 return this.rentalIncome / this.totalSF;
             },
             chartAppreciation() {
-                return (this.marketPrice * (Math.pow((1+ (this.projectedAppreciation / 100)), (this.pMonths / 12)))) - this.marketPrice;
+                return (this.marketPrice * (Math.pow((1 + (this.projectedAppreciation / 100)), (this.pMonths / 12)))) - this.marketPrice;
             },
             unitCount() {
                 let counter = 0;
-                this.deal.units.items.forEach( (unit) => {
+                this.deal.units.items.forEach((unit) => {
                     counter += unit.quantity;
-                })
+                });
                 ////console.log(counter);
                 return counter;
             }
         },
         watch: {
-            loaded: function() {
-              if(this.loaded == true){
+            loaded: function () {
+                if (this.loaded == true) {
 
-                  this.graphValuesDiscount();
-                  this.graphValuesAppreciation();
-                  this.graphValuesNoi();
-              }
+                    this.graphValuesDiscount();
+                    this.graphValuesAppreciation();
+                    this.graphValuesNoi();
+                }
             },
-            customRent: function() {
+            customRent: function () {
                 ////console.log(this.customRent);
                 let buffer = this.customRent;
                 buffer = buffer.replace(/,/g, "");
@@ -726,7 +750,7 @@
                 this.customRentFormatted = buffer;
                 ////console.log(buffer);
             },
-            downPayment: function() {
+            downPayment: function () {
                 this.deal.dollarValues = this.localDollarValues * 100000;
                 this.bidAmount = (this.deal.dollarValues * this.downPayment) / 100;
                 if (this.downPayment < 20) {
@@ -737,15 +761,15 @@
                     this.downPayment = 100;
                 }
             },
-            localDollarValues: function() {
+            localDollarValues: function () {
                 this.deal.dollarValues = this.localDollarValues * 100000;
                 this.bidAmount = (this.deal.dollarValues * this.downPayment) / 100;
             },
-            overrideBid: function() {
+            overrideBid: function () {
                 if (this.overrideBid === true)
                     this.manualBid = (this.deal.dollarValues * this.downPayment) / 100;
             },
-            manualBid: function() {
+            manualBid: function () {
                 this.deal.dollarValues = this.dollarValuesInitial;
                 this.downPayment = (this.manualBid / this.deal.dollarValues) * 100;
                 this.bidAmount = this.manualBid;
@@ -767,13 +791,13 @@
                 }
                 this.bidAmount = this.manualBid;
             },
-            totalSF: function() {
+            totalSF: function () {
                 this.buildingSF = this.totalSF;
             },
-            investmentType: function() {
+            investmentType: function () {
                 if (this.investmentType === 2) this.rent = 1;
             },
-            bidAmount: function() {
+            bidAmount: function () {
                 this.loanAmount;
                 this.loanTerm;
                 this.pMonths;
@@ -791,14 +815,17 @@
 </script>
 
 <style lang="scss" scoped>
-  .test-bg{
+  .test-bg {
     background-color: #f6f6f6;
     display: flex;
     flex-wrap: wrap;
     justify-content: space-around;
   }
-  .deal-card{
+
+  .deal-card {
     width: 18%;
+    margin-left: 1%;
+    margin-right: 1%;
     color: #818386;
     background-color: #FFFFFF;
     border-radius: 15px;
@@ -808,158 +835,214 @@
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    @media(max-width: 1700px){
-      width: 21%;
-    }
-    @media(max-width: 1520px){
+    @media(max-width: 1710px) {
       width: 23%;
     }
-    @media(max-width: 1430px){
-      width: 25%;
-      margin-left: 1%;
+    @media(max-width: 1430px) {
+      width: 31%;
     }
-    @media(max-width: 1320px){
+    @media(max-width: 1320px) {
       width: 30%;
       margin-left: 2%;
     }
-    @media(max-width: 1110px){
+    @media(max-width: 1110px) {
       width: 32%;
-      margin-left: 1%;
+      margin-left: 0.5%;
+      margin-right: 0.5%;
     }
-    @media(max-width: 1050px){
+    @media(max-width: 1050px) {
       width: 40%;
-      margin-left: unset;
+      margin-left: 5%;
+      margin-right: 5%;
     }
-    @media(max-width: 850px){
+    @media(max-width: 850px) {
       width: 45%;
+      margin-left: 2%;
+      margin-right: 3%;
     }
-    @media(max-width: 740px){
+    @media(max-width: 740px) {
       width: 48%;
+      margin-left: 1%;
+      margin-right: 1%;
     }
-    @media(max-width: 645px){
+    @media(max-width: 645px) {
       width: 70%;
+      margin-left: 0;
+      margin-right: 0;
     }
-    @media(max-width: 480px){
+    @media(max-width: 480px) {
       width: 85%;
     }
-    @media(max-width: 360px){
+    @media(max-width: 360px) {
       width: 90%;
     }
-    @media(max-width: 340px){
+    @media(max-width: 340px) {
       width: 100%;
     }
-      .card-top{
-        img{
-          width: 100%;
-          height: auto;
-        }
-        .privacy{
-          display: inline-block;
-          top: 5%;
-          left: 4%;
-          width: 25%;
-          min-width: 80px;
-          padding: 3px 7px;
-          font-size: 10px;
-          color: #FFFFFF;
-          z-index: 1000;
-        }
-        .private{
-          background-color: #2f302f;
-        }
-        .requested{
-          background-color: #8a8a8a;
-        }
-        .granted{
-          background-color: #00a651;
-        }
-      }
-      .card-bottom{
+
+    .card-top {
+      .overlay {
+        top: 0;
+        background-color: rgba(0, 0, 0, 0.5);
         display: flex;
         flex-direction: column;
-        .title{
+        align-items: center;
+        justify-content: center;
+
+        .vs-button {
           margin-top: 10px;
-          width: 92%;
-          align-self: center;
-          span{
-            text-transform: uppercase;
+          margin-bottom: 10px;
+        }
+      }
+
+      img {
+        width: 100%;
+        height: auto;
+      }
+
+      .privacy {
+        display: inline-block;
+        top: 5%;
+        left: 4%;
+        width: 25%;
+        min-width: 80px;
+        padding: 3px 7px;
+        font-size: 10px;
+        color: #FFFFFF;
+        z-index: 1000;
+      }
+
+      .private {
+        background-color: #2f302f;
+      }
+
+      .requested {
+        background-color: #8a8a8a;
+      }
+
+      .granted {
+        background-color: #00a651;
+      }
+    }
+
+    .card-bottom {
+      display: flex;
+      flex-direction: column;
+
+      .title {
+        margin-top: 10px;
+        width: 92%;
+        align-self: center;
+
+        span {
+          text-transform: uppercase;
+          font-size: 18px;
+        }
+      }
+
+      .location {
+        margin-bottom: 10px;
+        display: flex;
+        width: 92%;
+        justify-content: space-between;
+        align-items: center;
+        align-self: center;
+
+        .address {
+          font-size: 18px;
+        }
+
+        .deal-number {
+          width: 25%;
+          font-size: 12px;
+          text-transform: uppercase;
+        }
+      }
+
+      .vs-divider {
+        margin: 5px 0;
+      }
+
+      .deal-info {
+        margin-top: 5px;
+        margin-bottom: 10px;
+        display: flex;
+        justify-content: center;
+
+        div {
+          width: 23%;
+          display: flex;
+          flex-direction: column;
+          justify-content: space-around;
+          align-items: flex-start;
+
+          .key {
+            font-size: 8px;
+          }
+
+          .value {
             font-size: 18px;
           }
         }
-        .location{
-          margin-bottom: 10px;
-          display: flex;
-          width: 92%;
-          justify-content: space-between;
-          align-items: center;
-          align-self: center;
 
-          .address{
-            font-size: 18px;
-          }
-          .deal-number{
-            width: 25%;
-            font-size: 12px;
-            text-transform: uppercase;
-          }
+        .price {
+          width: 46%;
         }
-        .vs-divider{
-          margin: 5px 0;
-        }
-        .deal-info{
-          margin-top: 5px;
-          margin-bottom: 10px;
-          display: flex;
-          justify-content: center;
-          div{
-            width: 23%;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-around;
-            align-items: flex-start;
 
-            .key{
-              font-size: 8px;
-            }
-            .value{
-              font-size: 18px;
-            }
-          }
-          .price{
-            width: 46%;
-          }
-          .savings{
-            .value{
-              color: #00a651;
-            }
-          }
-        }
-        .calculations{
-          .stripe{
-            display: flex;
-            justify-content: center;
-            background-color: #f7f7f7;
-            span{
-              font-size: 8px;
-              width: 23%;
-            }
-          }
-          .values{
-            margin-top: 5px;
-            margin-bottom: 5px;
-            display: flex;
-            justify-content: center;
-            span{
-              width: 23%;
-            }
+        .savings {
+          .value {
+            color: #00a651;
           }
         }
       }
+
+      .calculations {
+        .stripe {
+          display: flex;
+          justify-content: center;
+          background-color: #f7f7f7;
+
+          span {
+            font-size: 8px;
+            width: 23%;
+          }
+        }
+
+        .values {
+          margin-top: 5px;
+          margin-bottom: 5px;
+          display: flex;
+          justify-content: center;
+
+          span {
+            width: 23%;
+          }
+        }
+      }
+    }
   }
+
   .save {
     position: absolute;
     right: 2%;
     top: 2%;
     z-index: 1;
+  }
+
+  .vs-hidden {
+    visibility: hidden;
+  }
+
+  .agree-popup {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+  }
+
+  .con-vs-popup .vs-popup--content {
+    height: 150px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
   }
 </style>

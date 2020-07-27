@@ -19,22 +19,26 @@
       <div class="deal-number mt-05 d-flex flex-column align-end">
         <div class="text-semilight text-uppercase fs-075 fw-500">Deal Number</div>
         <div class="text-semidark fs-15 fw-600">CNDS-430121</div>
-        <div class="text-semidark fw-500 mt-05 cursor-pointer" @click="addToFavorites(deal.id)" v-if="
+        <div @click="addToFavorites(deal.id)" class="text-semidark fw-500 mt-05 cursor-pointer" v-if="
                       !this.$store.state.userObject.favorites.includes(deal.id)
-                    ">Add to favorites</div>
-        <div class="text-semidark fw-500 mt-05 cursor-pointer" @click="addToFavorites(deal.id)" v-else>Remove from favorites</div>
-        <button class="btn mt-075 text-semidark" @click="popupActive = true" :disabled="
+                    ">Add to favorites
+        </div>
+        <div @click="addToFavorites(deal.id)" class="text-semidark fw-500 mt-05 cursor-pointer" v-else>Remove from
+          favorites
+        </div>
+        <button :disabled="
               this.$store.state.userObject.accessRequests != null &&
                 this.$store.state.userObject.accessRequests.includes(
                   this.$route.params.id
                 )
-            " v-text="(this.$store.state.userObject.accessRequests != null && this.$store.state.userObject.accessRequests.includes(this.$route.params.id)) ? 'Access Requested' : 'Request Access'"></button>
+            " @click="popupActive = true" class="btn mt-075 text-semidark"
+                v-text="(this.$store.state.userObject.accessRequests != null && this.$store.state.userObject.accessRequests.includes(this.$route.params.id)) ? 'Access Requested' : 'Request Access'"></button>
       </div>
     </div>
     <div class="section-map-and-cards br-12 d-flex justify-between mtop-1 flex-wrap">
       <div class="map">
-        <img :src="mapUrl" :key="mapUrl" v-if="!hasAccess || (hasAccess && buildingImage == '')" class="map-img">
-        <img v-else :src="buildingImage" class="building-img">
+        <img :key="mapUrl" :src="mapUrl" class="map-img" v-if="!hasAccess || (hasAccess && buildingImage == '')">
+        <img :src="buildingImage" class="building-img" v-else>
       </div>
       <div class="card">
         <div class="title text-ultralight fs-125 fw-500">Deal Financials</div>
@@ -73,7 +77,7 @@
           currency: "USD",
           minimumFractionDigits: 0, maximumFractionDigits:0})}}
         </div>
-        <vs-slider :max="100" :min="20" v-model="downPayment" text-fixed="%"></vs-slider>
+        <vs-slider :max="100" :min="20" text-fixed="%" v-model="downPayment"></vs-slider>
         <div class="text-uppercase fs-085 fw-500 text-light mt-075">Adjust Offer Amount</div>
         <vs-slider :max="Math.round((dollarValuesInitial * 1.5) / 100000)"
                    :min="Math.round((dollarValuesInitial * 0.5) / 100000)"
@@ -141,9 +145,10 @@
           <div class="w-49">
             <div class="text-uppercase fs-085 fw-500 text-semilight">Deal noi</div>
             <div class="fs-2 fw-600 text-semidark">{{Math.round(noi).toLocaleString("en-US", {
-                style: "currency",
-                currency: "USD",
-                minimumFractionDigits: 0, maximumFractionDigits:0})}}</div>
+              style: "currency",
+              currency: "USD",
+              minimumFractionDigits: 0, maximumFractionDigits:0})}}
+            </div>
           </div>
           <div class="w-49">
             <div class="text-uppercase fs-085 fw-500 text-semilight">Cap rate.</div>
@@ -165,35 +170,39 @@
     <div class="section-chart br-12 d-flex justify-between mt-05 flex-wrap">
       <div class="line-chart">
         <div class="title text-ultralight fs-125 fw-500">{{holdPeriod}} Year Appreciation</div>
-        <stacked-chart :chartdata="lineData" :options="optionsLines" class="w-full" :key="lineData.datasets[2].data"></stacked-chart>
+        <stacked-chart :chartdata="lineData" :key="lineData.datasets[2].data" :options="optionsLines"
+                       class="w-full"></stacked-chart>
       </div>
       <div class="donut-chart">
         <div class="title text-ultralight fs-125 fw-500">Return Distribution</div>
         <doughnut-chart :chartdata="chartData"
-                        :options="options" class="w-full" :key="chartAppreciation"></doughnut-chart>
+                        :key="chartAppreciation" :options="options" class="w-full"></doughnut-chart>
       </div>
       <div class="investments-returns">
         <div class="title text-ultralight fs-125 fw-500">Investments Returns</div>
         <div class="border-left border-left-green mtop-1">
           <div class="text-uppercase fs-085 fw-500 text-semilight">Day 1 gain due to discount</div>
           <div class="fs-2 fw-600 text-semidark">{{deal.discount.toLocaleString("en-US", {
-              style: "currency",
-              currency: "USD",
-              minimumFractionDigits: 0, maximumFractionDigits:0})}}</div>
+            style: "currency",
+            currency: "USD",
+            minimumFractionDigits: 0, maximumFractionDigits:0})}}
+          </div>
         </div>
         <div class="border-left border-left-blue mtop-1">
           <div class="text-uppercase fs-085 fw-500 text-semilight">{{holdPeriod}} YR Appreciation from market</div>
           <div class="fs-2 fw-600 text-semidark">{{allAppreciation.toLocaleString("en-US", {
             style: "currency",
             currency: "USD",
-            minimumFractionDigits: 0, maximumFractionDigits:0})}}</div>
+            minimumFractionDigits: 0, maximumFractionDigits:0})}}
+          </div>
         </div>
         <div class="border-left border-left-yellow mtop-1">
           <div class="text-uppercase fs-085 fw-500 text-semilight">{{holdPeriod}} YR Rental Cashflow (NOI)</div>
           <div class="fs-2 fw-600 text-semidark">{{allCashFlow.toLocaleString("en-US", {
             style: "currency",
             currency: "USD",
-            minimumFractionDigits: 0, maximumFractionDigits:0})}}</div>
+            minimumFractionDigits: 0, maximumFractionDigits:0})}}
+          </div>
         </div>
         <div class="card-divider mtop-1 mbottom-1" style="width: calc(100% + 20px + 2em);"></div>
         <div style="padding-left: 12px;">
@@ -216,26 +225,31 @@
         <div class="mt-075">
           <div class="text-uppercase fs-085 fw-500 text-semilight">Total value of sf available</div>
           <div class="fs-2 fw-600 text-semidark ">{{deal.building.totalSfValue.toLocaleString("en-US", {
-              style: "currency",
-              currency: "USD",
-              minimumFractionDigits: 0,
-              maximumFractionDigits:0})}}</div>
+            style: "currency",
+            currency: "USD",
+            minimumFractionDigits: 0,
+            maximumFractionDigits:0})}}
+          </div>
         </div>
         <div class="mt-075">
-          <div class="text-uppercase fs-085 fw-500 text-semilight">Last unit sold on {{deal.building.lastSaleDate.split("T")[0].split("-")[2]}}/{{deal.building.lastSaleDate.split("T")[0].split("-")[1]}}/{{deal.building.lastSaleDate.split("T")[0].split("-")[0]}}</div>
+          <div class="text-uppercase fs-085 fw-500 text-semilight">Last unit sold on
+            {{deal.building.lastSaleDate.split("T")[0].split("-")[2]}}/{{deal.building.lastSaleDate.split("T")[0].split("-")[1]}}/{{deal.building.lastSaleDate.split("T")[0].split("-")[0]}}
+          </div>
           <div class="fs-2 fw-600 text-semidark ">{{(deal.building.lastSaleAmount).toLocaleString("en-US", {
-              style: "currency",
-              currency: "USD",
-              minimumFractionDigits: 0,
-              maximumFractionDigits:0
-              })}}</div>
+            style: "currency",
+            currency: "USD",
+            minimumFractionDigits: 0,
+            maximumFractionDigits:0
+            })}}
+          </div>
         </div>
         <div class="mt-075">
           <div class="text-uppercase fs-085 fw-500 text-semilight">Last sold price / SQ.FT.</div>
-          <div class="fs-2 fw-600 text-semidark ">{{(deal.building.lastSaleAmount / deal.building.lastSaleSF).toLocaleString("en-US", {
-              style: "currency",
-              currency: "USD",
-              })}}<span class="text-light">/sq. ft.</span></div>
+          <div class="fs-2 fw-600 text-semidark ">{{(deal.building.lastSaleAmount /
+            deal.building.lastSaleSF).toLocaleString("en-US", {
+            style: "currency",
+            currency: "USD",
+            })}}<span class="text-light">/sq. ft.</span></div>
         </div>
         <div class="mt-075">
           <div class="text-uppercase fs-085 fw-500 text-semilight">Historical appreciation</div>
@@ -247,64 +261,64 @@
         <div style="margin-top: 1.5em">
           <div class="text-uppercase fs-085 fw-500 text-semilight">Rental Income</div>
           <div class="fs-2 fw-600 text-semidark ">{{estRent.toLocaleString("en-US", {
-              style: "currency",
-              currency: "USD",
-              minimumFractionDigits: 0,
-              maximumFractionDigits:0
-              })}}<span class="text-light"> / yr</span></div>
+            style: "currency",
+            currency: "USD",
+            minimumFractionDigits: 0,
+            maximumFractionDigits:0
+            })}}<span class="text-light"> / yr</span></div>
         </div>
         <div class="mt-075">
           <div class="text-uppercase fs-085 fw-500 text-semilight">Management / COA</div>
           <div class="fs-2 fw-600 text-semidark ">{{management.toLocaleString("en-US", {
-              style: "currency",
-              currency: "USD",
-              minimumFractionDigits: 0,
-              maximumFractionDigits:0
-              })}}<span class="text-light"> / yr</span></div>
+            style: "currency",
+            currency: "USD",
+            minimumFractionDigits: 0,
+            maximumFractionDigits:0
+            })}}<span class="text-light"> / yr</span></div>
         </div>
         <div class="mt-075">
           <div class="text-uppercase fs-085 fw-500 text-semilight">Property Tax</div>
           <div class="fs-2 fw-600 text-semidark ">{{propertyTax.toLocaleString("en-US", {
-              style: "currency",
-              currency: "USD",
-              minimumFractionDigits: 0,
-              maximumFractionDigits:0
-              })}}<span class="text-light"> / yr</span></div>
+            style: "currency",
+            currency: "USD",
+            minimumFractionDigits: 0,
+            maximumFractionDigits:0
+            })}}<span class="text-light"> / yr</span></div>
         </div>
         <div class="mt-075">
           <div class="text-uppercase fs-085 fw-500 text-semilight">Insurance</div>
           <div class="fs-2 fw-600 text-semidark ">{{insurance.toLocaleString("en-US", {
-              style: "currency",
-              currency: "USD",
-              minimumFractionDigits: 0,
-              maximumFractionDigits:0
-              })}}<span class="text-light"> / yr</span></div>
+            style: "currency",
+            currency: "USD",
+            minimumFractionDigits: 0,
+            maximumFractionDigits:0
+            })}}<span class="text-light"> / yr</span></div>
         </div>
         <div class="mt-075">
           <div class="text-uppercase fs-085 fw-500 text-semilight">Repairs</div>
           <div class="fs-2 fw-600 text-semidark ">{{repairs.toLocaleString("en-US", {
-              style: "currency",
-              currency: "USD",
-              minimumFractionDigits: 0,
-              maximumFractionDigits:0
-              })}}<span class="text-light"> / yr</span></div>
+            style: "currency",
+            currency: "USD",
+            minimumFractionDigits: 0,
+            maximumFractionDigits:0
+            })}}<span class="text-light"> / yr</span></div>
         </div>
         <div class="mt-075">
           <div class="text-uppercase fs-085 fw-500 text-semilight">Total Carrying Cost</div>
           <div class="fs-2 fw-600 text-semidark ">{{totalOperatingExpenses.toLocaleString("en-US", {
-              style: "currency",
-              currency: "USD",
-              minimumFractionDigits: 0,
-              maximumFractionDigits:0
-              })}}<span class="text-light"> / yr</span></div>
+            style: "currency",
+            currency: "USD",
+            minimumFractionDigits: 0,
+            maximumFractionDigits:0
+            })}}<span class="text-light"> / yr</span></div>
         </div>
         <div class="card-divider mtop-1 mbottom-1" style="width: calc(100% + 20px + 2em);"></div>
         <div class="mt-075">
           <div class="text-uppercase fs-085 fw-500 text-semilight">Net Operating Income</div>
           <div class="fs-2 fw-600 text-semidark ">{{Math.round(noi).toLocaleString("en-US", {
-              style: "currency",
-              currency: "USD",
-              minimumFractionDigits: 0, maximumFractionDigits:0})}}<span class="text-light"> / yr</span></div>
+            style: "currency",
+            currency: "USD",
+            minimumFractionDigits: 0, maximumFractionDigits:0})}}<span class="text-light"> / yr</span></div>
         </div>
       </div>
       <div class="card">
@@ -319,39 +333,39 @@
         <div class="mt-075">
           <div class="text-uppercase fs-085 fw-500 text-semilight">Deal Purchase Price</div>
           <div class="fs-2 fw-600 text-semidark ">{{(dollarValuesInitial / totalSF).toLocaleString("en-US", {
-              style: "currency",
-              currency: "USD",
-              minimumFractionDigits: 0, maximumFractionDigits:2})}}<span class="text-light"> / sq.ft.</span></div>
+            style: "currency",
+            currency: "USD",
+            minimumFractionDigits: 0, maximumFractionDigits:2})}}<span class="text-light"> / sq.ft.</span></div>
         </div>
         <div class="mt-075">
           <div class="text-uppercase fs-085 fw-500 text-semilight">Carrying Cost</div>
           <div class="fs-2 fw-600 text-semidark ">{{(totalOperatingExpenses / totalSF).toLocaleString("en-US", {
-              style: "currency",
-              currency: "USD",
-              minimumFractionDigits: 0, maximumFractionDigits:2})}}<span class="text-light"> / sq.ft.</span></div>
+            style: "currency",
+            currency: "USD",
+            minimumFractionDigits: 0, maximumFractionDigits:2})}}<span class="text-light"> / sq.ft.</span></div>
         </div>
         <div class="mt-075">
           <div class="text-uppercase fs-085 fw-500 text-semilight">Rental Income</div>
           <div class="fs-2 fw-600 text-semidark ">{{(rentalIncome / totalSF).toLocaleString("en-US", {
-              style: "currency",
-              currency: "USD",
-              minimumFractionDigits: 0, maximumFractionDigits:2})}}<span class="text-light"> / sq.ft.</span></div>
+            style: "currency",
+            currency: "USD",
+            minimumFractionDigits: 0, maximumFractionDigits:2})}}<span class="text-light"> / sq.ft.</span></div>
         </div>
         <div class="mt-075">
           <div class="text-uppercase fs-085 fw-500 text-semilight">Future Sale Price</div>
           <div class="fs-2 fw-600 text-semidark ">{{(salePrice / totalSF).toLocaleString("en-US", {
-              style: "currency",
-              currency: "USD",
-              minimumFractionDigits: 0, maximumFractionDigits:2})}}<span class="text-light"> / sq.ft.</span></div>
+            style: "currency",
+            currency: "USD",
+            minimumFractionDigits: 0, maximumFractionDigits:2})}}<span class="text-light"> / sq.ft.</span></div>
         </div>
 
         <div class="card-divider mtop-1 mbottom-1" style="width: calc(100% + 20px + 2em); margin-top: 6em;"></div>
         <div class="mt-075">
           <div class="text-uppercase fs-085 fw-500 text-semilight">Return On Investment</div>
           <div class="fs-2 fw-600 text-semidark ">{{(totalReturnOnInvestment / totalSF).toLocaleString("en-US", {
-              style: "currency",
-              currency: "USD",
-              minimumFractionDigits: 0, maximumFractionDigits:2})}}<span class="text-light"> / sq.ft.</span></div>
+            style: "currency",
+            currency: "USD",
+            minimumFractionDigits: 0, maximumFractionDigits:2})}}<span class="text-light"> / sq.ft.</span></div>
         </div>
       </div>
       <div class="card">
@@ -359,9 +373,10 @@
         <div class="mt-15" style="margin-top: 1.5em;">
           <div class="text-uppercase fs-085 fw-500 text-semilight">Exit Sale Price</div>
           <div class="fs-2 fw-600 text-semidark ">{{Math.round(salePrice).toLocaleString("en-US", {
-              style: "currency",
-              currency: "USD",
-              minimumFractionDigits: 0, maximumFractionDigits:0})}}</div>
+            style: "currency",
+            currency: "USD",
+            minimumFractionDigits: 0, maximumFractionDigits:0})}}
+          </div>
         </div>
         <div class="w-100 d-flex justify-between mt-075">
           <div class="border-bottom w-49">
@@ -387,9 +402,10 @@
           <div class="w-49">
             <div class="text-uppercase fs-085 fw-500 text-semilight">Ann. return($)</div>
             <div class="fs-175 fw-600 text-semidark">{{(bidAmount * totalAnnualizedReturn).toLocaleString("en-US", {
-                style: "currency",
-                currency: "USD",
-                minimumFractionDigits: 0, maximumFractionDigits:0})}}</div>
+              style: "currency",
+              currency: "USD",
+              minimumFractionDigits: 0, maximumFractionDigits:0})}}
+            </div>
           </div>
           <div class="w-49">
             <div class="text-uppercase fs-085 fw-500 text-semilight">Ann. return(%)</div>
@@ -399,12 +415,12 @@
         <button class="btn w-100 fw-300" style="margin-top: 7em; padding-top: 2.5em; padding-bottom: 2.5em;">Need help?
           Click to chat
         </button>
-        <button class="btn w-100 fw-600 mt-05" @click="activePrompt = true">Manage assumptions</button>
+        <button @click="activePrompt = true" class="btn w-100 fw-600 mt-05">Manage assumptions</button>
         <vs-prompt
             :active.sync="activePrompt"
             @accept="assumptionsWait"
-            accept-text="Save"
             @close
+            accept-text="Save"
             title="Edit Assumptions"
         >
           <div class="w-full">
@@ -418,7 +434,7 @@
                   </div>
                 </template>
 
-                <vs-input v-money="money" v-model="estRentFormatted" />
+                <vs-input v-model="estRentFormatted" v-money="money"/>
               </vx-input-group>
             </div>
             <div class="assumption-input w-full">
@@ -430,7 +446,7 @@
                   </div>
                 </template>
 
-                <vs-input v-model="vacancy" />
+                <vs-input v-model="vacancy"/>
               </vx-input-group>
             </div>
             <vs-divider></vs-divider>
@@ -456,13 +472,13 @@
                   </div>
                 </template>
 
-                <vs-input v-money="money" v-model="propertyTaxFormatted" />
+                <vs-input v-model="propertyTaxFormatted" v-money="money"/>
               </vx-input-group>
             </div>
             <div class="assumption-input w-full">
                 <span>
                   Property
-                  <br />Management
+                  <br/>Management
                 </span>
               <vx-input-group class>
                 <template slot="prepend">
@@ -471,7 +487,7 @@
                   </div>
                 </template>
 
-                <vs-input v-money="money" v-model="managementFormatted" />
+                <vs-input v-model="managementFormatted" v-money="money"/>
               </vx-input-group>
             </div>
             <div class="assumption-input w-full">
@@ -483,7 +499,7 @@
                   </div>
                 </template>
 
-                <vs-input v-money="money" v-model="repairsFormatted" />
+                <vs-input v-model="repairsFormatted" v-money="money"/>
               </vx-input-group>
             </div>
             <div class="assumption-input w-full">
@@ -495,7 +511,7 @@
                   </div>
                 </template>
 
-                <vs-input v-money="money" v-model="insuranceFormatted" />
+                <vs-input v-model="insuranceFormatted" v-money="money"/>
               </vx-input-group>
             </div>
             <vs-divider></vs-divider>
@@ -528,7 +544,7 @@
           <div class="fs-125 fw-600 text-semidark ">{{deal.building.totalSfForSale.toLocaleString("en")}}</div>
         </div>
       </div>
-      <unit-card v-for="quantity in deal.units.items" :unit="quantity.unit" :view="hasAccess"></unit-card>
+      <unit-card :unit="quantity.unit" :view="hasAccess" v-for="quantity in deal.units.items"></unit-card>
     </div>
     <div class="section-info br-12 d-flex justify-between mtop-1 flex-wrap">
       <div class="building-information">
@@ -536,7 +552,9 @@
         <div class="d-flex justify-between flex-wrap">
           <div style="width: 45%">
             <div class="text-uppercase fs-085 fw-500 text-semilight mtop-2">Building Description</div>
-            <div class="fs-1 text-semidark mt-05">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Aliquam aliquid aperiam aut autem, consequatur delectus dolores eaque et expedita incidunt itaque minus nisi nobis quaerat quia reiciendis rem totam voluptate.
+            <div class="fs-1 text-semidark mt-05">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Aliquam
+              aliquid aperiam aut autem, consequatur delectus dolores eaque et expedita incidunt itaque minus nisi nobis
+              quaerat quia reiciendis rem totam voluptate.
             </div>
             <div class="text-uppercase fs-085 fw-500 text-semilight mtop-2">Building Developer</div>
             <div class="fs-1 text-semidark mt-05">Private Information, Request Access</div>
@@ -545,49 +563,63 @@
             <div class="text-uppercase fs-085 fw-500 text-semilight mtop-2">Building Amenities</div>
             <div class="fs-125 text-semidark mt-05" v-for="amenity in deal.building.amenities">{{amenity}}</div>
 
-<!--            <div class="fs-125 text-semidark mt-05 border-bottom" style="width: 75px; border-width: 2px">View All</div>-->
+            <!--            <div class="fs-125 text-semidark mt-05 border-bottom" style="width: 75px; border-width: 2px">View All</div>-->
           </div>
         </div>
       </div>
       <div class="building-documents">
         <div class="title text-ultralight fs-125 fw-500">Building Documents</div>
         <div class="d-flex mtop-2" v-if="deal.building.floorPlans != null && deal.building.floorPlans != ''">
-          <div style="width: 24px; height: 24px;"><vs-icon
-              :icon="(hasAccess != true) ? 'lock' : 'picture_as_pdf'"
-              class="w-full h-full"
-              color="primary"
-              size="small"
-          ></vs-icon></div>
-          <div @click="viewPDF(floorPlan)" class="fs-125 text-semidark cursor-pointer" style="margin-left: 8px;" v-if="hasAccess">Floor Plan</div>
+          <div style="width: 24px; height: 24px;">
+            <vs-icon
+                :icon="(hasAccess != true) ? 'lock' : 'picture_as_pdf'"
+                class="w-full h-full"
+                color="primary"
+                size="small"
+            ></vs-icon>
+          </div>
+          <div @click="viewPDF(floorPlan)" class="fs-125 text-semidark cursor-pointer" style="margin-left: 8px;"
+               v-if="hasAccess">Floor Plan
+          </div>
           <div class="fs-125 text-semidark cursor-pointer" style="margin-left: 8px;" v-else>Floor Plan</div>
         </div>
-<!--        <div class="d-flex mtop-1" v-if="deal.building.offeringMemorandum != null && deal.building.offeringMemorandum != ''">-->
-<!--        <div style="width: 24px; height: 24px; background: #eee;"></div>-->
-<!--        <div @click="viewPDF(buildingMemorandumLink)" class="fs-125 text-semidark cursor-pointer" style="margin-left: 8px;">Offering Memorandum</div>-->
-<!--        </div>-->
-<!--        {{buildingMemorandumLink}}-->
+        <!--        <div class="d-flex mtop-1" v-if="deal.building.offeringMemorandum != null && deal.building.offeringMemorandum != ''">-->
+        <!--        <div style="width: 24px; height: 24px; background: #eee;"></div>-->
+        <!--        <div @click="viewPDF(buildingMemorandumLink)" class="fs-125 text-semidark cursor-pointer" style="margin-left: 8px;">Offering Memorandum</div>-->
+        <!--        </div>-->
+        <!--        {{buildingMemorandumLink}}-->
       </div>
       <div class="deal-documents">
         <div class="title text-ultralight fs-125 fw-500">Deal Documents</div>
         <div class="d-flex mtop-2" v-if="deal.offeringMemorandum != null && deal.offeringMemorandum != ''">
-          <div style="width: 24px; height: 24px;"><vs-icon
-              :icon="(hasAccess != true) ? 'lock' : 'picture_as_pdf'"
-              class="w-full h-full"
-              color="primary"
-              size="small"
-          ></vs-icon></div>
-          <div class="fs-125 text-semidark cursor-pointer" style="margin-left: 8px;" @click="viewPDF(memorandumLink)" v-if="hasAccess">Offering Memodandum</div>
+          <div style="width: 24px; height: 24px;">
+            <vs-icon
+                :icon="(hasAccess != true) ? 'lock' : 'picture_as_pdf'"
+                class="w-full h-full"
+                color="primary"
+                size="small"
+            ></vs-icon>
+          </div>
+          <div @click="viewPDF(memorandumLink)" class="fs-125 text-semidark cursor-pointer" style="margin-left: 8px;"
+               v-if="hasAccess">Offering Memodandum
+          </div>
           <div class="fs-125 text-semidark cursor-pointer" style="margin-left: 8px;" v-else>Offering Memodandum</div>
         </div>
         <div class="d-flex mtop-1" v-for="doc,index in docLinks">
-          <div style="width: 24px; height: 24px;"><vs-icon
-              :icon="(hasAccess != true) ? 'lock' : 'picture_as_pdf'"
-              class="w-full h-full"
-              color="primary"
-              size="small"
-          ></vs-icon></div>
-          <div @click="viewPDF(doc)" class="fs-125 text-semidark cursor-pointer" style="margin-left: 8px;" v-if="hasAccess">Deal Document {{index + 1}}</div>
-          <div class="fs-125 text-semidark cursor-pointer" style="margin-left: 8px;" v-else>Deal Document {{index + 1}}</div>
+          <div style="width: 24px; height: 24px;">
+            <vs-icon
+                :icon="(hasAccess != true) ? 'lock' : 'picture_as_pdf'"
+                class="w-full h-full"
+                color="primary"
+                size="small"
+            ></vs-icon>
+          </div>
+          <div @click="viewPDF(doc)" class="fs-125 text-semidark cursor-pointer" style="margin-left: 8px;"
+               v-if="hasAccess">Deal Document {{index + 1}}
+          </div>
+          <div class="fs-125 text-semidark cursor-pointer" style="margin-left: 8px;" v-else>Deal Document {{index +
+            1}}
+          </div>
         </div>
 
       </div>
@@ -625,21 +657,23 @@
     <div class="section-buttons br-12 d-flex justify-end mtop-1 align-center">
       <div class="text-semidark fs-15">Need some help analyzing<br/>the deal? <span
           style="border-bottom: 1px solid #333;">Click to chat now</span></div>
-      <button class="btn btn-green mt-075 text-semidark active text-uppercase fw-600 fs-125" style="margin-left: 1em;" @click="popupActive = true" :disabled="
+      <button :disabled="
               this.$store.state.userObject.accessRequests != null &&
                 this.$store.state.userObject.accessRequests.includes(
                   this.$route.params.id
                 )
-            " v-text="(this.$store.state.userObject.accessRequests != null && this.$store.state.userObject.accessRequests.includes(this.$route.params.id)) ? 'Access Requested' : 'Request Access'">
+            " @click="popupActive = true"
+              class="btn btn-green mt-075 text-semidark active text-uppercase fw-600 fs-125" style="margin-left: 1em;"
+              v-text="(this.$store.state.userObject.accessRequests != null && this.$store.state.userObject.accessRequests.includes(this.$route.params.id)) ? 'Access Requested' : 'Request Access'">
       </button>
     </div>
-      <vs-popup class="agree-popup"  title="Request access" :active.sync="popupActive">
-          <p>
-              Do you really want to request access to this deal?
-          </p>
-          <vs-checkbox v-model="agree">I agree</vs-checkbox>
-          <vs-button :disabled="!agree" @click="requestAccess()" color="primary" type="filled">Request Access</vs-button>
-      </vs-popup>
+    <vs-popup :active.sync="popupActive" class="agree-popup" title="Request access">
+      <p>
+        Do you really want to request access to this deal?
+      </p>
+      <vs-checkbox v-model="agree">I agree</vs-checkbox>
+      <vs-button :disabled="!agree" @click="requestAccess()" color="primary" type="filled">Request Access</vs-button>
+    </vs-popup>
   </div>
 </template>
 
@@ -765,14 +799,15 @@
                 },
                 options: {
                     tooltips: {
-                        mode: 'label',
+                        mode: "label",
                         callbacks: {
-                            label: function(tooltipItem, data) {
+                            label: function (tooltipItem, data) {
                                 var indice = tooltipItem.index;
-                                return  data.labels[indice] +': '+data.datasets[0].data[indice].toLocaleString("en-US", {
+                                return data.labels[indice] + ": " + data.datasets[0].data[indice].toLocaleString("en-US", {
                                     style: "currency",
                                     currency: "USD"
-                                });;
+                                });
+
                             }
                         }
                     },
@@ -787,7 +822,7 @@
                     elements: {
                         arc: {
                             borderWidth: 0, // <-- Set this to zero
-                            borderColor:'#333'
+                            borderColor: "#333"
                         }
                     }
                 },
@@ -890,19 +925,19 @@
         },
         directives: {money: VMoney},
         methods: {
-            formUrl(){
+            formUrl() {
                 let buffer_address = this.deal.building.addres;
                 let buffer_city = this.deal.building.city;
                 let buffer_state = this.deal.building.state;
-                buffer_address = buffer_address.replace(/ /g,"+");
-                buffer_address = buffer_address.replace(/\./g,"");
-                buffer_city = buffer_city.replace(/ /g,"+");
-                buffer_state = buffer_state.replace(/ /g,"+");
+                buffer_address = buffer_address.replace(/ /g, "+");
+                buffer_address = buffer_address.replace(/\./g, "");
+                buffer_city = buffer_city.replace(/ /g, "+");
+                buffer_state = buffer_state.replace(/ /g, "+");
                 console.log(buffer_address);
                 console.log(buffer_city);
                 console.log(buffer_state);
                 this.mapUrl += "https://maps.googleapis.com/maps/api/staticmap?center=";
-                this.mapUrl += (buffer_address + ',' + buffer_city + ',' + buffer_state);
+                this.mapUrl += (buffer_address + "," + buffer_city + "," + buffer_state);
                 this.mapUrl += "&zoom=14&size=650x450&scale=2&key=AIzaSyAnWJGsQaK0z0tQyLPKeuWHifPTmhR8zcI";
                 //this.urlFormed = true;
                 console.log("haha");
@@ -1004,8 +1039,8 @@
                     return result * sortOrder;
                 };
             },
-            viewPDF(link){
-                    window.open(link);
+            viewPDF(link) {
+                window.open(link);
             },
             async getDeal() {
                 this.$vs.loading({background: "white"});
@@ -1063,17 +1098,17 @@
                 });
                 ////console.log(this.propertyTax);
                 let floorLink = "";
-                if(this.deal.building.floorPlans != null){
-                Storage.get(this.deal.building.floorPlans).then(result => {
-                    floorLink = result;
-                    //console.log(result);
-                    this.floorPlan = floorLink;
-                })
+                if (this.deal.building.floorPlans != null) {
+                    Storage.get(this.deal.building.floorPlans).then(result => {
+                        floorLink = result;
+                        //console.log(result);
+                        this.floorPlan = floorLink;
+                    });
                 }
-                if(this.deal.building.images != null && this.deal.building.images != []){
+                if (this.deal.building.images != null && this.deal.building.images != []) {
                     Storage.get(this.deal.building.images[0]).then(result => {
                         this.buildingImage = result;
-                    })
+                    });
                 }
                 // console.log(this.deal.building.offeringMemorandum);
                 // if (this.deal.building.offeringMemorandum != null) {
@@ -1481,7 +1516,8 @@
                 return (this.allAppreciation + this.allCashFlow).toLocaleString("en-US", {
                     style: "currency",
                     currency: "USD",
-                    minimumFractionDigits: 0, maximumFractionDigits:0});
+                    minimumFractionDigits: 0, maximumFractionDigits: 0
+                });
             },
             loanAmount() {
                 //////console.log((this.deal.dollarValues - this.bidAmount).toLocaleString("en-US", {style: "currency", currency: "USD"}));
@@ -1553,11 +1589,11 @@
                         else return 0;
                     else {
                         if (this.investmentType === 1) return this.customRentFormatted * 12;
-                        else return 0
+                        else return 0;
                     }
                 } else {
                     if (this.investmentType === 1) return this.customRentFormatted * 12;
-                    else return 0
+                    else return 0;
                 }
             },
             noi() {
@@ -1981,18 +2017,20 @@
 
   .map {
     width: 49%;
-    height: 400px;
+    height: 423px;
     border-radius: 8px;
     background: #fafafa;
     display: flex;
     justify-content: center;
     align-items: center;
-    overflow-y: hidden;
-    .map-img{
+    overflow: hidden;
+
+    .map-img {
       width: 1600px;
       height: 900px;
     }
-    .building-img{
+
+    .building-img {
       height: 100%;
       width: auto;
     }
@@ -2321,18 +2359,21 @@
       flex-direction: column;
     }
   }
-  .agree-popup{
-      display: flex;
-      flex-direction: column;
-      justify-content: space-around;
+
+  .agree-popup {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
   }
-  .con-vs-popup .vs-popup--content{
-      height: 150px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+
+  .con-vs-popup .vs-popup--content {
+    height: 150px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
   }
-  .vs-dialog-cancel-button{
+
+  .vs-dialog-cancel-button {
     display: none;
   }
 

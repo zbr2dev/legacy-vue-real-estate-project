@@ -155,7 +155,7 @@
         ></v-select>
       </div>
     </div>
-    <div class="flex flex-wrap justify-around">
+    <div class="flex flex-wrap cards">
       <deal-card-new
           :deal="item"
           :key="item.id"
@@ -549,6 +549,11 @@
           }
         }
       }
+    }
+  }
+  @media(max-width: 645px) {
+    .cards {
+      justify-content: center;
     }
   }
 </style>

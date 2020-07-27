@@ -12,7 +12,7 @@
         ></v-select>
       </div>
     </div>
-    <div class="flex flex-wrap justify-center sm:justify-around">
+    <div class="flex flex-wrap cards">
       <deal-card-new :deal="item" :key="item.id" v-for="(item, index) in deals"  @capRate="addCapRate(index, ...arguments)" @totalReturn="addTotalReturn(index, ...arguments)"></deal-card-new>
     </div>
   </div>
@@ -93,6 +93,11 @@ body {
     width: 100%;
   }
 }
+  @media(max-width: 645px) {
+    .cards {
+justify-content: center;
+    }
+  }
 </style>
 
 <script>

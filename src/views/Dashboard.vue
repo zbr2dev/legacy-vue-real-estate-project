@@ -17,7 +17,7 @@
         </div>
       </div>
     </div>
-    <div class="flex flex-wrap justify-around">
+    <div class="flex flex-wrap cards">
       <deal-card-new :deal="deal" :key="deal.id" v-for="(deal,index) in featuredDeals" @capRate="addCapRateFeatured(index, ...arguments)" @totalReturn="addTotalReturnFeatured(index, ...arguments)"></deal-card-new>
     </div>
     <div class="flex flex-wrap justify-between w-full">
@@ -37,7 +37,7 @@
         </div>
       </div>
     </div>
-    <div class="flex flex-wrap justify-around">
+    <div class="flex flex-wrap cards">
       <deal-card-new :deal="deal" :key="deal.id" v-for="(deal,index) in deals" @capRate="addCapRate(index, ...arguments)" @totalReturn="addTotalReturn(index, ...arguments)"></deal-card-new>
     </div>
     <div
@@ -55,7 +55,7 @@
         ></v-select>
       </div>
     </div>
-    <div class="flex flex-wrap justify-around">
+    <div class="flex flex-wrap cards">
       <deal-card-new
         :deal="favorite"
         :key="favorite.id"
@@ -80,7 +80,7 @@
         ></v-select>
       </div>
     </div>
-    <div class="flex flex-wrap justify-around">
+    <div class="flex flex-wrap cards">
       <deal-card-new
         :deal="myDeal"
         :key="myDeal.id"
@@ -160,6 +160,12 @@ body {
   }
   .sort {
     justify-content: flex-start !important;
+  }
+}
+
+@media(max-width: 645px) {
+  .cards {
+    justify-content: center;
   }
 }
 </style>

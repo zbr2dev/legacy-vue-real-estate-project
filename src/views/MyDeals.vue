@@ -17,7 +17,7 @@
         </div>
       </div>
     </div>
-    <div class="flex flex-wrap justify-around">
+    <div class="flex flex-wrap cards">
       <deal-card-new :deal="deal" :key="deal.id" v-for="(deal,index) in requested" @capRate="addCapRateRequested(index, ...arguments)" @totalReturn="addTotalReturnRequested(index, ...arguments)"></deal-card-new>
     </div>
     <div class="flex flex-wrap justify-between w-full">
@@ -37,7 +37,7 @@
         </div>
       </div>
     </div>
-    <div class="flex flex-wrap justify-around">
+    <div class="flex flex-wrap cards">
       <deal-card-new :deal="deal" :key="deal.id" v-for="(deal,index) in granted" @capRate="addCapRateGranted(index, ...arguments)" @totalReturn="addTotalReturnGranted(index, ...arguments)"></deal-card-new>
     </div>
     <!--<div class="flex sort w-full justify-between lg:justify-between items-center mt-4 md:mt-0 w-full flex-wrap">
@@ -132,6 +132,11 @@ body {
 @media (max-width: 767px) {
   .sort {
     width: 100%;
+  }
+}
+@media(max-width: 645px) {
+  .cards {
+    justify-content: center;
   }
 }
 </style>
