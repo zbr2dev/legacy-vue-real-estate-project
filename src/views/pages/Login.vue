@@ -84,7 +84,7 @@
             async loginUser() {
                 this.login_btn = "Loading...";
                 Auth.signIn(this.username, this.password)
-                    .then(data => {
+                    .then((data) => {
                         this.newUser.username = data.username;
                         console.log(data);
                         this.newUser.id = data.attributes.sub;
@@ -98,6 +98,8 @@
                         this.newUser.notificationGranted = true;
                         this.newUser.notificationDenied = true;
                         this.newUser.notificationRequests = false;
+                        this.newUser.firstName = "Condos";
+                        this.newUser.lastName = "User";
                         API.graphql(graphqlOperation(createUser, {input: this.newUser}));
                         this.$store.commit("log");
                         this.$store.commit("setCurrentUser", data.username);
@@ -117,6 +119,7 @@
                     .catch(err => {
                         this.errmsg = "Invalid credentials";
                         this.login_btn = "Login";
+                        console.log(err);
                     });
                 //Auth.currentUserInfo()
                 //.then(date=>console.log(data))

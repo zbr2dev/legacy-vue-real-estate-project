@@ -120,7 +120,7 @@
     padding-top: 20px;
     padding-bottom: 20px;
     border-top: 15px #00A551 solid;
-  }
+
   .condos-navbar a{
     color: inherit;
   }
@@ -208,6 +208,7 @@
   }
   .active {
     color: #fbbf81;
+  }
   }
 </style>
 

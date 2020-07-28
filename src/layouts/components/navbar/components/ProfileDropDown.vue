@@ -5,11 +5,16 @@
     <vs-dropdown class="cursor-pointer" vs-custom-content vs-trigger-click>
 
       <div class="con-img ml-3 relative">
-        <img :src="userImage" alt="user-img" class="rounded-full shadow-md cursor-pointer block" height="40" key="onlineImg" v-if="userImage != '' "
+        <img :src="userImage" alt="user-img" class="rounded-full shadow-md cursor-pointer block" height="40"
+             key="onlineImg" v-if="userImage != '' "
              width="40"/>
         <span class="rounded-full shadow-md block flex items-center justify-center" style="width:40px; height:40px;"
-              v-else>JD</span>
-              <vs-chip  v-if="this.$store.state.userObject.notifications != undefined && this.$store.state.userObject.notifications.items.length > 0" color="danger" class="absolute notifications-count">{{this.$store.state.userObject.notifications.items.length}}</vs-chip>
+              v-else>{{this.$store.state.userObject.firstName.charAt(0) + this.$store.state.userObject.lastName.charAt(0)}}</span>
+        <vs-chip
+            class="absolute notifications-count"
+            color="danger" v-if="this.$store.state.userObject.notifications != undefined && this.$store.state.userObject.notifications.items.length > 0">
+          {{this.$store.state.userObject.notifications.items.length}}
+        </vs-chip>
       </div>
 
       <vs-dropdown-menu class="vx-navbar-dropdown">
@@ -28,7 +33,11 @@
           </li>
           <li class="flex py-2 px-4 cursor-pointer hover:bg-primary hover:text-white relative">
             <router-link class="dropdown-link" to="../../../notifications">Notifications</router-link>
-            <vs-chip  v-if="this.$store.state.userObject.notifications != undefined && this.$store.state.userObject.notifications.items.length > 0" color="danger" class="absolute notifications-count notification-count--inner">{{this.$store.state.userObject.notifications.items.length}}</vs-chip>
+            <vs-chip
+                class="absolute notifications-count notification-count--inner"
+                color="danger" v-if="this.$store.state.userObject.notifications != undefined && this.$store.state.userObject.notifications.items.length > 0">
+              {{this.$store.state.userObject.notifications.items.length}}
+            </vs-chip>
           </li>
           <li class="flex py-2 px-4 cursor-pointer hover:bg-primary hover:text-white">
             <router-link class="dropdown-link" to="../../../support">Support</router-link>
@@ -92,9 +101,14 @@
                 });
             },
         },
+        watch: {
+            "$store.state.userObject.avatar": function() {
+                this.getUserImage();
+            }
+        },
         created() {
             this.getUserImage();
-        }
+        },
     };
 </script>
 
@@ -115,7 +129,7 @@
     z-index: 1000;
   }
 
-  .notification-count--inner{
+  .notification-count--inner {
     left: -15%;
     top: 12%;
     right: unset;

@@ -63,10 +63,10 @@
         v-validate="'required'"/>
         <span class="text-danger text-sm">{{errors.first("Phone Number")}}</span>
     </div>
-    <div class="w-full flex flex-col justify-center mt-8">
-      <h4>Edit your newsletter</h4>
-      <vs-textarea v-model="user.newsletter"/>
-    </div>
+<!--    <div class="w-full flex flex-col justify-center mt-8">-->
+<!--      <h4>Edit your newsletter</h4>-->
+<!--      <vs-textarea v-model="user.newsletter"/>-->
+<!--    </div>-->
     <div class="w-full flex justify-center mt-8">
       <vs-button :disabled="!validateForm" @click="updateUser()" class="float-right rounded-full sign-in-button" color="#49A25A" size="large">
         Save
@@ -90,12 +90,12 @@
     export default {
         data() {
             return {
-                given_name: "John",
-                family_name: "Doe",
+                given_name: "Condos",
+                family_name: "User",
                 middle_name: "",
                 userImage: "",
                 textarea: "",
-                email: "johndoe@gmail.com",
+                email: "condosuser@gmail.com",
                 phone_number: "+16045550097",
                 birthdate: new Date("1971-05-02"),
                 city: "New York",
@@ -111,7 +111,7 @@
         methods: {
             async getCurrentUser() {
                 this.user = this.$store.state.userObject;
-                if (this.user.newsletter == null) this.user.newsletter = "Hi! I'm " + this.user.username;
+                // if (this.user.newsletter == null) this.user.newsletter = "Hi! I'm " + this.user.username;
                 if(this.$store.state.userObject.configured === false) this.$vs.notify({
                     color: "danger",
                     title: "Set Up",
@@ -135,7 +135,7 @@
                 updatedUser.email = this.user.email;
                 updatedUser.mobile = this.user.mobile;
                 updatedUser.tel = this.user.tel;
-                updatedUser.newsletter = this.user.newsletter;
+                // updatedUser.newsletter = this.user.newsletter;
                 if(this.$store.state.userObject.configured === false && updatedUser.firstName && updatedUser.lastName && updatedUser.tel) updatedUser.configured = true;
                 ////console.log(updatedUser.newsletter);
                 let selectedFile = document.getElementById("uploadAvatar").files;
@@ -156,15 +156,17 @@
                 //console.log(this.$store.state.userObject);
                 if (selectedFile[0]) {
                     setTimeout(this.waitUpload, 10000);
-                    this.$router.push('../../../dashboard')
                 } else {
                     this.$vs.loading.close();
-                    this.$router.push('../../../dashboard')
+                    this.$router.push({name: 'dashboard'})
                 }
             },
             waitUpload() {
-                this.$router.go(0);
-            }
+                this.$router.push({name: 'dashboard', function(){ this.$router.go(0) } })
+            },
+            updatePage() {
+                this.$router.go(0)
+            },
         },
         mounted() {
             //setTimeout((//console.log(this.birthdate)), 3000);
