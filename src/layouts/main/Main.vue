@@ -327,7 +327,7 @@
                 if (this.$store.state.userObject.accessRequests == null)
                     this.$store.commit("updateUserAccessRequests", 1);
                 ////console.log("I'm here :))")
-                if(this.$store.state.userObject.configured === false) this.$router.push('../../../edit-profile/initial');
+                // if(this.$store.state.userObject.configured === false) this.$router.push('../../../edit-profile/initial');
 
             },
             async checkNotifications() {
