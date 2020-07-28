@@ -23,8 +23,7 @@
           <div class="w-full flex justify-end"><feather-icon @click.stop="active=!active" class="mr-2" icon="XIcon" /></div>
           <vs-sidebar-item index="0" icon="dashboard" to="../dashboard"> Dashboard </vs-sidebar-item>
           <vs-sidebar-item index="1" icon="insert_drive_file" to="../deals"> Deals </vs-sidebar-item>
-          <vs-sidebar-item index="2" icon="local_offer" to="../offers"> Offers </vs-sidebar-item>
-          <vs-sidebar-item index="3" icon="star" to="../favorites"> Favorites </vs-sidebar-item>
+          <vs-sidebar-item index="3" icon="star" to="../favorites"> My Favorites </vs-sidebar-item>
           <vs-sidebar-item index="4" icon="folder_shared" to="../my-deals"> My Deals </vs-sidebar-item>
         </vs-sidebar>
         <vs-spacer />

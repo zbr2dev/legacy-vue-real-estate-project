@@ -25,7 +25,7 @@
     </div>
       <div class="flex items-center">
     <vs-navbar-item class="mr-4">
-      <router-link to="../../favorites" v-bind:class="{ active: isFavorites }">FAVORITES</router-link>
+      <router-link to="../../favorites" v-bind:class="{ active: isFavorites }">MY FAVORITES</router-link>
     </vs-navbar-item>
     <vs-navbar-item class="mr-4">
       <router-link to="../../my-deals" v-bind:class="{ active: isMyDeals }">MY DEALS</router-link>
