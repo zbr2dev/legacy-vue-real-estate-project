@@ -41,9 +41,9 @@
           <span class="text-danger text-sm" v-show="errors.has('Floors')">{{ errors.first("Floors") }}</span>
         </div>
         <div class="input-wrapper md:w-2/5 w-full">
-          <vs-input class="w-full" label-placeholder="Units Count" name="Units Count"
+          <vs-input class="w-full" label-placeholder="Unit Count" name="Unit Count"
                     v-model="newBuilding.totalUnits" v-validate="'numeric'"></vs-input>
-          <span class="text-danger text-sm" v-show="errors.has('Total Units')">{{ errors.first("Total Units") }}</span>
+          <span class="text-danger text-sm" v-show="errors.has('Unit Count')">{{ errors.first("Unit Count") }}</span>
         </div>
         <div class="input-wrapper md:w-2/5 w-full">
           <vs-input :key="loaded" class="w-full" label-placeholder="Condo Dues Per SF" name="Condo Dues"
@@ -51,9 +51,9 @@
         </div>
 
         <div class="input-wrapper md:w-2/5 w-full">
-          <vs-input class="w-full" label-placeholder="Total SF Avaliable For Sale" name="SF For Sale"
+          <vs-input class="w-full" label-placeholder="Available Sq Ft Retail Value" name="Available Sq Ft Retail Value"
                     v-model="newBuilding.totalSfForSale"></vs-input>
-          <span class="text-danger text-sm" v-show="errors.has('SF For Sale')">{{ errors.first("SF For Sale") }}</span>
+          <span class="text-danger text-sm" v-show="errors.has('Available Sq Ft Retail Value')">{{ errors.first("Available Sq Ft Retail Value") }}</span>
         </div>
 
         <div class="input-wrapper md:w-2/5 w-full">
@@ -63,7 +63,8 @@
         </div>
 
         <div class="input-wrapper md:w-2/5 w-full">
-          <datepicker placeholder="Last Unit Sale Date" v-model="newBuilding.lastSaleDate" class="w-full datepicker"> </datepicker>
+          <span class="input-span-placeholder vs-input--placeholder normal custom-label datepicker-label"> Last Unit Sale Date </span>
+          <datepicker placeholder="Select Date" v-model="newBuilding.lastSaleDate" class="w-full datepicker"> </datepicker>
         </div>
         <div class="input-wrapper md:w-2/5 w-full">
           <vs-input class="w-full" label-placeholder="Last Unit Sale Amount" name="Last Unit Sale Amount"
@@ -78,33 +79,40 @@
         </div>
 
         <div class="input-wrapper md:w-2/5 w-full">
-          <vs-input class="w-full" label-placeholder="Historical Appreciation" name="Historical Appreciation"
+          <vs-input class="w-full" label-placeholder="Annual Unit Historical Appreciation %" name="Annual Unit Historical Appreciation %"
                     v-model="newBuilding.historicalAppreciation" v-validate="'numeric'"></vs-input>
           <span class="text-danger text-sm" v-show="errors.has('Historical Appreciation')">{{ errors.first("Historical Appreciation") }}</span>
         </div>
 
         <!-- <v-select placeholder="Select Amenities" multiple label="name" :options="amenities.data.listAmenitys.items" class="w-full"></v-select> -->
         <div class="input-wrapper md:w-2/5 w-full">
+          <span class="input-span-placeholder vs-input--placeholder normal custom-label"> Privacy </span>
           <v-select :options="['Private', 'Public', 'Hidden']" class="w-full" placeholder="Select Privacy"
                     v-model="selectedPrivacy"></v-select>
 
         </div>
         <div class="input-wrapper md:w-2/5 w-full">
+          <span class="input-span-placeholder vs-input--placeholder normal custom-label"> Building Construction Status </span>
           <v-select :options="['New Construction', 'Pre-Construction', 'Resale', 'Bulk', 'Single-Unit']"
-                    class="w-full" placeholder="Select Building Status"
+                    class="w-full" placeholder="Select Building Construction Status"
                     v-model="newBuilding.status"></v-select>
 
         </div>
         <div class="input-wrapper md:w-2/5 w-full">
+          <span class="input-span-placeholder vs-input--placeholder normal custom-label"> Views </span>
           <v-select :options="this.views" class="w-full" multiple placeholder="Select Views"
                     v-model="selectedViews"></v-select>
         </div>
         <div v-if="this.amenities != []" class="input-wrapper md:w-2/5 w-full">
+          <span class="input-span-placeholder vs-input--placeholder normal custom-label"> Amenities </span>
           <v-select :options="this.amenities" class="w-full" multiple placeholder="Select Amenities"
                     v-model="selectedAmenities"></v-select>
         </div>
-        <vs-textarea class="w-full sm:w-11/12" label="Building Description"
+        <div class="input-wrapper w-full sm:w-11/12 flex items-center justify-center">
+          <span class="input-span-placeholder vs-input--placeholder normal custom-label description-label"> Building Description </span>
+        <vs-textarea class="w-full"
                      v-model="newBuilding.description"></vs-textarea>
+        </div>
         <div class="w-full flex justify-between flex-wrap" v-if="this.$route.params.mode == 'edit'">
           <div class="flex flex-col w-full lg:w-3/12">
             <div class="border-pdf pdf-wrapper m-2 relative" v-for="item,index in imageLinks">
@@ -494,6 +502,7 @@
     flex-direction: column;
     margin-top: 25px;
     margin-bottom: 25px;
+    position: relative;
   }
 
   h4 {
@@ -512,5 +521,15 @@
   }
   .datepicker{
     margin-top:21px;
+  }
+  .custom-label{
+    top: -17px;
+    left: -7px;
+  }
+  .datepicker-label{
+    top: -9px;
+  }
+  .description-label{
+    top: -29px;
   }
 </style>

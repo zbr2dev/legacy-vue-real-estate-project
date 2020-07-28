@@ -48,6 +48,7 @@
           <vs-checkbox v-model="overridePrice">Override Price</vs-checkbox>
         </div>
         <div class="input-wrapper md:w-2/5 w-full">
+          <span class="input-span-placeholder vs-input--placeholder normal custom-label"> Privacy </span>
           <v-select
             :options="['Private', 'Public', 'Hidden']"
             class="w-full mb-0"
@@ -63,6 +64,7 @@
           </span>
         </div>
         <div class="input-wrapper md:w-2/5 w-full">
+          <span class="input-span-placeholder vs-input--placeholder normal custom-label"> Building </span>
           <v-select
             v-if="(buildings.data != undefined && this.$route.params.mode != 'edit')"
             :disabled="this.$route.params.mode == 'edit' || newBuildingDeal"
@@ -95,15 +97,16 @@
           <create-building :dealMode="true" @buildingCreated="selectBuilding" class="create"></create-building>
         </div>
         <div
-          class="input-wrapper w-full flex items-center justify-center"
+          class="input-wrapper w-11/12 flex items-center justify-center"
           v-if="
             selectedBuilding.units != null || this.$route.params.mode == 'edit'
           "
         >
+          <span class="input-span-placeholder vs-input--placeholder normal custom-label"> Units </span>
           <v-select
             v-if="this.$route.params.mode != 'edit'"
             :options="selectedBuilding.units.items"
-            class="w-full md:w-2/5"
+            class="w-full"
             label="nickname"
             multiple
             name="Units"
@@ -114,7 +117,7 @@
            <v-select
             v-if="this.$route.params.mode == 'edit' && newDeal.building != undefined"
             :options="newDeal.building.units.items"
-            class="w-full md:w-2/5"
+            class="w-full"
             label="nickname"
             multiple
             name="Units"
@@ -1015,6 +1018,7 @@ export default {
   flex-direction: column;
   justify-content: flex-start;
   min-height: 120px;
+  position: relative;
 }
 
 .create-border {
@@ -1036,5 +1040,9 @@ export default {
 .vs-checkbox {
   margin: 10px;
   margin-left: 0;
+}
+.custom-label{
+  top: -22px;
+  left: -7px;
 }
 </style>

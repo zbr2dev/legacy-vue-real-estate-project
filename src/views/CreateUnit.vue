@@ -22,22 +22,22 @@
           <span class="text-danger text-sm" v-show="errors.has('Unit Deal Price')">{{ errors.first("Unit Deal Price") }}</span>
         </div>
         <div class="input-container">
-          <vs-input :key="loaded" class="w-full" label-placeholder="Management Cost (Annual)" name="Management"
+          <vs-input :key="loaded" class="w-full" label-placeholder="Total Management Cost (Annual)" name="Management"
                     v-model="managementFormatted" v-money="money"  v-validate="'required'"></vs-input>
           <span class="text-danger text-sm" v-show="errors.has('Management')">{{ errors.first("Management") }}</span>
         </div>
         <div class="input-container">
-          <vs-input :key="loaded" class="w-full" label-placeholder="Property Tax Cost (Annual)" name="Property Tax"
+          <vs-input :key="loaded" class="w-full" label-placeholder="Total Property Tax Cost (Annual)" name="Property Tax"
                     v-model="propertyTaxFormatted" v-money="money"  v-validate="'required'"></vs-input>
           <span class="text-danger text-sm" v-show="errors.has('Property Tax')">{{ errors.first("Property Tax") }}</span>
         </div>
         <div class="input-container">
-          <vs-input :key="loaded" class="w-full" label-placeholder="Insurance Cost (Annual)" name="Insurance"
+          <vs-input :key="loaded" class="w-full" label-placeholder="Total Insurance Cost (Annual)" name="Insurance"
                     v-model="insuranceFormatted" v-money="money"  v-validate="'required'"></vs-input>
           <span class="text-danger text-sm" v-show="errors.has('Insurance')">{{ errors.first("Insurance") }}</span>
         </div>
         <div class="input-container">
-          <vs-input :key="loaded" class="w-full" label-placeholder="Repair Cost (Annual)" name="Repairs"
+          <vs-input :key="loaded" class="w-full" label-placeholder="Total Repair Cost (Annual)" name="Repairs"
                     v-model="repairFormatted" v-money="money"  v-validate="'required'"></vs-input>
           <span class="text-danger text-sm" v-show="errors.has('Repairs')">{{ errors.first("Repairs") }}</span>
         </div>
@@ -61,22 +61,34 @@
           <vs-input class="w-full" label-placeholder="Unit Developer Incentive"
                     name="Developer Incentive" v-model="newUnit.devIncentive"></vs-input>
         </div>
-        <div class="input-container">
+        <div class="input-container rental">
           <vs-input :key="loaded" class="w-full" label-placeholder="Monthly Rental Price" name="Rental Assumptions"
                     v-model.lazy="rentalPrice" v-money="money"  v-validate="'required'"></vs-input>
         </div>
         <vs-textarea class="w-full sm:w-11/12" label="Unit Description" v-model="newUnit.description"></vs-textarea>
+        <div class="input-wrapper w-full md:w-5/12 flex items-center justify-center">
+          <span class="input-span-placeholder vs-input--placeholder normal custom-label"> Building </span>
         <v-select v-if="buildings != {} "
         :disabled="this.$route.params.mode == 'edit' || this.dealMode == true"
                   :options="buildings.data.listBuildings.items"
-                  class="w-full md:w-5/12" label="name" placeholder="Select Building"
+                  class="w-full" label="name" placeholder="Select Building"
                   v-model="selectedBuilding"></v-select>
-        <v-select :options="['Private', 'Public', 'Hidden']" class="w-full md:w-5/12" placeholder="Select Privacy"
+        </div>
+        <div class="input-wrapper w-full md:w-5/12 flex items-center justify-center">
+          <span class="input-span-placeholder vs-input--placeholder normal custom-label"> Privacy </span>
+        <v-select :options="['Private', 'Public', 'Hidden']" class="" placeholder="Select Privacy" class="w-full"
                   v-model="selectedPrivacy"></v-select>
-        <v-select :options="this.amenities" class="w-11/12" multiple placeholder="Select Amenities"
+        </div>
+        <div class="input-wrapper w-11/12 flex items-center justify-center">
+          <span class="input-span-placeholder vs-input--placeholder normal custom-label"> Amenities </span>
+        <v-select :options="this.amenities" multiple placeholder="Select Amenities" class="w-full"
                   v-model="selectedAmenities"></v-select>
-        <v-select :options="this.views" class="w-11/12" multiple placeholder="Select Views"
+        </div>
+        <div class="input-wrapper w-11/12 flex items-center justify-center">
+          <span class="input-span-placeholder vs-input--placeholder normal custom-label"> Views </span>
+        <v-select :options="this.views" multiple placeholder="Select Views" class="w-full"
                   v-model="selectedViews"></v-select>
+        </div>
         <div class="w-full flex justify-between flex-wrap" v-if="this.$route.params.mode == 'edit'">
           <div class="flex flex-col w-full lg:w-3/12">
             <div class="border-pdf pdf-wrapper m-2 relative" v-for="item,index in imageLinks">
@@ -108,7 +120,7 @@
             type="file">
         </div>
         <div class="w-full flex justify-center">
-          <span>{{perSfPrice.toLocaleString("en-US", {
+          <span>Unit Deal Price: {{perSfPrice.toLocaleString("en-US", {
         style: "currency",
         currency: "USD"
       })}} / SF</span>
@@ -590,6 +602,13 @@
     margin-top: 25px;
     margin-bottom: 25px;
   }
+  .input-wrapper {
+    display: flex;
+    flex-direction: column;
+    margin-top: 25px;
+    margin-bottom: 25px;
+    position: relative;
+  }
 
   @media (min-width: 576px) {
     .input-container {
@@ -630,5 +649,16 @@
   .delete-btn {
     top: 0;
     right: 0;
+  }
+
+  .custom-label{
+    top: 5px;
+    left: -7px;
+  }
+
+  @media(min-width:576px) {
+    .rental {
+      margin-right: 50%;
+    }
   }
 </style>
