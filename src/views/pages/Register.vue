@@ -110,7 +110,8 @@
 <script>
     import LoginNav from "../../layouts/condos-navbars/LoginNav";
     import VuePhoneNumberInput from "vue-phone-number-input";
-    import {Auth} from "aws-amplify";
+    import {API, Auth, graphqlOperation} from "aws-amplify";
+    import {createUser} from "../../graphql/mutations";
 
     export default {
         data() {
@@ -163,6 +164,7 @@
                         .catch(err => {
                             this.errmsg = "Username is already taken";
                             this.register_btn = "Create Account";
+                            console.log(err);
                         });
                 } else {
                     Auth.signUp({
@@ -198,8 +200,44 @@
                     Auth.confirmSignUp(this.username, this.confirmation_code)
                         .then(data => {
                             //console.log(data);
-                            this.$router.push("/login").catch(() => {
-                            });
+                            Auth.signIn(this.username, this.password)
+                                .then((data) => {
+                                    this.newUser.username = data.username;
+                                    console.log(data);
+                                    this.newUser.id = data.attributes.sub;
+                                    this.$store.commit("setCurrentUserID", data.attributes.sub);
+                                    this.newUser.email = data.attributes.email;
+                                    this.newUser.tel = data.attributes.phone_number;
+                                    this.newUser.mobile = data.attributes.phone_number;
+                                    this.newUser.configured = false;
+                                    this.newUser.notificationNew = true;
+                                    this.newUser.notificationDigest = true;
+                                    this.newUser.notificationGranted = true;
+                                    this.newUser.notificationDenied = true;
+                                    this.newUser.notificationRequests = false;
+                                    this.newUser.firstName = "Condos";
+                                    this.newUser.lastName = "User";
+                                    API.graphql(graphqlOperation(createUser, {input: this.newUser}));
+                                    this.$store.commit("log");
+                                    this.$store.commit("setCurrentUser", data.username);
+                                    Auth.currentAuthenticatedUser().then(data => {
+                                        if(data.signInUserSession.idToken.payload['cognito:groups']){
+                                            if(data.signInUserSession.idToken.payload['cognito:groups'].includes("SA")) this.$store.commit("sa", true)
+                                            else this.$store.commit("sa", false);
+                                            console.log(this.$store.state.sa);
+                                        } else {
+                                            this.$store.commit("sa", false);
+                                            console.log(this.$store.state.sa);
+                                        }
+                                    })
+                                    this.$router.push("/dashboard").catch(() => {
+                                    });
+                                })
+                                .catch(err => {
+                                    this.errmsg = "Invalid credentials";
+                                    this.login_btn = "Login";
+                                    console.log(err);
+                                });
                         })
                         .catch(err => {
                             this.errmsg_confirm = "Wrong code";

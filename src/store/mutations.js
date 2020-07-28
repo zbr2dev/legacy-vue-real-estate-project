@@ -65,6 +65,12 @@ const mutations = {
   updateUserIgnore(state,val){
     state.userObject.ignoreDeals = val;
   },
+  setLoginUsername(state,val){
+    state.pushTroughUsername = val;
+  },
+  setLoginPassword(state,val){
+    state.pushTroughPassword = val;
+  },
 
 
   // VxAutoSuggest
