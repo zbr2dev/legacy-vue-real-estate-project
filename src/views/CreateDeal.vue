@@ -2,7 +2,7 @@
   <div>
     <div class="flex">
       <div class="w-full inputs items-center flex flex-wrap justify-around">
-        <h1 class="w-full text-center" v-show="this.$route.params.mode != 'edit'">Create New Deal</h1>
+        <h1 class="w-full text-center" v-show="this.$route.params.mode != 'edit'">Add Deal</h1>
         <h1 class="w-full text-center" v-show="this.$route.params.mode == 'edit'">Update Deal</h1>
         <div class="input-wrapper md:w-2/5 w-full">
           <vs-input
@@ -320,7 +320,7 @@ export default {
         );
         let blankBuilding = {
           id: 0,
-          name: "Create New Building"
+          name: "Add Building"
         };
         this.buildings.data.listBuildings.items.unshift(blankBuilding);
         this.addUnitToDeal();

@@ -2,7 +2,7 @@
   <div>
     <div class="flex">
       <div class="sm:w-full flex flex-wrap justify-around inputs">
-        <h1 class="w-full text-center" v-if="this.$route.params.mode != 'edit' || this.dealMode != 'true'">Create New Unit</h1>
+        <h1 class="w-full text-center" v-if="this.$route.params.mode != 'edit' || this.dealMode != 'true'">Add Unit</h1>
         <h1 class="w-full text-center" v-else>Update Unit</h1>
         <div class="input-container">
           <vs-input class="w-full" label-placeholder="Unit Nickname" v-model="newUnit.nickname"></vs-input>
@@ -114,7 +114,7 @@
       })}} / SF</span>
           </div>
         <vs-button :disabled="!validateForm" @click="createUnit()" class="sm:w-1/4 mt-2"
-                   v-if="this.$route.params.mode != 'edit' || this.dealMode == true">Create Unit
+                   v-if="this.$route.params.mode != 'edit' || this.dealMode == true">Add Unit
         </vs-button>
         <vs-button :disabled="!validateForm" @click="createUnit()" class="sm:w-1/4 mt-2" v-else>Update Unit</vs-button>
       </div>

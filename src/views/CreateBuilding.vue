@@ -2,7 +2,7 @@
   <div>
     <div class="flex">
       <div class="w-full flex flex-wrap inputs justify-around">
-        <h1 class="w-full text-center" v-if="this.$route.params.mode != 'edit'">Create New Building</h1>
+        <h1 class="w-full text-center" v-if="this.$route.params.mode != 'edit'">Add Building</h1>
         <h1 class="w-full text-center" v-else>Update Building</h1>
         <div class="input-wrapper md:w-2/5 w-full">
           <vs-input class="w-full" label-placeholder="Building Name" name="Building Name"
@@ -139,7 +139,7 @@
           <vs-checkbox v-model="rentalAllowed">Rental Approved?</vs-checkbox>
         </div>
         <vs-button :disabled="!validateForm" @click="createBuilding()" class="sm:w-1/4 mt-8"
-                   v-if="this.$route.params.mode != 'edit'">Create Building
+                   v-if="this.$route.params.mode != 'edit'">Add Building
         </vs-button>
         <vs-button :disabled="!validateForm" @click="createBuilding()" class="sm:w-1/4 mt-8" v-else>Update Building
         </vs-button>
