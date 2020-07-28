@@ -10,17 +10,18 @@
         </div>
       </vs-tab>
 
+      <vs-tab label="Create Building">
+        <div class="con-tab-ejemplo">
+          <create-building></create-building>
+        </div>
+      </vs-tab>
+
       <vs-tab label="Create Unit">
         <div class="con-tab-ejemplo">
           <create-unit :dealMode="false"></create-unit>
         </div>
       </vs-tab>
 
-      <vs-tab label="Create Building">
-        <div class="con-tab-ejemplo">
-          <create-building></create-building>
-        </div>
-      </vs-tab>
       <vs-tab label="Manage Units">
         <div class="con-tab-ejemplo">
           <manage-units></manage-units>

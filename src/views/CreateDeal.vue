@@ -236,7 +236,7 @@
           @click="createDeal()"
           class="w-1/3"
           v-show="this.$route.params.mode != 'edit'"
-        >Create</vs-button>
+        >Add Deal</vs-button>
         <vs-button
           :disabled="!validateForm"
           @click="createDeal()"
