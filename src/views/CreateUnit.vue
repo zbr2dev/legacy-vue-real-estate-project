@@ -67,7 +67,7 @@
         </div>
         <vs-textarea class="w-full sm:w-11/12" label="Unit Description" v-model="newUnit.description"></vs-textarea>
         <div class="input-wrapper w-full md:w-5/12 flex items-center justify-center">
-          <span class="input-span-placeholder vs-input--placeholder normal custom-label"> Building </span>
+          <span class="input-span-placeholder vs-input--placeholder normal custom-label-unit"> Building </span>
         <v-select v-if="buildings != {} "
         :disabled="this.$route.params.mode == 'edit' || this.dealMode == true"
                   :options="buildings.data.listBuildings.items"
@@ -75,17 +75,17 @@
                   v-model="selectedBuilding"></v-select>
         </div>
         <div class="input-wrapper w-full md:w-5/12 flex items-center justify-center">
-          <span class="input-span-placeholder vs-input--placeholder normal custom-label"> Privacy </span>
+          <span class="input-span-placeholder vs-input--placeholder normal custom-label-unit"> Privacy </span>
         <v-select :options="['Private', 'Public', 'Hidden']" class="" placeholder="Select Privacy" class="w-full"
                   v-model="selectedPrivacy"></v-select>
         </div>
         <div class="input-wrapper w-11/12 flex items-center justify-center">
-          <span class="input-span-placeholder vs-input--placeholder normal custom-label"> Amenities </span>
+          <span class="input-span-placeholder vs-input--placeholder normal custom-label-unit"> Amenities </span>
         <v-select :options="this.amenities" multiple placeholder="Select Amenities" class="w-full"
                   v-model="selectedAmenities"></v-select>
         </div>
         <div class="input-wrapper w-11/12 flex items-center justify-center">
-          <span class="input-span-placeholder vs-input--placeholder normal custom-label"> Views </span>
+          <span class="input-span-placeholder vs-input--placeholder normal custom-label-unit"> Views </span>
         <v-select :options="this.views" multiple placeholder="Select Views" class="w-full"
                   v-model="selectedViews"></v-select>
         </div>
@@ -651,7 +651,7 @@
     right: 0;
   }
 
-  .custom-label{
+  .custom-label-unit{
     top: 5px;
     left: -7px;
   }
