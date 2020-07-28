@@ -532,4 +532,7 @@
   .description-label{
     top: -29px;
   }
+  .vs__dropdown-option--highlight{
+    background: #49A25A;
+  }
 </style>

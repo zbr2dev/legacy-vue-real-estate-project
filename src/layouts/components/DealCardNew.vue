@@ -16,7 +16,7 @@
         "
           @click.stop="addToFavorites(deal.id)"
           class="save cursor-pointer"
-          color="#fbbf81"
+          color="primary"
           size="medium"
           v-if="hover || windowWidth < 1025"
       ></vs-icon>

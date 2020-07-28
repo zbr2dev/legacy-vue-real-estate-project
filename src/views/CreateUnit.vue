@@ -661,4 +661,7 @@
       margin-right: 50%;
     }
   }
+  .vs__dropdown-option--highlight{
+    background: #49A25A;
+  }
 </style>

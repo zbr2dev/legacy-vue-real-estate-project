@@ -82,7 +82,6 @@
 
 <script>
     import Datepicker from "vuejs-datepicker";
-    import vSelect from "vue-select";
     import {API, graphqlOperation, Storage} from "aws-amplify";
     import {updateUser} from "../graphql/mutations";
     import notificationSettings from "./NotificationSettings"
@@ -174,7 +173,7 @@
             this.$vs.loading.close();
         },
         components: {
-            Datepicker, vSelect, notificationSettings
+            Datepicker, notificationSettings
         },
         computed: {
             validateForm() {

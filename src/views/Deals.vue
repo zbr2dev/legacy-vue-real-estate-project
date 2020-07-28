@@ -98,6 +98,9 @@ body {
 justify-content: center;
     }
   }
+.vs__dropdown-option--highlight{
+  background: #49A25A;
+}
 </style>
 
 <script>

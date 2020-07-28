@@ -1011,6 +1011,9 @@ export default {
 </script>
 
 <style>
+  .vs__dropdown-option--highlight{
+    background: #49A25A;
+  }
 .input-wrapper {
   margin-top: 20px;
   margin-bottom: 20px;

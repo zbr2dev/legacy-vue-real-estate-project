@@ -182,6 +182,9 @@
 </template>
 
 <style lang="scss">
+  .vs__dropdown-option--highlight{
+    background: #49A25A;
+  }
   .link-to{
     font-size: 22px;
     text-align: center;

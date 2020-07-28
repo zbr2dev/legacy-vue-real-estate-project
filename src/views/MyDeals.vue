@@ -150,6 +150,9 @@ body {
     font-size: 22px;
     text-align: center;
   }
+.vs__dropdown-option--highlight{
+  background: #49A25A;
+}
 </style>
 
 <script>
