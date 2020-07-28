@@ -159,6 +159,12 @@
                             this.newUser.id = data.userSub;
                             this.newUser.email = this.email;
                             this.confirm = true;
+                            this.$vs.notify({
+                                time:8000,
+                                title:'Confirm Signup',
+                                text:'You will receive confirmation code on email, please enter it to confirmation code input',
+                                color:'primary',
+                            })
                             //API.graphql(graphqlOperation(createUser, {input: this.newUser}));
                         })
                         .catch(err => {
@@ -183,6 +189,12 @@
                             this.newUser.tel = this.formattedNumber;
                             this.confirm = true;
                             //API.graphql(graphqlOperation(createUser, {input: this.newUser}))
+                            this.$vs.notify({
+                                time:8000,
+                                title:'Confirm Signup',
+                                text:'You will receive confirmation code on email, please enter it to confirmation code input',
+                                color:'primary',
+                            })
                         })
                         .catch(err => {
                             this.errmsg = "Username is already taken";
