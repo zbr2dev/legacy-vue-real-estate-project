@@ -8,17 +8,17 @@
       <div class="location mt-05">
         <div class="text-semilight text-uppercase fs-075 fw-500">Location</div>
         <div class="text-semidark fs-15 fw-600" v-if="hasAccess">{{deal.building.addres}}</div>
-        <div class="text-semidark fw-500">{{deal.building.city}},{{deal.building.state}}</div>
+        <div class="text-semidark fw-500">{{deal.building.city}}, {{deal.building.state}} {{deal.building.zip}}</div>
       </div>
       <div class="deal-summary mt-05">
         <div class="text-semilight text-uppercase fs-075 fw-500">Deal Summary</div>
-        <div class="text-semidark fs-15 fw-600">{{totalSF}} <span class="text-light">sq. ft.</span></div>
+        <div class="text-semidark fs-15 fw-600">{{totalSF}} <span class="text-light">sq ft</span></div>
         <div class="text-semidark fs-15 fw-600">{{unitCount}} <span class="text-light">units</span></div>
         <div class="text-semidark fs-15 fw-600">Rentals <span class="text-light">Yes</span></div>
       </div>
       <div class="deal-number mt-05 d-flex flex-column align-end">
-        <div class="text-semilight text-uppercase fs-075 fw-500">Deal Number</div>
-        <div class="text-semidark fs-15 fw-600">CNDS-430121</div>
+        <div class="text-semilight text-uppercase fs-075 fw-500">Deal ID</div>
+        <div class="text-semidark fs-15 fw-600 text-uppercase">CNDS-{{deal.id.substring(30)}}</div>
         <div @click="addToFavorites(deal.id)" class="text-semidark fw-500 mt-05 cursor-pointer" v-if="
                       !this.$store.state.userObject.favorites.includes(deal.id)
                     ">Add to favorites
@@ -51,11 +51,11 @@
               minimumFractionDigits: 0, maximumFractionDigits:0})}}</div>
           </div>
           <div class="w-49 d-flex flex-column align-end">
-            <div class="text-semilight fs-125">{{totalSF}} sq.ft.</div>
+            <div class="text-semilight fs-125">{{totalSF}} sq ft</div>
             <div class="text-semilight fs-125">{{Math.round(dollarValuesInitial/totalSF).toLocaleString("en-US", {
               style: "currency",
               currency: "USD",
-              minimumFractionDigits: 0, maximumFractionDigits:0})}}/sq.ft.
+              minimumFractionDigits: 0, maximumFractionDigits:0})}} / sq ft
             </div>
           </div>
         </div>
@@ -96,11 +96,11 @@
             </div>
           </div>
           <div class="w-49 d-flex flex-column align-end">
-            <div class="text-semilight fs-1 text-uppercase">Offer $ / sq.ft.</div>
+            <div class="text-semilight fs-1 text-uppercase">Offer $ / sq ft</div>
             <div class="text-semilight fs-125 mt-025">{{Math.round(purchaseSF).toLocaleString("en-US", {
               style: "currency",
               currency: "USD",
-              minimumFractionDigits: 0, maximumFractionDigits:0})}}/sq.ft.
+              minimumFractionDigits: 0, maximumFractionDigits:0})}} / sq ft
             </div>
           </div>
         </div>
@@ -132,7 +132,7 @@
         </div>
         <div class="w-100 d-flex justify-between" style="margin-top: 1.5em">
           <div class="border-bottom w-49">
-            <div class="text-uppercase fs-085 fw-500 text-semilight">5Yr sale price</div>
+            <div class="text-uppercase fs-085 fw-500 text-semilight">{{holdPeriod}}Yr sale price</div>
             <div class="fs-2 fw-600 text-semidark ">{{Math.round(salePrice).toLocaleString("en-US", {
               style: "currency",
               currency: "USD",
@@ -184,7 +184,7 @@
                         :key="chartAppreciation" :options="options" class="w-full" v-else></doughnut-chart>
       </div>
       <div class="investments-returns">
-        <div class="title text-ultralight fs-125 fw-500">Investments Returns</div>
+        <div class="title text-ultralight fs-125 fw-500">Investment Returns</div>
         <div class="border-left border-left-green mtop-1">
           <div class="text-uppercase fs-085 fw-500 text-semilight">Day 1 gain due to discount</div>
           <div class="fs-2 fw-600 text-semidark">{{deal.discount.toLocaleString("en-US", {
@@ -220,11 +220,11 @@
       <div class="card">
         <div class="title text-ultralight fs-125 fw-500">Building Numbers</div>
         <div style="margin-top: 1.5em">
-          <div class="text-uppercase fs-085 fw-500 text-semilight">Total SQ.FT. in building</div>
+          <div class="text-uppercase fs-085 fw-500 text-semilight">Total Sq Ft in building</div>
           <div class="fs-2 fw-600 text-semidark ">200,000</div>
         </div>
         <div class="mt-075">
-          <div class="text-uppercase fs-085 fw-500 text-semilight">Total SQ.FT. for sale</div>
+          <div class="text-uppercase fs-085 fw-500 text-semilight">Total Sq Ft for sale</div>
           <div class="fs-2 fw-600 text-semidark ">{{deal.building.totalSfForSale.toLocaleString("en")}}</div>
         </div>
         <div class="mt-075">
@@ -249,12 +249,12 @@
           </div>
         </div>
         <div class="mt-075">
-          <div class="text-uppercase fs-085 fw-500 text-semilight">Last sold price / SQ.FT.</div>
+          <div class="text-uppercase fs-085 fw-500 text-semilight">Last sold price / Sq Ft</div>
           <div class="fs-2 fw-600 text-semidark ">{{(deal.building.lastSaleAmount /
             deal.building.lastSaleSF).toLocaleString("en-US", {
             style: "currency",
             currency: "USD",
-            })}}<span class="text-light">/sq. ft.</span></div>
+            })}}<span class="text-light"> / sq ft</span></div>
         </div>
         <div class="mt-075">
           <div class="text-uppercase fs-085 fw-500 text-semilight">Historical appreciation</div>
@@ -327,41 +327,41 @@
         </div>
       </div>
       <div class="card">
-        <div class="title text-ultralight fs-125 fw-500">Per Sq. Ft. Analisys</div>
+        <div class="title text-ultralight fs-125 fw-500">Per Sq. Ft. Analysis</div>
         <div style="margin-top: 1.5em">
           <div class="text-uppercase fs-085 fw-500 text-semilight">Market Price</div>
           <div class="fs-2 fw-600 text-semidark ">{{(marketPrice / totalSF).toLocaleString("en-US", {
             style: "currency",
             currency: "USD",
-            minimumFractionDigits: 0, maximumFractionDigits:2})}}<span class="text-light"> / sq.ft.</span></div>
+            minimumFractionDigits: 0, maximumFractionDigits:2})}}<span class="text-light"> / sq ft</span></div>
         </div>
         <div class="mt-075">
           <div class="text-uppercase fs-085 fw-500 text-semilight">Deal Purchase Price</div>
           <div class="fs-2 fw-600 text-semidark ">{{(dollarValuesInitial / totalSF).toLocaleString("en-US", {
             style: "currency",
             currency: "USD",
-            minimumFractionDigits: 0, maximumFractionDigits:2})}}<span class="text-light"> / sq.ft.</span></div>
+            minimumFractionDigits: 0, maximumFractionDigits:2})}}<span class="text-light"> / sq ft</span></div>
         </div>
         <div class="mt-075">
           <div class="text-uppercase fs-085 fw-500 text-semilight">Carrying Cost</div>
           <div class="fs-2 fw-600 text-semidark ">{{(totalOperatingExpenses / totalSF).toLocaleString("en-US", {
             style: "currency",
             currency: "USD",
-            minimumFractionDigits: 0, maximumFractionDigits:2})}}<span class="text-light"> / sq.ft.</span></div>
+            minimumFractionDigits: 0, maximumFractionDigits:2})}}<span class="text-light"> / sq ft</span></div>
         </div>
         <div class="mt-075">
           <div class="text-uppercase fs-085 fw-500 text-semilight">Rental Income</div>
           <div class="fs-2 fw-600 text-semidark ">{{(rentalIncome / totalSF).toLocaleString("en-US", {
             style: "currency",
             currency: "USD",
-            minimumFractionDigits: 0, maximumFractionDigits:2})}}<span class="text-light"> / sq.ft.</span></div>
+            minimumFractionDigits: 0, maximumFractionDigits:2})}}<span class="text-light"> / sq ft</span></div>
         </div>
         <div class="mt-075">
           <div class="text-uppercase fs-085 fw-500 text-semilight">Future Sale Price</div>
           <div class="fs-2 fw-600 text-semidark ">{{(salePrice / totalSF).toLocaleString("en-US", {
             style: "currency",
             currency: "USD",
-            minimumFractionDigits: 0, maximumFractionDigits:2})}}<span class="text-light"> / sq.ft.</span></div>
+            minimumFractionDigits: 0, maximumFractionDigits:2})}}<span class="text-light"> / sq ft</span></div>
         </div>
 
         <div class="card-divider mtop-1 mbottom-1" style="width: calc(100% + 20px + 2em); margin-top: 6em;"></div>
@@ -370,7 +370,7 @@
           <div class="fs-2 fw-600 text-semidark ">{{(totalReturnOnInvestment / totalSF).toLocaleString("en-US", {
             style: "currency",
             currency: "USD",
-            minimumFractionDigits: 0, maximumFractionDigits:2})}}<span class="text-light"> / sq.ft.</span></div>
+            minimumFractionDigits: 0, maximumFractionDigits:2})}}<span class="text-light"> / sq ft</span></div>
         </div>
       </div>
       <div class="card">
@@ -629,36 +629,36 @@
 
       </div>
     </div>
-    <div class="section-process br-12 d-flex justify-between mtop-1">
-      <div class="byuer-process" style="width: 20%">
-        <div class="title text-ultralight fs-125 fw-500">Buyer Process</div>
-      </div>
-      <div class="d-flex flex-column justify-between progress">
-        <div class="d-flex justify-between mtop-2" style="padding-left: 2em; padding-right: 2em">
-          <div class="d-flex flex-column">
-            <div class="text-uppercase text-semidark fs-1 fw-400 text-center">Step 1</div>
-            <div class="text-dark fs-15 fw-400 text-center">Get Verified</div>
-          </div>
-          <div class="d-flex flex-column">
-            <div class="text-uppercase text-semidark fs-1 fw-400 text-center">Step 2</div>
-            <div class="text-dark fs-15 fw-400 text-center">Analyze Deal</div>
-          </div>
-          <div class="d-flex flex-column">
-            <div class="text-uppercase text-semidark fs-1 fw-400 text-center">Step 3</div>
-            <div class="text-dark fs-15 fw-400 text-center">Request Access</div>
-          </div>
-          <div class="d-flex flex-column">
-            <div class="text-uppercase text-semidark fs-1 fw-400 text-center">Step 4</div>
-            <div class="text-dark fs-15 fw-400 text-center">Negotiate Acquisition</div>
-          </div>
-        </div>
-        <div class="progress-bar">
-          <div class="line-outer">
-            <div class="line-inner"></div>
-          </div>
-        </div>
-      </div>
-    </div>
+<!--    <div class="section-process br-12 d-flex justify-between mtop-1">-->
+<!--      <div class="byuer-process" style="width: 20%">-->
+<!--        <div class="title text-ultralight fs-125 fw-500">Buyer Process</div>-->
+<!--      </div>-->
+<!--      <div class="d-flex flex-column justify-between progress">-->
+<!--        <div class="d-flex justify-between mtop-2" style="padding-left: 2em; padding-right: 2em">-->
+<!--          <div class="d-flex flex-column">-->
+<!--            <div class="text-uppercase text-semidark fs-1 fw-400 text-center">Step 1</div>-->
+<!--            <div class="text-dark fs-15 fw-400 text-center">Get Verified</div>-->
+<!--          </div>-->
+<!--          <div class="d-flex flex-column">-->
+<!--            <div class="text-uppercase text-semidark fs-1 fw-400 text-center">Step 2</div>-->
+<!--            <div class="text-dark fs-15 fw-400 text-center">Analyze Deal</div>-->
+<!--          </div>-->
+<!--          <div class="d-flex flex-column">-->
+<!--            <div class="text-uppercase text-semidark fs-1 fw-400 text-center">Step 3</div>-->
+<!--            <div class="text-dark fs-15 fw-400 text-center">Request Access</div>-->
+<!--          </div>-->
+<!--          <div class="d-flex flex-column">-->
+<!--            <div class="text-uppercase text-semidark fs-1 fw-400 text-center">Step 4</div>-->
+<!--            <div class="text-dark fs-15 fw-400 text-center">Negotiate Acquisition</div>-->
+<!--          </div>-->
+<!--        </div>-->
+<!--        <div class="progress-bar">-->
+<!--          <div class="line-outer">-->
+<!--            <div class="line-inner"></div>-->
+<!--          </div>-->
+<!--        </div>-->
+<!--      </div>-->
+<!--    </div>-->
     <div class="section-buttons br-12 d-flex justify-end mtop-1 align-center">
       <div class="text-semidark fs-15">Need some help analyzing<br/>the deal? <span
           style="border-bottom: 1px solid #333;">Click to chat now</span></div>
@@ -962,7 +962,7 @@
                 console.log(buffer_state);
                 this.mapUrl += "https://maps.googleapis.com/maps/api/staticmap?center=";
                 this.mapUrl += (buffer_address + "," + buffer_city + "," + buffer_state);
-                this.mapUrl += "&zoom=14&size=650x450&scale=2&key=AIzaSyAnWJGsQaK0z0tQyLPKeuWHifPTmhR8zcI";
+                this.mapUrl += "&zoom=10&size=650x450&scale=2&key=AIzaSyAnWJGsQaK0z0tQyLPKeuWHifPTmhR8zcI";
                 //this.urlFormed = true;
                 console.log("haha");
                 console.log(this.mapUrl);

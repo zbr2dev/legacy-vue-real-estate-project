@@ -278,7 +278,7 @@
                 console.log(buffer_state);
                 this.mapUrl += "https://maps.googleapis.com/maps/api/staticmap?center=";
                 this.mapUrl += (buffer_address + "," + buffer_city + "," + buffer_state);
-                this.mapUrl += "&zoom=14&size=400x400&key=AIzaSyAnWJGsQaK0z0tQyLPKeuWHifPTmhR8zcI";
+                this.mapUrl += "&zoom=12&size=400x400&key=AIzaSyAnWJGsQaK0z0tQyLPKeuWHifPTmhR8zcI";
                 this.urlFormed = true;
                 console.log(this.mapUrl);
             },

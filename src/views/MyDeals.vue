@@ -4,7 +4,7 @@
       <div
           class="flex sort w-full justify-between lg:justify-between items-center mt-4 md:mt-0 w-full flex-wrap"
       >
-        <span class="section-header self-start">Access Pending</span>
+        <span class="section-header self-start">Deal Access Pending</span>
         <div class="sort-options" v-if="requested.length > 0">
           <span>Sort by</span>
           <v-select
@@ -27,7 +27,7 @@
       <div
           class="flex sort w-full justify-between lg:justify-between items-center mt-4 md:mt-0 w-full flex-wrap"
       >
-        <span class="section-header self-start">Access Granted</span>
+        <span class="section-header self-start">Deal Access Granted</span>
         <div class="sort-options"  v-if="granted.length > 0">
           <span>Sort by</span>
           <v-select
