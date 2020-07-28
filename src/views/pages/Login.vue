@@ -125,17 +125,6 @@
                 //.then(date=>console.log(data))
                 // .catch(err=>console.log(err))
             },
-            async checkFromRegistred() {
-                await this.$vs.loading({ background: "white" });
-                if(this.$store.state.pushTroughUsername != "default" && this.$store.state.pushTroughPassword != "default"){
-                    this.username = this.$store.state.pushTroughUsername;
-                    this.password = this.$store.state.pushTroughPassword;
-                    this.$store.commit('setLoginUsername', 'default');
-                    this.$store.commit('setLoginPassword', 'default');
-                    this.loginUser();
-                }
-               this.$vs.loading.close();
-            },
             checkIfLogged() {
                 if (this.$store.state.isLoggedIn) this.$router.push("/dashboard");
             }
@@ -147,7 +136,6 @@
         },
         created() {
             this.checkIfLogged();
-            this.checkFromRegistred();
             //console.log(this.$store.state.currentUser)
         }
     };
