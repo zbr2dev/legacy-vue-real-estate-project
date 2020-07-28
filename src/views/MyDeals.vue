@@ -5,7 +5,7 @@
           class="flex sort w-full justify-between lg:justify-between items-center mt-4 md:mt-0 w-full flex-wrap"
       >
         <span class="section-header self-start">Access Pending</span>
-        <div class="sort-options">
+        <div class="sort-options" v-if="requested.length > 0">
           <span>Sort by</span>
           <v-select
               :options="['Alphabetical', 'Price', 'Most Recent', 'Cap Rate', 'Total Return']"
@@ -17,15 +17,18 @@
         </div>
       </div>
     </div>
-    <div class="flex flex-wrap cards">
+    <div class="flex flex-wrap cards" v-if="requested.length > 0">
       <deal-card-new :deal="deal" :key="deal.id" v-for="(deal,index) in requested" @capRate="addCapRateRequested(index, ...arguments)" @totalReturn="addTotalReturnRequested(index, ...arguments)"></deal-card-new>
+    </div>
+    <div class="flex w-full justify-center items-center mt-8 mb-8" v-else>
+      <router-link :to="'deals'" class="link-to">No deals pending. Please request access to a deal to create your Condos.com portfolio. Click here to view all deals.</router-link>
     </div>
     <div class="flex flex-wrap justify-between w-full">
       <div
           class="flex sort w-full justify-between lg:justify-between items-center mt-4 md:mt-0 w-full flex-wrap"
       >
         <span class="section-header self-start">Access Granted</span>
-        <div class="sort-options">
+        <div class="sort-options"  v-if="granted.length > 0">
           <span>Sort by</span>
           <v-select
               :options="['Alphabetical', 'Price', 'Most Recent', 'Cap Rate', 'Total Return']"
@@ -37,8 +40,11 @@
         </div>
       </div>
     </div>
-    <div class="flex flex-wrap cards">
+    <div class="flex flex-wrap cards"  v-if="granted.length > 0">
       <deal-card-new :deal="deal" :key="deal.id" v-for="(deal,index) in granted" @capRate="addCapRateGranted(index, ...arguments)" @totalReturn="addTotalReturnGranted(index, ...arguments)"></deal-card-new>
+    </div>
+    <div class="flex w-full justify-center items-center mt-8" v-else>
+      <router-link :to="'deals'" class="link-to">No deal access granted. Please request access to a deal to create your Condos.com portfolio. Click here to view all deals.</router-link>
     </div>
     <!--<div class="flex sort w-full justify-between lg:justify-between items-center mt-4 md:mt-0 w-full flex-wrap">
       <span class="section-header self-start">My Deals For Sale</span>
@@ -139,6 +145,11 @@ body {
     justify-content: center;
   }
 }
+
+  .link-to{
+    font-size: 22px;
+    text-align: center;
+  }
 </style>
 
 <script>

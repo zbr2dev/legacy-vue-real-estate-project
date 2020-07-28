@@ -44,7 +44,7 @@
       class="flex sort w-full justify-between lg:justify-between items-center mt-4 md:mt-0 w-full flex-wrap"
     >
       <span class="section-header self-start">My Favorites</span>
-      <div class="sort-options">
+      <div class="sort-options" v-if="favorites.length > 0">
         <span>Sort by</span>
         <v-select
           :options="['Alphabetical', 'Price', 'Most Recent', 'Cap Rate', 'Total Return']"
@@ -55,7 +55,7 @@
         ></v-select>
       </div>
     </div>
-    <div class="flex flex-wrap cards">
+    <div class="flex flex-wrap cards" v-if="favorites.length > 0">
       <deal-card-new
         :deal="favorite"
         :key="favorite.id"
@@ -65,11 +65,14 @@
         @totalReturn="addTotalReturnFavorites(index, ...arguments)"
       ></deal-card-new>
     </div>
-    <div
+    <div class="flex w-full justify-center items-center mt-8 mb-8">
+    <router-link :to="'favorites'" class="link-to">No favorites added. Please click the heart icon on a deal to add it to your favorites list. Click here to view all deals</router-link>
+    </div>
+      <div
       class="flex sort w-full justify-between lg:justify-between items-center mt-4 md:mt-0 w-full flex-wrap"
     :key="myDealsLoaded">
       <span class="section-header self-start">My Deals</span>
-      <div class="sort-options">
+      <div class="sort-options" v-if="myDeals.length > 0">
         <span>Sort by</span>
         <v-select
           :options="['Alphabetical', 'Price', 'Most Recent', 'Cap Rate', 'Total Return']"
@@ -80,7 +83,7 @@
         ></v-select>
       </div>
     </div>
-    <div class="flex flex-wrap cards">
+    <div class="flex flex-wrap cards" v-if="myDeals.length > 0">
       <deal-card-new
         :deal="myDeal"
         :key="myDeal.id"
@@ -90,10 +93,17 @@
         @totalReturn="addTotalReturnMy(index, ...arguments)"
       ></deal-card-new>
     </div>
-  </div>
+    <div class="flex w-full justify-center items-center mt-8 mb-8">
+    <router-link :to="'deals'" class="link-to">No deal access granted/requested. Please request access to a deal to create your Condos.com portfolio. Click here to view all deals.</router-link>
+    </div>
+    </div>
 </template>
 
 <style lang="scss">
+  .link-to{
+    font-size: 22px;
+    text-align: center;
+  }
 app {
   background-color: #ffffff;
 }

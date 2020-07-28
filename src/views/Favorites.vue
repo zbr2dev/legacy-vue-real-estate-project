@@ -1,7 +1,7 @@
 <template>
   <div>
 <!--<img src="https://maps.googleapis.com/maps/api/staticmap?center=12+Main+St,NY,NY&zoom=14&size=400x400&key=AIzaSyAnWJGsQaK0z0tQyLPKeuWHifPTmhR8zcI" :key="activePeriod">-->
-    <div class="chart-section">
+    <div class="chart-section" v-if="deals.length > 0">
       <div class="chart-left">
         <div class="chart-header">
           <div class="chart-tabs">
@@ -144,7 +144,7 @@
       </div>
     </div>
     <div class="flex sort w-full justify-end items-center mt-4 md:mt-0 w-full flex-wrap">
-      <div class="sort-options">
+      <div class="sort-options" v-if="deals.length > 0">
         <span>Sort by</span>
         <v-select
             :clearable="false"
@@ -155,7 +155,7 @@
         ></v-select>
       </div>
     </div>
-    <div class="flex flex-wrap cards">
+    <div class="flex flex-wrap cards" v-if="deals.length > 0">
       <deal-card-new
           :deal="item"
           :key="item.id"
@@ -168,18 +168,24 @@
           v-for="item,index in deals"
       ></deal-card-new>
     </div>
-
-    <div :key="counter" class="flex flex-wrap justify-between mt-8" v-if="counter != 0">
-
-      <!--      <doughnut-chart :chartdata="chartData"-->
-      <!--                      :options="options" class="w-full lg:w-5/12" ></doughnut-chart>-->
-      <!--      <doughnut-chart :chartdata="chartDataBaths"-->
-      <!--                      :options="options" class="w-full lg:w-5/12"></doughnut-chart>-->
+    <div class="flex w-full justify-center items-center mt-8" v-else>
+      <router-link :to="'deals'" class="link-to">No favorites added. Please click the heart icon on a deal to add it to your favorites list. Click here to view all deals</router-link>
     </div>
+<!--    <div :key="counter" class="flex flex-wrap justify-between mt-8" v-if="counter != 0">-->
+
+<!--      &lt;!&ndash;      <doughnut-chart :chartdata="chartData"&ndash;&gt;-->
+<!--      &lt;!&ndash;                      :options="options" class="w-full lg:w-5/12" ></doughnut-chart>&ndash;&gt;-->
+<!--      &lt;!&ndash;      <doughnut-chart :chartdata="chartDataBaths"&ndash;&gt;-->
+<!--      &lt;!&ndash;                      :options="options" class="w-full lg:w-5/12"></doughnut-chart>&ndash;&gt;-->
+<!--    </div>-->
   </div>
 </template>
 
 <style lang="scss">
+  .link-to{
+    font-size: 22px;
+    text-align: center;
+  }
   app {
     background-color: #ffffff !important;
   }
