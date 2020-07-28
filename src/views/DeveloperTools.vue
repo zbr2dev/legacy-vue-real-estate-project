@@ -1,5 +1,8 @@
 <template>
   <div>
+    <div class="flex w-full justify-center items-center mb-2">
+      <h4>Seller Tools</h4>
+    </div>
     <vs-tabs :value="value">
       <vs-tab label="Create Deal">
         <div class="con-tab-ejemplo">
