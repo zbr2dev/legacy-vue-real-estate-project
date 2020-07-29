@@ -34,7 +34,7 @@
               this.$store.state.userObject.accessRequests.includes(deal.id)
           ">REQUESTED</span>
       <span class="privacy absolute granted"
-            v-if="deal.userAccess.includes(this.$store.state.userObject.id)">GRANTED</span>
+            v-if="deal.userAccess.includes(this.$store.state.userObject.id)">ACCESS GRANTED</span>
       <span class="privacy absolute granted" v-if="deal.privacy == 'Public'">PUBLIC</span>
       <span class="privacy absolute private cursor-pointer" v-if="deal.privacy == 'Hidden'">HIDDEN</span>
       <div class="overlay absolute w-full h-full" v-bind:class="hovered ? '' : 'vs-hidden'"
@@ -45,19 +45,6 @@
 <!--          @click="viewDetails(deal.id)"-->
 <!--        >View Details-->
 <!--        </vs-button>-->
-        <vs-button
-            @click="popupActive = true"
-            class="request-btn text-black self-center"
-            color="#FFFFFF"
-            v-if="
-            deal.privacy != 'Public' &&
-              !deal.userAccess.includes(this.$store.state.userObject.id) &&
-              deal.owner != this.$store.state.userObject.id &&
-              this.$store.state.userObject.accessRequests != null &&
-              !this.$store.state.userObject.accessRequests.includes(deal.id)
-          "
-        >Request Access
-        </vs-button>
       </div>
     </div>
     <vs-popup :active.sync="popupActive" class="agree-popup" title="Request access">
@@ -148,6 +135,19 @@
           <span v-else>N/A</span>
         </div>
       </div>
+      <vs-button
+            @click="popupActive = true"
+            class="request-btn text-white self-center w-full"
+            color="primary"
+            v-if="
+            deal.privacy != 'Public' &&
+              !deal.userAccess.includes(this.$store.state.userObject.id) &&
+              deal.owner != this.$store.state.userObject.id &&
+              this.$store.state.userObject.accessRequests != null &&
+              !this.$store.state.userObject.accessRequests.includes(deal.id)
+          "
+        >Request Access
+        </vs-button>
     </div>
   </div>
 </template>
@@ -814,14 +814,7 @@
     };
 </script>
 
-<style lang="scss" scoped>
-  .test-bg {
-    background-color: #f6f6f6;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-around;
-  }
-
+<style lang="scss">
   .deal-card {
     width: 18%;
     margin-left: 1%;
@@ -1039,10 +1032,15 @@
     justify-content: space-around;
   }
 
-  .con-vs-popup .vs-popup--content {
-    height: 150px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
+  .agree-popup {.vs-popup {.vs-popup--content {
+    height: 150px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+  }
+  }
+  }
+  .request-btn{
+      border-radius: 0;
   }
 </style>
