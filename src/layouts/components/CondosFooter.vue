@@ -13,49 +13,75 @@
   <footer class="the-footer flex-wrap  justify-between mt-8 items-start" id="footer">
     <div class="block-one">
       <img class="logo" src="../../../public/logo-new.png">
-      <div class="copyright hidden xl:inline-block">
-        <span class="">@ {{ new Date().getFullYear() }} </span>
-        <span class=""> All rights Reserved</span>
+      <div class="copyright hidden copyright-desktop">
+        <span class="">&copy {{ new Date().getFullYear() }} </span>
+        <span class=""> All Rights Reserved | Condos.com</span>
       </div>
     </div>
     <div class="flex flex-wrap justify-between block-two">
       <ul>
         <li>
-          <router-link class="footer-link" to="">Buildings</router-link>
+          <router-link class="footer-link" :to="{name: 'page-company'}">About</router-link>
         </li>
         <li>
-          <router-link class="footer-link" to="">Units</router-link>
+          <router-link class="footer-link" :to="{name: 'page-investors'}">Investors</router-link>
         </li>
         <li>
-          <router-link class="footer-link" to="">Developers</router-link>
+          <router-link class="footer-link" :to="{name: 'page-team'}">Team</router-link>
         </li>
         <li>
-          <router-link class="footer-link" to="">Cities</router-link>
+          <router-link class="footer-link" :to="{name: 'page-news'}">News & Media</router-link>
         </li>
       </ul>
       <ul>
         <li>
-          <router-link class="footer-link" to="">How It Works</router-link>
+          <router-link class="footer-link" :to="{name: 'faq-seller'}">Seller FAQs</router-link>
         </li>
         <li>
-          <router-link class="footer-link" to="">Developers</router-link>
+          <router-link class="footer-link" :to="{name: 'faq-investor'}">Investor FAQs</router-link>
+        </li>
+        <li>
+          <router-link class="footer-link" :to="{name: 'faq-broker'}">Broker FAQs</router-link>
+        </li>
+        <li>
+          <router-link class="footer-link" :to="{name: 'bulk'}">Bulk Condo Sales</router-link>
+        </li>
+        <li>
+          <router-link class="footer-link" :to="{name: 'pre-construction'}">Buy Pre-Construction Condos</router-link>
         </li>
       </ul>
       <ul>
         <li>
-          <router-link class="footer-link" to="">Profile</router-link>
+          <router-link class="footer-link" :to="{name: 'deals'}">View All Deals</router-link>
         </li>
+        <li>
+          <router-link class="footer-link" :to="{name: 'dashboard'}">Dashboard</router-link>
+        </li>
+        <li>
+          <router-link class="footer-link" :to="{name: 'favorites'}">My Favorites</router-link>
+        </li>
+        <li>
+          <router-link class="footer-link" to="../../../../../devtools/5">Manage Deals</router-link>
+        </li>
+      </ul>
+      <ul>
         <li>
           <router-link class="footer-link" to="">Live Chat</router-link>
         </li>
         <li>
-          <router-link class="footer-link" to="">Notifications</router-link>
+          <router-link class="footer-link" :to="{name: 'page-contact'}">Contact</router-link>
         </li>
         <li>
-          <router-link class="footer-link" to="">Support</router-link>
+          <router-link class="footer-link" :to="{name: 'page-terms'}">Terms</router-link>
         </li>
         <li>
-          <router-link class="footer-link" to="">Contact</router-link>
+          <router-link class="footer-link" :to="{name: 'page-privacy'}">Privacy</router-link>
+        </li>
+         <li>
+          <router-link class="footer-link" :to="{name: 'page-agreement'}">Deal Access Agreement</router-link>
+        </li>
+         <li>
+          <router-link class="footer-link" :to="{name: 'page-statement'}">Accessibility Statement</router-link>
         </li>
       </ul>
     </div>
@@ -76,9 +102,9 @@
         </div>
       </div>
     </div>
-    <div class="mt-2 block w-full xl:hidden">
-      <span class="">@ {{ new Date().getFullYear() }} </span>
-      <span class=""> All rights Reserved</span>
+    <div class="mt-8 block w-full copyright-mobile">
+      <span class="">&copy {{ new Date().getFullYear() }} </span>
+      <span class=""> All Rights Reserved | Condos.com</span>
     </div>
   </footer>
 </template>
@@ -166,13 +192,6 @@
     .footer-link:hover {
       color: #49A25A;
     }
-
-    @media(min-width: 1600px) {
-      ul {
-        margin-left: 8rem;
-        margin-right: 8rem;
-      }
-    }
     @media(max-width: 640px) {
       .sign-up {
         flex-direction: column;
@@ -203,6 +222,14 @@
       ul {
         margin-left: 0.2rem;
       }
+    }
+  }
+  @media(min-width: 1686px){
+    .copyright-mobile{
+      display: none!important;
+    }
+    .copyright-desktop{
+      display: inline-block!important;
     }
   }
 </style>

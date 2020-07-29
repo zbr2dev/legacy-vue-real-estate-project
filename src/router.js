@@ -311,7 +311,95 @@ const router = new Router({
                     path: 'query',
                     name: 'query',
                     component: () => import('@/views/pages/QueryTestPage.vue')
-                }
+                },
+                {
+                    path: 'team',
+                    name: 'page-team',
+                    component: () => import('@/views/pages/Team.vue'),
+                    meta: {
+                        index: 1,
+                    }
+                },
+                {
+                    path: 'news',
+                    name: 'page-news',
+                    component: () => import('@/views/pages/News.vue'),
+                    meta: {
+                        index: 1,
+                    }
+                },
+                {
+                    path: 'how-it-works-sellers',
+                    name: 'faq-seller',
+                    component: () => import('@/views/pages/FAQSeller.vue'),
+                    meta: {
+                        index: 1,
+                    }
+                },
+                {
+                    path: 'how-it-works-buyers',
+                    name: 'faq-investor',
+                    component: () => import('@/views/pages/FAQInvestor.vue'),
+                    meta: {
+                        index: 1,
+                    }
+                },
+                {
+                    path: 'how-it-works-brokers',
+                    name: 'faq-broker',
+                    component: () => import('@/views/pages/FAQBroker.vue'),
+                    meta: {
+                        index: 1,
+                    }
+                },
+                {
+                    path: 'bulk-condo-sales',
+                    name: 'bulk',
+                    component: () => import('@/views/pages/BulkSales.vue'),
+                    meta: {
+                        index: 1,
+                    }
+                },
+                {
+                    path: 'pre-construction-condo-buyers-guide',
+                    name: 'pre-construction',
+                    component: () => import('@/views/pages/PreConstruction.vue'),
+                    meta: {
+                        index: 1,
+                    }
+                },
+                {
+                    path: 'terms',
+                    name: 'page-terms',
+                    component: () => import('@/views/pages/Terms.vue'),
+                    meta: {
+                        index: 1,
+                    }
+                },
+                {
+                    path: 'privacy',
+                    name: 'page-privacy',
+                    component: () => import('@/views/pages/Privacy.vue'),
+                    meta: {
+                        index: 1,
+                    }
+                },
+                {
+                    path: 'access-agreement',
+                    name: 'page-agreement',
+                    component: () => import('@/views/pages/Agreement.vue'),
+                    meta: {
+                        index: 1,
+                    }
+                },
+                {
+                    path: 'accessibility-statement',
+                    name: 'page-statement',
+                    component: () => import('@/views/pages/Statement.vue'),
+                    meta: {
+                        index: 1,
+                    }
+                },
             ]
         },
         // Redirect to 404 page, if no match found
