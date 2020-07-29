@@ -1,7 +1,7 @@
 <template>
   <div>
-    <div class="flex w-full justify-center items-center mb-2">
-      <h4>Seller Tools</h4>
+    <div class="flex w-full justify-start items-center mb-2">
+      <h1 class="page-title">Seller Tools</h1>
     </div>
     <vs-tabs :value="value">
       <vs-tab label="Create Deal">
