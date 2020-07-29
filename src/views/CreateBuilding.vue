@@ -46,7 +46,7 @@
           <span class="text-danger text-sm" v-show="errors.has('Unit Count')">{{ errors.first("Unit Count") }}</span>
         </div>
         <div class="input-wrapper md:w-2/5 w-full">
-          <vs-input :key="loaded" class="w-full" label-placeholder="Condo Dues Per SF" name="Condo Dues"
+          <vs-input :key="loaded" class="w-full" label-placeholder="Association Dues Per SF" name="Association Dues"
                     v-model.lazy="dues" v-money="money"></vs-input>
         </div>
 
@@ -80,8 +80,8 @@
 
         <div class="input-wrapper md:w-2/5 w-full">
           <vs-input class="w-full" label-placeholder="Annual Unit Historical Appreciation %" name="Annual Unit Historical Appreciation %"
-                    v-model="newBuilding.historicalAppreciation" v-validate="'numeric'"></vs-input>
-          <span class="text-danger text-sm" v-show="errors.has('Historical Appreciation')">{{ errors.first("Historical Appreciation") }}</span>
+                    v-model="newBuilding.historicalAppreciation" v-validate="'numeric|min_value:0|max_value:100'"></vs-input>
+          <span class="text-danger text-sm" v-show="errors.has('Annual Unit Historical Appreciation %')">{{ errors.first("Annual Unit Historical Appreciation %") }}</span>
         </div>
 
         <!-- <v-select placeholder="Select Amenities" multiple label="name" :options="amenities.data.listAmenitys.items" class="w-full"></v-select> -->
