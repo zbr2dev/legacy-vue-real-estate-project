@@ -40,12 +40,21 @@
             </vs-chip>
           </li>
           <li class="flex py-2 px-4 cursor-pointer hover:bg-primary hover:text-white">
+            <router-link class="dropdown-link" to="../../../investors">Investors</router-link>
+          </li>
+          <li class="flex py-2 px-4 cursor-pointer hover:bg-primary hover:text-white">
+            <router-link class="dropdown-link" to="../../../sellers">Sellers</router-link>
+          </li>
+          <li class="flex py-2 px-4 cursor-pointer hover:bg-primary hover:text-white">
+            <router-link class="dropdown-link" to="../../../company">Company</router-link>
+          </li>
+          <vs-divider
+          <li class="flex py-2 px-4 cursor-pointer hover:bg-primary hover:text-white">
             <router-link class="dropdown-link" to="../../../support">Support</router-link>
           </li>
           <li class="flex py-2 px-4 cursor-pointer hover:bg-primary hover:text-white">
             <router-link class="dropdown-link" to="../../../contact">Contact</router-link>
           </li>
-          <vs-divider class="m-1"/>
           <li class="flex py-2 px-4 cursor-pointer hover:bg-primary hover:text-white" v-if="this.$store.state.sa">
             <router-link class="dropdown-link" to="../../access-requests">Access Requests</router-link>
           </li>
@@ -55,7 +64,6 @@
 
             <router-link class="dropdown-link" to="../../edit-profile/1">Edit Profile</router-link>
           </li>
-
           <li
               @click="logout"
               class="flex py-2 px-4 cursor-pointer hover:bg-primary hover:text-white">

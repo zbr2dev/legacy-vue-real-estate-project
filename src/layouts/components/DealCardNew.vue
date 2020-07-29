@@ -1,5 +1,5 @@
 <template>
-  <div @mouseleave="hover = false" @mouseover="hover = true" class="deal-card" :key="purchaseDiscount">
+  <div class="deal-card" :key="purchaseDiscount">
     <div :key="mapUrl" @mouseleave="hovered = false" @mouseover="hovered = true"
          class="card-top relative cursor-pointer">
       <!--        -->
@@ -18,7 +18,6 @@
           class="save cursor-pointer"
           color="primary"
           size="medium"
-          v-if="hover || windowWidth < 1025"
       ></vs-icon>
       <span class="privacy absolute private cursor-pointer" v-if="
             deal.privacy != 'Public' &&
@@ -38,13 +37,14 @@
             v-if="deal.userAccess.includes(this.$store.state.userObject.id)">GRANTED</span>
       <span class="privacy absolute granted" v-if="deal.privacy == 'Public'">PUBLIC</span>
       <span class="privacy absolute private cursor-pointer" v-if="deal.privacy == 'Hidden'">HIDDEN</span>
-      <div class="overlay absolute w-full h-full" v-bind:class="hovered ? '' : 'vs-hidden'">
-        <vs-button
-            @click="viewDetails(deal.id)"
-            class="view-btn text-black self-center mb-2"
-            color="#FFFFFF"
-        >View Details
-        </vs-button>
+      <div class="overlay absolute w-full h-full" v-bind:class="hovered ? '' : 'vs-hidden'"
+           @click="viewDetails(deal.id)">
+<!--        <vs-button-->
+<!--            class="view-btn text-black self-center mb-2"-->
+<!--            color="#FFFFFF"-->
+<!--          @click="viewDetails(deal.id)"-->
+<!--        >View Details-->
+<!--        </vs-button>-->
         <vs-button
             @click="popupActive = true"
             class="request-btn text-black self-center"
@@ -70,7 +70,7 @@
     </vs-popup>
     <div class="card-bottom">
       <div class="title">
-        <span v-if="deal.privacy == 'Public' || deal.userAccess.includes(this.$store.state.userObject.id)">{{deal.building.name}}</span>
+        <span>{{deal.title}}</span>
       </div>
       <div class="location">
         <span class="address">{{deal.building.city}}, {{deal.building.state}}</span>
