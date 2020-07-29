@@ -2,7 +2,7 @@
   <div class="ph-2 pv-1">
     <div class="section-intro br-12 d-flex justify-between flex-wrap">
       <div class="deal-financials">
-        <div class="text-ultralight fs-125 fw-500">Deal Financials</div>
+        <div class="text-ultralight fs-125 fw-500">Deal Title</div>
         <div class="text-dark fs-2 fw-600 lh-1 mt-025 mb-075">{{deal.title}}</div>
       </div>
       <div class="location mt-05">
