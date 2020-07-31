@@ -1,6 +1,6 @@
 <template>
-    <div class="flex flex-wrap">
-
+    <div>
+        <div class="flex flex-wrap" v-if="notifications.length > 0">
         <div :key="notification.id" v-for="(notification, index) in notifications" class="notification-card relative" v-if="notification.type != 4 && notification.type != 5 && notification.deal != null">
             <div class="notification-type absolute">
                 <span v-if="notification.type == 1">Access Requested</span>
@@ -16,9 +16,9 @@
                 <vs-icon @click="deleteNotification(notification.id, index)" icon="clear" size="small"> </vs-icon>
             </div>
         </div>
-
-        <h3>New Deals</h3>
-
+        </div>
+        <h3 class="block" v-if="newDeals.length > 0">New Deals</h3>
+        <div class="flex flex-wrap" v-if="newDeals.length > 0">
         <div :key="notification.id" v-for="(notification, index) in newDeals" class="notification-card relative" v-if="notification.type == 4 && notification.deal != null">
             <div class="notification-type absolute">
                 <span>New Deal</span>
@@ -30,9 +30,9 @@
                 <vs-icon @click="ignoreNotification(notification, index)" icon="clear" size="small"> </vs-icon>
             </div>
         </div>
-
-        <h3>Weekly Digest</h3>
-
+        </div>
+        <h3 class="block" v-if="digests.length > 0">Weekly Digest</h3>
+        <div class="flex flex-wrap" v-if="digests.length > 0">
         <div :key="notification.id" v-for="(notification, index) in digests" class="notification-card relative" v-if="notification.type == 5">
             <div class="notification-type absolute">
                 <span>Weekly Digest</span>
@@ -44,7 +44,7 @@
                 <vs-icon @click="ignoreNotification(notification, index)" icon="clear" size="small"> </vs-icon>
             </div>
         </div>
-
+        </div>
 
     </div>
 </template>
@@ -93,75 +93,6 @@ export default {
             deleteInput.id = target_id;
             await API.graphql(graphqlOperation(deleteNotification, {input:deleteInput}))
             this.notifications.splice(target_index, 1);
-            let currentUser = await API.graphql(graphqlOperation(getUserNotifications, {id: this.$store.state.currentUserID}));
-            currentUser = currentUser.data.getUser;
-            if(currentUser.notifications.items.length > 0){
-                currentUser.notifications.items.forEach((notification,index) => {
-                    if(notification.deal == null){
-                        currentUser.notifications.items.splice(index,1);
-                    }
-                    if(currentUser.notificationDenied != true && notification.type == 3){
-                        currentUser.notifications.items.splice(index,1);
-                    }
-                    if(currentUser.notificationGranted != true && notification.type == 2){
-                        currentUser.notifications.items.splice(index,1);
-                    }
-                    if(currentUser.notificationRequests != true && notification.type == 1){
-                        currentUser.notifications.items.splice(index,1);
-                    }
-                })
-            }
-
-            if(currentUser.notificationNew == true) {
-                let newDealNotifications = await API.graphql(
-                    graphqlOperation(listNotifications, {
-                        limit: 1000,
-                        filter: {
-                            type: { eq: 4 }
-                        }
-                    })
-                );
-                newDealNotifications = newDealNotifications.data.listNotifications.items;
-                newDealNotifications.forEach((item) => {
-                    if(this.$store.state.userObject.ignoreDeals == null) this.$store.commit('updateUserIgnore',[]);
-                    if(!this.$store.state.userObject.ignoreDeals.includes(item.id) && item.deal != null){
-                        currentUser.notifications.items.push(item);
-                    }
-                    ////console.log(currentUser);
-                })
-            }
-            if(currentUser.notificationDigest == true) {
-                let digestNotifications = await API.graphql(
-                    graphqlOperation(listNotifications, {
-                        limit: 1000,
-                        filter: {
-                            type: { eq: 5 }
-                        }
-                    })
-                );
-                digestNotifications = digestNotifications.data.listNotifications.items;
-                digestNotifications.forEach((item) => {
-                    if(this.$store.state.userObject.ignoreDeals == null) this.$store.commit('updateUserIgnore',[]);
-                    if(!this.$store.state.userObject.ignoreDeals.includes(item.id)){
-                        currentUser.notifications.items.push(item);
-                    }
-                    ////console.log(currentUser);
-                })
-            }
-            this.$store.commit('setUserObject', currentUser);
-            this.notifications = this.$store.state.userObject.notifications.items;
-            this.notifications.forEach((item, index) => {
-                if(this.$store.state.userObject.ignoreDeals == null) this.$store.state.userObject.ignoreDeals = [];
-                if(item.type == 4 && !this.$store.state.userObject.ignoreDeals.includes(item.id)){
-                    this.newDeals.push(item);
-                }
-                if(item.type == 5 && !this.$store.state.userObject.ignoreDeals.includes(item.id)){
-                    this.digests.push(item);
-                    //console.log(this.digests);
-                }
-            });
-            //console.log(this.newDeals);
-            this.newDeals.sort(this.dynamicSort("createdDate"));
             this.$vs.loading.close();
         },
         pushLink(id){

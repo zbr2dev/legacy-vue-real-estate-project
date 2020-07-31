@@ -267,8 +267,15 @@
               //console.log(this.$store.state.userObject)
                 let currentUser = await API.graphql(graphqlOperation(getUserNotifications, {id: this.$store.state.currentUserID}));
                 currentUser = currentUser.data.getUser;
+                console.log(this.$store.state.userObject);
+                let userCreatedAt = this.$store.state.userObject.createdAt;
                 if(currentUser.notifications.items.length > 0){
                     currentUser.notifications.items.forEach((notification,index) => {
+                        if(new Date(notification.createdAt) < new Date(userCreatedAt)){
+                            currentUser.notifications.items.splice(index,1);
+                            console.log("AHA");
+                            console.log(notification);
+                        }
                         if(notification.deal == null){
                             currentUser.notifications.items.splice(index,1);
                         }
@@ -278,7 +285,7 @@
                         if(currentUser.notificationGranted != true && notification.type == 2){
                             currentUser.notifications.items.splice(index,1);
                         }
-                        if(currentUser.notificationRequests != true && notification.type == 1){
+                        if(currentUser.notificationRequests != true && notification.type == 1 && !this.$store.state.sa){
                             currentUser.notifications.items.splice(index,1);
                         }
                     })
@@ -296,7 +303,7 @@
                     newDealNotifications = newDealNotifications.data.listNotifications.items;
                     newDealNotifications.forEach((item) => {
                         if(this.$store.state.userObject.ignoreDeals == null) this.$store.commit('updateUserIgnore',[]);
-                        if(!this.$store.state.userObject.ignoreDeals.includes(item.id) && item.deal != null){
+                        if(!this.$store.state.userObject.ignoreDeals.includes(item.id) && item.deal != null && new Date(item.createdAt) > new Date(userCreatedAt)){
                         currentUser.notifications.items.push(item);
                         }
                         ////console.log(currentUser);
@@ -314,7 +321,7 @@
                     digestNotifications = digestNotifications.data.listNotifications.items;
                     digestNotifications.forEach((item) => {
                         if(this.$store.state.userObject.ignoreDeals == null) this.$store.commit('updateUserIgnore',[]);
-                        if(!this.$store.state.userObject.ignoreDeals.includes(item.id)){
+                        if(!this.$store.state.userObject.ignoreDeals.includes(item.id) && new Date(item.createdAt) > new Date(userCreatedAt)){
                         currentUser.notifications.items.push(item);
                         }
                         ////console.log(currentUser);
@@ -352,7 +359,7 @@
             });
         },
         beforeUpdate() {
-          this.getUser();
+          // this.getUser();
         },
     };
 

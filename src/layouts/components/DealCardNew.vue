@@ -282,8 +282,8 @@
             this.mapUrl += (buffer_zip);
             this.mapUrl += "&zoom=10&size=650x450&scale=2&key=AIzaSyAnWJGsQaK0z0tQyLPKeuWHifPTmhR8zcI";
             //this.urlFormed = true;
-            console.log("haha");
-            console.log(this.mapUrl);
+            // console.log("haha");
+            // console.log(this.mapUrl);
         },
             async checkLeads() {
                 let buffer = await API.graphql(
@@ -508,7 +508,7 @@
                 if (this.deal.building.images != null && this.deal.building.images.length > 0) {
                     Storage.get(this.deal.building.images[0]).then(result => {
                         this.titleImage = result;
-                        console.log(result);
+                        // console.log(result);
                     });
                 }
             },
@@ -540,7 +540,7 @@
         computed: {
 
             windowWidth() {
-                console.log(this.$store.state.windowWidth);
+                // console.log(this.$store.state.windowWidth);
                 return this.$store.state.windowWidth;
             },
             totalReturn() {

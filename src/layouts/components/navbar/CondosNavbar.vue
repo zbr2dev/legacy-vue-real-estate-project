@@ -2,7 +2,6 @@
   <vs-navbar
       id="login-nav"
       type="flat"
-      v-model="activeItem"
       color="#FFFFFF"
       text-color="#707070"
       active-text-color="#000000"
