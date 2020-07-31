@@ -1,6 +1,6 @@
 <template>
   <div class="deal-card" :key="purchaseDiscount">
-    <div :key="mapUrl" @mouseleave="hovered = false" @mouseover="hovered = true"
+    <div :key="mapUrl"
          class="card-top relative cursor-pointer">
       <!--        -->
       <img :key="mapUrl" :src="mapUrl" @click="viewDetails(deal.id)" alt="" v-if="deal.privacy != 'Public' &&
@@ -37,15 +37,15 @@
             v-if="deal.userAccess.includes(this.$store.state.userObject.id)">ACCESS GRANTED</span>
       <span class="privacy absolute granted" v-if="deal.privacy == 'Public'">PUBLIC</span>
       <span class="privacy absolute private cursor-pointer" v-if="deal.privacy == 'Hidden'">HIDDEN</span>
-      <div class="overlay absolute w-full h-full" v-bind:class="hovered ? '' : 'vs-hidden'"
-           @click="viewDetails(deal.id)">
+<!--      <div class="overlay absolute w-full h-full" v-bind:class="hovered ? '' : 'vs-hidden'"-->
+<!--           @click="viewDetails(deal.id)">-->
 <!--        <vs-button-->
 <!--            class="view-btn text-black self-center mb-2"-->
 <!--            color="#FFFFFF"-->
 <!--          @click="viewDetails(deal.id)"-->
 <!--        >View Details-->
 <!--        </vs-button>-->
-      </div>
+<!--      </div>-->
     </div>
     <vs-popup :active.sync="popupActive" class="agree-popup" title="Request access">
       <p>
