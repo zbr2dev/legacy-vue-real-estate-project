@@ -689,6 +689,11 @@ export default {
       this.selectedBuilding = value;
       this.newBuildingDeal = true;
       this.unitCreation = true;
+        this.$vs.notify({
+            color: "success",
+            title: "Success",
+            text: "Building Added. Next add units for this building deal."
+        });
       ////console.log(value);
     },
     addUnit(value) {
