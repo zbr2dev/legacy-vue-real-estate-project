@@ -955,18 +955,20 @@
                 this.lineData.datasets[2].hidden = false;
             },
             formUrl() {
-                let buffer_address = this.deal.building.addres;
-                let buffer_city = this.deal.building.city;
-                let buffer_state = this.deal.building.state;
-                buffer_address = buffer_address.replace(/ /g, "+");
-                buffer_address = buffer_address.replace(/\./g, "");
-                buffer_city = buffer_city.replace(/ /g, "+");
-                buffer_state = buffer_state.replace(/ /g, "+");
-                console.log(buffer_address);
-                console.log(buffer_city);
-                console.log(buffer_state);
+                // let buffer_address = this.deal.building.addres;
+                // let buffer_city = this.deal.building.city;
+                // let buffer_state = this.deal.building.state;
+                // buffer_address = buffer_address.replace(/ /g, "+");
+                // buffer_address = buffer_address.replace(/\./g, "");
+                // buffer_city = buffer_city.replace(/ /g, "+");
+                // buffer_state = buffer_state.replace(/ /g, "+");
+                let buffer_zip = this.deal.building.zip;
+                buffer_zip = buffer_zip.replace(/ /g, "+");
+                // console.log(buffer_address);
+                // console.log(buffer_city);
+                // console.log(buffer_state);
                 this.mapUrl += "https://maps.googleapis.com/maps/api/staticmap?center=";
-                this.mapUrl += (buffer_address + "," + buffer_city + "," + buffer_state);
+                this.mapUrl += (buffer_zip);
                 this.mapUrl += "&zoom=10&size=650x450&scale=2&key=AIzaSyAnWJGsQaK0z0tQyLPKeuWHifPTmhR8zcI";
                 //this.urlFormed = true;
                 console.log("haha");
