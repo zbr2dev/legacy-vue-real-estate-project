@@ -26,13 +26,15 @@
         <div @click="addToFavorites(deal.id)" class="text-semidark fw-500 mt-05 cursor-pointer" v-else>Remove from
           favorites
         </div>
-        <button :disabled="
+        <button :disabled="true" @click="popupActive = true" class="btn mt-075 text-semidark" v-if="(this.$store.state.userObject.accessRequests.includes(this.$route.params.id) && this.deal.userAccess.includes(this.$store.state.userObject.id))"
+                v-text="(this.$store.state.userObject.accessRequests.includes(this.$route.params.id) && this.deal.userAccess.includes(this.$store.state.userObject.id)) ? 'Access Granted' : ''"></button>
+        <button v-else :disabled="
               this.$store.state.userObject.accessRequests != null &&
                 this.$store.state.userObject.accessRequests.includes(
                   this.$route.params.id
                 )
             " @click="popupActive = true" class="btn mt-075 text-semidark"
-                v-text="(this.$store.state.userObject.accessRequests != null && this.$store.state.userObject.accessRequests.includes(this.$route.params.id)) ? 'Access Requested' : 'Request Access'"></button>
+                v-text="(this.$store.state.userObject.accessRequests != null && this.$store.state.userObject.accessRequests.includes(this.$route.params.id)) ? 'Access Pending' : 'Request Access'"></button>
       </div>
     </div>
     <div class="section-map-and-cards br-12 d-flex justify-between mtop-1 flex-wrap">
@@ -662,15 +664,18 @@
     <div class="section-buttons br-12 d-flex justify-end mtop-1 align-center">
       <div class="text-semidark fs-15">Need some help analyzing<br/>the deal? <span
           style="border-bottom: 1px solid #333;">Click to chat now</span></div>
-      <button :disabled="
+      <button :disabled="true" @click="popupActive = true" class="btn btn-green mt-075 text-semidark active text-uppercase fw-600 fs-125" style="margin-left: 1em;" v-if="(this.$store.state.userObject.accessRequests.includes(this.$route.params.id) && this.deal.userAccess.includes(this.$store.state.userObject.id))"
+              v-text="(this.$store.state.userObject.accessRequests.includes(this.$route.params.id) && this.deal.userAccess.includes(this.$store.state.userObject.id)) ? 'Access Granted' : ''"></button>
+      <button v-else :disabled="
               this.$store.state.userObject.accessRequests != null &&
                 this.$store.state.userObject.accessRequests.includes(
                   this.$route.params.id
                 )
             " @click="popupActive = true"
               class="btn btn-green mt-075 text-semidark active text-uppercase fw-600 fs-125" style="margin-left: 1em;"
-              v-text="(this.$store.state.userObject.accessRequests != null && this.$store.state.userObject.accessRequests.includes(this.$route.params.id)) ? 'Access Requested' : 'Request Access'">
+              v-text="(this.$store.state.userObject.accessRequests != null && this.$store.state.userObject.accessRequests.includes(this.$route.params.id)) ? 'Access Pending' : 'Request Access'">
       </button>
+
     </div>
     <vs-popup :active.sync="popupActive" class="agree-popup" title="Request access">
       <p>
