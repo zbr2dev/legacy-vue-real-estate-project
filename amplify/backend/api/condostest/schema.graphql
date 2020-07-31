@@ -164,7 +164,7 @@ type Unit @aws_api_key @aws_cognito_user_pools @model {
   city: String
   state: String
   zip: String
-  unitNumber: Int
+  unitNumber: String
   price: Float
   bed: Int
   bath: Int

@@ -23,12 +23,11 @@
         </div>
         <div class="input-container">
           <vs-input :key="loaded" class="w-full" label-placeholder="Total Management Cost (Annual)" name="Management"
-                    v-model="managementFormatted" v-money="money"  v-validate="'required'"></vs-input>
-          <span class="text-danger text-sm" v-show="errors.has('Management')">{{ errors.first("Management") }}</span>
+                    v-model="managementFormatted" v-money="money"></vs-input>
         </div>
         <div class="input-container">
           <vs-input :key="loaded" class="w-full" label-placeholder="Total Property Tax Cost (Annual)" name="Property Tax"
-                    v-model="propertyTaxFormatted" v-money="money"  v-validate="'required'"></vs-input>
+                    v-model="propertyTaxFormatted" v-money="money" ></vs-input>
           <span class="text-danger text-sm" v-show="errors.has('Property Tax')">{{ errors.first("Property Tax") }}</span>
         </div>
         <div class="input-container">
@@ -63,7 +62,7 @@
         </div>
         <div class="input-container rental">
           <vs-input :key="loaded" class="w-full" label-placeholder="Monthly Rental Price" name="Rental Assumptions"
-                    v-model.lazy="rentalPrice" v-money="money"  v-validate="'required'"></vs-input>
+                    v-model.lazy="rentalPrice" v-money="money"></vs-input>
         </div>
         <vs-textarea class="w-full sm:w-11/12" label="Unit Description" v-model="newUnit.description"></vs-textarea>
         <div class="input-wrapper w-full md:w-5/12 flex items-center justify-center">
@@ -262,9 +261,9 @@
           },
            validateForm() {
               if(this.$route.params.mode != 'edit')
-                return !this.errors.any() && this.newUnit.nickname && this.newUnit.price && this.newUnit.bed && this.newUnit.bath && this.newUnit.squareFootage && this.selectedBuilding && this.selectedPrivacy && this.price != "0.00" && this.dealPrice != "0.00" && this.rentalPrice != "0.00" &&
+                return !this.errors.any() && this.newUnit.nickname && this.newUnit.price && this.newUnit.bed && this.newUnit.bath && this.newUnit.squareFootage && this.selectedBuilding && this.selectedPrivacy && this.price != "0.00" && this.dealPrice != "0.00" &&
                     this.price.charAt(0) != "-" && this.dealPrice.charAt(0) != "-" && this.rentalPrice.charAt(0) != "-" && this.managementFormatted.charAt(0) != "-" && this.propertyTaxFormatted.charAt(0) != "-" && this.insuranceFormatted.charAt(0) != "-" && this.repairFormatted.charAt(0) != "-";
-           else return !this.errors.any() && this.newUnit.nickname && this.newUnit.price && this.newUnit.bed && this.newUnit.bath && this.newUnit.squareFootage && this.selectedBuilding && this.selectedPrivacy && this.price != "0.00" && this.dealPrice != "0.00" && this.rentalPrice != "0.00";
+           else return !this.errors.any() && this.newUnit.nickname && this.newUnit.price && this.newUnit.bed && this.newUnit.bath && this.newUnit.squareFootage && this.selectedBuilding && this.selectedPrivacy && this.price != "0.00" && this.dealPrice != "0.00";
             },
         },
         methods: {
