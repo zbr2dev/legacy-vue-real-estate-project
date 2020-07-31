@@ -2,7 +2,7 @@ build/
 dist/
 node_modules/
 
-#amplify
+amplify/
 amplify/\#current-cloud-backend
 amplify/.config/local-*
 amplify/mock-data

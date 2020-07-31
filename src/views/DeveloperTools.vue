@@ -4,19 +4,19 @@
       <h1 class="page-title">Seller Tools</h1>
     </div>
     <vs-tabs :value="value">
-      <vs-tab label="Create Deal">
+      <vs-tab label="Add Deal">
         <div class="con-tab-ejemplo">
           <create-deal></create-deal>
         </div>
       </vs-tab>
 
-      <vs-tab label="Create Building">
+      <vs-tab label="Add Building">
         <div class="con-tab-ejemplo">
           <create-building></create-building>
         </div>
       </vs-tab>
 
-      <vs-tab label="Create Unit">
+      <vs-tab label="Add Unit">
         <div class="con-tab-ejemplo">
           <create-unit :dealMode="false"></create-unit>
         </div>
