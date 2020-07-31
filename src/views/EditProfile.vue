@@ -42,15 +42,15 @@
           v-validate="'email'"/>
       <span class="text-danger text-sm">{{errors.first("email")}}</span>
     </div>
-    <div class="w-full lg:w-2/5 xxl:w-3/12 m-3">
-    <vs-input
-        class="w-full"
-        color="#707070"
-        label="Mobile Phone Number"
-        name="mobile_phone_number"
-        placeholder="Enter your mobile phone number(optional)"
-        v-model="user.mobile"/>
-    </div>
+<!--    <div class="w-full lg:w-2/5 xxl:w-3/12 m-3">-->
+<!--    <vs-input-->
+<!--        class="w-full"-->
+<!--        color="#707070"-->
+<!--        label="Mobile Phone Number"-->
+<!--        name="mobile_phone_number"-->
+<!--        placeholder="Enter your mobile phone number(optional)"-->
+<!--        v-model="user.mobile"/>-->
+<!--    </div>-->
 
     <div class="w-full lg:w-2/5 xxl:w-3/12 m-3">
     <vs-input
@@ -59,9 +59,7 @@
         label="Phone Number"
         name="Phone Number"
         placeholder="Enter your phone number"
-        v-model="user.tel"
-        v-validate="'required'"/>
-        <span class="text-danger text-sm">{{errors.first("Phone Number")}}</span>
+        v-model="user.tel"/>
     </div>
 <!--    <div class="w-full flex flex-col justify-center mt-8">-->
 <!--      <h4>Edit your newsletter</h4>-->
@@ -132,7 +130,7 @@
                 updatedUser.firstName = this.user.firstName;
                 updatedUser.lastName = this.user.lastName;
                 updatedUser.email = this.user.email;
-                updatedUser.mobile = this.user.mobile;
+                // updatedUser.mobile = this.user.mobile;
                 updatedUser.tel = this.user.tel;
                 // updatedUser.newsletter = this.user.newsletter;
                 if(this.$store.state.userObject.configured === false && updatedUser.firstName && updatedUser.lastName && updatedUser.tel) updatedUser.configured = true;
@@ -177,7 +175,7 @@
         },
         computed: {
             validateForm() {
-                return !this.errors.any() && this.user.firstName && this.user.lastName && this.user.tel;
+                return !this.errors.any() && this.user.firstName && this.user.lastName;
             }
         },
         watch: {
