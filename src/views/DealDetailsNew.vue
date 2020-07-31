@@ -46,8 +46,8 @@
         <div class="title text-ultralight fs-125 fw-500">Deal Financials</div>
         <div class="w-100 d-flex justify-between mtop-1">
           <div class="w-49">
-            <div class="text-uppercase fs-085 fw-500 text-semilight">Deal Price</div>
-            <div class="fs-2 fw-600 text-semidark">{{Math.floor(deal.dollarValues).toLocaleString("en-US", {
+            <div class="text-uppercase fs-085 fw-500 text-semilight">Deal Asking Price</div>
+            <div class="fs-2 fw-600 text-semidark">{{Math.floor(dollarValuesInitial).toLocaleString("en-US", {
               style: "currency",
               currency: "USD",
               minimumFractionDigits: 0, maximumFractionDigits:0})}}</div>
@@ -204,7 +204,8 @@
           </div>
         </div>
         <div class="border-left border-left-yellow mtop-1">
-          <div class="text-uppercase fs-085 fw-500 text-semilight">{{holdPeriod}} YR Rental Cashflow (NOI)</div>
+          <div v-if="allCashFlow > 0" class="text-uppercase fs-085 fw-500 text-semilight">{{holdPeriod}} YR Rental Cashflow (NOI)</div>
+          <div v-else class="text-uppercase fs-085 fw-500 text-semilight">{{holdPeriod}} YR Carrying Cost</div>
           <div class="fs-2 fw-600 text-semidark">{{allCashFlow.toLocaleString("en-US", {
             style: "currency",
             currency: "USD",
@@ -258,7 +259,7 @@
             currency: "USD",
             })}}<span class="text-light"> / sq ft</span></div>
         </div>
-        <div class="mt-075">
+        <div class="mt-075" v-if="deal.building.historicalAppreciation != null && deal.building.historicalAppreciation != ''">
           <div class="text-uppercase fs-085 fw-500 text-semilight">Historical appreciation</div>
           <div class="fs-2 fw-600 text-semidark ">{{deal.building.historicalAppreciation}}%</div>
         </div>
@@ -267,12 +268,13 @@
         <div class="title text-ultralight fs-125 fw-500">Deal Operating Income</div>
         <div style="margin-top: 1.5em">
           <div class="text-uppercase fs-085 fw-500 text-semilight">Rental Income</div>
-          <div class="fs-2 fw-600 text-semidark ">{{estRent.toLocaleString("en-US", {
+          <div v-if="rentalIncome > 0" class="fs-2 fw-600 text-semidark ">{{rentalIncome.toLocaleString("en-US", {
             style: "currency",
             currency: "USD",
             minimumFractionDigits: 0,
             maximumFractionDigits:0
             })}}<span class="text-light"> / yr</span></div>
+          <div v-else class="fs-2 fw-600 text-semidark ">N/A</div>
         </div>
         <div class="mt-075">
           <div class="text-uppercase fs-085 fw-500 text-semilight">Management / COA</div>
@@ -310,7 +312,7 @@
             maximumFractionDigits:0
             })}}<span class="text-light"> / yr</span></div>
         </div>
-        <div class="mt-075">
+        <div class="mt-075" v-if="noi > 0">
           <div class="text-uppercase fs-085 fw-500 text-semilight">Total Carrying Cost</div>
           <div class="fs-2 fw-600 text-semidark ">{{totalOperatingExpenses.toLocaleString("en-US", {
             style: "currency",
@@ -319,9 +321,11 @@
             maximumFractionDigits:0
             })}}<span class="text-light"> / yr</span></div>
         </div>
-        <div class="card-divider mtop-1 mbottom-1" style="width: calc(100% + 20px + 2em);"></div>
+        <div v-if="noi > 0" class="card-divider mtop-1 mbottom-1" style="width: calc(100% + 20px + 2em);"></div>
+        <div v-else class="card-divider mbottom-1 mtop-175" style="width: calc(100% + 20px + 2em);"></div>
         <div class="mt-075">
-          <div class="text-uppercase fs-085 fw-500 text-semilight">Net Operating Income</div>
+          <div v-if="noi > 0" class="text-uppercase fs-085 fw-500 text-semilight">Net Operating Income</div>
+          <div v-else class="text-uppercase fs-085 fw-500 text-semilight">Total Carrying Cost</div>
           <div class="fs-2 fw-600 text-semidark ">{{Math.round(noi).toLocaleString("en-US", {
             style: "currency",
             currency: "USD",
@@ -353,10 +357,11 @@
         </div>
         <div class="mt-075">
           <div class="text-uppercase fs-085 fw-500 text-semilight">Rental Income</div>
-          <div class="fs-2 fw-600 text-semidark ">{{(rentalIncome / totalSF).toLocaleString("en-US", {
+          <div v-if="rentalIncome > 0" class="fs-2 fw-600 text-semidark ">{{(rentalIncome / totalSF).toLocaleString("en-US", {
             style: "currency",
             currency: "USD",
             minimumFractionDigits: 0, maximumFractionDigits:2})}}<span class="text-light"> / sq ft</span></div>
+          <div v-else class="fs-2 fw-600 text-semidark ">N/A</div>
         </div>
         <div class="mt-075">
           <div class="text-uppercase fs-085 fw-500 text-semilight">Future Sale Price</div>
@@ -1819,7 +1824,9 @@
   .mtop-1 {
     margin-top: 1em;
   }
-
+  .mtop-175{
+    margin-top: calc(1.75em + 59px);
+  }
   .mtop-2 {
     margin-top: 2em;
   }
