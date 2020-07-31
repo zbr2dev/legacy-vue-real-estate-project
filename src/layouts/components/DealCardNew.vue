@@ -61,7 +61,7 @@
       </div>
       <div class="location">
         <span class="address">{{deal.building.city}}, {{deal.building.state}}</span>
-        <span class="deal-number">CNDS-1301</span>
+        <span class="deal-number">CNDS-{{deal.id.substring(30)}}</span>
       </div>
       <vs-divider></vs-divider>
       <div class="deal-info">
@@ -946,7 +946,7 @@
         }
 
         .deal-number {
-          width: 25%;
+          width: 33%;
           font-size: 12px;
           text-transform: uppercase;
         }
