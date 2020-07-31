@@ -388,7 +388,7 @@ export default {
         });
           setTimeout(() => {
               this.$vs.loading.close();
-              this.$router.push("../../devtools/5/create");
+              this.$router.push("../../devtools/3/create");
           }, 5000)
       } else {
           this.$vs.loading({ background: "white" });
@@ -462,7 +462,7 @@ export default {
         //}
           setTimeout(() => {
               this.$vs.loading.close();
-              this.$router.push("../../devtools/5/update");
+              this.$router.push("../../devtools/3/update");
               }, 5000)
 
       }

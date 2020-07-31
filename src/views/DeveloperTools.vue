@@ -21,10 +21,9 @@
           <create-unit :dealMode="false"></create-unit>
         </div>
       </vs-tab>
-
-      <vs-tab label="Manage Units">
+      <vs-tab label="Manage Deals">
         <div class="con-tab-ejemplo">
-          <manage-units></manage-units>
+          <manage-deals></manage-deals>
         </div>
       </vs-tab>
       <vs-tab label="Manage Buildings">
@@ -32,11 +31,12 @@
           <manage-buildings></manage-buildings>
         </div>
       </vs-tab>
-      <vs-tab label="Manage Deals">
+      <vs-tab label="Manage Units">
         <div class="con-tab-ejemplo">
-          <manage-deals></manage-deals>
+          <manage-units></manage-units>
         </div>
       </vs-tab>
+
     </vs-tabs>
   </div>
 </template>
@@ -62,7 +62,7 @@
             checkRoute() {
                 if (this.$route.params.index) {
                     this.value = this.$route.params.index;
-                    if (this.$route.params.index == 3 && this.$route.params.action == "create") {
+                    if (this.$route.params.index == 5 && this.$route.params.action == "create") {
                         this.$vs.notify({
                             color: "success",
                             title: "Success",
@@ -76,14 +76,14 @@
                             text: "Success, building added!"
                         });
                     }
-                    if (this.$route.params.index == 5 && this.$route.params.action == "create") {
+                    if (this.$route.params.index == 3 && this.$route.params.action == "create") {
                         this.$vs.notify({
                             color: "success",
                             title: "Success",
                             text: "Success, deal added!"
                         });
                     }
-                    if (this.$route.params.index == 3 && this.$route.params.action == "update") {
+                    if (this.$route.params.index == 5 && this.$route.params.action == "update") {
                         this.$vs.notify({
                             color: "success",
                             title: "Success",
@@ -97,7 +97,7 @@
                             text: "Success, building updated!"
                         });
                     }
-                    if (this.$route.params.index == 5 && this.$route.params.action == "update") {
+                    if (this.$route.params.index == 3 && this.$route.params.action == "update") {
                         this.$vs.notify({
                             color: "success",
                             title: "Success",

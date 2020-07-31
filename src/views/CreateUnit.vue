@@ -317,7 +317,7 @@
                     parentProp.rentalAssumptions = this.createdUnit.data.createUnit.rentalAssumptions;
                     this.$emit("unitCreated", parentProp);
                     if (this.dealMode != true) {
-                        this.$router.push("../../devtools/3/create");
+                        this.$router.push("../../devtools/5/create");
                     }
                 } else {
                     delete this.newUnit.deals; // temp
@@ -365,7 +365,7 @@
                     ////console.log("ama input");
                     //console.log(unitInput);
                     this.createdUnit = await API.graphql(graphqlOperation(updateUnit, {input: unitInput}));
-                    this.$router.push("../../devtools/3/update");
+                    this.$router.push("../../devtools/5/update");
                 }
             },
             deleteCollateral() {
