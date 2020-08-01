@@ -121,12 +121,17 @@
 
 <style>
   .tabbed-card {
-    width: 24.5%;
+    width: 26%;
     border-radius: 12px;
     height: 488px;
-    max-width: 320px;
-  }
+    max-width: 330px;
 
+    margin-right: 0.5%;
+    margin-bottom: 10px;
+  }
+  .tabbed-card:nth-of-type(1){
+    margin-left: 0;
+  }
   .tabbed-card-header {
     background: #23577C;
     padding: 1em;

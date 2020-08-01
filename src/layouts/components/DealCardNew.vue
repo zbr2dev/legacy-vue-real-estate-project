@@ -48,12 +48,12 @@
 <!--      </div>-->
     </div>
     <vs-popup :active.sync="popupActive" class="agree-popup" title="Request access">
-      <p>
+      <p  class="mb-4">
         Do you really want to request access to this deal?
       </p>
-      <vs-checkbox v-model="agree">I agree</vs-checkbox>
-      <vs-button :disabled="!agree" @click="requestAccess(deal.id)" color="primary" type="filled">Request Access
-      </vs-button>
+      <p class="mb-4" v-if="terms">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Amet, animi assumenda atque corporis cumque deserunt dolor doloremque, ducimus harum id labore laborum magni obcaecati praesentium, quasi suscipit voluptate voluptatibus voluptatum.</p>
+      <div class="flex mb-4"><vs-checkbox v-model="agree">I agree to </vs-checkbox><span class="terms-text cursor-pointer" @click="terms = !terms">the terms</span></div>
+      <vs-button :disabled="!agree" @click="requestAccess()" color="primary" type="filled">Request Access</vs-button>
     </vs-popup>
     <div class="card-bottom">
       <div class="title">
@@ -1036,7 +1036,7 @@
   }
 
   .agree-popup {.vs-popup {.vs-popup--content {
-    height: 150px !important;
+    height: auto !important;
     display: flex !important;
     flex-direction: column !important;
     justify-content: space-between !important;
@@ -1046,5 +1046,8 @@
   .request-btn{
       border-radius: 0;
     margin: 0 !important;
+  }
+  .terms-text{
+    color: #49A25A;
   }
 </style>

@@ -357,7 +357,7 @@
             minimumFractionDigits: 0, maximumFractionDigits:2})}}<span class="text-light"> / sq ft</span></div>
         </div>
 
-        <div class="card-divider mtop-1 mbottom-1" style="width: calc(100% + 20px + 2em); margin-top: 6em;"></div>
+        <div class="card-divider mtop-175 mbottom-1" style="width: calc(100% + 20px + 2em);" v-bind:style="noi > 0 ? 'margin-top: 8.8em' : 'margin-top: 8.2em'"></div>
         <div class="mt-075">
           <div class="text-uppercase fs-085 fw-500 text-semilight">Return On Investment</div>
           <div class="fs-2 fw-600 text-semidark ">{{(totalReturnOnInvestment / totalSF).toLocaleString("en-US", {
@@ -529,7 +529,7 @@
       </div>
     </div>
 
-    <div class="section-tabs br-12 d-flex justify-between mtop-1 flex-wrap">
+    <div class="section-tabs br-12 d-flex justify-between xl:justify-start mtop-1 flex-wrap">
       <div class="info w-100" style="padding: 0 1.5em;">
         <div class="text-semilight fs-125 mtop-1 text-center">Units in deal</div>
         <div class="text-semidark fw-600 text-center" style="font-size: 3em;">{{unitCount}}</div>
@@ -669,10 +669,11 @@
 
     </div>
     <vs-popup :active.sync="popupActive" class="agree-popup" title="Request access">
-      <p>
+      <p  class="mb-4">
         Do you really want to request access to this deal?
       </p>
-      <vs-checkbox v-model="agree">I agree</vs-checkbox>
+      <p class="mb-4" v-if="terms">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Amet, animi assumenda atque corporis cumque deserunt dolor doloremque, ducimus harum id labore laborum magni obcaecati praesentium, quasi suscipit voluptate voluptatibus voluptatum.</p>
+      <div class="flex mb-4"><vs-checkbox v-model="agree">I agree to </vs-checkbox><span class="terms-text cursor-pointer" @click="terms = !terms">the terms</span></div>
       <vs-button :disabled="!agree" @click="requestAccess()" color="primary" type="filled">Request Access</vs-button>
     </vs-popup>
   </div>
@@ -698,6 +699,7 @@
     export default {
         data() {
             return {
+                terms: false,
                 deal: {},
                 totalSF: 0,
                 from_now: 0,
@@ -2401,7 +2403,7 @@
   }
 
   .con-vs-popup .vs-popup--content {
-    height: 150px;
+    height: auto;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -2423,5 +2425,11 @@
         padding-top: 0.1em !important;
       }
     }
+  }
+  .section-tabs:nth-child(2){
+    margin-left: 0 !important;
+  }
+  .terms-text{
+    color: #49A25A;
   }
 </style>
