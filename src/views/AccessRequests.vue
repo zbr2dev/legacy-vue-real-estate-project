@@ -1,92 +1,11 @@
 <template>
   <div class="h-full" v-if="this.$store.state.sa">
-    <h1>Unit Access Requests</h1>
-    <div
-      :key="parent_index"
-      class="access-request flex flex-col w-1/2 justify-between items-start"
-      v-for="(item, parent_index) in myUnits"
-      v-if="item.accessRequets.items.length > 0"
-    >
-      <div class="h-full w-full">
-        <h4>Unit Nickname: {{ item.nickname }}</h4>
-        <div
-          :key="index"
-          class="flex items-center mt-2 flex-grow-1 justify-between w-full"
-          v-for="(request, index) in item.accessRequets.items"
-        >
-          <span>User {{ request.user_name }} had requested access</span>
-          <div class="flex">
-            <vs-button
-              @click="
-                allowAccess(
-                  request.unit.id,
-                  request.user,
-                  request.unit.userAccess,
-                  request.id,
-                  parent_index,
-                  index
-                )
-              "
-              class="ml-2"
-            >
-              Allow
-            </vs-button>
-            <vs-button
-              @click="denyAccess(request.id, parent_index, index, 1)"
-              class="ml-2"
-              >Deny</vs-button
-            >
-          </div>
-        </div>
-      </div>
-    </div>
-    <h1>Building Access Requests</h1>
-    <div
-      :key="parent_index"
-      class="access-request flex flex-col w-1/2 justify-between items-start"
-      v-for="(item, parent_index) in myBuildings"
-      v-if="item.accessRequets.items.length > 0"
-    >
-      <div class="h-full w-full" v-if="item.accessRequets.items.length > 0">
-        <h4>Building Name: {{ item.name }}</h4>
-        <div
-          :key="index"
-          class="flex items-center mt-2 flex-grow-1 justify-between w-full"
-          v-for="(request, index) in item.accessRequets.items"
-        >
-          <span>User {{ request.user_name }} had requested access</span>
-          <div class="flex">
-            <vs-button
-              @click="
-                allowBuildingAccess(
-                  request.building.id,
-                  request.user,
-                  request.building.userAccess,
-                  request.id,
-                  parent_index,
-                  index
-                )
-              "
-              class="ml-2"
-            >
-              Allow
-            </vs-button>
-            <vs-button
-              @click="denyAccess(request.id, parent_index, index, 2)"
-              class="ml-2"
-              >Deny</vs-button
-            >
-          </div>
-        </div>
-      </div>
-    </div>
     <h1>Deal Access Requests</h1>
     <div
       :key="parent_index"
       class="access-request flex flex-col w-1/2 justify-between items-start"
       v-for="(item, parent_index) in myDeals"
-      v-if="item.accessRequets.items.length > 0"
-    >
+      v-if="item.accessRequets.items.length > 0">
       <div class="h-full w-full" v-if="item.accessRequets.items.length > 0">
         <h4>Deal: {{ item.title }}</h4>
         <div
@@ -94,7 +13,7 @@
           class="flex items-center mt-2 flex-grow-1 justify-between w-full"
           v-for="(request, index) in item.accessRequets.items"
         >
-          <span>User {{ request.user_name }} had requested access</span>
+          <span>User {{ request.user_name }} had requested access - {{request.createdAt.substr(0,10)}}</span>
           <div class="flex">
             <vs-button
               @click="
@@ -155,22 +74,6 @@ export default {
     };
   },
   methods: {
-    async listMyUnits() {
-      this.myUnits = await API.graphql(
-        graphqlOperation(listMyUnits),
-        {limit: 1000}
-      );
-      this.myUnits = this.myUnits.data.listUnits.items;
-      console.log(this.myUnits);
-    },
-    async listMyBuildings() {
-      this.myBuildings = await API.graphql(
-        graphqlOperation(listMyBuildings),
-        {limit: 1000}
-      );
-      this.myBuildings = this.myBuildings.data.listBuildings.items;
-      console.log(this.myBuildings);
-    },
     async listMyDeals() {
       this.myDeals = await API.graphql(
         graphqlOperation(listMyDeals),
@@ -178,56 +81,31 @@ export default {
       );
       this.myDeals = this.myDeals.data.listDeals.items;
       console.log(this.myDeals);
+      await this.myDeals.sort(this.dynamicSort("-updatedAt"));
+      this.myDeals.forEach((item) => {
+          console.log(item);
+          item.accessRequets.items.sort(this.dynamicSort("-createdAt"));
+      })
+      console.log(this.myDeals);
+      console.log(this.myDeals);
     },
-    async allowAccess(id, user, accessArray, requestID, parent_index, index) {
-      this.$vs.loading({ background: "white" });
-      if (accessArray == null) accessArray = [];
-      let updateInput = {
-        id: id,
-        userAccess: [...accessArray],
-      };
-      updateInput.userAccess.push(user);
-      await API.graphql(graphqlOperation(updateUnit, { input: updateInput }));
-      let deleteRequest = {
-        id: requestID,
-      };
-      await API.graphql(
-        graphqlOperation(deleteAccessRequest, { input: deleteRequest })
-      );
-      //console.log(this.myUnits[parent_index].accessRequets.items);
-      this.myUnits[parent_index].accessRequets.items.splice(index, 1);
-      //console.log(this.myUnits[parent_index].accessRequets.items);
-      this.$vs.loading.close();
-    },
-    async allowBuildingAccess(
-      id,
-      user,
-      accessArray,
-      requestID,
-      parent_index,
-      index
-    ) {
-      this.$vs.loading({ background: "white" });
-      if (accessArray == null) accessArray = [];
-      let updateInput = {
-        id: id,
-        userAccess: [...accessArray],
-      };
-      updateInput.userAccess.push(user);
-      await API.graphql(
-        graphqlOperation(updateBuilding, { input: updateInput })
-      );
-      let deleteRequest = {
-        id: requestID,
-      };
-      await API.graphql(
-        graphqlOperation(deleteAccessRequest, { input: deleteRequest })
-      );
-      //console.log(this.myBuildings[parent_index].accessRequets.items);
-      this.myBuildings[parent_index].accessRequets.items.splice(index, 1);
-      //console.log(this.myBuildings[parent_index].accessRequets.items);
-      this.$vs.loading.close();
-    },
+      dynamicSort(property) {
+          var sortOrder = 1;
+          if (property[0] === "-") {
+              sortOrder = -1;
+              property = property.substr(1);
+          }
+          return function(a, b) {
+              /* next line works with strings and numbers,
+               * and you may want to customize it to your needs
+               */
+              var result = 0;
+
+              result =
+                  a[property] < b[property] ? -1 : a[property] > b[property] ? 1 : 0;
+              return result * sortOrder;
+          };
+      },
     async allowDealAccess(
       id,
       user,
@@ -263,30 +141,6 @@ export default {
       );
       this.$vs.loading.close();
     },
-    async denyAccess(requestID, parent_index, index, type) {
-      this.$vs.loading({ background: "white" });
-      let deleteRequest = {
-        id: requestID,
-      };
-      await API.graphql(
-        graphqlOperation(deleteAccessRequest, { input: deleteRequest })
-      );
-      if (type === 2)
-        this.myBuildings[parent_index].accessRequets.items.splice(index, 1);
-      if (type === 1)
-        this.myUnits[parent_index].accessRequets.items.splice(index, 1);
-      if (type === 3)
-        this.myDeals[parent_index].accessRequets.items.splice(index, 1);
-      let notificationInput = {};
-      notificationInput.notificationDealId = id;
-      notificationInput.notificationSenderId = this.$store.state.userObject.id;
-      notificationInput.notificationUserId = user;
-      notificationInput.type = 3;
-      await API.graphql(
-        graphqlOperation(createNotification, { input: notificationInput })
-      );
-      this.$vs.loading.close();
-    },
     async denyDealAccess(requestID, parent_index, index, deal_id, user) {
       this.$vs.loading({ background: "white" });
       let deleteRequest = {
@@ -308,8 +162,6 @@ export default {
     },
   },
   mounted() {
-    this.listMyUnits();
-    this.listMyBuildings();
     this.listMyDeals();
   },
 };

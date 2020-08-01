@@ -781,6 +781,8 @@ export const listMyDeals = /* GraphQL */ `
         id
         title
         active
+        updatedAt
+        createdAt
         building {
           id
           name
@@ -854,6 +856,8 @@ export const listMyDeals = /* GraphQL */ `
             id
             user
             user_name
+            createdAt
+            updatedAt
             deal {
               id
               userAccess
