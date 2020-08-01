@@ -17,14 +17,18 @@
       <div class="w-100 d-flex justify-between">
         <div>
           <div class="text-uppercase fs-085 text-white">Unit #</div>
-          <div class="text-uppercase fs-15 text-white fw-600" style="font-size: 2.5em;">*****</div>
+          <div class="text-uppercase fs-15 text-white fw-600">{{unit.unitNumber}}</div>
         </div>
         <div style="width: 40%">
           <div class="text-uppercase fs-125 text-white fw-600">{{unit.squareFootage}} Sq. ft.</div>
           <div class="fs-125 text-white fw-600">{{unit.bed}}bd {{unit.bath}}ba</div>
         </div>
       </div>
-      <div class="w-100 d-flex justify-end mt-05">
+      <div class="w-100 d-flex justify-between mt-05">
+        <div style="width: 40%">
+          <div class="text-uppercase fs-085 text-white fw-600">Unit Count</div>
+          <div class="text-uppercase fs-15 text-white fw-600">{{quantity}}</div>
+        </div>
         <div style="width: 40%">
           <div class="text-uppercase fs-085 text-white fw-600">Purchase price</div>
           <div class="text-uppercase fs-15 text-white fw-600">{{unit.dealPrice.toLocaleString("en-US", {
@@ -84,6 +88,7 @@
                 type: Object,
             },
             view: Boolean,
+            quantity: Number,
         },
         methods: {
             viewDetails(id) {

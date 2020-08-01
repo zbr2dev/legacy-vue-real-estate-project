@@ -73,7 +73,7 @@
           </div>
           <div class="w-49">
             <div class="text-uppercase fs-085 fw-500 text-semilight">Deal Discount</div>
-            <div class="fs-175 fw-500 text-green">{{Math.round(purchaseDiscount * 100)}}%</div>
+            <div class="fs-175 fw-500 text-green">{{Math.round(offerDiscountPercentage * 100)}}%</div>
           </div>
         </div>
         <div class="text-uppercase fs-085 fw-500 text-semilight mt-075">Down Payment</div>
@@ -142,8 +142,9 @@
             </div>
           </div>
           <div class="border-bottom w-49">
-            <div class="text-uppercase fs-085 fw-500 text-semilight">Yearly Apprn.</div>
-            <div class="fs-2 fw-600 text-semidark">5%</div>
+            <div class="text-uppercase fs-085 fw-500 text-semilight">Annual Appreciation</div>
+            <vs-input class="fs-2 fw-600 text-semidark w-full border-none" v-model="projectedAppreciation"></vs-input>
+<!--            <div class="fs-2 fw-600 text-semidark">5%</div>-->
           </div>
         </div>
         <div class="w-100 d-flex justify-between mtop-1">
@@ -172,7 +173,7 @@
         </div>
       </div>
     </div>
-    <div class="section-chart br-12 d-flex justify-between mt-05 flex-wrap">
+    <div class="section-chart br-12 d-flex justify-between mt-05 flex-wrap" :key="offerDiscount">
       <div class="line-chart">
         <div class="title text-ultralight fs-125 fw-500">{{holdPeriod}} Year Appreciation</div>
         <stacked-chart :chartdata="lineData" :key="lineData.datasets[2].data" :options="optionsLines"
@@ -189,7 +190,7 @@
         <div class="title text-ultralight fs-125 fw-500">Investment Returns</div>
         <div class="border-left border-left-green mtop-1">
           <div class="text-uppercase fs-085 fw-500 text-semilight">Day 1 gain due to discount</div>
-          <div class="fs-2 fw-600 text-semidark">{{deal.discount.toLocaleString("en-US", {
+          <div class="fs-2 fw-600 text-semidark">{{offerDiscount.toLocaleString("en-US", {
             style: "currency",
             currency: "USD",
             minimumFractionDigits: 0, maximumFractionDigits:0})}}
@@ -267,50 +268,35 @@
       <div class="card">
         <div class="title text-ultralight fs-125 fw-500">Deal Operating Income</div>
         <div style="margin-top: 1.5em">
-          <div class="text-uppercase fs-085 fw-500 text-semilight">Rental Income</div>
-          <div v-if="rentalIncome > 0" class="fs-2 fw-600 text-semidark ">{{rentalIncome.toLocaleString("en-US", {
-            style: "currency",
-            currency: "USD",
-            minimumFractionDigits: 0,
-            maximumFractionDigits:0
-            })}}<span class="text-light"> / yr</span></div>
+          <div class="text-uppercase fs-085 fw-500 text-semilight">Annual Rental Income</div>
+          <div v-if="rentalIncome > 0" class="fs-2 fw-600 text-semidark flex border-bottom"><vs-input class="border-none w-full" v-model="estRentFormatted" v-money="money"/>
+<!--            <span class="text-light"> / yr</span>-->
+          </div>
           <div v-else class="fs-2 fw-600 text-semidark ">N/A</div>
         </div>
         <div class="mt-075">
-          <div class="text-uppercase fs-085 fw-500 text-semilight">Management / COA</div>
-          <div class="fs-2 fw-600 text-semidark ">{{management.toLocaleString("en-US", {
-            style: "currency",
-            currency: "USD",
-            minimumFractionDigits: 0,
-            maximumFractionDigits:0
-            })}}<span class="text-light"> / yr</span></div>
+          <div class="text-uppercase fs-085 fw-500 text-semilight">Annual Management / COA</div>
+          <div class="fs-2 fw-600 text-semidark flex border-bottom"><vs-input class="border-none w-full" v-model="managementFormatted" v-money="money"/>
+<!--            <span class="text-light"> / yr</span>-->
+          </div>
         </div>
         <div class="mt-075">
-          <div class="text-uppercase fs-085 fw-500 text-semilight">Property Tax</div>
-          <div class="fs-2 fw-600 text-semidark ">{{propertyTax.toLocaleString("en-US", {
-            style: "currency",
-            currency: "USD",
-            minimumFractionDigits: 0,
-            maximumFractionDigits:0
-            })}}<span class="text-light"> / yr</span></div>
+          <div class="text-uppercase fs-085 fw-500 text-semilight">Annual Property Tax</div>
+          <div class="fs-2 fw-600 text-semidark flex border-bottom"><vs-input class="border-none w-full" v-model="propertyTaxFormatted" v-money="money"/>
+<!--            <span class="text-light"> / yr</span>-->
+          </div>
         </div>
         <div class="mt-075">
-          <div class="text-uppercase fs-085 fw-500 text-semilight">Insurance</div>
-          <div class="fs-2 fw-600 text-semidark ">{{insurance.toLocaleString("en-US", {
-            style: "currency",
-            currency: "USD",
-            minimumFractionDigits: 0,
-            maximumFractionDigits:0
-            })}}<span class="text-light"> / yr</span></div>
+          <div class="text-uppercase fs-085 fw-500 text-semilight">Annual Insurance</div>
+          <div class="fs-2 fw-600 text-semidark flex border-bottom"><vs-input class="border-none w-full" v-model="insuranceFormatted" v-money="money"/>
+<!--            <span class="text-light"> / yr</span>-->
+          </div>
         </div>
         <div class="mt-075">
-          <div class="text-uppercase fs-085 fw-500 text-semilight">Repairs</div>
-          <div class="fs-2 fw-600 text-semidark ">{{repairs.toLocaleString("en-US", {
-            style: "currency",
-            currency: "USD",
-            minimumFractionDigits: 0,
-            maximumFractionDigits:0
-            })}}<span class="text-light"> / yr</span></div>
+          <div class="text-uppercase fs-085 fw-500 text-semilight">Annual Repairs</div>
+          <div class="fs-2 fw-600 text-semidark flex border-bottom"><vs-input class="border-none w-full" v-model="repairsFormatted" v-money="money"/>
+<!--            <span class="text-light"> / yr</span>-->
+          </div>
         </div>
         <div class="mt-075" v-if="noi > 0">
           <div class="text-uppercase fs-085 fw-500 text-semilight">Total Carrying Cost</div>
@@ -556,7 +542,7 @@
           <div class="fs-125 fw-600 text-semidark ">{{deal.building.totalSfForSale.toLocaleString("en")}}</div>
         </div>
       </div>
-      <unit-card :unit="quantity.unit" :view="hasAccess" v-for="quantity in deal.units.items"></unit-card>
+      <unit-card :unit="quantity.unit" :quantity="quantity.quantity" :view="hasAccess" v-for="quantity in deal.units.items"></unit-card>
     </div>
     <div class="section-info br-12 d-flex justify-between mtop-1 flex-wrap">
       <div class="building-information">
@@ -808,7 +794,7 @@
                 money: {
                     decimal: ".",
                     thousands: ",",
-                    precision: 2,
+                    precision: 0,
                     masked: false,
                     prefix: "$"
                 },
@@ -1089,7 +1075,7 @@
                 this.deal = this.deal.data.getDeal;
                 this.loaded = true;
 
-                this.lineChart.discount = new Array(60).fill(this.deal.discount);
+                this.lineChart.discount = new Array(60).fill(this.offerDiscount);
                 this.lineData.datasets[0].data = this.lineChart.discount;
                 ////console.log(this.lineChart.discount);
                 if (this.deal.userAccess === null) {
@@ -1106,7 +1092,7 @@
 
                 this.estRent = this.deal.rentalAssumptions * 12;
                 if (this.deal.rentalAssumptions % 1 == 0 || (this.deal.rentalAssumptions * 10) % 1 == 0)
-                    this.estRentFormatted = this.deal.rentalAssumptions * 1200;
+                    this.estRentFormatted = this.deal.rentalAssumptions * 12;
                 else this.estRentFormatted = this.deal.rentalAssumptions * 12;
                 this.deal.unitNumbers.items.sort(this.dynamicSort("nickname"));
                 this.deal.units.items.sort(this.dynamicSort("index"));
@@ -1240,16 +1226,16 @@
 
                 }
                 if (this.insurance % 1 == 0 || (this.insurance * 10) % 1 == 0) {
-                    this.insuranceFormatted = this.insurance * 100;
+                    this.insuranceFormatted = this.insurance;
                 } else this.insuranceFormatted = this.insurance;
                 if (this.propertyTax % 1 == 0 || (this.propertyTax * 10) % 1 == 0) {
-                    this.propertyTaxFormatted = this.propertyTax * 100;
+                    this.propertyTaxFormatted = this.propertyTax;
                 } else this.propertyTaxFormatted = this.propertyTax;
                 if (this.managementFormatted % 1 == 0 || (this.managementFormatted * 10) % 1 == 0) {
-                    this.managementFormatted = this.management * 100;
+                    this.managementFormatted = this.management;
                 } else this.managementFormatted = this.management;
                 if (this.repairsFormatted % 1 == 0 || (this.repairsFormatted * 10) % 1 == 0) {
-                    this.repairsFormatted = this.repairs * 100;
+                    this.repairsFormatted = this.repairs;
                 } else this.repairsFormatted = this.repairs;
                 console.log(this.deal.building.city);
                 console.log(this.deal.building.state);
@@ -1511,8 +1497,8 @@
             },
             noi: function () {
                 this.chartData.datasets[0].data[2] = Math.floor((this.noi / 12) * this.pMonths);
-                this.chartData.datasets[0].data[0] = Math.floor(this.deal.discount);
-                this.chartDataCut.datasets[0].data[0] = Math.floor(this.deal.discount);
+                this.chartData.datasets[0].data[0] = Math.floor(this.offerDiscount);
+                this.chartDataCut.datasets[0].data[0] = Math.floor(this.offerDiscount);
                 this.lineChart.noi = [];
                 this.lineChart.noi[0] = this.noi / 12;
                 //////console.log(this.lineChart.noi[0]);
@@ -1525,9 +1511,9 @@
             },
             pMonths: function () {
                 this.chartData.datasets[0].data[2] = Math.floor((this.noi / 12) * this.pMonths);
-                if (this.loaded === true) this.lineChart.discount = new Array(60).fill(this.deal.discount);
+                if (this.loaded === true) this.lineChart.discount = new Array(60).fill(this.offerDiscount);
                 this.lineData.labels = new Array(this.pMonths);
-                this.lineData.datasets[0].data = new Array(this.pMonths).fill(this.deal.discount);
+                this.lineData.datasets[0].data = new Array(this.pMonths).fill(this.offerDiscount);
                 for (let i = 0; i < this.pMonths; i++)
                     this.lineData.labels[i] = i + 1;
                 ////console.log(this.lineData.discount);
@@ -1739,6 +1725,12 @@
                 });
                 ////console.log(counter);
                 return counter;
+            },
+            offerDiscountPercentage() {
+                return ((this.offerDiscount) / this.marketPrice);
+            },
+            offerDiscount() {
+                return (this.marketPrice - (this.localDollarValues * 100000));
             }
         },
         beforeMount() {
@@ -2418,5 +2410,18 @@
   .vs-dialog-cancel-button {
     display: none;
   }
-
+  .border-none{
+    .vs-con-input{
+      input{
+        border: none !important;
+        box-shadow: none !important;
+        font-size: 1.1em !important;
+        font-weight: 600 !important;
+        color: #808184 !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+        padding-top: 0.1em !important;
+      }
+    }
+  }
 </style>

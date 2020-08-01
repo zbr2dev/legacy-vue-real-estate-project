@@ -26,7 +26,7 @@
 
         </div>
         <div class="input-wrapper md:w-2/5 w-full">
-          <vs-input class="w-full" label-placeholder="Architect" name="Architect"
+          <vs-input class="w-full" label-placeholder="Building Developer" name="Building Developer"
                     v-model="newBuilding.architect"></vs-input>
 
         </div>
