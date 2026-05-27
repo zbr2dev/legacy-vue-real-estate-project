@@ -8,7 +8,7 @@
     "lint": "vue-cli-service lint"
   },
   "dependencies": {
-    "@aws-amplify/cli": "^4.18.1",
+    "@aws-amplify/cli": "^14.5.0",
     "@aws-amplify/ui-vue": "^0.2.4",
     "@chenfengyuan/vue-countdown": "^1.1.2",
     "ag-grid-community": "^21.0.1",
@@ -78,7 +78,7 @@
   "devDependencies": {
     "@fullhuman/postcss-purgecss": "^1.2.0",
     "@vue/cli-plugin-babel": "^3.7.0",
-    "@vue/cli-plugin-eslint": "^3.7.0",
+    "@vue/cli-plugin-eslint": "^5.0.9",
     "@vue/cli-service": "^3.7.0",
     "axios-mock-adapter": "^1.17.0",
     "node-sass": "^4.12.0",
